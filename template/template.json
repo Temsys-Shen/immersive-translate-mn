@@ -1,0 +1,23 @@
+{
+  "id": "u-top-museday-imtrans",
+  "name": "沉浸式翻译",
+  "plugins": [
+    "top.museday.imtrans"
+  ],
+  "pluginConfigs": {
+    "top.museday.imtrans": {}
+  },
+  "bottom": {
+    "modes": [
+      {
+        "id": "collect",
+        "behavior": "write",
+        "tools": [
+          "tool.excerptBox",
+          "addon.top.museday.imtrans.primary",
+          "theme"
+        ]
+      }
+    ]
+  }
+}

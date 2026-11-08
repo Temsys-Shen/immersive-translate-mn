@@ -1,0 +1,228 @@
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.MNITProviders = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  var BING_API = "https://edge.microsoft.com/translate/translatetext?from=en&to=zh-Hans";
+  var GOOGLE_API = "https://translate-pa.googleapis.com/v1/translateHtml";
+  var GOOGLE_KEY = "AIzaSyATBXajvzQLTDHEQbcpq0Ihe0vWDHmO520";
+
+  function base64ToBytes(source) {
+    var alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    var table = {};
+    for (var index = 0; index < alphabet.length; index++) table[alphabet[index]] = index;
+    var plain = String(source).replace(/-/g, "+").replace(/_/g, "/");
+    var bytes = [];
+    var buffer = 0;
+    var bits = 0;
+    for (var cursor = 0; cursor < plain.length; cursor++) {
+      var character = plain[cursor];
+      if (character === "=") break;
+      var value = table[character];
+      if (value === undefined) continue;
+      buffer = (buffer << 6) | value;
+      bits += 6;
+      if (bits >= 8) {
+        bits -= 8;
+        bytes.push((buffer >> bits) & 0xff);
+      }
+    }
+    return bytes;
+  }
+
+  function utf8ToString(bytes) {
+    var text = "";
+    var index = 0;
+    while (index < bytes.length) {
+      var first = bytes[index++];
+      if (first < 0x80) {
+        text += String.fromCharCode(first);
+      } else if (first < 0xe0) {
+        text += String.fromCharCode(((first & 0x1f) << 6) | (bytes[index++] & 0x3f));
+      } else if (first < 0xf0) {
+        text += String.fromCharCode(
+          ((first & 0x0f) << 12) | ((bytes[index++] & 0x3f) << 6) | (bytes[index++] & 0x3f),
+        );
+      } else {
+        var point = ((first & 0x07) << 18) |
+          ((bytes[index++] & 0x3f) << 12) |
+          ((bytes[index++] & 0x3f) << 6) |
+          (bytes[index++] & 0x3f);
+        point -= 0x10000;
+        text += String.fromCharCode(0xd800 + (point >> 10), 0xdc00 + (point & 0x3ff));
+      }
+    }
+    return text;
+  }
+
+  function dataToString(data) {
+    if (!data) return "";
+    try {
+      var direct = NSString.stringWithContentsOfData(data);
+      if (direct) return String(direct);
+    } catch (error) {
+      // Fall back to base64 decoding below.
+    }
+    try {
+      return utf8ToString(base64ToBytes(String(data.base64Encoding())));
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function request(url, options) {
+    var settings = options || {};
+    return new Promise(function (resolve) {
+      var req = NSMutableURLRequest.requestWithURL(NSURL.URLWithString(url));
+      req.setHTTPMethod(settings.method || "GET");
+      req.setTimeoutInterval(settings.timeout || 12);
+      var headers = settings.headers || {};
+      Object.keys(headers).forEach(function (key) {
+        req.setValueForHTTPHeaderField(headers[key], key);
+      });
+      if (settings.body !== undefined && settings.body !== null) {
+        req.setHTTPBody(NSData.dataWithStringEncoding(String(settings.body), 4));
+      }
+      NSURLConnection.sendAsynchronousRequestQueueCompletionHandler(
+        req,
+        NSOperationQueue.mainQueue(),
+        function (response, data, error) {
+          var message = "";
+          try {
+            if (error && error.localizedDescription) message = String(error.localizedDescription);
+          } catch (ignored) {
+            message = "";
+          }
+          if (message) {
+            resolve({ error: message });
+            return;
+          }
+          var status;
+          try {
+            status = response && response.statusCode ? Number(response.statusCode()) : 0;
+          } catch (ignored) {
+            status = 0;
+          }
+          var text = dataToString(data);
+          if (status >= 400) {
+            resolve({
+              error: "HTTP " + status + (text ? " " + text.slice(0, 160) : ""),
+              status: status,
+              text: text,
+            });
+            return;
+          }
+          resolve({ status: status, text: text });
+        },
+      );
+    });
+  }
+
+  function jsonRequest(url, options) {
+    return request(url, options).then(function (result) {
+      if (result.error) throw new Error(result.error);
+      try {
+        return JSON.parse(result.text);
+      } catch {
+        throw new Error("翻译服务返回了无法解析的内容");
+      }
+    });
+  }
+
+  function jwtExpiry(value) {
+    var parts = String(value || "").split(".");
+    if (parts.length < 2) return 0;
+    try {
+      var payload = JSON.parse(utf8ToString(base64ToBytes(parts[1])));
+      return Number(payload.exp || 0) * 1000;
+    } catch (error) {
+      return 0;
+    }
+  }
+
+  function parseBing(json) {
+    if (!Array.isArray(json)) return [];
+    return json.map(function (item) {
+      var translations = item && item.translations;
+      return translations && translations[0] && translations[0].text ? String(translations[0].text) : "";
+    });
+  }
+
+  function parseGoogle(json) {
+    if (!Array.isArray(json) || !Array.isArray(json[0])) return "";
+    var segments = json[0];
+    if (segments.every(function (item) { return typeof item === "string"; })) {
+      return segments.join("");
+    }
+    return segments.map(function (segment) {
+      return segment && segment[0] ? String(segment[0]) : "";
+    }).join("");
+  }
+
+  function bingTranslate(texts) {
+    return request(BING_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(texts),
+      timeout: 20,
+    }).then(function (result) {
+      if (result.error) throw new Error(result.error);
+      var parsed = parseBing(JSON.parse(result.text));
+      if (parsed.length !== texts.length) throw new Error("翻译结果数量不一致");
+      return parsed;
+    });
+  }
+
+  function delay(milliseconds) {
+    return new Promise(function (resolve) {
+      NSTimer.scheduledTimerWithTimeInterval(milliseconds / 1000, false, function () {
+        resolve();
+      });
+    });
+  }
+
+  function googleTranslate(texts) {
+    var results = [];
+    var chain = Promise.resolve();
+    texts.forEach(function (text, index) {
+      chain = chain.then(function () {
+        var wait = index === 0 ? Promise.resolve() : delay(120);
+        return wait.then(function () {
+          return jsonRequest(GOOGLE_API, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json+protobuf",
+              "X-Goog-API-Key": GOOGLE_KEY,
+            },
+            body: JSON.stringify([[[text], "en", "zh-CN"], "wt_lib"]),
+            timeout: 20,
+          });
+        }).then(function (json) {
+          var value = parseGoogle(json);
+          if (!value) throw new Error("翻译服务返回了空结果");
+          results.push(value);
+        });
+      });
+    });
+    return chain.then(function () { return results; });
+  }
+
+  function translate(texts, provider) {
+    if (!texts.length) return Promise.resolve([]);
+    if (provider === "google") return googleTranslate(texts);
+    if (provider === "bing") return bingTranslate(texts);
+    return bingTranslate(texts).catch(function () {
+      return googleTranslate(texts);
+    });
+  }
+
+  return {
+    request: request,
+    translate: translate,
+    parseBing: parseBing,
+    parseGoogle: parseGoogle,
+    jwtExpiry: jwtExpiry,
+    base64ToBytes: base64ToBytes,
+    utf8ToString: utf8ToString,
+  };
+});

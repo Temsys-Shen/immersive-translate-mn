@@ -1,0 +1,370 @@
+:root {
+  color-scheme: light dark;
+  --surface: rgba(250, 249, 246, 0.78);
+  --surface-solid: #faf9f6;
+  --ink: #16181c;
+  --ink-2: #4d5158;
+  --ink-3: #777b82;
+  --rule: rgba(22, 24, 28, 0.14);
+  --rule-strong: rgba(22, 24, 28, 0.3);
+  --accent: #9c7f45;
+  --accent-soft: rgba(156, 127, 69, 0.18);
+  --capsule-on: #2f8f4e;
+  --capsule-on-soft: rgba(47, 143, 78, 0.18);
+  --danger: #a33323;
+  font-family: "PingFang SC", "Helvetica Neue", -apple-system, system-ui, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --surface: rgba(30, 32, 37, 0.82);
+  --surface-solid: #1e2025;
+  --ink: #edebe5;
+  --ink-2: #b4b2ab;
+  --ink-3: #86857f;
+  --rule: rgba(237, 235, 229, 0.14);
+  --rule-strong: rgba(237, 235, 229, 0.3);
+  --accent: #d3b47c;
+  --accent-soft: rgba(211, 180, 124, 0.22);
+  --capsule-on: #57c777;
+  --capsule-on-soft: rgba(87, 199, 119, 0.24);
+  --danger: #e2796a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: transparent;
+}
+
+body {
+  margin: 0;
+  position: relative;
+  padding: 0 8px 6px;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: default;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 工作区 ---------- */
+
+.workspace {
+  flex: none;
+  width: 324px;
+  margin: 0 auto;
+  padding: 0 12px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 3px 6px rgba(22, 24, 28, 0.08);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  pointer-events: none;
+}
+
+.workspace button,
+.workspace input {
+  pointer-events: auto;
+}
+
+.band {
+  padding: 9px 0;
+  border-top: 1px solid var(--rule);
+  pointer-events: auto;
+}
+
+.band-first {
+  padding-top: 0;
+  border-top: 0;
+  pointer-events: none;
+}
+
+.band:last-child {
+  padding-bottom: 4px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 36px;
+}
+
+.head-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.head h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.icon {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink-2);
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.icon-button:hover {
+  background: rgba(22, 24, 28, 0.06);
+  color: var(--ink);
+}
+
+.icon-button:active {
+  background: rgba(22, 24, 28, 0.1);
+}
+
+/* 开关：轨道加滑块，开启时用重点色 */
+.switch {
+  display: block;
+}
+
+.switch-track {
+  position: relative;
+  display: block;
+  width: 38px;
+  height: 22px;
+  border-radius: 10px;
+  background: rgba(22, 24, 28, 0.16);
+  transition: background 0.18s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  box-shadow: 0 1px 2px rgba(22, 24, 28, 0.3);
+  transition: transform 0.18s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.switch-on .switch-track {
+  background: var(--accent);
+}
+
+.switch-on .switch-knob {
+  transform: translateX(16px);
+}
+
+/* 参数表：标签列加控件列 */
+.spec {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.spec-key {
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.segmented {
+  display: flex;
+  gap: 3px;
+}
+
+.segment {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink-2);
+  font-size: 11px;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.segment:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.segment-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface-solid);
+  font-weight: 500;
+}
+
+.segment-on:hover {
+  border-color: var(--ink);
+  color: var(--surface-solid);
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--rule-strong);
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.scale-value {
+  min-width: 32px;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.notice {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.notice-error {
+  color: var(--danger);
+}
+
+/* ---------- 迷你胶囊 ---------- */
+
+:root[data-mode="mini"] body {
+  padding: 0;
+}
+
+/* 迷你模式：拖拽条撑满整个面板。胶囊贴顶后整颗药丸落在拖拽条内，药丸自身即拖动区。 */
+:root[data-mode="mini"] {
+  --mn-drag-h: 120px !important;
+}
+
+.capsule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 18px 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 3px 8px rgba(22, 24, 28, 0.14);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  pointer-events: none;
+}
+
+.capsule button {
+  pointer-events: auto;
+}
+
+.dot {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(22, 24, 28, 0.16);
+  transition: background 0.18s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.dot-on {
+  background: var(--capsule-on);
+  box-shadow: 0 0 0 4px var(--capsule-on-soft);
+}
+
+.capsule-note {
+  max-width: 150px;
+  overflow: hidden;
+  font-size: 11px;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.capsule-note-error {
+  color: var(--danger);
+}
+
+.capsule-back {
+  font-size: 11px;
+  color: var(--ink-2);
+  transition: color 0.16s ease;
+}
+
+.capsule-back:hover {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

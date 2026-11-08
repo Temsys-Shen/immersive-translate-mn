@@ -1,0 +1,98 @@
+var MNITPanelBridge = (function () {
+  function create(config) {
+    var panel = null;
+
+    function studyController() {
+      return Application.sharedInstance().studyController(config.getWindow());
+    }
+
+    function refreshCommands() {
+      try {
+        var study = studyController();
+        if (study) study.refreshAddonCommands();
+      } catch (error) {
+        // Toolbar refresh is cosmetic.
+      }
+    }
+
+    function isOpen() {
+      return Boolean(panel);
+    }
+
+    function mode() {
+      try {
+        return config.getMode() === "mini" ? "mini" : "workspace";
+      } catch (error) {
+        return "workspace";
+      }
+    }
+
+    function open() {
+      var study = studyController();
+      if (!study) return false;
+      var current = mode();
+      if (panel) {
+        panel.showFloatingInMode(study, current);
+        return true;
+      }
+      var created;
+      try {
+        created = AddonWebPanel.panel();
+      } catch (error) {
+        created = null;
+      }
+      if (!created) return false;
+      created.panelWidth = current === "mini" ? 92 : 340;
+      created.maxContentHeight = 680;
+      created.onMessage = function (name, payload) {
+        if (name === "__closed__") {
+          panel = null;
+          refreshCommands();
+          return {};
+        }
+        return config.onMessage(name, payload);
+      };
+      if (!created.loadPanel()) {
+        try {
+          created.teardown();
+        } catch (error) {
+          // The panel may already be torn down by the host.
+        }
+        return false;
+      }
+      panel = created;
+      panel.showFloatingInMode(study, current);
+      refreshCommands();
+      return true;
+    }
+
+    function close() {
+      if (!panel) return;
+      try {
+        panel.hideFloating();
+      } catch (error) {
+        // The host may already have dismissed the panel.
+      }
+      panel = null;
+      refreshCommands();
+    }
+
+    function toggle() {
+      if (isOpen()) {
+        close();
+        return true;
+      }
+      return open();
+    }
+
+    return {
+      open: open,
+      close: close,
+      toggle: toggle,
+      isOpen: isOpen,
+      refreshCommands: refreshCommands,
+    };
+  }
+
+  return { create: create };
+})();

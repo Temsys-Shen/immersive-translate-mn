@@ -1,0 +1,45 @@
+body {
+  display: grid;
+  place-items: start center;
+  padding: 18px;
+  background: #e7e3da;
+}
+
+.preview-frame {
+  position: relative;
+  width: 340px;
+  max-width: 100%;
+}
+
+:root {
+  --mn-drag-h: 36px;
+}
+
+/* 预览里标出宿主的顶部拖拽条，位置与真实面板一致 */
+.preview-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  border: 1px dashed rgba(22, 24, 28, 0.25);
+  border-radius: 8px 8px 0 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+:root[data-mode="mini"] .preview-frame {
+  width: 96px;
+  height: 80px;
+}
+
+/* 迷你模式把拖拽条覆写为 120 像素，拖拽条覆盖整个迷你面板 */
+:root[data-mode="mini"] .preview-frame::before {
+  height: 100%;
+}
+
+:root[data-mode="mini"] body {
+  place-items: start center;
+  padding: 18px;
+}
