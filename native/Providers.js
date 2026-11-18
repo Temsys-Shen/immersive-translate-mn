@@ -7,6 +7,28 @@
   var GOOGLE_API = "https://translate-pa.googleapis.com/v1/translateHtml";
   var GOOGLE_KEY = "AIzaSyATBXajvzQLTDHEQbcpq0Ihe0vWDHmO520";
 
+  function registry() {
+    var scope = typeof globalThis !== "undefined" ? globalThis : this;
+    return scope.MNITProviderRegistry || null;
+  }
+
+  function serviceError(message, options) {
+    var error = new Error(message);
+    var settings = options || {};
+    error.kind = settings.kind || "service";
+    error.status = Number(settings.status || 0);
+    error.split = Boolean(settings.split);
+    return error;
+  }
+
+  function transportError(message, status) {
+    return serviceError(message, { kind: "transport", status: status, split: false });
+  }
+
+  function formatError(message) {
+    return serviceError(message, { kind: "format", split: true });
+  }
+
   function base64ToBytes(source) {
     var alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     var table = {};
@@ -120,11 +142,11 @@
 
   function jsonRequest(url, options) {
     return request(url, options).then(function (result) {
-      if (result.error) throw new Error(result.error);
+      if (result.error) throw transportError(result.error, result.status);
       try {
         return JSON.parse(result.text);
       } catch {
-        throw new Error("翻译服务返回了无法解析的内容");
+        throw formatError("翻译服务返回了无法解析的内容");
       }
     });
   }
@@ -166,9 +188,15 @@
       body: JSON.stringify(texts),
       timeout: 20,
     }).then(function (result) {
-      if (result.error) throw new Error(result.error);
-      var parsed = parseBing(JSON.parse(result.text));
-      if (parsed.length !== texts.length) throw new Error("翻译结果数量不一致");
+      if (result.error) throw transportError(result.error, result.status);
+      var json;
+      try {
+        json = JSON.parse(result.text);
+      } catch {
+        throw formatError("翻译服务返回了无法解析的内容");
+      }
+      var parsed = parseBing(json);
+      if (parsed.length !== texts.length) throw formatError("翻译结果数量不一致");
       return parsed;
     });
   }
@@ -199,7 +227,7 @@
           });
         }).then(function (json) {
           var value = parseGoogle(json);
-          if (!value) throw new Error("翻译服务返回了空结果");
+          if (!value) throw formatError("翻译服务返回了空结果");
           results.push(value);
         });
       });
@@ -207,8 +235,29 @@
     return chain.then(function () { return results; });
   }
 
-  function translate(texts, provider) {
+  var registered = registry();
+  if (registered) {
+    registered.registerProvider({
+      id: "bing",
+      label: "Bing",
+      capabilities: { batch: true, nativeGlossary: false, context: false },
+      limits: { maxBatch: 20, maxChars: 4000 },
+      translate: bingTranslate,
+    });
+    registered.registerProvider({
+      id: "google",
+      label: "Google",
+      capabilities: { batch: false, nativeGlossary: false, context: false },
+      limits: { maxBatch: 1, maxChars: 4000 },
+      translate: googleTranslate,
+    });
+    registered.registerRoute("auto", ["bing", "google"]);
+  }
+
+  function translate(texts, provider, options) {
     if (!texts.length) return Promise.resolve([]);
+    var current = registry();
+    if (current) return current.translate(texts, provider, options);
     if (provider === "google") return googleTranslate(texts);
     if (provider === "bing") return bingTranslate(texts);
     return bingTranslate(texts).catch(function () {
@@ -216,9 +265,21 @@
     });
   }
 
+  function isProvider(id) {
+    var current = registry();
+    return current ? current.isProvider(id) : ["auto", "bing", "google"].indexOf(id) >= 0;
+  }
+
+  function listProviders() {
+    var current = registry();
+    return current ? current.listProviders() : [];
+  }
+
   return {
     request: request,
     translate: translate,
+    isProvider: isProvider,
+    listProviders: listProviders,
     parseBing: parseBing,
     parseGoogle: parseGoogle,
     jwtExpiry: jwtExpiry,

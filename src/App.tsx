@@ -1,12 +1,33 @@
 import { useEffect, useRef, useState } from "react";
 
-import { createBridge, type AddonState, type PanelMode, type Settings } from "./bridge";
+import {
+  createBridge,
+  type AddonState,
+  type GlossaryState,
+  type PanelMode,
+  type Settings,
+  type VisionModelQuery,
+} from "./bridge";
+import { GlossaryPage } from "./GlossaryPage";
+import {
+  type GlossaryEntryView,
+  withoutEntry,
+  withEntry,
+} from "./glossary";
 import { MiniCapsule } from "./MiniCapsule";
 import { Workspace } from "./Workspace";
 
 const bridge = createBridge();
 
 const WORKSPACE_WIDTH = 340;
+const EMPTY_GLOSSARY: GlossaryState = {
+  available: false,
+  scope: "none",
+  scopeKey: "",
+  revision: "",
+  activeSetId: "",
+  entries: [],
+};
 
 function messageOf(error: unknown): string {
   if (error instanceof Error) return error.message;
@@ -38,10 +59,18 @@ export function App() {
   const [mode, setMode] = useState<PanelMode>(() => mn.currentMode === "mini" ? "mini" : "workspace");
   const scaleTimer = useRef<number | null>(null);
   const lastKey = useRef("");
+  const failures = useRef(0);
+  const pollError = useRef(false);
   const modeRef = useRef<PanelMode>(mode);
   const [workspaceEl, setWorkspaceEl] = useState<HTMLElement | null>(null);
   const [capsuleEl, setCapsuleEl] = useState<HTMLDivElement | null>(null);
   const sizeRef = useRef({ width: 0, height: 0 });
+  const [view, setView] = useState<"workspace" | "glossary">("workspace");
+  const [glossary, setGlossary] = useState<GlossaryState>(EMPTY_GLOSSARY);
+  const [glossaryError, setGlossaryError] = useState("");
+  const [glossaryBusy, setGlossaryBusy] = useState(false);
+  const glossaryScope = useRef("");
+  const [glossaryLoaded, setGlossaryLoaded] = useState(false);
 
   const applyMode = (next: PanelMode) => {
     modeRef.current = next;
@@ -88,17 +117,27 @@ export function App() {
         .getState()
         .then((next) => {
           if (!active) return;
+          failures.current = 0;
+          if (pollError.current) {
+            pollError.current = false;
+            setError("");
+          }
           const key = stateKey(next);
           if (key === lastKey.current) return;
           lastKey.current = key;
           setState(next);
-          setError("");
           if (next.settings.panelMode !== modeRef.current) {
             applyMode(next.settings.panelMode);
           }
         })
         .catch((reason: unknown) => {
-          if (active) setError(messageOf(reason));
+          if (!active) return;
+          failures.current += 1;
+          // 场景切换期间宿主会短暂返回失败回执，连续失败后再提示。
+          if (failures.current >= 3) {
+            pollError.current = true;
+            setError(messageOf(reason));
+          }
         });
     };
     pull();
@@ -111,20 +150,28 @@ export function App() {
   }, []);
 
   const applyState = (next: AddonState) => {
+    failures.current = 0;
+    pollError.current = false;
     lastKey.current = stateKey(next);
     setState(next);
     setError("");
   };
 
   const run = (operation: Promise<AddonState>) => {
-    operation.then(applyState).catch((reason: unknown) => setError(messageOf(reason)));
+    operation.then(applyState).catch((reason: unknown) => {
+      pollError.current = false;
+      setError(messageOf(reason));
+    });
   };
 
   const act = (operation: Promise<AddonState>) => {
     setBusy(true);
     operation
       .then(applyState)
-      .catch((reason: unknown) => setError(messageOf(reason)))
+      .catch((reason: unknown) => {
+        pollError.current = false;
+        setError(messageOf(reason));
+      })
       .finally(() => setBusy(false));
   };
 
@@ -152,6 +199,75 @@ export function App() {
     run(bridge.setPanelMode(next));
   };
 
+  const loadGlossary = () => {
+    setGlossaryBusy(true);
+    bridge
+      .getGlossary()
+      .then((next) => {
+        setGlossary(next);
+        glossaryScope.current = next.scopeKey;
+        setGlossaryLoaded(true);
+        setGlossaryError("");
+      })
+      .catch((reason: unknown) => {
+        setGlossaryError(messageOf(reason));
+      })
+      .finally(() => setGlossaryBusy(false));
+  };
+
+  // 学习集切换后作用域随之变化，术语页需要重新载入。
+  useEffect(() => {
+    if (view !== "glossary") return;
+    if (glossaryLoaded && glossaryScope.current === state?.glossaryScopeKey) return;
+    loadGlossary();
+    // 作用域变化时重新载入术语表。
+  }, [view, state?.glossaryScopeKey, glossaryLoaded]);
+
+  const openGlossary = () => {
+    setView("glossary");
+    loadGlossary();
+  };
+
+  const saveGlossary = (patch: Partial<Pick<GlossaryState, "activeSetId" | "entries">>) => {
+    setGlossaryBusy(true);
+    bridge
+      .saveGlossary({
+        scope: glossary.scope,
+        revision: glossary.revision,
+        activeSetId: patch.activeSetId ?? glossary.activeSetId,
+        entries: patch.entries ?? glossary.entries,
+      })
+      .then((next) => {
+        setGlossary(next);
+        setGlossaryError("");
+      })
+      .catch((reason: unknown) => {
+        setGlossaryError(messageOf(reason));
+      })
+      .finally(() => setGlossaryBusy(false));
+  };
+
+  const saveEntry = (
+    original: GlossaryEntryView | null,
+    entry: GlossaryEntryView,
+  ) => {
+    let entries = glossary.entries;
+    if (original) {
+      entries = withoutEntry(entries, original.setId, original.source);
+    }
+    saveGlossary({ entries: withEntry(entries, entry) });
+  };
+
+  const toggleEntry = (entry: GlossaryEntryView, enabled: boolean) => {
+    saveGlossary({ entries: withEntry(glossary.entries, { ...entry, enabled }) });
+  };
+
+  const deleteEntry = (entry: GlossaryEntryView) => {
+    saveGlossary({
+      entries: withoutEntry(glossary.entries, entry.setId, entry.source),
+    });
+  };
+
   useEffect(() => {
     mn.mode(mode);
     // The first render only aligns the panel with the persisted mode.
@@ -176,14 +292,56 @@ export function App() {
     busy,
     error,
     onToggle: () => act(bridge.setEnabled(!state.settings.enabled)),
-    onClear: () => act(bridge.clearCache()),
+    onClear: (scope: "page" | "document") => act(bridge.clearCache(scope)),
     onUpdate: update,
     onScale: changeScale,
+  };
+
+  const fetchModels = (query: VisionModelQuery) => {
+    run(bridge.listVisionModels(query));
+  };
+
+  const testVision = () => {
+    setBusy(true);
+    bridge
+      .testVision()
+      .then(applyState)
+      .catch((reason: unknown) => {
+        pollError.current = false;
+        setError(messageOf(reason));
+      })
+      .finally(() => setBusy(false));
   };
 
   if (mode === "mini") {
     return <MiniCapsule {...shared} rootRef={setCapsuleEl} onExpand={() => switchMode("workspace")} />;
   }
 
-  return <Workspace {...shared} rootRef={setWorkspaceEl} onCollapse={() => switchMode("mini")} />;
+  if (view === "glossary") {
+    return (
+      <GlossaryPage
+        state={glossary}
+        busy={glossaryBusy}
+        error={glossaryError}
+        rootRef={setWorkspaceEl}
+        onBack={() => setView("workspace")}
+        onToggle={toggleEntry}
+        onSave={saveEntry}
+        onDelete={deleteEntry}
+        onRestore={deleteEntry}
+        onSetActive={(setId) => saveGlossary({ activeSetId: setId })}
+      />
+    );
+  }
+
+  return (
+    <Workspace
+      {...shared}
+      rootRef={setWorkspaceEl}
+      onCollapse={() => switchMode("mini")}
+      onOpenGlossary={openGlossary}
+      onTestVision={testVision}
+      onFetchModels={fetchModels}
+    />
+  );
 }

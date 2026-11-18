@@ -18,6 +18,22 @@
   function startsCaption(text) { return filters().startsCaption(text); }
   function startsSectionHeading(text) { return filters().startsSectionHeading(text); }
 
+  function math() {
+    var scope = typeof globalThis !== "undefined" ? globalThis : this;
+    return scope.MNITMathText || null;
+  }
+
+  // 码位超过基本平面的数学字母需要用代理对还原，String.fromCharCode 会截断。
+  function fromCodePoint(code) {
+    if (code < 0 || code > 0x10ffff) return "";
+    if (code <= 0xffff) return String.fromCharCode(code);
+    if (typeof String.fromCodePoint === "function") return String.fromCodePoint(code);
+    var offset = code - 0x10000;
+    var high = 0xd800 + (offset >> 10);
+    var low = 0xdc00 + (offset & 0x3ff);
+    return String.fromCharCode(high) + String.fromCharCode(low);
+  }
+
   function parseRows(rows) {
     var G = geometry();
     var parsed = [];
@@ -26,12 +42,17 @@
       var chars = [];
       row.forEach(function (item) {
         if (!item) return;
-        var code = Number(item.char);
-        if (!isFinite(code) && typeof item.char === "string" && item.char.length) {
-          code = item.char.charCodeAt(0);
+        var code = null;
+        var ch;
+        if (typeof item.char === "string" && item.char.length) {
+          ch = item.char;
+        } else {
+          code = Number(item.char);
+          if (!isFinite(code)) return;
+          if (code === 10 || code === 13) return;
+          ch = fromCodePoint(code);
         }
-        if (!isFinite(code) || code === 10 || code === 13) return;
-        var ch = String.fromCharCode(code);
+        if (!ch) return;
         var box = G.nativeRect(item.rect);
         if (!box && !/\s/.test(ch)) return;
         chars.push({ code: code, ch: ch, rect: box });
@@ -89,66 +110,6 @@
     return result.length ? result : [row];
   }
 
-  function columnOf(row, columns) {
-    for (var index = 0; index < columns.length; index++) {
-      var column = columns[index];
-      var overlap = Math.min(row.rect.x + row.rect.width, column.maxX) - Math.max(row.rect.x, column.minX);
-      if (overlap > 0.5 * Math.min(row.rect.width, column.maxX - column.minX)) return column;
-    }
-    return null;
-  }
-
-  function splitColumns(rows, media) {
-    var width = media ? media.width : 0;
-    var wide = [];
-    var narrow = [];
-    rows.forEach(function (row) {
-      var center = row.rect.x + row.rect.width / 2;
-      var pageCenter = media ? media.x + width / 2 : center;
-      var centered = width && Math.abs(center - pageCenter) < width * 0.12;
-      if (width && (row.rect.width > width * 0.7 || (row.rect.width > width * 0.42 && centered))) {
-        wide.push(row);
-      }
-      else narrow.push(row);
-    });
-    var columns = [];
-    narrow.forEach(function (row) {
-      var column = columnOf(row, columns);
-      if (column) {
-        column.rows.push(row);
-        column.minX = Math.min(column.minX, row.rect.x);
-        column.maxX = Math.max(column.maxX, row.rect.x + row.rect.width);
-        return;
-      }
-      columns.push({
-        rows: [row],
-        minX: row.rect.x,
-        maxX: row.rect.x + row.rect.width,
-      });
-    });
-    var usable = columns.filter(function (column) { return column.rows.length >= 3; });
-    if (usable.length < 2) {
-      var all = columns.reduce(function (acc, column) { return acc.concat(column.rows); }, []).concat(wide);
-      columns = all.length
-        ? [{
-          rows: all,
-          minX: Math.min.apply(null, all.map(function (row) { return row.rect.x; })),
-          maxX: Math.max.apply(null, all.map(function (row) { return row.rect.x + row.rect.width; })),
-        }]
-        : [];
-      wide = [];
-    }
-    if (wide.length) {
-      columns.push({
-        rows: wide,
-        minX: Math.min.apply(null, wide.map(function (row) { return row.rect.x; })),
-        maxX: Math.max.apply(null, wide.map(function (row) { return row.rect.x + row.rect.width; })),
-        fullWidth: true,
-      });
-    }
-    return columns.filter(function (column) { return column.rows.length > 0; });
-  }
-
   function joinText(rows) {
     var text = "";
     rows.forEach(function (row) {
@@ -169,16 +130,21 @@
     var text = joinText(rows);
     if (!text) return null;
     var letters = (text.match(/[A-Za-z]/g) || []).length;
-    if (letters < 2 || letters / text.length < 0.25) return null;
+    var M = math();
+    var pure = M && M.isPureMathRow(text);
+    var formula = M && M.isFormulaText(text);
+    // 纯数学行没有英文字母，保留到分类阶段再决定去留。
+    if (!pure && !formula && (letters < 2 || letters / text.length < 0.25)) return null;
     return {
       text: text,
       rect: G.union(rows.map(function (row) { return row.rect; })),
       height: G.median(rows.map(function (row) { return row.height; })),
       lines: rows.length,
+      pureMath: pure,
     };
   }
 
-  function groupRows(rows, column) {
+  function groupRows(rows, column, media) {
     var G = geometry();
     var sorted = rows.slice().sort(function (a, b) {
       return b.rect.y + b.rect.height - (a.rect.y + a.rect.height);
@@ -252,8 +218,8 @@
     var parsed = filters().dropNoise(parseRows(rows), media);
     if (!parsed.length) return [];
     var blocks = [];
-    splitColumns(parsed, media).forEach(function (column) {
-      blocks = blocks.concat(groupRows(column.rows, column));
+    MNITTextColumns.split(parsed, media).forEach(function (column) {
+      blocks = blocks.concat(groupRows(column.rows, column, media));
     });
     blocks = blocks.filter(function (block) {
       return block.rect.height >= Math.max(3, block.height * 0.5);

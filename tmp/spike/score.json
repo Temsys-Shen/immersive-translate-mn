@@ -1,0 +1,76 @@
+{
+ "report": [
+  [
+   "heading",
+   1.0,
+   0.746,
+   "Attention Is All You Need"
+  ],
+  [
+   "text",
+   1.0,
+   0.715,
+   "Ashish Vaswani, Noam Shaze"
+  ],
+  [
+   "heading",
+   1.0,
+   0.639,
+   "Abstract"
+  ],
+  [
+   "text",
+   1.0,
+   0.564,
+   "The dominant sequence tran"
+  ],
+  [
+   "heading",
+   0.97,
+   0.351,
+   "1  Introduction"
+  ],
+  [
+   "text",
+   1.0,
+   0.648,
+   "Recurrent neural networks,"
+  ],
+  [
+   "text",
+   1.0,
+   0.538,
+   "Recurrent models typically"
+  ],
+  [
+   "formula",
+   "geom",
+   0.191,
+   "Attention(Q, K, V) = softm"
+  ],
+  [
+   "figure",
+   "geom",
+   0.959,
+   "Figure 1 architecture diag"
+  ],
+  [
+   "caption",
+   1.0,
+   0.567,
+   "Figure 1: The Transformer "
+  ],
+  [
+   "text",
+   1.0,
+   0.736,
+   "To a Transformer, the atte"
+  ],
+  [
+   "text",
+   1.0,
+   0.48,
+   "Multi-head attention allow"
+  ]
+ ]
+}

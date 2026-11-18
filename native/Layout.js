@@ -6,16 +6,24 @@
   var fonts = {};
   var measureLabel = null;
 
+  // 译文使用系统默认字体。「苹方-简」缺少希腊字母、数学运算符与数学字母数字等字形，
+  // 宿主会把这些字符渲染成问号，系统字体包含这些字形。
   function fontAtSize(size) {
     var key = size.toFixed(1);
     if (fonts[key]) return fonts[key];
     var font;
     try {
-      font = UIFont.fontWithNameSize("PingFangSC-Regular", size);
+      font = UIFont.systemFontOfSize(size);
     } catch (error) {
       font = null;
     }
-    if (!font) font = UIFont.systemFontOfSize(size);
+    if (!font) {
+      try {
+        font = UIFont.fontWithNameSize("PingFangSC-Regular", size);
+      } catch (error) {
+        font = null;
+      }
+    }
     fonts[key] = font;
     return font;
   }

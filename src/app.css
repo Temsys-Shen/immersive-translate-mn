@@ -133,6 +133,13 @@ input:focus-visible {
   letter-spacing: 0.01em;
 }
 
+.head-leading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
 .icon {
   display: block;
   width: 15px;
@@ -157,6 +164,36 @@ input:focus-visible {
 
 .icon-button:active {
   background: rgba(22, 24, 28, 0.1);
+}
+
+/* 清除缓存：长按时方环从正上方顺时针描边，3 秒走满一圈 */
+.clear-button {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+}
+
+.clear-button .clear-progress {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.clear-progress path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: clear-progress 3s linear forwards;
+}
+
+@keyframes clear-progress {
+  to { stroke-dashoffset: 0; }
 }
 
 /* 开关：轨道加滑块，开启时用重点色 */
@@ -287,6 +324,483 @@ input:focus-visible {
 
 .notice-error {
   color: var(--danger);
+}
+
+/* ---------- 术语页 ---------- */
+
+.workspace input {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.text-input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface-solid);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.text-input::placeholder {
+  color: var(--ink-3);
+}
+
+.text-input:focus {
+  border-color: var(--rule-strong);
+}
+
+.select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 24px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+    linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position: calc(100% - 13px) 12px, calc(100% - 8px) 12px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.search {
+  height: 26px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.field + .field {
+  margin-top: 8px;
+}
+
+.field-label {
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.field-row {
+  grid-template-columns: 64px auto;
+  justify-content: start;
+  gap: 14px;
+}
+
+.button {
+  display: inline-block;
+  height: 26px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink-2);
+  font-size: 11px;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.button:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.button-primary {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface-solid);
+  font-weight: 500;
+}
+
+.button-primary:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface-solid);
+}
+
+.button-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.band-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.spec-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.vision-status {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.vision-spinner {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--rule-strong);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: vision-spin 0.8s linear infinite;
+}
+
+.vision-check {
+  width: 5px;
+  height: 9px;
+  margin-top: -2px;
+  border-right: 1.5px solid var(--capsule-on);
+  border-bottom: 1.5px solid var(--capsule-on);
+  transform: rotate(45deg);
+  animation: vision-check-in 0.18s ease-out;
+}
+
+.vision-test-error {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+@keyframes vision-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vision-check-in {
+  from {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.6);
+  }
+}
+
+/* 精准模式只露出摘要行，详细参数点开后再显示 */
+.vision-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface-solid);
+  color: var(--ink);
+  font-size: 11px;
+  text-align: left;
+  transition: border-color 0.16s ease;
+}
+
+.vision-toggle:hover {
+  border-color: var(--rule-strong);
+}
+
+.vision-summary {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  gap: 6px;
+  min-width: 0;
+}
+
+.vision-model {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vision-warn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #c68a12;
+  border-radius: 50%;
+  background: transparent;
+  color: #c68a12;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.vision-caret {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 2px 0;
+  border-right: 1.5px solid var(--ink-3);
+  border-bottom: 1.5px solid var(--ink-3);
+  transform: rotate(45deg);
+  transition: transform 0.16s ease;
+}
+
+.vision-caret-up {
+  margin: 2px 2px 0 0;
+  transform: rotate(-135deg);
+}
+
+.vision-apis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.vision-api {
+  height: 26px;
+  padding: 0 6px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink-2);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.vision-api:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.vision-api-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface-solid);
+  font-weight: 500;
+}
+
+.vision-api-on:hover {
+  border-color: var(--ink);
+  color: var(--surface-solid);
+}
+
+/* 术语页主体：左列为术语集导航，右列为条目列表 */
+.band-glossary {
+  padding-bottom: 4px;
+}
+
+.glossary-body {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 6px;
+  align-items: start;
+}
+
+.glossary-side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  max-height: 430px;
+}
+
+.glossary-search {
+  height: 24px;
+  font-size: 11px;
+}
+
+.glossary-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 导航行：术语集名称与命中数量同行排布 */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 4px 0 6px;
+  border-radius: 4px;
+  color: var(--ink-2);
+  font-size: 11px;
+  text-align: left;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.nav-item:hover {
+  background: rgba(22, 24, 28, 0.06);
+  color: var(--ink);
+}
+
+.nav-item-on {
+  background: var(--ink);
+  color: var(--surface-solid);
+}
+
+.nav-item-on:hover {
+  background: var(--ink);
+  color: var(--surface-solid);
+}
+
+.nav-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-dot {
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.nav-item-on .nav-dot {
+  background: var(--surface-solid);
+}
+
+.nav-count {
+  flex: none;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.glossary-pane {
+  min-width: 0;
+  max-height: 430px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.glossary-pane-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.glossary-set-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glossary-use-label {
+  flex: none;
+  font-size: 10px;
+  color: var(--ink-3);
+}
+
+.glossary-add-entry {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+/* 条目采用单列网格，原文与译文上下排列，英文术语不被截断 */
+.glossary-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+.glossary-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 4px 0 6px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+:root[data-theme="dark"] .glossary-row {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.glossary-pair {
+  display: block;
+  min-width: 0;
+  text-align: left;
+}
+
+.glossary-source {
+  display: block;
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.glossary-target {
+  display: block;
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 条目内的紧凑开关 */
+.mini-switch {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 14px;
+  border-radius: 7px;
+  background: rgba(22, 24, 28, 0.16);
+  transition: background 0.18s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.mini-switch-on {
+  background: var(--accent);
+}
+
+.mini-switch-knob {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  box-shadow: 0 1px 1px rgba(22, 24, 28, 0.28);
+  transition: transform 0.18s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.mini-switch-on .mini-switch-knob {
+  transform: translateX(8px);
+}
+
+.glossary-empty {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.notice + .glossary-empty,
+.glossary-pane-head + .notice {
+  margin-top: 6px;
 }
 
 /* ---------- 迷你胶囊 ---------- */

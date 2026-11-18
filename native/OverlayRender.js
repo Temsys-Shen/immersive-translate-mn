@@ -1,0 +1,163 @@
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.MNITOverlayRender = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  function create(deps) {
+    var config = deps.config;
+    var pool = deps.pool;
+    var precise = deps.precise;
+    var requests = deps.requests;
+    var status = deps.status;
+    var blocksCache = {};
+    var blocksOrder = [];
+
+    function peek() {
+      return deps.getPeek();
+    }
+
+    function load(dc, pageNo, view) {
+      var key = String(dc.docMd5) + ":" + pageNo;
+      if (blocksCache[key]) return blocksCache[key];
+      var bounds = MNITGeometry.rect(view.bounds);
+      var media = bounds
+        ? MNITGeometry.nativeRect(MNITPageFinder.read(view, "mediaRect"))
+        : null;
+      if (!media) return null;
+      var rows = dc.document.textContentsForPageNo(pageNo);
+      var list = MNITTextBlocks.build(rows, media);
+      blocksCache[key] = list;
+      blocksOrder.push(key);
+      while (blocksOrder.length > 8) delete blocksCache[blocksOrder.shift()];
+      return list;
+    }
+
+    function currentDoc() {
+      var study = Application.sharedInstance().studyController(config.getWindow());
+      return study && study.readerController ? study.readerController.currentDocumentController : null;
+    }
+
+    function scan(pages, windowBounds) {
+      var candidates = [];
+      pages.forEach(function (item) {
+        if (!item.view || item.view.hidden) return;
+        var rect = MNITOverlayBounds.windowRect(item.view);
+        if (!rect) return;
+        if (rect.y >= windowBounds.height) return;
+        if (rect.y + rect.height <= 0) return;
+        candidates.push({ pageNo: item.pageNo, view: item.view, rect: rect });
+      });
+      return candidates;
+    }
+
+    function hostWindowOf(candidates) {
+      var hostW = null;
+      candidates.forEach(function (candidate) {
+        if (hostW) return;
+        try { if (candidate.view.window) hostW = candidate.view.window; } catch (error) { hostW = null; }
+      });
+      if (!hostW) {
+        try {
+          var study = Application.sharedInstance().studyController(config.getWindow());
+          hostW = study && study.view;
+        } catch (error) { hostW = null; }
+      }
+      return hostW;
+    }
+
+    function renderPrecise(candidates, currentPageNo, docMd5, windowBounds) {
+      var pr = precise.update(candidates, currentPageNo, docMd5);
+      pool.release({});
+      status.page = currentPageNo;
+      if (pr.current) {
+        status.totalBlocks = pr.current.total;
+        status.translatedBlocks = pr.current.translated;
+        status.clippedBlocks = 0;
+      }
+      status.pending = pr.pending;
+      if (pr.error) status.lastError = pr.error;
+      var hostW = hostWindowOf(candidates);
+      var region = MNITOverlayRegion.compute(candidates, windowBounds, hostW, hostW);
+      peek().place(hostW, region, pr.translated > 0);
+      return true;
+    }
+
+    function renderFast(candidates, dc, currentPageNo, docMd5, windowBounds) {
+      var active = {};
+      var currentBlocks = [];
+      var translatedSum = 0;
+      var hostWindow = null;
+      candidates.forEach(function (candidate) {
+        var pageNo = candidate.pageNo;
+        if (!isFinite(pageNo) || pageNo < 1) return;
+        var bounds = MNITGeometry.rect(candidate.view.bounds);
+        var media = bounds
+          ? MNITGeometry.nativeRect(MNITPageFinder.read(candidate.view, "mediaRect"))
+          : null;
+        if (!bounds || !media) return;
+        if (Number(MNITPageFinder.read(candidate.view, "rotation")) !== 0) return;
+        var pageBlocks = load(dc, pageNo, candidate.view);
+        if (!pageBlocks.length) return;
+        active[String(pageNo)] = true;
+        var renderer = pool.rendererFor(pageNo);
+        var layers = MNITPageFinder.layers(candidate.view, bounds);
+        var signature = MNITPageFinder.signature(candidate.view, docMd5, pageNo, layers);
+        renderer.attach(candidate.view, bounds, signature);
+        if (requests) requests.request(dc, pageNo, pageBlocks);
+        var result = renderer.render(pageBlocks, docMd5, pageNo, media, bounds);
+        translatedSum += result.translated;
+        if (!hostWindow) {
+          try {
+            if (candidate.view.window) hostWindow = candidate.view.window;
+          } catch (error) {
+            hostWindow = null;
+          }
+        }
+        if (pageNo === currentPageNo) {
+          currentBlocks = pageBlocks;
+          status.page = pageNo;
+          status.totalBlocks = pageBlocks.length;
+          status.translatedBlocks = result.translated;
+          status.clippedBlocks = result.clipped;
+        }
+      });
+      pool.release(active);
+      var studyView;
+      try {
+        var study = Application.sharedInstance().studyController(config.getWindow());
+        studyView = study && study.view;
+      } catch (error) { studyView = null; }
+      if (!hostWindow) hostWindow = studyView;
+      var region = MNITOverlayRegion.compute(candidates, windowBounds, hostWindow, studyView);
+      peek().place(hostWindow, region, translatedSum > 0);
+      var pending = 0;
+      currentBlocks.forEach(function (block) {
+        if (!config.service.get(docMd5, currentPageNo, block.text)) pending++;
+      });
+      status.pending = pending;
+      if (!pending && requests) requests.prefetch(dc, currentPageNo + 1);
+      return true;
+    }
+
+    function setRequests(value) {
+      requests = value;
+    }
+
+    function resetCache() {
+      blocksCache = {};
+      blocksOrder = [];
+    }
+
+    return {
+      load: load,
+      currentDoc: currentDoc,
+      scan: scan,
+      renderPrecise: renderPrecise,
+      renderFast: renderFast,
+      setRequests: setRequests,
+      resetCache: resetCache,
+    };
+  }
+
+  return { create: create };
+});

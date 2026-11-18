@@ -42,6 +42,19 @@
     return { x: left, y: bottom, width: right - left, height: top - bottom };
   }
 
+  // 两个矩形的交集，不相交时返回空。
+  function intersect(left, right) {
+    left = rect(left);
+    right = rect(right);
+    if (!left || !right) return null;
+    var x = Math.max(left.x, right.x);
+    var y = Math.max(left.y, right.y);
+    var far = Math.min(left.x + left.width, right.x + right.width);
+    var top = Math.min(left.y + left.height, right.y + right.height);
+    if (far <= x || top <= y) return null;
+    return { x: x, y: y, width: far - x, height: top - y };
+  }
+
   function toView(box, media, bounds) {
     box = rect(box);
     media = rect(media);
@@ -71,5 +84,5 @@
     return Math.max(min, Math.min(max, value));
   }
 
-  return { rect: rect, nativeRect: nativeRect, union: union, toView: toView, median: median, clamp: clamp };
+  return { rect: rect, nativeRect: nativeRect, union: union, intersect: intersect, toView: toView, median: median, clamp: clamp };
 });

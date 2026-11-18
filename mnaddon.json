@@ -2,7 +2,7 @@
   "addonid": "top.museday.imtrans",
   "author": "Shen Shichao",
   "title": "沉浸式翻译",
-  "version": "0.1.1",
+  "version": "0.2.3",
   "marginnote_version_min": "4.5.0",
   "immersiveOnly": true,
   "panel": "index.html",

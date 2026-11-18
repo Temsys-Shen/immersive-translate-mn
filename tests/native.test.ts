@@ -26,6 +26,10 @@ type Providers = {
   parseGoogle(value: unknown): string;
   jwtExpiry(value: string): number;
 };
+type PageFinder = {
+  isMoving(page: unknown): boolean;
+  anyMoving(pages: Array<{ view: unknown }>): boolean;
+};
 type Renderer = {
   create(config: {
     service: { get(docMd5: string, pageNo: number, text: string): string };
@@ -45,7 +49,9 @@ type Renderer = {
 let blocks: TextBlocks;
 let layout: Layout;
 let providers: Providers;
+let pageFinder: PageFinder;
 let renderer: Renderer;
+let readKeys: string[] = [];
 let MockUIView: new (frame: Box) => {
   frame: Box;
   bounds: Box;
@@ -111,6 +117,11 @@ beforeAll(() => {
       return { width: 100, height: 20 };
     }
 
+    performSelectorWithObject(selector: string, key: string): unknown {
+      readKeys.push(`${selector}:${key}`);
+      throw new Error("普通视图不应通过 KVC 读取滚动状态");
+    }
+
     private insert(child: MockUIViewInstance, index: number): void {
       child.removeFromSuperview();
       const safeIndex = Math.max(0, Math.min(index, this.subviews.length));
@@ -148,9 +159,12 @@ beforeAll(() => {
   });
   for (const name of [
     "Geometry",
+    "MathText",
     "TextFilters",
+    "TextColumns",
     "TextBlocks",
     "Layout",
+    "ProviderRegistry",
     "Providers",
     "PageFinder",
     "OverlayBounds",
@@ -163,11 +177,13 @@ beforeAll(() => {
     MNITTextBlocks: TextBlocks;
     MNITLayout: Layout;
     MNITProviders: Providers;
+    MNITPageFinder: PageFinder;
     MNITRenderer: Renderer;
   };
   blocks = scope.MNITTextBlocks;
   layout = scope.MNITLayout;
   providers = scope.MNITProviders;
+  pageFinder = scope.MNITPageFinder;
   renderer = scope.MNITRenderer;
 });
 
@@ -429,6 +445,20 @@ describe("TextBlocks", () => {
       "Body paragraph starts here and continues on the next line.",
     ]);
   });
+
+  it("公式行参与翻译，不与相邻正文合并", () => {
+    const rows: Row[] = [
+      makeRow("E = mc^2 + 3.5", 50, 700, 200),
+      makeRow("Body paragraph starts here", 50, 660, 400),
+      makeRow("and continues on this line.", 50, 648, 320),
+    ];
+    const result = blocks.build(rows, { x: 0, y: 0, width: 500, height: 720 });
+
+    expect(result.map((block) => block.text)).toEqual([
+      "E = mc^2 + 3.5",
+      "Body paragraph starts here and continues on this line.",
+    ]);
+  });
 });
 
 describe("Layout", () => {
@@ -542,6 +572,38 @@ describe("Renderer", () => {
     expect(patch.frame.y).toBe(-2);
     expect(patch.frame.height).toBe(34);
   });
+
+  it("媒体框变化时重新计算译文位置", () => {
+    const page = new MockUIView({ x: 0, y: 0, width: 600, height: 800 });
+    const runtime = renderer.create({
+      service: { get: () => "译文" },
+      getSettings: () => ({ minScale: 0.55 }),
+    });
+    const block = {
+      id: "b0",
+      text: "Original text",
+      rect: { x: 20, y: 600, width: 300, height: 30 },
+      height: 12,
+    };
+    runtime.attach(page, page.bounds, "page");
+    runtime.render(
+      [block],
+      "doc",
+      1,
+      { x: 0, y: 0, width: 600, height: 800 },
+      page.bounds,
+    );
+    const patch = page.subviews[0];
+    const firstY = patch.frame.y;
+    runtime.render(
+      [block],
+      "doc",
+      1,
+      { x: 0, y: 100, width: 600, height: 800 },
+      page.bounds,
+    );
+    expect(patch.frame.y).not.toBe(firstY);
+  });
 });
 
 describe("Providers", () => {
@@ -566,5 +628,53 @@ describe("Providers", () => {
     expect(providers.jwtExpiry(`header.${payload}.signature`)).toBe(1700000000000);
     expect(providers.jwtExpiry("broken")).toBe(0);
     expect(providers.jwtExpiry("header.not-base64!.signature")).toBe(0);
+  });
+});
+
+describe("PageFinder", () => {
+  type ScrollView = MockUIViewInstance & {
+    description: () => string;
+    isDragging: boolean;
+    isDecelerating: boolean;
+  };
+
+  function makeScrollView(): ScrollView {
+    const scroll = new MockUIView({ x: 0, y: 0, width: 600, height: 800 }) as ScrollView;
+    scroll.description = () => "<UIScrollView: 0x1>";
+    scroll.isDragging = false;
+    scroll.isDecelerating = false;
+    return scroll;
+  }
+
+  it("拖动或减速时判定页面正在移动", () => {
+    const scroll = makeScrollView();
+    const page = new MockUIView({ x: 0, y: 0, width: 600, height: 800 });
+    scroll.addSubview(page);
+
+    scroll.isDragging = true;
+    expect(pageFinder.isMoving(page)).toBe(true);
+
+    scroll.isDragging = false;
+    scroll.isDecelerating = true;
+    expect(pageFinder.isMoving(page)).toBe(true);
+  });
+
+  it("滚动停止后判定页面静止", () => {
+    const scroll = makeScrollView();
+    const page = new MockUIView({ x: 0, y: 0, width: 600, height: 800 });
+    scroll.addSubview(page);
+
+    expect(pageFinder.isMoving(page)).toBe(false);
+    expect(pageFinder.anyMoving([{ view: page }])).toBe(false);
+  });
+
+  it("不在普通视图上读取滚动状态键", () => {
+    readKeys = [];
+    const parent = new MockUIView({ x: 0, y: 0, width: 600, height: 800 });
+    const page = new MockUIView({ x: 0, y: 0, width: 600, height: 800 });
+    parent.addSubview(page);
+
+    expect(pageFinder.isMoving(page)).toBe(false);
+    expect(readKeys).toEqual([]);
   });
 });

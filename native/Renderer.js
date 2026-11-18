@@ -14,9 +14,6 @@
     var renderKey = "";
     var lastTranslated = 0;
     var lastClipped = 0;
-    var peekPage = null;
-    var peekGesture = null;
-    var peekTarget = null;
     var peekHidden = false;
     var suppressed = false;
 
@@ -56,15 +53,6 @@
         pair.patch.removeFromSuperview();
         pair.label.removeFromSuperview();
       });
-      if (peekGesture && peekPage && peekPage.removeGestureRecognizer) {
-        try {
-          peekPage.removeGestureRecognizer(peekGesture);
-        } catch (error) {
-          // The host may already have released the recognizer.
-        }
-      }
-      peekPage = null;
-      peekGesture = null;
       page = null;
       views = {};
       viewOrder = [];
@@ -101,32 +89,6 @@
       applyVisibility();
     }
 
-    function ensurePeek(nextPage) {
-      if (peekPage === nextPage) return;
-      if (peekGesture && peekPage && peekPage.removeGestureRecognizer) {
-        try {
-          peekPage.removeGestureRecognizer(peekGesture);
-        } catch (error) {
-          // The host may already have released the recognizer.
-        }
-      }
-      peekPage = nextPage;
-      peekGesture = null;
-      if (typeof UILongPressGestureRecognizer === "undefined") return;
-      if (!config.peekTarget) return;
-      if (!peekTarget) peekTarget = config.peekTarget;
-      try {
-        var gesture = new UILongPressGestureRecognizer(peekTarget, "handlePeekGesture:");
-        gesture.minimumPressDuration = 0;
-        gesture.allowableMovement = 18;
-        gesture.cancelsTouchesInView = false;
-        nextPage.addGestureRecognizer(gesture);
-        peekGesture = gesture;
-      } catch (error) {
-        peekGesture = null;
-      }
-    }
-
     function attach(nextPage, nextBounds, nextSignature) {
       if (page !== nextPage) {
         detach();
@@ -134,7 +96,6 @@
       }
       bounds = nextBounds;
       signature = nextSignature;
-      ensurePeek(nextPage);
       ensureOnTop();
     }
 
@@ -228,7 +189,19 @@
       if (!page) return { translated: 0, clipped: 0 };
       var settings = config.getSettings();
       var texts = {};
-      var parts = [docMd5, pageNo, bounds.x, bounds.y, bounds.width, bounds.height, settings.minScale];
+      var parts = [
+        docMd5,
+        pageNo,
+        media ? media.x : "-",
+        media ? media.y : "-",
+        media ? media.width : "-",
+        media ? media.height : "-",
+        bounds.x,
+        bounds.y,
+        bounds.width,
+        bounds.height,
+        settings.minScale,
+      ];
       blocks.forEach(function (block) {
         var value = config.service.get(docMd5, pageNo, block.text);
         texts[block.id] = value;

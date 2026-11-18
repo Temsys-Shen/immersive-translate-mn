@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 export function Band({ children, first }: { children: ReactNode; first?: boolean }) {
   return <section className={first ? "band band-first" : "band"}>{children}</section>;
@@ -62,6 +62,81 @@ export function Segmented<T extends string>({
   );
 }
 
+export function Select<T extends string>({
+  label,
+  value,
+  options,
+  disabled,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: { value: T; label: string }[];
+  disabled?: boolean;
+  onChange: (next: T) => void;
+}) {
+  return (
+    <select
+      className="text-input select"
+      value={value}
+      aria-label={label}
+      disabled={disabled}
+      onChange={(event) => onChange(event.target.value as T)}
+    >
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+export function TextField({
+  label,
+  value,
+  placeholder,
+  type,
+  disabled,
+  onCommit,
+}: {
+  label: string;
+  value: string;
+  placeholder?: string;
+  type?: "text" | "password";
+  disabled?: boolean;
+  onCommit: (next: string) => void;
+}) {
+  const [draft, setDraft] = useState(value);
+  const [editing, setEditing] = useState(false);
+  const shown = editing ? draft : value;
+  return (
+    <input
+      className="text-input"
+      type={type ?? "text"}
+      value={shown}
+      placeholder={placeholder}
+      aria-label={label}
+      disabled={disabled}
+      onChange={(event) => {
+        setEditing(true);
+        setDraft(event.target.value);
+      }}
+      onBlur={() => {
+        setEditing(false);
+        if (draft !== value) onCommit(draft);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          setEditing(false);
+          if (draft !== value) onCommit(draft);
+        }
+      }}
+    />
+  );
+}
+
 export function ScaleSlider({
   value,
   disabled,
@@ -108,6 +183,30 @@ export function IconCollapse() {
     <svg className="icon" viewBox="0 0 256 256" aria-hidden="true">
       <path
         d="M152,96V48a8,8,0,0,1,16,0V88h40a8,8,0,0,1,0,16H160A8,8,0,0,1,152,96ZM96,152H48a8,8,0,0,0,0,16H88v40a8,8,0,0,0,16,0V160A8,8,0,0,0,96,152Zm112,0H160a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V168h40a8,8,0,0,0,0-16ZM96,40a8,8,0,0,0-8,8V88H48a8,8,0,0,0,0,16H96a8,8,0,0,0,8-8V48A8,8,0,0,0,96,40Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function IconArrowLeft() {
+  // 图形取自 Phosphor Icons 的 Arrow Left，MIT 许可，来源见 README。
+  return (
+    <svg className="icon" viewBox="0 0 256 256" aria-hidden="true">
+      <path
+        d="M224,128a8,8,0,0,1-8,8H59.66l58.34,58.34a8,8,0,0,1-11.42,11.42l-72-72a8,8,0,0,1,0-11.42l72-72a8,8,0,1,1,11.42,11.42L59.66,120H216a8,8,0,0,1,8,8Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function IconPlus() {
+  // 图形取自 Phosphor Icons 的 Plus，MIT 许可，来源见 README。
+  return (
+    <svg className="icon" viewBox="0 0 256 256" aria-hidden="true">
+      <path
+        d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"
         fill="currentColor"
       />
     </svg>

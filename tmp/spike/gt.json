@@ -1,0 +1,128 @@
+{
+ "page": {
+  "width": 1240,
+  "height": 1650
+ },
+ "blocks": [
+  {
+   "bbox": [
+    0.3214150705645161,
+    0.04242424242424243,
+    0.6785849294354839,
+    0.0703030303030303
+   ],
+   "type": "heading",
+   "text": "Attention Is All You Need"
+  },
+  {
+   "bbox": [
+    0.16736391129032258,
+    0.08242424242424243,
+    0.8326360887096774,
+    0.09696969696969697
+   ],
+   "type": "text",
+   "text": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez"
+  },
+  {
+   "bbox": [
+    0.056451612903225805,
+    0.11515151515151516,
+    0.13225806451612904,
+    0.13333333333333333
+   ],
+   "type": "heading",
+   "text": "Abstract"
+  },
+  {
+   "bbox": [
+    0.056451612903225805,
+    0.13818181818181818,
+    0.9435483870967742,
+    0.2012121212121212
+   ],
+   "type": "text",
+   "text": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train."
+  },
+  {
+   "bbox": [
+    0.056451612903225805,
+    0.21696969696969698,
+    0.18629032258064515,
+    0.23515151515151514
+   ],
+   "type": "heading",
+   "text": "1  Introduction"
+  },
+  {
+   "bbox": [
+    0.056451612903225805,
+    0.24,
+    0.48629032258064514,
+    0.3187878787878788
+   ],
+   "type": "text",
+   "text": "Recurrent neural networks, long short-term memory and gated recurrent neural networks in particular, have been firmly established as state of the art approaches in sequence modeling and transduction problems such as language modeling and machine translation."
+  },
+  {
+   "bbox": [
+    0.5137096774193548,
+    0.24,
+    0.9435483870967742,
+    0.33454545454545453
+   ],
+   "type": "text",
+   "text": "Recurrent models typically factor computation along the symbol positions of the input and output sequences. This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memory constraints limit batching across examples."
+  },
+  {
+   "bbox": [
+    0.28346774193548385,
+    0.3490909090909091,
+    0.7165322580645161,
+    0.36848484848484847
+   ],
+   "type": "formula",
+   "text": "Attention(Q, K, V) = softmax( Q K^T / sqrt(d_k) ) V"
+  },
+  {
+   "bbox": [
+    0.056451612903225805,
+    0.3878787878787879,
+    0.9435483870967742,
+    0.5333333333333333
+   ],
+   "type": "figure",
+   "text": "Figure 1 architecture diagram"
+  },
+  {
+   "bbox": [
+    0.056451612903225805,
+    0.5381818181818182,
+    0.3435483870967742,
+    0.5509090909090909
+   ],
+   "type": "caption",
+   "text": "Figure 1: The Transformer - model architecture."
+  },
+  {
+   "bbox": [
+    0.056451612903225805,
+    0.5606060606060606,
+    0.48629032258064514,
+    0.6236363636363637
+   ],
+   "type": "text",
+   "text": "To a Transformer, the attention mechanism maps a query and a set of key-value pairs to an output, where the query, keys, values and output are all vectors. The output is computed as a weighted sum of the values."
+  },
+  {
+   "bbox": [
+    0.5137096774193548,
+    0.5606060606060606,
+    0.9435483870967742,
+    0.6236363636363637
+   ],
+   "type": "text",
+   "text": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this capability."
+  }
+ ]
+}

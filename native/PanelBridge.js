@@ -19,6 +19,18 @@ var MNITPanelBridge = (function () {
       return Boolean(panel);
     }
 
+    function refresh() {
+      if (!panel) return false;
+      var study = studyController();
+      if (!study) return false;
+      try {
+        panel.showFloatingInMode(study, mode());
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
     function mode() {
       try {
         return config.getMode() === "mini" ? "mini" : "workspace";
@@ -89,6 +101,7 @@ var MNITPanelBridge = (function () {
       open: open,
       close: close,
       toggle: toggle,
+      refresh: refresh,
       isOpen: isOpen,
       refreshCommands: refreshCommands,
     };

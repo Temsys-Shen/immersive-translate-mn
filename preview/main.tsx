@@ -4,12 +4,36 @@ import { App } from "../src/App";
 import "../src/app.css";
 import "./preview.css";
 
+const params = new URLSearchParams(location.search);
+const testParam = params.get("visionTest");
+const VISION_TEST =
+  testParam === "pending"
+    ? { status: "pending" as const, ok: false }
+    : testParam === "pass"
+      ? { status: "done" as const, ok: true, latencyMs: 820 }
+      : testParam === "fail"
+        ? {
+            status: "done" as const,
+            ok: false,
+            error:
+              "视觉服务请求失败：HTTP 400 {\"error\":{\"code\":null,\"message\":\"WorkBuddy: Please start a new conversation, replace the image, and try again.\"}}",
+          }
+        : undefined;
 const SAMPLE_STATE = {
   settings: {
     enabled: true,
     provider: "auto",
     minScale: 0.55,
     panelMode: "workspace",
+    mode: params.get("translation") === "precise" ? "precise" : "fast",
+    visionApi: "openai",
+    visionBaseUrl: "",
+    visionApiKey: params.get("key") ?? "",
+    visionModel: params.get("model") ?? "",
+    imageMaxEdge: 1600,
+    precisionLevel: "standard",
+    sourceLang: "auto",
+    targetLang: "zh",
   },
   status: {
     enabled: true,
@@ -27,13 +51,13 @@ const SAMPLE_STATE = {
 
 function installMock() {
   const rootElement = document.documentElement;
-  const mode = new URLSearchParams(location.search).get("mode") === "mini" ? "mini" : "workspace";
+  const mode = params.get("mode") === "mini" ? "mini" : "workspace";
   rootElement.dataset.mode = mode;
   SAMPLE_STATE.settings.panelMode = mode;
   const api = {
     currentMode: mode,
     theme: "light",
-    call: () => Promise.resolve(SAMPLE_STATE),
+    call: () => Promise.resolve(VISION_TEST ? { ...SAMPLE_STATE, visionTest: VISION_TEST } : SAMPLE_STATE),
     mode: (next: string) => {
       rootElement.dataset.mode = next;
     },

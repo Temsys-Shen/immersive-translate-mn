@@ -6,155 +6,110 @@
   var MAX_ENTRIES = 3000;
   var MAX_BATCH = 20;
   var MAX_CHARS = 4000;
-  var ADDON_ID = "top.museday.imtrans";
-  var CACHE_FILE = "translations.json";
+  var GLOSSARY_FILE = "glossary.json";
 
-  function hash(text) {
-    var blocks = typeof globalThis !== "undefined" ? globalThis.MNITTextBlocks : null;
-    return blocks ? blocks.hash(text) : String(text).length;
+  function scope() {
+    return typeof globalThis !== "undefined" ? globalThis : this;
   }
 
-  // 插件包目录参与认证指纹计算，缓存只能写到文档目录下的隐藏插件目录。
-  function cacheRoot(config) {
-    if (config && config.cacheDirectory) return String(config.cacheDirectory);
-    var base;
-    try {
-      var app = Application.sharedInstance();
-      base = app && app.documentPath ? String(app.documentPath) : "";
-    } catch (error) {
-      base = "";
-    }
-    if (!base) return "";
-    return base + "/.plugin/" + ADDON_ID;
+  function files() {
+    return scope().MNITTranslationFiles;
   }
 
-  function legacyCachePath(config) {
-    if (config && config.legacyCachePath) return String(config.legacyCachePath);
-    var mainPath = config && config.mainPath ? String(config.mainPath) : "";
-    return mainPath ? mainPath + "/cache/" + CACHE_FILE : "";
+  function glossaryModule() {
+    var scope = typeof globalThis !== "undefined" ? globalThis : this;
+    return scope.MNITGlossary || null;
   }
 
-  function readFile(path) {
-    if (!path) return "";
-    var raw;
-    try {
-      raw = NSString.stringWithContentsOfFileEncoding(path, 4);
-    } catch (error) {
-      raw = "";
-    }
-    if (!raw) {
-      try {
-        raw = NSString.stringWithContentsOfFile(path);
-      } catch (error) {
-        raw = "";
-      }
-    }
-    return raw ? String(raw) : "";
+  function academicModule() {
+    var scope = typeof globalThis !== "undefined" ? globalThis : this;
+    return scope.MNITAcademicGlossary || null;
+  }
+
+  function protection() {
+    var scope = typeof globalThis !== "undefined" ? globalThis : this;
+    return scope.MNITTextProtection || null;
+  }
+
+  function mathModule() {
+    var scope = typeof globalThis !== "undefined" ? globalThis : this;
+    return scope.MNITMathText || null;
+  }
+
+  function keys() {
+    var scope = typeof globalThis !== "undefined" ? globalThis : this;
+    return scope.MNITTranslationKeys;
   }
 
   function create(config) {
-    var root = cacheRoot(config);
-    var cachePath = root ? root + "/" + CACHE_FILE : "";
-    var previousPath = legacyCachePath(config);
-    var store = {};
-    var order = [];
-    var pages = {};
-    var saveTimer = null;
-    var dirty = false;
+    var storage = files();
+    var root = storage.cacheRoot(config);
+    var cachePath = root ? root + "/" + storage.CACHE_FILE : "";
+    var previousPath = storage.legacyCachePath(config);
+    var cache = scope().MNITTranslationCache.create({
+      storage: storage,
+      root: root,
+      cachePath: cachePath,
+      previousPath: previousPath,
+    });
     var queue = Promise.resolve();
     var cancelVersion = {};
     var cacheGeneration = 0;
+    var glossary = glossaryModule();
+    var glossaryEntries = [];
+    var userGlossaryEntries = [];
+    var glossaryHash = "";
+    var userGlossaryHash = "";
+    var scopeResolver = config && typeof config.scopeResolver === "function"
+      ? config.scopeResolver
+      : function () { return { scope: "none", key: "", label: "" }; };
+    var legacyGlossaryPath = config && config.glossaryPath
+      ? String(config.glossaryPath)
+      : (root ? root + "/" + GLOSSARY_FILE : "");
 
-    function keyOf(docMd5, pageNo, text) {
-      return docMd5 + "|" + pageNo + "|" + hash(text);
-    }
-
-    function parse(raw) {
-      if (!raw) return;
-      try {
-        var parsed = JSON.parse(String(raw));
-        if (!parsed || !parsed.entries) return;
-        store = parsed.entries;
-        order = Object.keys(store);
-        pages = parsed.pages || {};
-      } catch (error) {
-        store = {};
-        order = [];
-        pages = {};
+    function builtinEntries() {
+      if (config && Array.isArray(config.builtinGlossaryEntries)) {
+        return config.builtinGlossaryEntries;
       }
+      if (config && config.includeBuiltinGlossary === false) return [];
+      var academic = academicModule();
+      return academic && Array.isArray(academic.entries) ? academic.entries : [];
     }
 
-    function load() {
-      var raw = readFile(cachePath);
-      if (raw) {
-        parse(raw);
-        return;
+    function reloadGlossary() {
+      var userEntries;
+      if (config && typeof config.glossaryProvider === "function") {
+        userEntries = config.glossaryProvider() || [];
+      } else if (config && Array.isArray(config.glossaryEntries)) {
+        userEntries = config.glossaryEntries;
+      } else if (legacyGlossaryPath) {
+        userEntries = glossary ? glossary.read(legacyGlossaryPath) : [];
+      } else {
+        userEntries = [];
       }
-      // 旧版本把缓存写在插件包内，这里只读取一次，随后写入新位置。
-      if (!previousPath || previousPath === cachePath) return;
-      var legacy = readFile(previousPath);
-      if (!legacy) return;
-      parse(legacy);
-      if (Object.keys(store).length) scheduleSave();
+      userGlossaryEntries = glossary ? glossary.normalize(userEntries) : [];
+      glossaryEntries = glossary ? glossary.merge(builtinEntries(), userEntries) : [];
+      glossaryHash = glossary ? glossary.fingerprint(glossaryEntries) : "";
+      userGlossaryHash = glossary ? glossary.fingerprint(userGlossaryEntries) : "";
     }
 
-    function scheduleSave() {
-      if (!cachePath) return;
-      dirty = true;
-      if (saveTimer) return;
-      saveTimer = NSTimer.scheduledTimerWithTimeInterval(2, false, function () {
-        saveTimer = null;
-        save();
-      });
-    }
-
-    function save() {
-      if (!cachePath || !dirty) return;
-      dirty = false;
-      try {
-        var manager = NSFileManager.defaultManager();
-        if (!manager.fileExistsAtPath(root)) {
-          var created = manager.createDirectoryAtPathWithIntermediateDirectoriesAttributes(root, true, null);
-          if (created === false) {
-            dirty = true;
-            return;
-          }
-        }
-        var payload = JSON.stringify({ version: 1, entries: store, pages: pages });
-        var written = NSData.dataWithStringEncoding(payload, 4).writeToFileAtomically(cachePath, true);
-        if (written === false) dirty = true;
-      } catch (error) {
-        // 缓存写入失败不能打断阅读，保留脏标记等待下次重试。
-        dirty = true;
-      }
-    }
-
-    function trim() {
-      while (order.length > MAX_ENTRIES) {
-        var oldest = order.shift();
-        delete store[oldest];
-      }
-    }
-
-    function chunk(items) {
-      var chunks = [];
-      var current = [];
-      var characters = 0;
-      items.forEach(function (item) {
-        if (current.length >= MAX_BATCH || (current.length && characters + item.text.length > MAX_CHARS)) {
-          chunks.push(current);
-          current = [];
-          characters = 0;
-        }
-        current.push(item);
-        characters += item.text.length;
-      });
-      if (current.length) chunks.push(current);
-      return chunks;
+    function keyOf(docMd5, text) {
+      return keys().keyFor(docMd5, glossaryHash, text);
     }
 
     function get(docMd5, pageNo, text) {
-      return store[keyOf(docMd5, pageNo, text)] || "";
+      var value = cache.read(keyOf(docMd5, text));
+      if (value) return value;
+      if (!legacyAllowed(text)) return "";
+      return cache.read(keys().legacyKeyFor(docMd5, pageNo, text));
+    }
+
+    function legacyAllowed(text) {
+      if (userGlossaryHash) return false;
+      // 含数学片段的文本不读取旧页级缓存，旧译文的公式可能已被替换为问号。
+      var M = mathModule();
+      if (M && typeof M.spans === "function" && M.spans(text).length) return false;
+      return !(glossary && glossary.matches(text, glossaryEntries));
     }
 
     function translateBlocks(blocks, context) {
@@ -167,46 +122,66 @@
       var pending = [];
       var seen = {};
       blocks.forEach(function (block) {
-        var key = keyOf(docMd5, pageNo, block.text);
-        if (store[key]) return;
+        var originalText = String(block.text || "");
+        var key = keyOf(docMd5, originalText);
+        if (cache.has(key)) return;
+        if (legacyAllowed(originalText) &&
+          cache.has(keys().legacyKeyFor(docMd5, pageNo, originalText))) return;
         if (seen[key]) {
           seen[key].ids.push(block.id);
           return;
         }
-        seen[key] = { key: key, text: block.text, ids: [block.id] };
+        var protectedResult = MNITTranslationBlocks.protectText(
+          originalText,
+          glossaryEntries,
+        );
+        seen[key] = {
+          key: key,
+          originalText: originalText,
+          text: protectedResult.text,
+          tokens: protectedResult.tokens,
+          skipped: protectedResult.skipped,
+          ids: [block.id],
+        };
         pending.push(seen[key]);
       });
       if (!pending.length) return Promise.resolve({ map: {}, error: "" });
       var map = {};
       var firstError = "";
+      var worker = MNITTranslationBlocks.create({
+        cache: cache,
+        map: map,
+        docMd5: docMd5,
+        pageNo: pageNo,
+        provider: provider,
+      });
 
       function run() {
-        var live = pending.filter(function (item) { return !store[item.key]; });
-        var batches = chunk(live);
-        var chain = Promise.resolve();
-        batches.forEach(function (batch) {
-          chain = chain.then(function () {
-            if ((cancelVersion[token] || 0) !== version) return;
-            return MNITProviders.translate(batch.map(function (item) { return item.text; }), provider)
-              .then(function (values) {
-                if (generation !== cacheGeneration) return;
-                batch.forEach(function (item, index) {
-                  var value = values[index];
-                  if (!value) return;
-                  store[item.key] = value;
-                  order.push(item.key);
-                  pages[docMd5 + "|" + pageNo] = true;
-                  item.ids.forEach(function (id) { map[id] = value; });
-                });
-              })
-              .catch(function (error) {
-                if (!firstError) firstError = error && error.message ? error.message : String(error);
-              });
-          });
+        var live = pending.filter(function (item) {
+          return !cache.has(item.key) &&
+            !(legacyAllowed(item.originalText) &&
+              cache.has(keys().legacyKeyFor(docMd5, pageNo, item.originalText)));
         });
-        return chain.then(function () {
-          trim();
-          if (Object.keys(map).length) scheduleSave();
+        if (!live.length) return { map: map, error: "" };
+        var batches = MNITTranslationBatches.create({
+          provider: provider,
+          limits: keys().providerLimits(provider, { maxBatch: MAX_BATCH, maxChars: MAX_CHARS }),
+          translate: function (texts) {
+            return MNITProviders.translate(texts, provider);
+          },
+        });
+        return batches.run(live).then(function (result) {
+          if ((cancelVersion[token] || 0) !== version || generation !== cacheGeneration) {
+            return { map: {}, error: "" };
+          }
+          result.failures.forEach(function (entry) {
+            if (!firstError) firstError = keys().messageOf(entry.error);
+          });
+          return worker.apply(result).catch(function (error) {
+            if (!firstError) firstError = keys().messageOf(error);
+          });
+        }).then(function () {
+          if (Object.keys(map).length) cache.scheduleSave();
           return { map: map, error: firstError };
         });
       }
@@ -223,34 +198,73 @@
 
     function clear() {
       cacheGeneration++;
-      store = {};
-      order = [];
-      pages = {};
-      if (saveTimer) {
-        try {
-          saveTimer.invalidate();
-        } catch (error) {
-          // 定时器已经失效时忽略。
-        }
-        saveTimer = null;
-      }
-      // 写入空缓存而不是删除文件，避免下次启动重新读取插件包内的旧缓存。
-      dirty = true;
-      save();
+      cache.clear();
+    }
+
+    function clearPage(docMd5, pageNo) {
+      if (!docMd5) return 0;
+      cacheGeneration++;
+      cancelPage(docMd5, pageNo);
+      return cache.clearPage(docMd5, pageNo);
+    }
+
+    function clearDocument(docMd5) {
+      if (!docMd5) return 0;
+      cacheGeneration++;
+      return cache.clearDocument(docMd5);
     }
 
     function cachePages() {
-      return Object.keys(pages).length;
+      return cache.pageCount();
     }
 
-    load();
+    function glossaryState() {
+      var scope = typeof globalThis !== "undefined" ? globalThis : this;
+      var state = scope.MNITGlossaryState;
+      if (!state || typeof state.read !== "function") {
+        return {
+          available: false,
+          scope: "none",
+          scopeKey: "",
+          revision: "",
+          activeSetId: "",
+          entries: [],
+        };
+      }
+      return state.read(scopeResolver, legacyGlossaryPath);
+    }
+
+    function saveGlossary(payload) {
+      var scope = typeof globalThis !== "undefined" ? globalThis : this;
+      var state = scope.MNITGlossaryState;
+      if (!state || typeof state.save !== "function") {
+        return { error: { code: "NO_MODULE", message: "术语存储不可用" } };
+      }
+      var result = state.save(scopeResolver, payload || {}, legacyGlossaryPath);
+      if (result && result.error) return result;
+      reloadGlossary();
+      return result;
+    }
+
+    reloadGlossary();
+    cache.load();
     return {
       get: get,
       translateBlocks: translateBlocks,
       clear: clear,
+      clearPage: clearPage,
+      clearDocument: clearDocument,
       cancelPage: cancelPage,
       cachePages: cachePages,
-      save: save,
+      save: cache.save,
+      reloadGlossary: reloadGlossary,
+      glossaryFingerprint: function () { return glossaryHash; },
+      glossaryState: glossaryState,
+      saveGlossary: saveGlossary,
+      glossaryScopeKey: function () {
+        var target = scopeResolver();
+        return target ? target.key : "";
+      },
     };
   }
 

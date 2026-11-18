@@ -1,0 +1,318 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+import { beforeAll, describe, expect, it } from "vitest";
+
+type Box = { x: number; y: number; width: number; height: number };
+
+type MockViewInstance = {
+  frame: Box;
+  bounds: Box;
+  subviews: MockViewInstance[];
+  superview: MockViewInstance | null;
+  hidden: boolean;
+  alpha: number;
+  userInteractionEnabled: boolean;
+  layer: Record<string, unknown>;
+  gestures: MockGestureInstance[];
+  addSubview(child: MockViewInstance): void;
+  removeFromSuperview(): void;
+  addGestureRecognizer(gesture: MockGestureInstance): void;
+  removeGestureRecognizer(gesture: MockGestureInstance): void;
+  bringSubviewToFront(child: MockViewInstance): void;
+};
+
+type MockGestureInstance = {
+  target: unknown;
+  action: string;
+  minimumPressDuration: number;
+  allowableMovement: number;
+  cancelsTouchesInView: boolean;
+  state: number;
+  translationInView(view: unknown): { x: number; y: number };
+};
+
+type PeekControl = {
+  create(config: {
+    peekTarget?: unknown;
+    mainPath?: string;
+    getAnchor?(): number;
+    onPeek?(hidden: boolean): void;
+    onAnchor?(index: number): void;
+  }): {
+    place(host: unknown, region: unknown, visible: boolean): void;
+    hide(): void;
+    setPressed(value: boolean): void;
+    handleGesture(state: number, recognizer: unknown): void;
+    handlePanGesture(state: number, recognizer: unknown): void;
+    detach(): void;
+    isVisible(): boolean;
+    getAnchor(): number;
+  };
+};
+
+let Peek: PeekControl;
+let MockUIView: new (frame: Box) => MockViewInstance;
+let panTranslation: { x: number; y: number } = { x: 0, y: 0 };
+
+beforeAll(() => {
+  MockUIView = class UIView {
+    frame: Box;
+    bounds: Box;
+    subviews: MockViewInstance[] = [];
+    superview: MockViewInstance | null = null;
+    hidden = false;
+    alpha = 1;
+    userInteractionEnabled = true;
+    layer: Record<string, unknown> = {};
+    gestures: MockGestureInstance[] = [];
+
+    constructor(frame: Box) {
+      this.frame = frame;
+      this.bounds = frame;
+    }
+
+    addSubview(child: MockViewInstance): void {
+      child.removeFromSuperview();
+      this.subviews.push(child);
+      child.superview = this;
+    }
+
+    removeFromSuperview(): void {
+      if (!this.superview) return;
+      const index = this.superview.subviews.indexOf(this);
+      if (index >= 0) this.superview.subviews.splice(index, 1);
+      this.superview = null;
+    }
+
+    addGestureRecognizer(gesture: MockGestureInstance): void {
+      this.gestures.push(gesture);
+    }
+
+    removeGestureRecognizer(gesture: MockGestureInstance): void {
+      this.gestures = this.gestures.filter((item) => item !== gesture);
+    }
+
+    bringSubviewToFront(): void {
+      // 记录调用即可。
+    }
+  };
+
+  class MockGesture {
+    target: unknown;
+    action: string;
+    minimumPressDuration = 0;
+    allowableMovement = 0;
+    cancelsTouchesInView = true;
+    state = 0;
+    minimumNumberOfTouches = 1;
+    maximumNumberOfTouches = 1;
+
+    constructor(target: unknown, action: string) {
+      this.target = target;
+      this.action = action;
+    }
+
+    translationInView(): { x: number; y: number } {
+      return panTranslation;
+    }
+  }
+
+  const context = vm.createContext({
+    Math,
+    Number,
+    String,
+    Object,
+    Error,
+    Boolean,
+    isFinite,
+    UIView: MockUIView,
+    UILabel: MockUIView,
+    UIImageView: MockUIView,
+    UIColor: {
+      colorWithHexString: () => ({}),
+      clearColor: () => ({}),
+    },
+    UIFont: { systemFontOfSize: () => ({}) },
+    UILongPressGestureRecognizer: MockGesture,
+    UIPanGestureRecognizer: MockGesture,
+    NSData: { dataWithContentsOfFile: () => ({}) },
+    UIImage: {
+      imageWithDataScale: () => ({}),
+      imageWithContentsOfFile: () => ({}),
+    },
+  });
+  const dir = fileURLToPath(new URL("../native/", import.meta.url));
+  for (const name of ["PeekAnchors", "PeekIcon", "PeekControl"]) {
+    vm.runInContext(readFileSync(dir + name + ".js", "utf8"), context);
+  }
+  const scope = context as unknown as { MNITPeekControl: PeekControl };
+  Peek = scope.MNITPeekControl;
+});
+
+function makeHost(width = 600, height = 800): MockViewInstance {
+  return new MockUIView({ x: 0, y: 0, width, height });
+}
+
+function region(width = 600, height = 800): Box {
+  return { x: 0, y: 0, width, height };
+}
+
+function recognizer(host: MockViewInstance, action: string): MockGestureInstance {
+  const found = host.subviews[0].gestures.find((item) => item.action === action);
+  if (!found) throw new Error("未找到手势：" + action);
+  return found;
+}
+
+describe("PeekControl 原文对照按钮", () => {
+  it("默认停在文档区右侧中间", () => {
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
+    const host = makeHost();
+    control.place(host, region(), true);
+
+    expect(host.subviews).toHaveLength(1);
+    const button = host.subviews[0];
+    expect(button.hidden).toBe(false);
+    expect(button.frame).toEqual({ x: 548, y: 380, width: 40, height: 40 });
+  });
+
+  it("读取持久化的停靠点", () => {
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg", getAnchor: () => 0 });
+    const host = makeHost();
+    control.place(host, region(), true);
+    expect(host.subviews[0].frame).toEqual({ x: 12, y: 32, width: 40, height: 40 });
+  });
+
+  it("停靠点按文档区计算，不按整屏计算", () => {
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
+    const host = makeHost(600, 800);
+    control.place(host, { x: 100, y: 50, width: 300, height: 500 }, true);
+    expect(host.subviews[0].frame).toEqual({ x: 348, y: 280, width: 40, height: 40 });
+  });
+
+  it("顶栏遮挡上排时上排停靠点失效并退到有效点", () => {
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg", getAnchor: () => 0 });
+    const host = makeHost(600, 800);
+    control.place(host, {
+      x: 0, y: 0, width: 600, height: 800,
+      blocks: [{ x: 0, y: 0, width: 600, height: 120 }],
+    }, true);
+    expect(host.subviews[0].frame).toEqual({ x: 12, y: 380, width: 40, height: 40 });
+  });
+
+  it("顶栏只遮挡右侧时，左上停靠点仍然有效", () => {
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg", getAnchor: () => 0 });
+    const host = makeHost(600, 800);
+    control.place(host, {
+      x: 0, y: 0, width: 600, height: 800,
+      blocks: [{ x: 400, y: 0, width: 200, height: 120 }],
+    }, true);
+    expect(host.subviews[0].frame).toEqual({ x: 12, y: 32, width: 40, height: 40 });
+  });
+
+  it("顶栏遮挡右侧时，右上停靠点失效并退到有效点", () => {
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg", getAnchor: () => 2 });
+    const host = makeHost(600, 800);
+    control.place(host, {
+      x: 0, y: 0, width: 600, height: 800,
+      blocks: [{ x: 400, y: 0, width: 200, height: 120 }],
+    }, true);
+    expect(host.subviews[0].frame).toEqual({ x: 280, y: 32, width: 40, height: 40 });
+  });
+
+  it("同时绑定长按手势与拖动手势", () => {
+    const peekTarget = { name: "addon" };
+    const control = Peek.create({ peekTarget, mainPath: "/pkg" });
+    const host = makeHost();
+    control.place(host, region(), true);
+
+    const peek = recognizer(host, "handlePeekGesture:");
+    const pan = recognizer(host, "handlePeekPan:");
+    expect(peek.target).toBe(peekTarget);
+    expect(peek.minimumPressDuration).toBeGreaterThan(0);
+    expect(pan.target).toBe(peekTarget);
+  });
+
+  it("长按显示原文，结束恢复译文", () => {
+    const events: boolean[] = [];
+    const control = Peek.create({
+      peekTarget: {},
+      mainPath: "/pkg",
+      onPeek: (hidden: boolean) => events.push(hidden),
+    });
+    const host = makeHost();
+    control.place(host, region(), true);
+    const peek = recognizer(host, "handlePeekGesture:");
+
+    control.handleGesture(1, peek);
+    expect(events).toEqual([true]);
+    expect(host.subviews[0].alpha).toBeCloseTo(0.7);
+
+    control.handleGesture(3, peek);
+    expect(events).toEqual([true, false]);
+    expect(host.subviews[0].alpha).toBe(1);
+  });
+
+  it("拖动期间不隐藏译文，松手吸附并上报新位置", () => {
+    const events: boolean[] = [];
+    const anchors: number[] = [];
+    const control = Peek.create({
+      peekTarget: {},
+      mainPath: "/pkg",
+      getAnchor: () => 4,
+      onPeek: (hidden: boolean) => events.push(hidden),
+      onAnchor: (index: number) => anchors.push(index),
+    });
+    const host = makeHost();
+    control.place(host, region(), true);
+    const pan = recognizer(host, "handlePeekPan:");
+
+    control.handlePanGesture(1, pan);
+    panTranslation = { x: -536, y: -368 };
+    control.handlePanGesture(2, pan);
+    expect(host.subviews[0].frame.x).toBe(12);
+    expect(host.subviews[0].frame.y).toBe(12);
+    expect(events.includes(true)).toBe(false);
+
+    control.handlePanGesture(3, pan);
+    expect(anchors).toEqual([0]);
+    expect(host.subviews[0].frame).toEqual({ x: 12, y: 32, width: 40, height: 40 });
+    expect(control.getAnchor()).toBe(0);
+  });
+
+  it("拖动从触摸起点按位移跟手，范围限制在文档区", () => {
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
+    const host = makeHost();
+    control.place(host, region(), true);
+    const pan = recognizer(host, "handlePeekPan:");
+
+    control.handlePanGesture(1, pan);
+    panTranslation = { x: -502, y: -340 };
+    control.handlePanGesture(2, pan);
+    expect(host.subviews[0].frame.x).toBe(46);
+    expect(host.subviews[0].frame.y).toBe(40);
+
+    panTranslation = { x: -5000, y: -5000 };
+    control.handlePanGesture(2, pan);
+    expect(host.subviews[0].frame.x).toBe(0);
+    expect(host.subviews[0].frame.y).toBe(0);
+
+    panTranslation = { x: 5000, y: 5000 };
+    control.handlePanGesture(2, pan);
+    expect(host.subviews[0].frame.x).toBe(560);
+    expect(host.subviews[0].frame.y).toBe(760);
+  });
+
+  it("隐藏与卸载", () => {
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
+    const host = makeHost();
+    control.place(host, region(), true);
+    control.hide();
+    expect(host.subviews[0].hidden).toBe(true);
+    control.place(host, region(), false);
+    expect(host.subviews[0].hidden).toBe(true);
+    control.detach();
+    expect(host.subviews).toHaveLength(0);
+  });
+});
