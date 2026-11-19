@@ -25,17 +25,8 @@
         config.setPeekAnchor(index);
       },
     });
-    engine.attachPeek({
-      place: function () {
-        return peekControl.place.apply(peekControl, arguments);
-      },
-      hide: function () {
-        return peekControl.hide.apply(peekControl, arguments);
-      },
-      detach: function () {
-        return peekControl.detach.apply(peekControl, arguments);
-      },
-    });
+    // 直接交出按钮本身：位置、显隐与忙碌呼吸都落在同一个对象上。
+    engine.attachPeek(peekControl);
 
     return {
       start: function () {

@@ -1,0 +1,145 @@
+[
+ {
+  "rect": {
+   "x": 165.393,
+   "y": 128.35199999999998,
+   "width": 750.214,
+   "height": 157.38400000000001
+  },
+  "type": "text",
+  "translation": "fiber 的名字赋予它一种在其自身变更后仍然存续的身份：下面的每条规则都会重写一个 fiber 的生命周期状态而保持其他 fiber 不变，因此规则必须指明是哪一个 fiber；有两个字段引用 fiber 而不是描述它们，即父级 $π$ 和已提交视图 $ω$。名字是原子：没有规则会计算一个名字、检查其结构，或以除相等之外的任何方式关联两个名字；引入一个 fiber 只是抽取一个尚未使用的名字。这就是动态创建的局部名字的纪律 [39]，在此用于 fiber 身份。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 165.393,
+   "y": 304.072,
+   "width": 750.214,
+   "height": 56.53600000000001
+  },
+  "type": "text",
+  "translation": "每个拥有表的 fiber 意味着 coeffect 上下文是推导出来的，而不是存储的：它正是活动 fiber 共同提供的内容。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 330.786,
+   "y": 362.13599999999997,
+   "width": 540.5,
+   "height": 30.560000000000002
+  },
+  "type": "formula",
+  "translation": "",
+  "translatable": false
+ },
+ {
+  "rect": {
+   "x": 165.393,
+   "y": 407.976,
+   "width": 750.214,
+   "height": 200.168
+  },
+  "type": "text",
+  "translation": "该并集是良定义的，因为一个 fiber 只写入它声明的键，$dom(σ_n) ⊆ p_n$，并且不同 fiber 的供给是互不相交的（定义 43），所以每个 $k ∈ dom(σ_γ)$ 恰好位于一个 Active fiber 的表中；我们把这个 fiber 的名字写作 $provider_k(γ) ∈ 𝔐$，并称为 $k$ 的提供者。因此每个键都有一个可能的提供者，它由供给而非状态固定。没有规则直接写入 $σ_n$：一个 fiber 的供给是其自身 effect 函数所执行的集合操作，这些操作落入 $σ_n$，因而已经是 $e_n$ 返回的状态的一部分，并且它们又随累加器离开。只有 effect 的 coeffect 部分以这种方式记录，因为只有 coeffect 部分才是其他 fiber 声明所针对的内容；在 $γ$ 中其他地方改变状态的 effect 会像任何其他 effect 一样由 $g$ 追踪，但没有 fiber 能在规范中命名它们，因此它们不贡献任何顺序约束。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 165.393,
+   "y": 611.2,
+   "width": 750.214,
+   "height": 117.65600000000002
+  },
+  "type": "text",
+  "translation": "于是第 3.2.2 节的满足关系原样适用，其中 $γ ⊨ d$ 是 $σ_γ ⊨ d$ 的缩写。一个键位于 $dom(σ_γ)$ 中，恰好当某个 Active fiber 已安装它；其供给是它可能安装的键，而不是它已经拥有的键，所以 $γ ⊨ d$ 已经要求每个声明的键都有一个 Active 提供者。仅对 Active fiber 取并集，正是让一个 fiber 在撤回任何东西之前就停止提供的原因，第 4.3.1 节将其转化为顺序纪律。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 165.393,
+   "y": 751.776,
+   "width": 251.87300000000002,
+   "height": 45.84000000000004
+  },
+  "type": "heading",
+  "translation": "4.2. 基础演算",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 165.393,
+   "y": 799.144,
+   "width": 750.214,
+   "height": 53.48000000000005
+  },
+  "type": "text",
+  "translation": "本节给出图 1 中二状态生命周期的演算，仅此而已：每个 fiber 所比较的目标，以及移动它的五条规则。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 165.393,
+   "y": 849.5680000000001,
+   "width": 750.214,
+   "height": 100.84800000000008
+  },
+  "type": "text",
+  "translation": "**目标视图。** 规则将每个 fiber 与一个*目标*比较，即它是否应当运行，以及针对其依赖关系的哪一种消解。目标并非仅属于该 fiber 的属性，因为一个 fiber 声明的键是相对于整个状态来消解的，所以它是作用于该状态的一个谓词。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 165.393,
+   "y": 944.304,
+   "width": 750.214,
+   "height": 53.48000000000005
+  },
+  "type": "text",
+  "translation": "**定义 46。** 在 $γ$ 处，$n$ 的*目标视图*把每个声明的键映射到其提供者，因此它是一个全映射 $d_n → 𝔐$，并且当 $n$ 根本不应运行时为 $⊥$：",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 287.546,
+   "y": 996.2560000000001,
+   "width": 585.902,
+   "height": 51.952000000000005
+  },
+  "type": "formula",
+  "translation": "",
+  "translatable": false
+ },
+ {
+  "rect": {
+   "x": 165.393,
+   "y": 1058.904,
+   "width": 750.214,
+   "height": 53.48000000000005
+  },
+  "type": "text",
+  "translation": "一个状态是*静止的*，当每个 fiber 都已到达其目标视图：",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 231.334,
+   "y": 1121.552,
+   "width": 662.653,
+   "height": 70.288
+  },
+  "type": "formula",
+  "translation": "",
+  "translatable": false
+ },
+ {
+  "rect": {
+   "x": 525.366,
+   "y": 1462.296,
+   "width": 30.268000000000026,
+   "height": 39.72800000000004
+  },
+  "type": "text",
+  "translation": "30",
+  "translatable": true
+ }
+]

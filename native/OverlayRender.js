@@ -75,7 +75,8 @@
         status.clippedBlocks = 0;
       }
       status.pending = pr.pending;
-      if (pr.error) status.lastError = pr.error;
+      // 成功重试后清掉残留的错误提示，避免面板长期挂着旧失败。
+      status.lastError = pr.error || "";
       var hostW = hostWindowOf(candidates);
       var region = MNITOverlayRegion.compute(candidates, windowBounds, hostW, hostW);
       var busy = pr.pending > 0;
@@ -132,7 +133,10 @@
       } catch (error) { studyView = null; }
       if (!hostWindow) hostWindow = studyView;
       var region = MNITOverlayRegion.compute(candidates, windowBounds, hostWindow, studyView);
-      peek().place(hostWindow, region, translatedSum > 0);
+      var button = peek();
+      button.place(hostWindow, region, translatedSum > 0);
+      // 快速模式不承担页面级进度，切换模式后眼睛立即停止往复变化。
+      if (typeof button.setBusy === "function") button.setBusy(false);
       var pending = 0;
       currentBlocks.forEach(function (block) {
         if (!config.service.get(docMd5, currentPageNo, block.text)) pending++;

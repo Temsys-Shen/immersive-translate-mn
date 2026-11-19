@@ -24,26 +24,32 @@
     return root + (path.charAt(0) === "/" ? path : "/" + path);
   }
 
-  function prompt(settings) {
+  function prompt(settings, meta) {
     var source = settings.sourceLang || "auto";
     var target = settings.targetLang || "zh";
-    return [
+    var lines = [
       "You are an OCR layout analyst. Translate a scanned PDF page into " + target + ".",
       "Detect every text region and return STRICT JSON only, no prose, no markdown fence.",
-      'Schema: {"page":{"width":<px>,"height":<px>},"blocks":[{"bbox":{"x":0-1,"y":0-1,"width":0-1,"height":0-1},"type":"text|heading|title|caption|list|formula|figure|table","level":0-7,"latex":"...","original":"...","translation":"..."}]}',
+      'Schema: {"page":{"width":<px>,"height":<px>},"blocks":[{"bbox":{"x":0-1,"y":0-1,"width":0-1,"height":0-1},"type":"text|heading|title|caption|list|formula|figure|table","level":0-7,"latex":"...","translation":"..."}]}',
+      "Never echo the source text: omit any original field, return the translation only.",
       "bbox is normalized to the page with origin at the TOP-LEFT. Cover each paragraph tightly. Set level to 0 for body text, 1-6 for heading levels, 7 for small print, captions and footnotes.",
       "Keep formulas, figures and tables as their own blocks with type formula/figure/table and empty translation; put the LaTeX source of formulas in the latex field.",
       "Inside translations, wrap every inline math token with $...$ and keep the formula unchanged, never convert it to plain text or to Unicode look-alikes.",
       "Express the translation as light Markdown so emphasis survives: **bold**, *italic*, ~~strike~~, `code`, '- ' for list items. Never add headings, fences, links or tables, and never wrap a whole block in Markdown.",
       "A paragraph block must cover all its lines, formula-heavy lines included; never drop a visible text line.",
       "Source language: " + source + ". Preserve reading order from top to bottom.",
-    ].join("\n");
+    ];
+    if (meta && Number(meta.bands) > 1) {
+      lines.push("This image is vertical band " + Number(meta.band) + " of " + Number(meta.bands) +
+        " cut from the same page. Return bboxes relative to this band only.");
+    }
+    return lines.join("\n");
   }
 
-  function bodyFor(api, settings, raster) {
+  function bodyFor(api, settings, raster, meta) {
     var model = settings.visionModel;
     if (!model) throw new Error("未设置视觉模型名称");
-    var text = prompt(settings);
+    var text = prompt(settings, meta);
     var base = baseOf(settings);
     if (api === "anthropic") {
       return {
@@ -231,7 +237,7 @@
     }
     var spec;
     try {
-      spec = bodyFor(api, settings, raster);
+      spec = bodyFor(api, settings, raster, options && options.meta);
     } catch (error) {
       return Promise.reject(error);
     }

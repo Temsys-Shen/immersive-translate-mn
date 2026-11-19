@@ -19,7 +19,7 @@ type VisionSchema = {
   translatable(type: string): boolean;
   toMediaRect(bbox: Box, media: Box): Box;
   normalizeBlocks(raw: unknown): Block[];
-  parseBlocks(text: string): { blocks: Block[]; page: Box | null };
+  parseBlocks(text: string): { blocks: Block[]; page: Box | null; truncated: boolean };
 };
 type LayoutCorrect = {
   LEVELS: Record<string, { px: number; py: number; bottom: number }>;
@@ -36,6 +36,10 @@ type VisionProviders = {
     api: string,
     settings: { visionModel?: string; visionBaseUrl?: string; visionApiKey?: string },
   ): { url: string; headers: Record<string, string>; body: string };
+  prompt(
+    settings: { sourceLang?: string; targetLang?: string },
+    meta?: { band: number; bands: number },
+  ): string;
 };
 
 let schema: VisionSchema;
@@ -110,6 +114,35 @@ describe("VisionSchema", () => {
     expect(blocks[0].bbox.height).toBeCloseTo(0.15);
   });
 
+  it("输出被截断时抢救出已完成的块", () => {
+    const text = [
+      '{"page":{"width":1000,"height":2000},"blocks":[',
+      '{"bbox":{"x":0.1,"y":0.1,"width":0.3,"height":0.05},"type":"text","translation":"第一段"},',
+      '{"bbox":{"x":0.1,"y":0.2,"width":0.3,"height":0.05},"type":"text","translation":"第二段"},',
+      '{"bbox":{"x":0.1,"y":0.3,"width":0.3,"height":0.05},"type":"text","translation":"被截断的第三',
+    ].join("");
+    const result = schema.parseBlocks(text);
+    expect(result.truncated).toBe(true);
+    expect(result.blocks).toHaveLength(2);
+    expect(result.blocks[1].translation).toBe("第二段");
+  });
+
+  it("修复字符串内的裸换行与多余的尾逗号", () => {
+    const text = [
+      '{"blocks":[',
+      '{"bbox":{"x":0.1,"y":0.1,"width":0.3,"height":0.05},"type":"list","translation":"第一项\n- 第二项"},',
+      "]}",
+    ].join("");
+    const result = schema.parseBlocks(text);
+    expect(result.truncated).toBe(false);
+    expect(result.blocks).toHaveLength(1);
+    expect(result.blocks[0].translation).toContain("\n");
+  });
+
+  it("没有完整块时报告截断", () => {
+    expect(() => schema.parseBlocks('{"blocks":[{"bbox":{"x":0.1,"y":0.1,"wi')).toThrow(/截断/);
+  });
+
   it("拒绝缺少 blocks 的结构", () => {
     expect(() => schema.normalizeBlocks({ page: { width: 1, height: 1 } })).toThrow();
     expect(() => schema.parseBlocks("not json")).toThrow();
@@ -126,6 +159,13 @@ describe("VisionSchema", () => {
 });
 
 describe("VisionProviders", () => {
+  it("提示词不再要求回显原文，条带请求带条带说明", () => {
+    const base = providers.prompt({ sourceLang: "auto", targetLang: "zh" });
+    expect(base).not.toContain('"original"');
+    const band = providers.prompt({ sourceLang: "auto", targetLang: "zh" }, { band: 2, bands: 3 });
+    expect(band).toContain("vertical band 2 of 3");
+  });
+
   it("解析 OpenAI 与 Gemini 的模型列表", () => {
     expect(providers.parseModels("openai", { data: [{ id: "gpt-4o" }, { id: "gpt-4.1-mini" }] })).toEqual([
       "gpt-4o",

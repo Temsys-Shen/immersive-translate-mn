@@ -11,14 +11,22 @@ type Placed = { index: number; first: number; last: number };
 
 type Aligner = {
   groupRuns(runs: Run[], gap: number, splits?: number[]): Run[][];
-  alignGroups(groups: Group[], blocks: Block[], width: number, height: number): Placed[];
+  alignGroups(
+    groups: Group[],
+    blocks: Block[],
+    width: number,
+    height: number,
+    gate?: (block: Block, list: Group[], first: number, last: number) => boolean,
+  ): Placed[];
   script(width: number, height: number, blocks: unknown[]): string;
 };
 
 function load(): Aligner {
   const context = vm.createContext({ Math, Number, String, Boolean, Array, JSON, RegExp, Error });
-  const path = fileURLToPath(new URL("../native/PageAligner.js", import.meta.url));
-  vm.runInContext(readFileSync(path, "utf8"), context, { filename: path });
+  for (const name of ["PageAlignModel", "PageAligner"]) {
+    const path = fileURLToPath(new URL("../native/" + name + ".js", import.meta.url));
+    vm.runInContext(readFileSync(path, "utf8"), context, { filename: path });
+  }
   return (context as { MNITPageAligner: Aligner }).MNITPageAligner;
 }
 
@@ -80,6 +88,44 @@ describe("PageAligner 墨迹对齐", () => {
     ]);
   });
 
+  it("公式行无人认领时跳过，不并入相邻正文块", () => {
+    const aligner = load();
+    const groups = [group(100, 140), group(150, 200), group(210, 250)];
+    (groups[1] as Group & { hM?: number }).hM = 40;
+    const blocks: Block[] = [
+      { x: 60, y: 100, width: 840, height: 40 },
+      { x: 60, y: 160, width: 840, height: 40 },
+      { x: 60, y: 210, width: 840, height: 40 },
+    ];
+    const gate = (_block: Block, list: Group[], first: number, last: number) => {
+      for (let q = first; q <= last; q += 1) {
+        const tall = (list[q] as Group & { hM?: number }).hM;
+        if (tall !== undefined) return false;
+      }
+      return true;
+    };
+    expect(aligner.alignGroups(groups, blocks, 1000, 1000, gate)).toEqual([
+      { index: 0, first: 0, last: 0 },
+      { index: 1, first: -1, last: -1 },
+      { index: 2, first: 2, last: 2 },
+    ]);
+  });
+
+  it("坐标整体漂移时按阅读顺序一一对应", () => {
+    const aligner = load();
+    const groups = [group(100, 140), group(160, 200), group(220, 260)];
+    const blocks: Block[] = [
+      { x: 60, y: 160, width: 840, height: 40 },
+      { x: 60, y: 220, width: 840, height: 40 },
+      { x: 60, y: 280, width: 840, height: 40 },
+    ];
+    expect(aligner.alignGroups(groups, blocks, 1000, 1000)).toEqual([
+      { index: 0, first: 0, last: 0 },
+      { index: 1, first: 1, last: 1 },
+      { index: 2, first: 2, last: 2 },
+    ]);
+  });
+
   it("生成的页面脚本可编译且带上对齐完成标记", () => {
     const aligner = load();
     const source = aligner.script(1000, 2000, [
@@ -93,6 +139,8 @@ describe("PageAligner 墨迹对齐", () => {
     expect(source).toContain("function blankBelow");
     expect(source).toContain("Math.max(0.85");
     expect(source).toContain("bodyXh");
+    expect(source).toContain("splitGroup");
+    expect(source).toContain("coverProt");
     expect(source).toContain("HEAD_MIN");
     expect(() => new Function(source)).not.toThrow();
   });

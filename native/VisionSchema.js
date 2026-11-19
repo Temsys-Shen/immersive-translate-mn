@@ -110,20 +110,109 @@
     return blocks;
   }
 
+  // 模型常把换行直接写进字符串，JSON.parse 会因此失败。这里转义字符串内部的裸控制字符。
+  function escapeControls(source) {
+    var out = "";
+    var inString = false;
+    var escaped = false;
+    for (var i = 0; i < source.length; i += 1) {
+      var ch = source[i];
+      if (inString) {
+        if (escaped) {
+          escaped = false;
+          out += ch;
+          continue;
+        }
+        if (ch === "\\") {
+          escaped = true;
+          out += ch;
+          continue;
+        }
+        if (ch === '"') {
+          inString = false;
+          out += ch;
+          continue;
+        }
+        if (ch === "\n") { out += "\\n"; continue; }
+        if (ch === "\r") { out += "\\r"; continue; }
+        if (ch === "\t") { out += "\\t"; continue; }
+        if (ch < " ") { out += " "; continue; }
+        out += ch;
+        continue;
+      }
+      if (ch === '"') inString = true;
+      out += ch;
+    }
+    return out;
+  }
+
+  function stripTrailingCommas(source) {
+    return source.replace(/,\s*([}\]])/g, "$1");
+  }
+
+  // 截断抢救：截到最后一个完整的块对象，补上数组与根的收尾括号。
+  function salvage(source) {
+    var depth = 0;
+    var inString = false;
+    var escaped = false;
+    var lastBlockEnd = -1;
+    for (var i = 0; i < source.length; i += 1) {
+      var ch = source[i];
+      if (inString) {
+        if (escaped) escaped = false;
+        else if (ch === "\\") escaped = true;
+        else if (ch === '"') inString = false;
+        continue;
+      }
+      if (ch === '"') { inString = true; continue; }
+      if (ch === "{") depth += 1;
+      else if (ch === "}") {
+        depth -= 1;
+        if (depth === 1) lastBlockEnd = i;
+      }
+    }
+    if (lastBlockEnd < 0) return "";
+    return source.slice(0, lastBlockEnd + 1) + "]}";
+  }
+
+  function tryParse(source) {
+    try {
+      return JSON.parse(source);
+    } catch (error) {
+      return null;
+    }
+  }
+
   function parseBlocks(text) {
     var source = String(text || "").trim();
     var fence = source.match(/```(?:json)?\s*([\s\S]*?)```/i);
     if (fence) source = fence[1].trim();
     var start = source.indexOf("{");
+    if (start < 0) throw new Error("视觉模型未返回 JSON");
     var end = source.lastIndexOf("}");
-    if (start < 0 || end <= start) throw new Error("视觉模型未返回 JSON");
-    var json;
-    try {
-      json = JSON.parse(source.slice(start, end + 1));
-    } catch (error) {
-      throw new Error("视觉模型返回的 JSON 无法解析", { cause: error });
+    var balanced = end > start;
+    var body = balanced ? source.slice(start, end + 1) : source.slice(start);
+    var json = tryParse(body);
+    if (!json) json = tryParse(stripTrailingCommas(escapeControls(body)));
+    if (json) {
+      return { blocks: normalizeBlocks(json), page: pageDims(json), truncated: false };
     }
-    return { blocks: normalizeBlocks(json), page: pageDims(json) };
+    var rescued = tryParse(stripTrailingCommas(escapeControls(salvage(body))));
+    if (rescued) {
+      try {
+        var blocks = normalizeBlocks(rescued);
+        if (blocks.length) {
+          return { blocks: blocks, page: pageDims(rescued), truncated: true };
+        }
+      } catch (error) {
+        // 抢救结果没有可用块时按解析失败处理。
+      }
+    }
+    var tail = String(text || "").slice(-40).replace(/\s+/g, " ");
+    if (!balanced) {
+      throw new Error("视觉输出被截断，未能抢救出完整块（末尾：" + tail + "）");
+    }
+    throw new Error("视觉模型返回的 JSON 无法解析（末尾：" + tail + "）");
   }
 
   return {

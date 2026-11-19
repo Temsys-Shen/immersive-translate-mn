@@ -1,0 +1,167 @@
+[
+ {
+  "rect": {
+   "x": 109.312,
+   "y": 133.957,
+   "width": 733.952,
+   "height": 66.28800000000003
+  },
+  "type": "text",
+  "translation": "不提供任何内容，这是仅消费或注册其他组件的组件的常见情形。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 109.312,
+   "y": 179.53,
+   "width": 733.952,
+   "height": 132.57600000000005
+  },
+  "type": "text",
+  "translation": "在运行系统中实例化的组件会随时间激活和停用，因此它携带一个*生命周期状态*，而*转换*是将其从一个生命周期状态移动到另一个状态的操作：*激活*执行 $e$，在上下文上累积副作用；*停用*应用累加器以恢复上下文。在其最简单形式中，生命周期是图 1 的二状态模型，第 4.2 节给出了相应规则；第 4.3 节在允许每种控制流特性时对其进行了细化。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 323.05600000000004,
+   "y": 341.10699999999997,
+   "width": 336.71999999999997,
+   "height": 75.955
+  },
+  "type": "figure",
+  "translation": "",
+  "translatable": false
+ },
+ {
+  "rect": {
+   "x": 369.904,
+   "y": 417.062,
+   "width": 251.808,
+   "height": 44.192000000000036
+  },
+  "type": "caption",
+  "translation": "图 1 | 基础组件生命周期",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 109.312,
+   "y": 461.254,
+   "width": 733.952,
+   "height": 93.908
+  },
+  "type": "text",
+  "translation": "**纤程。** 一个组件可以被多次实例化，每次实例化都携带自己的生命周期状态。我们将这样的实例化称为*纤程*。纤程记录产生它的组件、它在哪个纤程下被实例化、它提供的协效应，以及它处于生命周期的哪个位置。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 109.312,
+   "y": 556.543,
+   "width": 733.952,
+   "height": 70.43099999999998
+  },
+  "type": "text",
+  "translation": "**定义 44。** 固定一个纤程名集合 $\\aleph$。实例化组件 $(d,p,e)\\in \\mathcal{C}_\\Gamma$ 的*纤程*是一个元组 $\\langle d,p,e,\\pi,\\sigma,\\tau,\\theta\\rangle$，其中",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 137.61599999999999,
+   "y": 622.831,
+   "width": 700.768,
+   "height": 203.0070000000001
+  },
+  "type": "list",
+  "translation": "- $d : \\mathcal{D}_\\Gamma$、$p : \\mathcal{P}_\\Gamma$，以及 $e : \\mathcal{E}_\\Gamma^+$ 是定义 43 中的协效应规范、提供和效应函数；\n- $\\pi : \\aleph \\cup \\{\\mathrm{root}\\}$ 是*父级*，即本纤程实例化时所属的纤程，或根标记 $\\mathrm{root}$；\n- $\\sigma : \\Sigma$ 是纤程自己的协效应表（定义 22），在它激活前为空，并在其效应运行时被写入；\n- $\\tau : \\{\\bot, \\top\\}$ 是*退役*标志，在新建纤程中为 $\\bot$，一旦编排器已退役该纤程则为 $\\top$；\n- $\\theta : \\Theta_\\Gamma$ 是*生命周期状态*，在第 4.2 节的二状态模型中为",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 411.872,
+   "y": 818.933,
+   "width": 312.32,
+   "height": 30.381999999999998
+  },
+  "type": "formula",
+  "translation": "",
+  "translatable": false
+ },
+ {
+  "rect": {
+   "x": 109.312,
+   "y": 835.505,
+   "width": 733.952,
+   "height": 45.57300000000004
+  },
+  "type": "text",
+  "translation": "其中 $g : \\Gamma \\to \\Gamma$ 是累加器，$\\omega : d \\to \\aleph$ 是*已提交视图*。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 109.312,
+   "y": 861.744,
+   "width": 733.952,
+   "height": 109.0990000000001
+  },
+  "type": "text",
+  "translation": "已提交视图 $\\omega$ 将纤程声明的每个键映射到在转换提交时提供该键的纤程名称。第 4.3 节用进行中的转换所需的扩展替换 $\\Theta_\\Gamma$；定义 44 的其余部分对两者只给出一次，只是 $e$ 在第 4.3 节引入的每一层中按更丰富的效应类型读取。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 109.312,
+   "y": 976.367,
+   "width": 733.952,
+   "height": 71.81200000000007
+  },
+  "type": "text",
+  "translation": "**注册表。** 一个状态在其名称下持有其纤程，而纤程的身份以及第 3.2 节的协效应上下文都从这种安排中读出。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 109.312,
+   "y": 1050.941,
+   "width": 733.952,
+   "height": 45.57300000000004
+  },
+  "type": "text",
+  "translation": "**定义 45。** 记 $\\mathfrak{F}_\\Gamma$ 为 $\\Gamma$ 上的纤程集合。一个状态 $\\gamma \\in \\Gamma$ 携带一个*注册表*",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 411.872,
+   "y": 1103.419,
+   "width": 312.32,
+   "height": 30.381999999999998
+  },
+  "type": "formula",
+  "translation": "",
+  "translatable": false
+ },
+ {
+  "rect": {
+   "x": 109.312,
+   "y": 1129.658,
+   "width": 733.952,
+   "height": 149.14799999999997
+  },
+  "type": "text",
+  "translation": "一个有限部分函数，其父指针构成以 $\\mathrm{root}$ 为根的树，并连同 $\\Gamma$ 中没有任何纤程的 $\\sigma$ 命名的其余内容。我们将 $\\gamma(n)$ 写作 $F_\\gamma(n)$，并在状态明确时通过用 $n$ 作下标来缩写 $\\gamma(n)$ 的一个字段，因此 $d_n, p_n, e_n, \\pi_n, \\sigma_n, \\tau_n, \\theta_n$ 是定义 44 的字段，$g_n, \\omega_n$ 是 $\\theta_n$ 携带的累加器和已提交视图；$\\gamma[\\theta_n \\mapsto \\theta']$、$\\gamma[n \\mapsto \\langle\\dots\\rangle]$ 和 $\\gamma \\setminus n$ 分别是仅在单个字段、单个纤程以及单个纤程的存在性上不同于 $\\gamma$ 的状态。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 467.50399999999996,
+   "y": 1316.0929999999998,
+   "width": 41.96800000000004,
+   "height": 42.811000000000035
+  },
+  "type": "text",
+  "translation": "29",
+  "translatable": true
+ }
+]

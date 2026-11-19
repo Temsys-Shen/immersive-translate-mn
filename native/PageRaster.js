@@ -65,8 +65,27 @@
     });
   }
 
+  // 把整页栅格切成横向条带：同宽，纵向按 band.top 与 band.height 裁切。
+  function cropToBand(raster, band, env) {
+    if (!raster || !band) return Promise.resolve(null);
+    var width = raster.width;
+    var height = band.height;
+    var html = '<!doctype html><html><body style="margin:0;padding:0;width:' + width + "px;height:" + height +
+      'px;overflow:hidden"><img src="' + raster.dataUrl + '" style="position:absolute;left:0;top:-' + band.top +
+      "px;width:" + width + "px;height:" + raster.height + 'px"></body></html>';
+    return MNITPageComposer.snapshotHtml(html, width, height, env).then(function (snap) {
+      if (!snap) throw new Error("无法生成页面条带");
+      var dataUrl = jpegDataUrl(snap);
+      return {
+        dataUrl: dataUrl, base64: dataUrl.split(",")[1], mediaType: "image/jpeg",
+        width: width, height: height, image: snap,
+      };
+    });
+  }
+
   return {
     capture: capture,
     toRaster: toRaster,
+    cropToBand: cropToBand,
   };
 });

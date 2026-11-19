@@ -75,6 +75,7 @@ const NATIVE_GLOBALS = [
   "MNITOverlayRegion",
   "MNITPeekAnchors",
   "MNITPeekIcon",
+  "MNITPeekBreath",
   "MNITPeekControl",
   "MNITRenderer",
   "MNITOverlayPages",
@@ -84,12 +85,12 @@ const NATIVE_GLOBALS = [
   "MNITVisionSchema",
   "MNITLayoutCorrect",
   "MNITVision",
+  "MNITPageAlignModel",
   "MNITPageAligner",
   "MNITLatexText",
   "MNITMarkdownText",
   "MNITPageComposer",
-  "CABasicAnimation",
-  "CAMediaTimingFunction",
+  "MNITPageBands",
   "MNITPageRaster",
   "MNITPageImageCache",
   "MNITCacheControl",
@@ -354,6 +355,16 @@ export default tseslint.config(
       "max-lines": [
         "error",
         { max: 300, skipBlankLines: true, skipComments: true },
+      ],
+    },
+  },
+  {
+    // main.js 只做模块注册与入口装配，行数随原生模块数量增长。
+    files: ["native/main.js"],
+    rules: {
+      "max-lines": [
+        "error",
+        { max: 340, skipBlankLines: true, skipComments: true },
       ],
     },
   },

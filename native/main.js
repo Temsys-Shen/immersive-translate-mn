@@ -27,16 +27,19 @@ JSB.require("ChromeInsets");
 JSB.require("OverlayRegion");
 JSB.require("PeekAnchors");
 JSB.require("PeekIcon");
+JSB.require("PeekBreath");
 JSB.require("PeekControl");
 JSB.require("Renderer");
 JSB.require("OverlayPages");
 JSB.require("VisionSchema");
 JSB.require("LayoutCorrect");
 JSB.require("VisionProviders");
+JSB.require("PageAlignModel");
 JSB.require("PageAligner");
 JSB.require("LatexText");
 JSB.require("MarkdownText");
 JSB.require("PageComposer");
+JSB.require("PageBands");
 JSB.require("PageRaster");
 JSB.require("PageImageCache");
 JSB.require("CacheControl");
@@ -47,7 +50,6 @@ JSB.require("OverlayRender");
 JSB.require("OverlayEngine");
 JSB.require("TranslationOverlay");
 JSB.require("PanelBridge");
-
 var MNITAddon = (function () {
   function hud(addon, message) {
     try {

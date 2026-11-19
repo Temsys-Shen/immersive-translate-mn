@@ -3,9 +3,10 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MNITPageTranslate = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  var RETRY_DELAY = 15000;
+  // 失败退避：4 秒、12 秒、30 秒，之后固定 30 秒。
+  var RETRY_DELAYS = [4000, 12000, 30000];
   // 合成算法升级时改这个值，旧页图缓存自动失效。
-  var LAYOUT_VERSION = "md-8";
+  var LAYOUT_VERSION = "md-10";
 
   // 编排单页「精准翻译」：取位图 → 视觉模型 → 版面纠正 → 合成整页图 → 缓存 → 显示。
   function create(config) {
@@ -21,13 +22,62 @@
       ].join("|"));
     }
 
+    // 状态变化后立即通知界面：按钮的忙碌提示从发起请求那一刻开始，不等到下一次轮询。
+    function setState(pageNo, next) {
+      states[pageNo] = next;
+      if (!config.notify) return;
+      try {
+        config.notify();
+      } catch (error) {
+        // 界面刷新失败不影响翻译流程。
+      }
+    }
+
+    // 重试按次数退避：单页失败后先等 4 秒，再 12 秒、30 秒，同时提高条带数。
     function failed(pageNo, key, error) {
-      states[pageNo] = {
+      var previous = states[pageNo];
+      var attempts = ((previous && previous.attempts) || 0) + 1;
+      setState(pageNo, {
         key: key,
         status: "error",
+        attempts: attempts,
         error: String((error && error.message) || error).slice(0, 300),
-        retryAt: Date.now() + RETRY_DELAY,
-      };
+        retryAt: Date.now() + RETRY_DELAYS[Math.min(attempts - 1, RETRY_DELAYS.length - 1)],
+      });
+    }
+
+    // 整页一次识别；失败后按条带切分并并行重试，条带结果换算回整页坐标。
+    function recognize(page, raster, settings, bands) {
+      if (bands <= 1) {
+        return MNITVision.translate(raster, { settings: settings }).then(function (parsed) {
+          return { blocks: (parsed && parsed.blocks) || [], truncated: Boolean(parsed && parsed.truncated) };
+        });
+      }
+      var plan = MNITPageBands.plan(bands, raster.height);
+      var truncated = false;
+      var jobs = plan.map(function (band) {
+        return MNITPageRaster.cropToBand(raster, band, {
+          parentView: page.pageView,
+          getWindow: config.getWindow,
+        }).then(function (bandRaster) {
+          if (!bandRaster) throw new Error("无法生成页面条带");
+          return MNITVision.translate(bandRaster, {
+            settings: settings,
+            meta: { band: band.index + 1, bands: plan.length },
+          });
+        }).then(function (parsed) {
+          if (parsed && parsed.truncated) truncated = true;
+          return ((parsed && parsed.blocks) || []).map(function (block) {
+            return MNITPageBands.mapBlock(block, band, raster.height);
+          });
+        });
+      });
+      return Promise.all(jobs).then(function (groups) {
+        var blocks = [];
+        groups.forEach(function (list) { blocks = blocks.concat(list); });
+        blocks.forEach(function (block, index) { block.order = index; });
+        return { blocks: blocks, truncated: truncated };
+      });
     }
 
     function toPixelBlocks(blocks, width, height) {
@@ -55,10 +105,14 @@
       var raster = null;
       var captured = MNITPageRaster.capture(page.pageView, page.bounds);
       if (!captured) {
-        states[page.pageNo] = { key: key, status: "empty", retryAt: 0 };
+        setState(page.pageNo, { key: key, status: "empty", retryAt: 0 });
         return;
       }
       var settings = config.getSettings();
+      var attempts = (states[page.pageNo] && states[page.pageNo].attempts) || 0;
+      var bands = Math.min(MNITPageBands.MAX_BANDS, attempts + 1);
+      // 先登记忙碌再发起异步链路：视觉模型调用是整条链路耗时的主要部分。
+      setState(page.pageNo, { key: key, status: "pending", attempts: attempts, bands: bands, retryAt: 0 });
       MNITPageRaster.toRaster(captured.image, settings.imageMaxEdge, {
         parentView: page.pageView,
         getWindow: config.getWindow,
@@ -66,7 +120,7 @@
         .then(function (result) {
           raster = result;
           if (!raster) throw new Error("无法生成页面栅格");
-          return MNITVision.translate(raster, { settings: settings });
+          return recognize(page, raster, settings, bands);
         })
         .then(function (parsed) {
           var refined = MNITLayoutCorrect.refine(parsed.blocks, { level: settings.precisionLevel });
@@ -78,7 +132,9 @@
           var mapped = toPixelBlocks(refined, width, height);
           recognized = mapped.count;
           if (recognized === 0) {
-            states[page.pageNo] = { key: key, status: "empty", retryAt: 0 };
+            // 有版面块却没有可译文本时按失败处理，交给条带切分换一次机会。
+            if (parsed.blocks.length) throw new Error("识别结果缺少可翻译文本");
+            setState(page.pageNo, { key: key, status: "empty", retryAt: 0 });
             return null;
           }
           return MNITPageComposer.compose(
@@ -90,16 +146,16 @@
             if (!image) throw new Error("版面合成失败：截图返回空");
             config.imageCache.write(name, image);
             config.imageView.show(page.pageNo, image, key);
-            states[page.pageNo] = {
+            setState(page.pageNo, {
               key: key, status: "done", image: image,
-              translated: recognized, total: recognized, retryAt: 0,
-            };
+              translated: recognized, total: recognized,
+              partial: Boolean(parsed && parsed.truncated), retryAt: 0,
+            });
           });
         })
         .catch(function (error) {
           failed(page.pageNo, key, error);
         });
-      states[page.pageNo] = { key: key, status: "pending", retryAt: 0 };
     }
 
     // 返回 {status, translated, total}；status ∈ done|pending|empty|error。

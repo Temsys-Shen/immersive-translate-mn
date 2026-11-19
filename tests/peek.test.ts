@@ -166,7 +166,7 @@ beforeAll(() => {
     },
   });
   const dir = fileURLToPath(new URL("../native/", import.meta.url));
-  for (const name of ["PeekAnchors", "PeekIcon", "PeekControl"]) {
+  for (const name of ["PeekAnchors", "PeekIcon", "PeekBreath", "PeekControl"]) {
     vm.runInContext(readFileSync(dir + name + ".js", "utf8"), context);
   }
   const scope = context as unknown as { MNITPeekControl: PeekControl };
@@ -199,30 +199,50 @@ describe("PeekControl 原文对照按钮", () => {
     expect(button.frame).toEqual({ x: 548, y: 380, width: 40, height: 40 });
   });
 
-  it("翻译中显示呼吸灰点，结束后隐藏并停掉定时器", () => {
+  it("翻译中眼睛呼吸，结束后恢复不透明并停掉定时器", () => {
     const timers = (globalThis as unknown as { __peekTimers: { live: boolean; fn: () => void; repeats: boolean }[] }).__peekTimers;
     timers.length = 0;
     const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
     const host = makeHost();
     control.place(host, region(), true);
     const button = host.subviews[0];
-    const dot = button.subviews[button.subviews.length - 1];
     const icon = button.subviews[0];
-    expect(dot.hidden).toBe(true);
+    expect(button.subviews).toHaveLength(1);
+    expect(icon.alpha).toBe(1);
     control.setBusy(true);
-    expect(dot.hidden).toBe(false);
-    expect(timers.length).toBeGreaterThan(0);
-    const timer = timers[timers.length - 1];
+    expect(timers).toHaveLength(1);
+    const timer = timers[0];
     expect(timer.repeats).toBe(true);
     const first = icon.alpha;
     timer.fn();
     expect(icon.alpha).not.toBe(first);
-    timer.fn();
-    expect(icon.alpha).toBe(first);
+    // 半个周期后达到最亮，一个周期后回到最暗，中间不超出区间。
+    for (let tick = 0; tick < 9; tick++) timer.fn();
+    expect(icon.alpha).toBeGreaterThan(0.95);
+    for (let tick = 0; tick < 10; tick++) timer.fn();
+    expect(icon.alpha).toBeLessThan(0.42);
+    expect(icon.alpha).toBeGreaterThanOrEqual(0.35);
     control.setBusy(false);
-    expect(dot.hidden).toBe(true);
     expect(timer.live).toBe(false);
     expect(icon.alpha).toBe(1);
+  });
+
+  it("忙碌状态重复上报不叠加计时器，断开后可以再次呼吸", () => {
+    const timers = (globalThis as unknown as { __peekTimers: { live: boolean; fn: () => void; repeats: boolean }[] }).__peekTimers;
+    timers.length = 0;
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
+    const host = makeHost();
+    control.place(host, region(), true);
+    control.setBusy(true);
+    control.setBusy(true);
+    control.setBusy(true);
+    expect(timers).toHaveLength(1);
+    control.detach();
+    expect(timers[0].live).toBe(false);
+    control.setBusy(false);
+    control.setBusy(true);
+    expect(timers).toHaveLength(2);
+    expect(timers[1].live).toBe(true);
   });
 
   it("读取持久化的停靠点", () => {

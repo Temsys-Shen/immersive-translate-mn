@@ -3,130 +3,8 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MNITPageAligner = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  // 把行墨迹按段落聚合：间隔超过 gap 或在 heading 边界处切开。
-  function groupRuns(runs, gap, splits) {
-    var out = [];
-    var cuts = splits || [];
-    (runs || []).forEach(function (run) {
-      if (!out.length) {
-        out.push([run]);
-        return;
-      }
-      var current = out[out.length - 1];
-      var previous = current[current.length - 1];
-      var broken = run.y0 - previous.y1 - 1 > gap;
-      if (!broken) {
-        for (var i = 0; i < cuts.length; i += 1) {
-          if (previous.y1 < cuts[i] && cuts[i] <= run.y0) {
-            broken = true;
-            break;
-          }
-        }
-      }
-      if (broken) out.push([run]);
-      else current.push(run);
-    });
-    return out;
-  }
-
-  function boxOf(groups, first, last) {
-    var g = groups[first];
-    var box = { x0: g.x0, x1: g.x1, y0: g.y0, y1: g.y1 };
-    for (var i = first + 1; i <= last; i += 1) {
-      box.x0 = Math.min(box.x0, groups[i].x0);
-      box.x1 = Math.max(box.x1, groups[i].x1);
-      box.y0 = Math.min(box.y0, groups[i].y0);
-      box.y1 = Math.max(box.y1, groups[i].y1);
-    }
-    return box;
-  }
-
-  function mismatch(block, box, width, height) {
-    var top = block.y, bottom = top + block.height, centerY = (top + bottom) / 2;
-    var centerX = block.x + block.width / 2, boxCenterY = (box.y0 + box.y1) / 2;
-    var boxCenterX = (box.x0 + box.x1) / 2, dyTop = (box.y0 - top) / height;
-    var dyBottom = (box.y1 - bottom) / height;
-    var dyCenter = (boxCenterY - centerY) / height;
-    var dxCenter = (boxCenterX - centerX) / width;
-    var dh = ((box.y1 - box.y0) - (bottom - top)) / height;
-    return 2 * dyTop * dyTop + 2 * dyBottom * dyBottom +
-      dyCenter * dyCenter + 0.5 * dxCenter * dxCenter + 2 * dh * dh;
-  }
-
-  // DP：按阅读顺序把墨迹段分配给可译块。段必须覆盖所有块；段不足时允许空块。
-  function alignGroups(groups, blocks, width, height) {
-    var count = (blocks || []).length;
-    var groupCount = (groups || []).length;
-    var w = Math.max(1, Number(width) || 1);
-    var h = Math.max(1, Number(height) || 1);
-    if (!count) return [];
-    if (!groupCount) {
-      return blocks.map(function (_block, index) {
-        return { index: index, first: -1, last: -1 };
-      });
-    }
-    var INF = 1e9;
-    var EMPTY = groupCount >= count ? INF : 0.06;
-    var dp = [], from = [], k, r;
-    for (k = 0; k <= count; k += 1) {
-      dp.push(new Array(groupCount + 1).fill(INF));
-      from.push(new Array(groupCount + 1).fill(null));
-    }
-    dp[0][0] = 0;
-    for (k = 1; k <= count; k += 1) {
-      for (r = 0; r <= groupCount; r += 1) {
-        if (dp[k - 1][r] + EMPTY < dp[k][r]) {
-          dp[k][r] = dp[k - 1][r] + EMPTY;
-          from[k][r] = { empty: true };
-        }
-        for (var i = 0; i < r; i += 1) {
-          if (dp[k - 1][i] >= INF) continue;
-          var box = boxOf(groups, i, r - 1);
-          var value = dp[k - 1][i] + mismatch(blocks[k - 1], box, w, h);
-          if (value < dp[k][r]) {
-            dp[k][r] = value;
-            from[k][r] = { empty: false, first: i, last: r - 1 };
-          }
-        }
-      }
-    }
-    if (dp[count][groupCount] >= INF) {
-      return blocks.map(function (_block, index) {
-        return { index: index, first: -1, last: -1 };
-      });
-    }
-    var placed = [];
-    r = groupCount;
-    for (k = count; k > 0; k -= 1) {
-      var step = from[k][r];
-      if (!step) return [];
-      if (step.empty) {
-        placed.push({ index: k - 1, first: -1, last: -1 });
-      } else {
-        placed.push({ index: k - 1, first: step.first, last: step.last });
-        r = step.first;
-      }
-    }
-    placed.reverse();
-    return placed;
-  }
-
-  // 从矩形里挖掉一个保护矩形（公式/图表），返回剩余矩形块。
-  function subtractRect(rect, cut) {
-    var out = [], x0 = rect.x0, x1 = rect.x1, y0 = rect.y0, y1 = rect.y1;
-    if (cut.x1 <= x0 || cut.x0 >= x1 || cut.y1 <= y0 || cut.y0 >= y1) return [rect];
-    function add(a, b, c, d) {
-      if (b - a > 0.5 && d - c > 0.5) out.push({ x0: a, x1: b, y0: c, y1: d });
-    }
-    add(x0, x1, y0, Math.min(y1, cut.y0));
-    add(x0, x1, Math.max(y0, cut.y1), y1);
-    var cy0 = Math.max(y0, cut.y0);
-    var cy1 = Math.min(y1, cut.y1);
-    add(x0, Math.min(x1, cut.x0), cy0, cy1);
-    add(Math.max(x0, cut.x1), x1, cy0, cy1);
-    return out;
-  }
-
+  // 纯计算放在 PageAlignModel，主入口先载入该模块再载入本模块。
+  var model = MNITPageAlignModel;
   function script(width, height, blocks) {
     var meta = (blocks || []).map(function (block, index) {
       var rect = (block && block.rect) || {};
@@ -144,11 +22,11 @@
     });
     return `(function(){
 var W=${Math.round(width)},H=${Math.round(height)},BLOCKS=${JSON.stringify(meta)};
-var groupRuns=${groupRuns.toString()};
-var boxOf=${boxOf.toString()};
-var mismatch=${mismatch.toString()};
-var alignGroups=${alignGroups.toString()};
-var subtractRect=${subtractRect.toString()};
+var groupRuns=${model.groupRuns.toString()};
+var boxOf=${model.boxOf.toString()};
+var mismatch=${model.mismatch.toString()};
+var alignGroups=${model.alignGroups.toString()};
+var subtractRect=${model.subtractRect.toString()};
 function finish(){window.__mnAligned=true;}
 function run(){try{
 var img=document.querySelector('img.page');
@@ -165,9 +43,8 @@ var columns=[];
 spans.forEach(function(s){if(!columns.length){columns.push([s[0],s[1]]);return;}var p=columns[columns.length-1];if(s[0]-p[1]<W*0.025){p[1]=s[1];}else{columns.push([s[0],s[1]]);}});
 columns=columns.filter(function(c){return c[1]-c[0]>W*0.05;});
 if(!columns.length)columns=[[0,W-1]];
-var prot=BLOCKS.filter(function(b){return !b.translatable&&/formula|figure|table|image/.test(b.type);});
-var splits=[];
-for(i=1;i<BLOCKS.length;i+=1){if(/heading|title/.test(BLOCKS[i].type)){var prev=BLOCKS[i-1];splits.push((prev.y+prev.height+BLOCKS[i].y)/2);}}
+// 未翻译块都算保护区域：模型把公式标成 text 或 other 时同样不能被覆写。
+var prot=BLOCKS.filter(function(b){return !b.translatable;});
 function median(list){if(!list.length)return 0;var a=list.slice().sort(function(p,q){return p-q;});return a[Math.floor(a.length/2)];}
 var colLines=[],allLines=[];
 columns.forEach(function(col){
@@ -200,33 +77,74 @@ if(maxX<=minX)return;var line={y0:run[0],y1:run[1],x0:minX,x1:maxX,xh:bt<0?0:bb-
 colLines.push(lines);
 });
 var pageMed=median(allLines.map(function(l){return l.y1-l.y0+1;}))||Math.round(H*0.014);
+// 视觉模型给出的 bbox 纵向常被系统压缩：按实测墨迹范围把各块纵向位置线性映射一次，
+// 再参与匹配，避免整页译文被吸到上一段的墨迹上。
+var contentTop=H,contentBottom=0;
+allLines.forEach(function(l){if(l.x1-l.x0<W*0.12)return;var cy=(l.y0+l.y1)/2;if(cy<H*0.03||cy>H*0.97)return;contentTop=Math.min(contentTop,l.y0);contentBottom=Math.max(contentBottom,l.y1);});
+var modelTop=H,modelBottom=0;
+BLOCKS.forEach(function(b){if(b.y>H*0.9)return;modelTop=Math.min(modelTop,b.y);modelBottom=Math.max(modelBottom,b.y+b.height);});
+if(contentBottom-contentTop>H*0.1&&modelBottom-modelTop>H*0.1){
+var k=(contentBottom-contentTop)/(modelBottom-modelTop);
+BLOCKS.forEach(function(b){if(b.y>H*0.9)return;var ny=contentTop+(b.y-modelTop)*k,nh=Math.max(4,b.height*k);if(ny<0)ny=0;if(ny>H-4)ny=H-4;if(ny+nh>H)nh=H-ny;b.y=ny;b.height=nh;});
+}
+var splits=[];
+for(i=1;i<BLOCKS.length;i+=1){if(/heading|title/.test(BLOCKS[i].type)){var prev=BLOCKS[i-1];splits.push((prev.y+prev.height+BLOCKS[i].y)/2);}}
+var protTaken={};
 var protRects=prot.map(function(b){
 var bx0=b.x,by0=b.y,bx1=b.x+b.width,by1=b.y+b.height,bcy=(by0+by1)/2;
+// 图与表按模型框整体保护：吸附到墨迹行会把图注一并吞掉。
+if(/figure|table|image/.test(b.type)){var pp=Math.max(2,Math.round(W*0.002));return {x0:Math.max(0,bx0-pp),x1:Math.min(W,bx1+pp),y0:Math.max(0,by0-pp),y1:Math.min(H,by1+pp),soft:true};}
 var best=null,bs=1e9;
-for(var q=0;q<allLines.length;q+=1){var l=allLines[q];var s=Math.abs(l.x0-bx0)+Math.abs(l.x1-bx1)+2*Math.abs((l.y0+l.y1)/2-bcy)+Math.abs((l.y1-l.y0)-(by1-by0));if(s<bs){bs=s;best=l;}}
+// 只吸附明显高于正文的墨迹行（公式行），避免坐标漂移时抢走正文行，导致该段既不覆写也不归属。
+for(var q=0;q<allLines.length;q+=1){var l=allLines[q];if(protTaken[q])continue;var lh=l.y1-l.y0+1;if(lh<pageMed*0.8)continue;var xd=Math.abs(l.x0-bx0)+Math.abs(l.x1-bx1);if(lh<pageMed*1.2&&xd>W*0.25)continue;var s=xd+2*Math.abs((l.y0+l.y1)/2-bcy)+Math.abs(lh-(by1-by0));if(s<bs){bs=s;best=q;}}
 var pad=Math.max(2,Math.round(W*0.002));
-if(best&&bs<W*0.75){var x0=best.x0,x1=best.x1,y0=best.y0,y1=best.y1,h=Math.max(4,best.y1-best.y0);
-for(var q2=0;q2<allLines.length;q2+=1){var l2=allLines[q2];if(l2===best)continue;if(Math.abs((l2.y0+l2.y1)/2-((y0+y1)/2))>h*2.4)continue;if(Math.abs(l2.x0-best.x0)>W*0.12||Math.abs(l2.x1-best.x1)>W*0.12)continue;x0=Math.min(x0,l2.x0);x1=Math.max(x1,l2.x1);y0=Math.min(y0,l2.y0);y1=Math.max(y1,l2.y1);}
+if(best!=null&&bs<W*0.75){var line0=allLines[best];protTaken[best]=true;var x0=line0.x0,x1=line0.x1,y0=line0.y0,y1=line0.y1,h=Math.max(4,line0.y1-line0.y0);
+for(var q2=0;q2<allLines.length;q2+=1){var l2=allLines[q2];if(l2===line0||protTaken[q2])continue;if(l2.y1-l2.y0+1<pageMed*0.8)continue;if(Math.abs((l2.y0+l2.y1)/2-((y0+y1)/2))>h*2.4)continue;if(Math.abs(l2.x0-line0.x0)>W*0.12||Math.abs(l2.x1-line0.x1)>W*0.12)continue;x0=Math.min(x0,l2.x0);x1=Math.max(x1,l2.x1);y0=Math.min(y0,l2.y0);y1=Math.max(y1,l2.y1);}
 return {x0:Math.max(0,x0-pad),x1:Math.min(W,x1+pad),y0:Math.max(0,y0-pad),y1:Math.min(H,y1+pad)};}
 return {x0:Math.max(0,bx0-pad),x1:Math.min(W,bx1+pad),y0:Math.max(0,by0-pad),y1:Math.min(H,by1+pad)};
 });
 function protectedLine(l){var cy=(l.y0+l.y1)/2;for(var q=0;q<protRects.length;q+=1){var pr=protRects[q];if(cy>=pr.y0&&cy<=pr.y1)return true;}return false;}
-var groups=[];
-colLines.forEach(function(lines){
-var kept=lines.filter(function(l){return !protectedLine(l);});
-var raw=groupRuns(kept,H*0.010,splits);
-raw.forEach(function(part){
-var box={y0:part[0].y0,y1:part[part.length-1].y1,x0:part[0].x0,x1:part[0].x1,lines:part.length};
+// 图表保护框的边缘常压到图注：覆写时把这类保护框收一点，图注才能整行替换掉。
+var coverProt=protRects.map(function(r){if(!r.soft)return r;var sp=Math.max(2,Math.round(pageMed*0.6));var y0=r.y0+sp,y1=r.y1-sp;if(y1-y0<4){y0=r.y0;y1=r.y1;}return {x0:r.x0,x1:r.x1,y0:y0,y1:y1};});
+function makeBox(part){
+var box={y0:part[0].y0,y1:part[part.length-1].y1,x0:part[0].x0,x1:part[0].x1,lines:part.length,parts:part};
 part.forEach(function(line){box.x0=Math.min(box.x0,line.x0);box.x1=Math.max(box.x1,line.x1);});
 var hs=[],adv=[],xhs=[];
 for(var q=0;q<part.length;q+=1){hs.push(part[q].y1-part[q].y0);xhs.push(part[q].xh||0);if(q>0)adv.push(part[q].y0-part[q-1].y0);}
 box.hMed=median(hs)||Math.max(6,box.y1-box.y0);
 box.adv=median(adv)||box.hMed*1.30;box.xh=median(xhs.filter(function(v){return v>0;}))||0;
 if(box.lines>1&&box.hMed>box.adv*0.98)box.hMed=box.adv*0.98;
-groups.push(box);
+return box;
+}
+var groups=[];
+colLines.forEach(function(lines){
+var kept=lines.filter(function(l){return !protectedLine(l);});
+var raw=groupRuns(kept,H*0.010,splits);
+raw.forEach(function(part){groups.push(makeBox(part));});
 });
-});
-var items=BLOCKS.filter(function(b){return b.translatable;}),placed=alignGroups(groups,items,W,H);
+var items=BLOCKS.filter(function(b){return b.translatable;});
+// 行距很小的时候相邻段落会聚成同一段墨迹，这里按模型块的接缝把共用墨迹段切开。
+function splitGroup(g){
+var hits=items.filter(function(b){return b.y<g.y1-H*0.01&&b.y+b.height>g.y0+H*0.01;});
+if(hits.length<2||!g.parts||g.parts.length<2)return [g];
+var cuts=[0];
+for(var hi=1;hi<hits.length;hi+=1){
+var A=hits[hi-1],B=hits[hi];
+var seam=B.y>=A.y+A.height?(A.y+A.height+B.y)/2:(Math.max(A.y,B.y)+Math.min(A.y+A.height,B.y+B.height))/2;
+var best=-1,bestCost=1e9;
+for(var li=cuts[cuts.length-1]+1;li<g.parts.length;li+=1){var ln=g.parts[li];var cost=Math.abs(ln.y0-seam)/H+2*Math.abs(ln.x0-B.x)/W;if(cost<bestCost){bestCost=cost;best=li;}}
+if(best>0&&bestCost<0.06)cuts.push(best);
+}
+if(cuts.length<2)return [g];
+var out=[];
+for(var ci=0;ci<cuts.length;ci+=1){var from=cuts[ci],to=(ci+1<cuts.length?cuts[ci+1]:g.parts.length);var part=g.parts.slice(from,to);if(part.length)out.push(makeBox(part));}
+return out;
+}
+var splitNow=[];groups.forEach(function(g){splitGroup(g).forEach(function(p){splitNow.push(p);});});groups=splitNow;
+function mathLike(g){return Boolean(g)&&g.hMed>=pageMed*1.25;}
+// 正文块不得吞并公式行：这类墨迹段留给保护逻辑，避免公式被译文框覆盖掉。
+function gateBlock(block,list,first,last){if(!block)return true;if(/caption|footnote/.test(block.type)){var sb=boxOf(list,first,last);return sb.x1-sb.x0<=Math.max(block.width*1.6,W*0.5);}if(/heading|title/.test(block.type))return true;for(var q=first;q<=last;q+=1){if(mathLike(list[q]))return false;}return true;}
+var placed=alignGroups(groups,items,W,H,gateBlock);
 function sample(box){
 var sr=0,sg=0,sb=0,n=0;function take(x,y){if(x<0||y<0||x>=W||y>=H)return;var p=(y*W+x)*4;var r=data[p],g=data[p+1],b=data[p+2];if(r>180&&g>180&&b>180){sr+=r;sg+=g;sb+=b;n+=1;}}
 for(var x=Math.max(0,Math.round(box.x0));x<=Math.min(W-1,Math.round(box.x1));x+=4){take(x,Math.round(box.y0)-3);take(x,Math.round(box.y1)+3);}
@@ -245,18 +163,20 @@ var wide=item.width>W*0.55;var x0=wide&&col?col[0]:g.x0;var x1=wide&&col?col[1]:
 var top=g.y0,bottom=g.y1;
 if(seg.first>0){var pg=groups[seg.first-1];if(g.y0-pg.y1<H*0.05)top=(g.y0+pg.y1)/2;}
 if(seg.last<groups.length-1){var ng=groups[seg.last+1];if(ng.y0-g.y1<H*0.05)bottom=(g.y1+ng.y0)/2;}
-var pad=Math.max(1,Math.round(W*0.0015));recs.push({item:item,el:el,g:g,seg:seg,rect:{x0:Math.max(0,x0-pad),x1:Math.min(W,x1+pad),y0:Math.max(0,top-pad),y1:Math.min(H,bottom+pad)}});
+var pad=Math.max(2,Math.round(pageMed*0.2));recs.push({item:item,el:el,g:g,seg:seg,rect:{x0:Math.max(0,x0-pad),x1:Math.min(W,x1+pad),y0:Math.max(0,top-pad),y1:Math.min(H,bottom+pad)}});
 });
 var used={};recs.forEach(function(rec){if(!rec.seg)return;for(var q=rec.seg.first;q<=rec.seg.last;q+=1)used[q]=true;});
-for(var gi=0;gi<groups.length;gi+=1){if(used[gi])continue;var ug=groups[gi];var best=-1,bd=1e9;for(var ri=0;ri<recs.length;ri+=1){var rec=recs[ri];if(!rec.g)continue;var cy=(ug.y0+ug.y1)/2;var d=cy<rec.rect.y0?rec.rect.y0-cy:(cy>rec.rect.y1?cy-rec.rect.y1:0);if(d<bd){bd=d;best=ri;}}if(best>=0&&bd<H*0.12){var rr=recs[best].rect;rr.x0=Math.min(rr.x0,ug.x0-2);rr.x1=Math.max(rr.x1,ug.x1+2);rr.y0=Math.min(rr.y0,ug.y0-2);rr.y1=Math.max(rr.y1,ug.y1+2);}}
+// 行高明显高于正文的墨迹段是公式残块：保持原样，不擦除、不被相邻译文块吞并。
+for(var gi3=0;gi3<groups.length;gi3+=1){if(used[gi3])continue;var mg=groups[gi3];if(!mathLike(mg))continue;var mp=Math.max(2,Math.round(W*0.002));protRects.push({x0:Math.max(0,mg.x0-mp),x1:Math.min(W,mg.x1+mp),y0:Math.max(0,mg.y0-mp),y1:Math.min(H,mg.y1+mp)});}
+for(var gi=0;gi<groups.length;gi+=1){if(used[gi])continue;var ug=groups[gi];if(mathLike(ug))continue;var best=-1,bd=1e9;for(var ri=0;ri<recs.length;ri+=1){var rec=recs[ri];if(!rec.g)continue;var cy=(ug.y0+ug.y1)/2;var d=cy<rec.rect.y0?rec.rect.y0-cy:(cy>rec.rect.y1?cy-rec.rect.y1:0);if(d<bd){bd=d;best=ri;}}if(best>=0&&bd<H*0.12){var rr=recs[best].rect;rr.x0=Math.min(rr.x0,ug.x0-2);rr.x1=Math.max(rr.x1,ug.x1+2);rr.y0=Math.min(rr.y0,ug.y0-2);rr.y1=Math.max(rr.y1,ug.y1+2);}}
 // 覆写内容带内所有非保护墨迹行：只靠译文矩形做 cover 会漏掉未分配的行，留下英文残影。
 function paintRect(box,color){var rest=[box];protRects.forEach(function(cut){var out=[];for(var q=0;q<rest.length;q+=1){var parts=subtractRect(rest[q],cut);for(var pi=0;pi<parts.length;pi+=1)out.push(parts[pi]);}rest=out;});rest.forEach(function(r){if(r.x1-r.x0<2||r.y1-r.y0<2)return;var d=document.createElement('div');d.className='cover';d.style.left=(r.x0)+'px';d.style.top=(r.y0)+'px';d.style.width=(r.x1-r.x0)+'px';d.style.height=(r.y1-r.y0)+'px';d.style.background=color;document.body.appendChild(d);});}
 // 内容带按整页正文墨迹算，而不是按译文矩形算：模型漏掉的整行也要擦掉，否则底部会残留英文。
 var bandTop=H,bandBottom=0;
 colLines.forEach(function(lines){lines.forEach(function(line){if(protectedLine(line))return;if(line.x1-line.x0<W*0.12)return;var cy=(line.y0+line.y1)/2;if(cy<H*0.03||cy>H*0.97)return;bandTop=Math.min(bandTop,line.y0);bandBottom=Math.max(bandBottom,line.y1);});});
-if(bandBottom>bandTop){colLines.forEach(function(lines){lines.forEach(function(line){if(protectedLine(line))return;if(line.x1-line.x0<W*0.05)return;var cy=(line.y0+line.y1)/2;if(cy<bandTop-H*0.01||cy>bandBottom+H*0.01)return;var lp=Math.max(1,Math.round(W*0.0015));var box={x0:Math.max(0,line.x0-lp),x1:Math.min(W,line.x1+lp),y0:Math.max(0,line.y0-lp),y1:Math.min(H,line.y1+lp)};paintRect(box,sample(box));});});}
+if(bandBottom>bandTop){colLines.forEach(function(lines){lines.forEach(function(line){if(protectedLine(line))return;if(line.x1-line.x0<W*0.05)return;if(line.y1-line.y0+1>pageMed*1.35)return;var cy=(line.y0+line.y1)/2;if(cy<bandTop-H*0.01||cy>bandBottom+H*0.01)return;var lp=Math.max(1,Math.round(W*0.0015));var box={x0:Math.max(0,line.x0-lp),x1:Math.min(W,line.x1+lp),y0:Math.max(0,line.y0-lp),y1:Math.min(H,line.y1+lp)};paintRect(box,sample(box));});});}
 recs.forEach(function(rec){
-var rects=[rec.rect];protRects.forEach(function(cut){var out=[];for(var q=0;q<rects.length;q+=1){var parts=subtractRect(rects[q],cut);for(var pi=0;pi<parts.length;pi+=1)out.push(parts[pi]);}rects=out;});
+var rects=[rec.rect];coverProt.forEach(function(cut){var out=[];for(var q=0;q<rects.length;q+=1){var parts=subtractRect(rects[q],cut);for(var pi=0;pi<parts.length;pi+=1)out.push(parts[pi]);}rects=out;});
 var best=null,bestArea=0;rects.forEach(function(r){var a=(r.x1-r.x0)*(r.y1-r.y0);if(a>bestArea){bestArea=a;best=r;}});rec.textRect=best;
 rects.forEach(function(r){if(r.x1-r.x0<2||r.y1-r.y0<2)return;var d=document.createElement('div');d.className='cover';d.style.left=(r.x0)+'px';d.style.top=(r.y0)+'px';d.style.width=(r.x1-r.x0)+'px';d.style.height=(r.y1-r.y0)+'px';d.style.background=sample(r);document.body.appendChild(d);});
 });
@@ -279,7 +199,10 @@ if(!rec.lvl||rec.lvl>6)rec.lvl=(bodyXh>0&&rec.xh>bodyXh*1.12)||rec.inkBase>bodyB
 var rel=bodyXh>0&&rec.xh>0?rec.xh/bodyXh:HEAD_MIN[rec.lvl];rel=Math.max(HEAD_MIN[rec.lvl],Math.min(2.2,rel));
 base=bodyXh>0?bodyBase*rel:Math.max(rec.inkBase,bodyBase*HEAD_MIN[rec.lvl]);el.style.fontWeight='700';
 }else{base=rec.inkBase;el.style.fontWeight='';}
-base=Math.max(5,Math.min(H*0.06,base));rec.base=base;
+base=Math.max(5,Math.min(H*0.06,base));
+// 正文块字号不超过全页正文基准：个别块被公式墨迹拉高行高时也不会突然放大。
+if(!rec.head)base=Math.min(base,bodyBase*1.15);
+rec.base=base;
 rec.lh=g&&g.lines>1?Math.max(1.12,Math.min(1.55,(g.adv||base*1.3)/Math.max(5,base))):(rec.head?1.25:1.3);
 });
 // 段落下方若是空白就把译文框往下吃满：留白页不该把整页字号压小。
@@ -304,5 +227,5 @@ var image=document.querySelector('img.page');if(image&&image.complete&&image.nat
 })();`;
   }
 
-  return { groupRuns: groupRuns, alignGroups: alignGroups, script: script };
+  return { groupRuns: model.groupRuns, alignGroups: model.alignGroups, script: script };
 });

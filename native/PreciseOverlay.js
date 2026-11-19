@@ -12,6 +12,7 @@
       getWindow: config.getWindow,
       imageCache: imageCache,
       imageView: imageView,
+      notify: config.notify,
     });
 
     function update(candidates, currentPageNo, docMd5) {

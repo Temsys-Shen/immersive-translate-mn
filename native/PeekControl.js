@@ -23,10 +23,8 @@
     var dragging = false;
     var panStart = null;
     var busy = false;
-    var busyDot = null;
     var iconView = null;
-    var busyTimer = null;
-    var busyPhase = 1;
+    var breath = null;
 
     function surfaceColor(hex) {
       try {
@@ -86,21 +84,11 @@
         // 圆角与阴影属于装饰，缺失时按钮仍可用。
       }
       iconView = MNITPeekIcon.build(config);
+      breath = iconView ? MNITPeekBreath.create(iconView) : null;
       if (iconView) {
         var inset = (SIZE - MNITPeekIcon.ICON_SIZE) / 2;
         iconView.frame = { x: inset, y: inset, width: MNITPeekIcon.ICON_SIZE, height: MNITPeekIcon.ICON_SIZE };
         view.addSubview(iconView);
-      }
-      try {
-        busyDot = new UIView({ x: SIZE - 11, y: SIZE - 11, width: 7, height: 7 });
-        busyDot.userInteractionEnabled = false;
-        busyDot.hidden = true;
-        busyDot.layer.cornerRadius = 3.5;
-        var dotColor = surfaceColor("#9B978C");
-        if (dotColor) busyDot.backgroundColor = dotColor;
-        view.addSubview(busyDot);
-      } catch (error) {
-        busyDot = null;
       }
       peekGesture = buildPeekGesture();
       if (peekGesture) view.addGestureRecognizer(peekGesture);
@@ -172,6 +160,7 @@
       }
       if (!dragging) applyAnchor(anchorIndex);
       view.hidden = false;
+      if (busy && !(breath && breath.isRunning())) startBusy();
       if (host && typeof host.bringSubviewToFront === "function") {
         try {
           host.bringSubviewToFront(view);
@@ -251,55 +240,29 @@
       }
     }
 
-    function animateWithCoreAnimation() {
-      if (typeof CABasicAnimation === "undefined" || typeof CABasicAnimation.animationWithKeyPath !== "function") return false;
-      if (!busyDot.layer || typeof busyDot.layer.addAnimationForKey !== "function") return false;
-      var animation = CABasicAnimation.animationWithKeyPath("opacity");
-      animation.fromValue = 0.15; animation.toValue = 1; animation.duration = 0.55;
-      animation.repeatCount = 1e9; animation.autoreverse = true;
-      if (typeof CAMediaTimingFunction !== "undefined") animation.timingFunction = CAMediaTimingFunction.functionWithName("easeInEaseOut");
-      busyDot.layer.addAnimationForKey(animation, "mn-busy");
-      return true;
-    }
-
-    // 定时器兜底：宿主未暴露 CoreAnimation 时用 NSTimer 逐帧改 alpha，保证图标会呼吸。
-    function animateWithTimer() {
-      if (typeof NSTimer === "undefined" || typeof NSTimer.scheduledTimerWithTimeInterval !== "function") return false;
-      busyPhase = 1;
-      busyTimer = NSTimer.scheduledTimerWithTimeInterval(0.45, true, function () {
-        busyPhase = busyPhase > 0.5 ? 0.25 : 1;
-        if (busyDot) busyDot.alpha = busyPhase;
-        if (iconView) iconView.alpha = busyPhase;
-      });
-      return true;
-    }
-
     function startBusy() {
-      if (!busyDot) return;
-      busyDot.hidden = false;
-      busyDot.alpha = 1;
+      if (!breath) return;
       try {
-        if (!animateWithTimer()) animateWithCoreAnimation();
+        breath.start();
       } catch (error) {
-        // 动画能力缺失时保留静态圆点，不影响按钮可用性。
+        // 动画能力缺失时保持图形原样，不影响按钮可用性。
       }
     }
 
     function stopBusy() {
-      if (!busyDot) return;
-      busyDot.hidden = true;
-      busyDot.alpha = 1;
-      if (iconView) iconView.alpha = 1;
+      if (!breath) return;
       try {
-        if (busyTimer) { busyTimer.invalidate(); busyTimer = null; }
-        if (busyDot.layer && typeof busyDot.layer.removeAnimationForKey === "function") busyDot.layer.removeAnimationForKey("mn-busy");
+        breath.stop();
       } catch (error) {
-        // 忽略动画清理失败。
+        // 停止失败时图形停在中途不透明度，下一次忙碌会重新起表。
       }
     }
 
+    // 刷新循环每 0.6 秒调用一次，忙碌状态相同则不改动计时器，避免计时器叠加。
     function setBusy(value) {
-      busy = Boolean(value);
+      var next = Boolean(value);
+      if (next === busy) return;
+      busy = next;
       if (busy) startBusy(); else stopBusy();
     }
 
@@ -307,6 +270,7 @@
 
     function detach() {
       stopBusy();
+      busy = false;
       if (view && view.superview && typeof view.removeFromSuperview === "function") {
         try {
           view.removeFromSuperview();

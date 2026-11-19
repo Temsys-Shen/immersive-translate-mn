@@ -11,14 +11,22 @@ type Overlay = {
   snapshot(): { enabled: boolean; page: number };
 };
 
-type Settings = { enabled: boolean; provider: string };
+type Settings = { enabled: boolean; provider: string; mode: string };
 
-function harness(options?: { settings?: Partial<Settings>; withPage?: boolean }) {
+type BusyCall = boolean;
+
+function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; precisePending?: number }) {
   const settings: Settings = {
     enabled: true,
     provider: "auto",
+    mode: "fast",
     ...options?.settings,
   };
+  const busyCalls: BusyCall[] = [];
+  let precisePending = options?.precisePending ?? 0;
+  let preciseNotify: (() => void) | null = null;
+  type FakeTimer = { interval: number; repeats: boolean; fn: () => void; live: boolean };
+  const timers: FakeTimer[] = [];
   const view = { hidden: false, bounds: { x: 0, y: 0, width: 600, height: 800 } };
   const media = { x: 0, y: 0, width: 600, height: 800 };
   const pageView: unknown = options?.withPage ? view : null;
@@ -51,7 +59,13 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean })
       }),
     },
     NSTimer: {
-      scheduledTimerWithTimeInterval: () => ({ invalidate() {} }),
+      scheduledTimerWithTimeInterval: (interval: number, repeats: boolean, fn: () => void) => {
+        const timer = { interval, repeats, fn, live: true };
+        timers.push(timer);
+        return {
+          invalidate() { timer.live = false; },
+        };
+      },
     },
     MNITPageFinder: {
       listPages: () => (options?.withPage ? [{ pageNo: 1, view }] : []),
@@ -87,14 +101,22 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean })
       }),
     },
     MNITPreciseOverlay: {
-      create: () => ({
-        update: () => ({ translated: 0, pending: 0, error: "", current: 1 }),
-        peek: () => false,
-        detach: () => {},
-        clear: () => {},
-        reset: () => {},
-        forget: () => {},
-      }),
+      create: (config: { notify?: () => void }) => {
+        preciseNotify = config.notify ?? null;
+        return {
+          update: () => ({
+            translated: 0,
+            pending: precisePending,
+            error: "",
+            current: { translated: 1, total: 1 },
+          }),
+          peek: () => false,
+          detach: () => {},
+          clear: () => {},
+          reset: () => {},
+          forget: () => {},
+        };
+      },
     },
     MNITOverlayPages: {
       create: () => ({
@@ -119,6 +141,7 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean })
         place() {},
         hide() {},
         setPressed() {},
+        setBusy(value: boolean) { busyCalls.push(value); },
         handleGesture() {},
         handlePanGesture() {},
         detach() {},
@@ -151,6 +174,16 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean })
   return {
     overlay,
     settings,
+    busyCalls,
+    setPrecisePending: (value: number) => { precisePending = value; },
+    notifyPrecise: () => { preciseNotify?.(); },
+    fireOnce: () => {
+      const timer = timers.filter((item) => !item.repeats && item.live).pop();
+      if (!timer) return false;
+      timer.live = false;
+      timer.fn();
+      return true;
+    },
     advance: (ms: number) => { now += ms; },
     setPage: (value: unknown) => { pageView = value; },
   };
@@ -165,6 +198,64 @@ describe("TranslationOverlay 生命周期", () => {
     expect(() => overlay.refresh()).not.toThrow();
     expect(overlay.snapshot().page).toBe(1);
     expect(overlay.snapshot().enabled).toBe(true);
+  });
+
+  it("精准模式正在翻译时眼睛进入呼吸状态，翻译结束退出", () => {
+    const { overlay, advance, busyCalls, setPrecisePending } = harness({
+      withPage: true,
+      settings: { mode: "precise" },
+      precisePending: 1,
+    });
+
+    overlay.start();
+    advance(1000);
+    expect(overlay.refresh()).toBe(true);
+    expect(busyCalls[busyCalls.length - 1]).toBe(true);
+
+    advance(600);
+    expect(overlay.refresh()).toBe(true);
+    expect(busyCalls[busyCalls.length - 1]).toBe(true);
+
+    setPrecisePending(0);
+    advance(600);
+    expect(overlay.refresh()).toBe(true);
+    expect(busyCalls[busyCalls.length - 1]).toBe(false);
+  });
+
+  it("精准翻译状态一变就安排刷新，不必等下一次轮询", () => {
+    const { overlay, advance, busyCalls, setPrecisePending, notifyPrecise, fireOnce } = harness({
+      withPage: true,
+      settings: { mode: "precise" },
+      precisePending: 0,
+    });
+
+    overlay.start();
+    advance(1000);
+    expect(overlay.refresh()).toBe(true);
+    expect(busyCalls[busyCalls.length - 1]).toBe(false);
+
+    setPrecisePending(1);
+    notifyPrecise();
+    expect(fireOnce()).toBe(true);
+    expect(busyCalls[busyCalls.length - 1]).toBe(true);
+  });
+
+  it("翻译中切换回快速模式后眼睛停止往复变化", () => {
+    const { overlay, settings, advance, busyCalls } = harness({
+      withPage: true,
+      settings: { mode: "precise" },
+      precisePending: 1,
+    });
+
+    overlay.start();
+    advance(1000);
+    expect(overlay.refresh()).toBe(true);
+    expect(busyCalls[busyCalls.length - 1]).toBe(true);
+
+    settings.mode = "fast";
+    advance(600);
+    expect(overlay.refresh()).toBe(true);
+    expect(busyCalls[busyCalls.length - 1]).toBe(false);
   });
 
   it("停止后再次启动保持可用", () => {

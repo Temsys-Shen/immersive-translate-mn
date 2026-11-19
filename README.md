@@ -32,7 +32,7 @@ pnpm package
 6. 点按 `术语` 按钮进入术语页。术语页左列列出 5 个术语集，右列显示该术语集的条目，可以查看、开关与修改术语。术语表按学习集共享，同一学习集内的文档使用同一份术语。
 7. 某一页翻译失败时，插件每 15 秒自动重试该页，面板在出错时显示提示。
 8. 点按面板顶栏的折叠按钮切换到 `mini` 模式。`mini` 模式只保留翻译开关与 `展开` 按钮，圆角条状面板贴在顶部，拖动该面板即可移动。
-9. 文档区边缘有一枚眼睛按钮，默认停在文档区右侧中间。长按该按钮，全部译文临时隐藏，露出原文；松开手指后译文恢复。按下后直接拖动即可改变停靠点，拖动过程不隐藏译文，松手后自动吸附到文档区最近的停靠点并保存位置。顶栏会自动避让，顶栏横向未覆盖的位置仍可停靠；底栏不避让。文档区其余部分不拦截手势，页面可以正常滚动。
+9. 文档区边缘有一枚眼睛按钮，默认停在文档区右侧中间。精准模式当前页面尚未产出译文时，眼睛图形的不透明度往复变化，提示视觉模型仍在识别版面。长按该按钮，全部译文临时隐藏，露出原文；松开手指后译文恢复。按下后直接拖动即可改变停靠点，拖动过程不隐藏译文，松手后自动吸附到文档区最近的停靠点并保存位置。顶栏会自动避让，顶栏横向未覆盖的位置仍可停靠；底栏不避让。文档区其余部分不拦截手势，页面可以正常滚动。
 
 面板分 `服务` 与 `字号` 两行，整屏无需滚动。顶栏右侧依次是翻译开关、`术语` 按钮、折叠按钮与清除缓存按钮（扫把图标）。短按清除缓存只清当前页，并提示“长按清除整个文档”；按住 3 秒清除整个文档，按住期间按钮外会出现从正上方顺时针描边的方环（像进度条走满一圈）。工作区模式下面板顶栏整行可以拖动，按动标题或顶栏空白处即可移动面板，顶栏右侧的控件仍然可以点按。
 
@@ -51,6 +51,8 @@ pnpm package
 5. `最大边` 控制送入模型的页面图片最长边，网络较慢时调小，版面复杂时调大。
 
 扫描版 PDF 也能处理，因为识别基于页面图片而不是文本层。数字版 PDF 使用精准模式会额外消耗视觉服务额度，日常阅读仍建议快速模式。
+
+视觉服务的单次输出有上限，密集页面容易撞线。插件先按整页请求；失败后按横向条带切分重试，条带数依次为两条、三条，并与首次请求共用同一份失败提示。输出中途断开时，插件截到最后一个完整块并把已完成的段落先合成出来，缺的段落保留原文。重试间隔为 4 秒、12 秒、30 秒。推理型视觉模型每页会先花数秒到一分多钟推理，整页识别的等待主要来自这段推理；对速度敏感时选择输出上限较高、推理较少的模型。
 
 精准模式的合成图按文档、页码与参数缓存在文档目录的 `.plugin/top.museday.imtrans/pages/` 下。切换模式、服务、模型、精度、语言或文档会改变缓存键。短按清除缓存删除当前页的文本缓存与页图，长按 3 秒删除当前文档全部页的缓存。
 
@@ -112,7 +114,7 @@ pnpm doctor
 
 `tests/native.test.ts` 覆盖行聚类与分段、连字符合并、栏目切分、字号拟合、Bing 与 Google 响应解析以及令牌过期时间解析。`tests/glossary.test.ts`、`tests/batches.test.ts`、`tests/providers.test.ts`、`tests/filters.test.ts` 覆盖术语合并与还原、批处理、服务注册与区域分类。`tests/math.test.ts` 覆盖数学字符识别与公式判定，`tests/protection.test.ts` 覆盖占位符保护与还原，`tests/glossaryStore.test.ts` 覆盖术语表的学习集隔离与保存。`tests/vision.test.ts` 覆盖精准翻译的版面 JSON 解析、坐标归一化与外扩，`tests/pagealigner.test.ts` 覆盖墨迹行聚合、标题切分、DP 区块分配与生成脚本语法，`tests/latextext.test.ts` 覆盖 LaTeX 行内公式与字体命令。
 
-原生模块位于 `native/`，面板代码位于 `src/`。`native/main.js` 是入口，其余模块通过 `JSB.require` 载入。分段规则在 `native/TextBlocks.js`，栏目切分在 `native/TextColumns.js`，表格、公式与噪声过滤在 `native/TextFilters.js`，正文区裁剪在 `native/OverlayBounds.js`，原文对照按钮在 `native/PeekControl.js`。数学字符识别在 `native/MathText.js`，占位符保护在 `native/TextProtection.js`，术语表存储、模型与状态在 `native/GlossaryStore.js`、`native/GlossaryModel.js` 与 `native/GlossaryState.js`。
+原生模块位于 `native/`，面板代码位于 `src/`。`native/main.js` 是入口，其余模块通过 `JSB.require` 载入。分段规则在 `native/TextBlocks.js`，栏目切分在 `native/TextColumns.js`，表格、公式与噪声过滤在 `native/TextFilters.js`，正文区裁剪在 `native/OverlayBounds.js`，原文对照按钮在 `native/PeekControl.js`。数学字符识别在 `native/MathText.js`，占位符保护在 `native/TextProtection.js`，术语表存储、模型与状态在 `native/GlossaryStore.js`、`native/GlossaryModel.js` 与 `native/GlossaryState.js`。精准模式的版面匹配由 `native/PageAlignModel.js` 承担，合成页面的对齐脚本由 `native/PageAligner.js` 生成。
 
 ## 第三方资源
 

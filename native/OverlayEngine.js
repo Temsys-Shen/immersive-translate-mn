@@ -18,6 +18,7 @@
       getSettings: config.getSettings,
       getWindow: config.getWindow,
       mainPath: config.mainPath,
+      notify: scheduleRefresh,
     });
     var peek = { place: function () {}, hide: function () {}, detach: function () {} };
     var pageKey = "";
@@ -83,6 +84,12 @@
         settleTimer = null;
         refresh();
       });
+    }
+
+    // 精准翻译的请求在异步链路上起落，状态一变就安排一次刷新，按钮无需等下一次轮询。
+    function scheduleRefresh() {
+      if (!timer) return;
+      scheduleSettle();
     }
 
     function reset() {
