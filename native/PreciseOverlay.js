@@ -46,10 +46,9 @@
       return { translated: translated, pending: pending, error: error, current: current };
     }
 
+    // 临时隐藏译文：显隐状态交给图片层记录，刷新、换页与页图到达都按同一状态落地。
     function peek(state) {
-      imageView.each(function (entry) {
-        entry.view.hidden = state === 1 || state === 2 || !entry.view.image;
-      });
+      imageView.peek(state);
     }
 
     function detach() {

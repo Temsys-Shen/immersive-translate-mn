@@ -92,9 +92,15 @@
       var translation = String((item && item.translation) || "");
       if (!original && !translation) return;
       var type = coerceType(item && (item.type || item.kind || item.label));
+      var level = Number(item && item.level);
+      if (!isFinite(level)) level = 0;
+      level = Math.max(0, Math.min(7, Math.round(level)));
+      var latex = String((item && (item.latex || item.math)) || "");
       blocks.push({
         bbox: bbox,
         type: type,
+        level: level,
+        latex: latex,
         original: original,
         translation: translation,
         translatable: translatable(type),

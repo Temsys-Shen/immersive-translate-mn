@@ -264,7 +264,8 @@ MarginNote 的 OCR 文本层把数学字母识别为问号，插件无法从宿�
 2. `MNITVision` 按所选服务拼装请求，要求模型返回严格 JSON：`{"blocks":[{"bbox":[x,y,w,h],"type":"text","original":"...","translation":"..."}]}`，`bbox` 使用左上原点、0 到 1 归一化坐标。
 3. `MNITVisionSchema` 解析 JSON 并归一化块，公式、图表等不可翻译类型保留原框、译文留空。
 4. `MNITLayoutCorrect` 按精度档位把可翻译块向外扩，底边多扩一些，避免译文压住上一行。
-5. `MNITPageAligner` 在合成用的离屏页面里读取底图像素：灰度阈值生成墨迹，按列投影找正文列，按行投影取文字行，保护公式/图表/表格原框，再按行距与标题边界聚成段落，用 DP 按阅读顺序把墨迹段分配给可译块；覆盖位置取真实墨迹外接框，背景从块的周边浅色像素采样，字号按实际行高与行数拟合。
+5. `MNITPageAligner` 在合成用的离屏页面里读取底图像素：灰度阈值生成墨迹，按列投影找正文列，按行投影取文字行（行高超过中位行高 1.55 倍的粘连行按行内空隙重新切开），再按行距与标题边界聚成段落。公式、图表、表格不直接信模型框——先用「左右边界差 + 中心距 + 行高差」在真实墨迹行里找最近的一行并吸附，避免模型框整体下移时切进正文；吸附后的矩形作为保护区，落在其中的墨迹行不参与分组。之后用 DP 按阅读顺序把墨迹段分配给可译块，覆盖矩形取真实墨迹外接框，背景从周边浅色像素采样。
+   字号不再逐块按框高拟合。正文基准取非标题块墨迹高度的中位数，取 `墨迹高度 × 0.95` 与 `行距 × 0.80` 的较小值。标题字号由实测比例决定：先在行内按像素投影求出 x 高度范围，即行内暗像素数达到峰值 45% 的连续行，两端不受升部与降部影响；再与同页正文的 x 高度中位数相比，得到实测倍率。实测倍率限制在层级下限与 2.2 之间，层级下限依次为 1.25、1.06、1.00、0.95、0.90、0.88，视觉模型给出的层级标签只用于下限与缺少测量时的兜底。标题行高按译文框高度收紧，单行标题不会因为行框放不下而被拟合步骤缩回正文大小。整页统一缩放取各正文块可容纳倍率的最小值，下限为 0.85，正文与标题同时乘该系数，整页比例保持一致；个别块仍然溢出时单独回退。覆盖矩形与保护区相交时用 `subtractRect` 切成多块分别覆盖，译文只放进面积最大的一块，公式区域保持原样；最后按实际文字高度做垂直居中。
 6. `MNITPageComposer` 以同一张已缩放的页面位图为背景，用绝对定位的 HTML 块绘制译文；`buildHtml` 注入 `MNITPageAligner` 脚本与 `window.__mnAligned` 标记，等图片 `complete` 且对齐完成后才截图合成 JPEG，不在合成阶段重新编码原始大图。
 7. `MNITPageImageCache` 按文档、页码与参数指纹缓存合成图；`MNITPageImageView` 把合成图贴到当前页面视图上。`clearPage(docMd5,pageNo)` 与 `clearDocument(docMd5)` 只清理对应页面或文档的页图；JSB 没有删除文件接口，用空数据覆写，读取时视为未命中。
 
@@ -276,4 +277,4 @@ MarginNote 的 OCR 文本层把数学字母识别为问号，插件无法从宿�
 
 ### 测试
 
-`tests/vision.test.ts` 用 `vm` 加载 `native/VisionSchema.js` 与 `native/LayoutCorrect.js`，覆盖 `parseBlocks` 的 JSON 围栏解析、空块与零宽块过滤、不可翻译类型，`normalizeBlocks` 的像素坐标归一化与夹取，`toMediaRect` 的 y 翻转，以及 `refine` / `expand` 的外扩边界。`tests/pagealigner.test.ts` 覆盖墨迹行聚合与标题切分、DP 区块分配、空块与多段合并，以及生成脚本的语法与注入标记。
+`tests/vision.test.ts` 用 `vm` 加载 `native/VisionSchema.js` 与 `native/LayoutCorrect.js`，覆盖 `parseBlocks` 的 JSON 围栏解析、空块与零宽块过滤、不可翻译类型，`normalizeBlocks` 的像素坐标归一化与夹取，`toMediaRect` 的 y 翻转，以及 `refine` / `expand` 的外扩边界。`tests/pagealigner.test.ts` 覆盖墨迹行聚合与标题切分、DP 区块分配、空块与多段合并，以及生成脚本的语法与注入标记；`tests/latextext.test.ts` 覆盖行内公式、分式根号、字体命令与转义。

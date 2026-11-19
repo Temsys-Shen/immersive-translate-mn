@@ -29,10 +29,28 @@
     var parts = [];
     parts.push('<!doctype html><html><head><meta charset="utf-8">');
     parts.push('<style>html,body{margin:0;padding:0;width:' + width + 'px;height:' + height + 'px;overflow:hidden;background:#fff}');
-    parts.push('.page{position:absolute;left:0;top:0;width:' + width + 'px;height:' + height + 'px}');
-    parts.push('.blk{position:absolute;overflow:hidden;background:' + BG + ';color:' + FG + ';');
+    parts.push('.page{position:absolute;left:0;top:0;width:' + width + 'px;height:' + height + 'px;z-index:0}');
+    parts.push('.cover{position:absolute;z-index:2;background:' + BG + '}');
+    parts.push('.blk{position:absolute;overflow:hidden;background:transparent;color:' + FG + ';z-index:3;');
     parts.push('word-break:break-word;line-height:1.22}');
-    parts.push('.blk span{display:block;white-space:pre-wrap}</style></head><body>');
+    parts.push('.blk>span{display:block;white-space:pre-wrap}');
+    parts.push('.math{font-family:"Times New Roman",serif;white-space:nowrap}');
+    parts.push('.math-display{display:block;text-align:center;margin:0.15em 0}');
+    parts.push('.m-frac{display:inline-block;vertical-align:middle;text-align:center}');
+    parts.push('.m-num{display:block;border-bottom:1px solid currentColor;padding:0 0.15em}');
+    parts.push('.m-den{display:block;padding:0 0.15em}');
+    parts.push('.m-rad{border-top:1px solid currentColor;padding-left:0.1em}');
+    parts.push('.m-up{font-style:normal}.m-sf{font-family:"Helvetica Neue",Arial,sans-serif}');
+    parts.push('.m-bf{font-weight:700}.m-it{font-style:italic}');
+    parts.push('.m-cal{font-family:"Zapf Chancery","Snell Roundhand",cursive;font-style:italic}');
+    parts.push('.m-frak{font-family:"Palatino","Times New Roman",serif;font-style:italic;font-weight:600}');
+    parts.push('.m-bb{font-family:"Times New Roman",serif;font-weight:700}');
+    parts.push('.blk b,.blk strong{font-weight:700}');
+    parts.push('.blk i,.blk em{font-style:italic}');
+    parts.push('.blk s,.blk del{text-decoration:line-through}');
+    parts.push('.md-code{font-family:"Menlo","Courier New",monospace;font-size:0.94em}');
+    parts.push('.math sup,.math sub{font-size:0.72em;line-height:0}');
+    parts.push('</style></head><body>');
     parts.push('<script>window.__mnAligned=false;</script>');
     parts.push('<img class="page" src="' + baseDataUrl + '">');
     (blocks || []).forEach(function (block, index) {
@@ -42,7 +60,13 @@
       var size = fontFor(block.translation, rect.width, rect.height);
       parts.push('<div class="blk" data-index="' + index + '" style="left:' + rect.x + "px;top:" + rect.y +
         "px;width:" + rect.width + "px;height:" + rect.height + "px;font-size:" + size + 'px">');
-      parts.push('<span>' + escapeHtml(block.translation) + "</span></div>");
+      // 译文按 Markdown 渲染：粗体/斜体/删除线/代码/列表，公式仍走 LatexText。
+      var html = typeof MNITMarkdownText !== "undefined"
+        ? MNITMarkdownText.render(block.translation)
+        : typeof MNITLatexText !== "undefined"
+          ? MNITLatexText.render(block.translation)
+          : escapeHtml(block.translation);
+      parts.push('<span>' + html + "</span></div>");
     });
     if (typeof MNITPageAligner !== "undefined") {
       parts.push('<script>' + MNITPageAligner.script(width, height, blocks) + '</script>');

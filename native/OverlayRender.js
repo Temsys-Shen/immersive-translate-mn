@@ -78,7 +78,10 @@
       if (pr.error) status.lastError = pr.error;
       var hostW = hostWindowOf(candidates);
       var region = MNITOverlayRegion.compute(candidates, windowBounds, hostW, hostW);
-      peek().place(hostW, region, pr.translated > 0);
+      var busy = pr.pending > 0;
+      var button = peek();
+      button.place(hostW, region, pr.translated > 0 || busy);
+      if (typeof button.setBusy === "function") button.setBusy(busy);
       return true;
     }
 

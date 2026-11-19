@@ -90,6 +90,10 @@ describe("PageAligner 墨迹对齐", () => {
     expect(source).toContain("groupRuns");
     expect(source).toContain("var boxOf=");
     expect(source).toContain("var mismatch=");
+    expect(source).toContain("function blankBelow");
+    expect(source).toContain("Math.max(0.85");
+    expect(source).toContain("bodyXh");
+    expect(source).toContain("HEAD_MIN");
     expect(() => new Function(source)).not.toThrow();
   });
 });

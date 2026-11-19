@@ -44,6 +44,7 @@ type PeekControl = {
     place(host: unknown, region: unknown, visible: boolean): void;
     hide(): void;
     setPressed(value: boolean): void;
+    setBusy(value: boolean): void;
     handleGesture(state: number, recognizer: unknown): void;
     handlePanGesture(state: number, recognizer: unknown): void;
     detach(): void;
@@ -119,6 +120,23 @@ beforeAll(() => {
     }
   }
 
+  const timers: { interval: number; repeats: boolean; fn: () => void; live: boolean }[] = [];
+  (globalThis as unknown as { __peekTimers?: unknown }).__peekTimers = timers;
+  class MockTimer {
+    interval: number;
+    repeats: boolean;
+    fn: () => void;
+    live = true;
+    constructor(interval: number, repeats: boolean, fn: () => void) {
+      this.interval = interval;
+      this.repeats = repeats;
+      this.fn = fn;
+      timers.push(this);
+    }
+    invalidate(): void {
+      this.live = false;
+    }
+  }
   const context = vm.createContext({
     Math,
     Number,
@@ -138,6 +156,10 @@ beforeAll(() => {
     UILongPressGestureRecognizer: MockGesture,
     UIPanGestureRecognizer: MockGesture,
     NSData: { dataWithContentsOfFile: () => ({}) },
+    NSTimer: {
+      scheduledTimerWithTimeInterval: (interval: number, repeats: boolean, fn: () => void) =>
+        new MockTimer(interval, repeats, fn),
+    },
     UIImage: {
       imageWithDataScale: () => ({}),
       imageWithContentsOfFile: () => ({}),
@@ -175,6 +197,32 @@ describe("PeekControl 原文对照按钮", () => {
     const button = host.subviews[0];
     expect(button.hidden).toBe(false);
     expect(button.frame).toEqual({ x: 548, y: 380, width: 40, height: 40 });
+  });
+
+  it("翻译中显示呼吸灰点，结束后隐藏并停掉定时器", () => {
+    const timers = (globalThis as unknown as { __peekTimers: { live: boolean; fn: () => void; repeats: boolean }[] }).__peekTimers;
+    timers.length = 0;
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
+    const host = makeHost();
+    control.place(host, region(), true);
+    const button = host.subviews[0];
+    const dot = button.subviews[button.subviews.length - 1];
+    const icon = button.subviews[0];
+    expect(dot.hidden).toBe(true);
+    control.setBusy(true);
+    expect(dot.hidden).toBe(false);
+    expect(timers.length).toBeGreaterThan(0);
+    const timer = timers[timers.length - 1];
+    expect(timer.repeats).toBe(true);
+    const first = icon.alpha;
+    timer.fn();
+    expect(icon.alpha).not.toBe(first);
+    timer.fn();
+    expect(icon.alpha).toBe(first);
+    control.setBusy(false);
+    expect(dot.hidden).toBe(true);
+    expect(timer.live).toBe(false);
+    expect(icon.alpha).toBe(1);
   });
 
   it("读取持久化的停靠点", () => {

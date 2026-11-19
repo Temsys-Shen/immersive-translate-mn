@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:#fff}
+.page{width:820px;min-height:1160px;padding:70px 60px;box-sizing:border-box;font-family:"Times New Roman",serif;color:#111}
+h1{font-size:30px;margin:0 0 26px}
+h2{font-size:22px;margin:0 0 20px}
+p{font-size:17px;line-height:1.55;margin:0 0 26px;text-align:justify}
+.small{font-size:13px;color:#333}
+</style></head><body><div class="page">
+<h1>Attention Mechanisms: A Unified Survey</h1>
+<p>We present a unified framework that characterizes the relationship between sparse and dense attention, and we give the experimental results for several benchmarks under a fixed budget.</p>
+<h2>3.1 Sparse Routing</h2>
+<p>Routing assigns each token to a small set of experts. The router is trained jointly with the experts and the resulting assignment is stable across restarts of the training procedure.</p>
+<p>In practice the load balancing loss keeps the assignment close to uniform, which matters when the number of experts grows beyond a few hundred per layer.</p>
+<h2>4 Evaluation</h2>
+<p>All models are trained on the same corpus with identical schedules, and every reported number is the median of five independent runs.</p>
+<p class="small">Figure 2 reports the ablation over routing temperature. Numbers in parentheses are standard deviations over five seeds.</p>
+</div></body></html>

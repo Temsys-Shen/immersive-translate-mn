@@ -1,0 +1,281 @@
+{
+ "page": {
+  "width": 1132,
+  "height": 1600
+ },
+ "blocks": [
+  {
+   "bbox": {
+    "x": 0.112,
+    "y": 0.096,
+    "width": 0.57,
+    "height": 0.016
+   },
+   "type": "heading",
+   "level": 1,
+   "latex": "",
+   "original": "4. A Calculus of Dynamic Composition",
+   "translation": "4. 动态组合演算",
+   "translatable": true,
+   "order": 0,
+   "rect": {
+    "x": 127,
+    "y": 154,
+    "width": 645,
+    "height": 26
+   }
+  },
+  {
+   "bbox": {
+    "x": 0.112,
+    "y": 0.13,
+    "width": 0.776,
+    "height": 0.096
+   },
+   "type": "text",
+   "level": 0,
+   "latex": "",
+   "original": "Section 3 establishes spatial and temporal composability in their local form alone. Carrying them to a whole system takes a decomposition of the system into components, each pairing a coeffect specification with a witnessed effect function, so that every interaction with the shared environment is attributable to one of them. The sections below give that decomposition an operational semantics, and establishes spatial and temporal composability in their global form.",
+   "translation": "第 3 节仅在其局部形式中确立了空间与时间可组合性。将它们推广到整个系统需要对系统进行分解，分解为若干*组件*，每个组件将一个余效应规范与一个带见证的效应函数配对，使得与共享环境的每一次交互都可归因于其中之一。下文各节给出该分解的操作语义，并在其全局形式中确立空间与时间可组合性。",
+   "translatable": true,
+   "order": 1,
+   "rect": {
+    "x": 127,
+    "y": 208,
+    "width": 878,
+    "height": 154
+   }
+  },
+  {
+   "bbox": {
+    "x": 0.112,
+    "y": 0.235,
+    "width": 0.776,
+    "height": 0.083
+   },
+   "type": "text",
+   "level": 0,
+   "latex": "",
+   "original": "Section 4.1 and Section 4.2 present the smallest calculus in which the lifecycle can be given rules, one that takes each transition to be atomic, immediate, and infallible; Section 4.3 drops the three assumptions, atomicity once for each direction a transition may run in, admitting the forms of control flow a runtime interposes between the start of a transition and its end, and arrives at the calculus a real runtime implements; and Section 4.4 establishes the metatheory of that calculus, namely preservation, global temporal and spatial composability, progress, and confluence.",
+   "translation": "第 4.1 节和第 4.2 节给出最小的演算，在其中生命周期可以被赋予规则；该演算将每个迁移视为原子的、立即的且不可失败的；第 4.3 节放弃这三个假设，即对迁移可能运行的每个方向各一次原子性，接纳运行时在迁移开始与其结束之间插入的控制流形式，并得到真实运行时实现的演算；第 4.4 节建立该演算的元理论，即保持性、全局时间与空间可组合性、进展性以及合流性。",
+   "translatable": true,
+   "order": 2,
+   "rect": {
+    "x": 127,
+    "y": 376,
+    "width": 878,
+    "height": 133
+   }
+  },
+  {
+   "bbox": {
+    "x": 0.112,
+    "y": 0.353,
+    "width": 0.3,
+    "height": 0.016
+   },
+   "type": "heading",
+   "level": 2,
+   "latex": "",
+   "original": "4.1. Components and Fibers",
+   "translation": "4.1. 组件与纤维",
+   "translatable": true,
+   "order": 3,
+   "rect": {
+    "x": 127,
+    "y": 565,
+    "width": 340,
+    "height": 26
+   }
+  },
+  {
+   "bbox": {
+    "x": 0.112,
+    "y": 0.385,
+    "width": 0.776,
+    "height": 0.041
+   },
+   "type": "text",
+   "level": 0,
+   "latex": "",
+   "original": "This section fixes the objects the rules act on: the component; the fiber, an instantiation of a component carrying a lifecycle state of its own; and the registry, which holds the fibers a state carries and from which the coeffect context is read off.",
+   "translation": "本节确定规则所作用的对象：*组件*；*纤维*，即组件的实例化，携带其自身的生命周期状态；以及*注册表*，它保存某个状态所携带的纤维，并从中读出余效应上下文。",
+   "translatable": true,
+   "order": 4,
+   "rect": {
+    "x": 127,
+    "y": 616,
+    "width": 878,
+    "height": 66
+   }
+  },
+  {
+   "bbox": {
+    "x": 0.112,
+    "y": 0.445,
+    "width": 0.776,
+    "height": 0.027
+   },
+   "type": "text",
+   "level": 0,
+   "latex": "",
+   "original": "Components. A component is given as a triple, its coeffect side split into what it reads from the environment and what it provides to it.",
+   "translation": "**组件。** 一个组件以一个三元组给出，其余效应侧被划分为它从环境中读取的内容以及它向环境提供的内容。",
+   "translatable": true,
+   "order": 5,
+   "rect": {
+    "x": 127,
+    "y": 712,
+    "width": 878,
+    "height": 43
+   }
+  },
+  {
+   "bbox": {
+    "x": 0.112,
+    "y": 0.489,
+    "width": 0.776,
+    "height": 0.027
+   },
+   "type": "text",
+   "level": 0,
+   "latex": "",
+   "original": "Definition 43. A component over a context Γ carrying both effects and coeffects (Definition 32) is defined as:",
+   "translation": "**定义 43。** 在同时携带效应和余效应的上下文 $\\Gamma$ 上的一个*组件*（定义 32）定义为：",
+   "translatable": true,
+   "order": 6,
+   "rect": {
+    "x": 127,
+    "y": 782,
+    "width": 878,
+    "height": 43
+   }
+  },
+  {
+   "bbox": {
+    "x": 0.415,
+    "y": 0.52,
+    "width": 0.286,
+    "height": 0.018
+   },
+   "type": "formula",
+   "level": 0,
+   "latex": "\\mathfrak{C}_\\Gamma := \\mathfrak{D}_\\Gamma \\times \\mathfrak{P}_\\Gamma \\times \\mathfrak{E}_\\Gamma \\tag{37}",
+   "original": "\\mathfrak{C}_\\Gamma := \\mathfrak{D}_\\Gamma \\times \\mathfrak{P}_\\Gamma \\times \\mathfrak{E}_\\Gamma \\tag{37}",
+   "translation": "",
+   "translatable": false,
+   "order": 7,
+   "rect": {
+    "x": 470,
+    "y": 832,
+    "width": 324,
+    "height": 29
+   }
+  },
+  {
+   "bbox": {
+    "x": 0.112,
+    "y": 0.548,
+    "width": 0.776,
+    "height": 0.014
+   },
+   "type": "text",
+   "level": 0,
+   "latex": "",
+   "original": "representing a triple (d,p,e), where:",
+   "translation": "表示一个三元组 $(d,p,e)$，其中：",
+   "translatable": true,
+   "order": 8,
+   "rect": {
+    "x": 127,
+    "y": 877,
+    "width": 878,
+    "height": 22
+   }
+  },
+  {
+   "bbox": {
+    "x": 0.124,
+    "y": 0.565,
+    "width": 0.764,
+    "height": 0.055
+   },
+   "type": "list",
+   "level": 0,
+   "latex": "",
+   "original": "• d : D_Γ is the coeffect specification of Definition 25, declaring the dependencies required from the environment;\n• p : P_Γ := Set(K) is the provision, declaring the coeffect keys the component may provide, and no key outside p is one its effect function writes;\n• e : E_Γ is the witnessed effect function of Definition 8, defining the effects contributed when the component is active together with the inverse that withdraws them.",
+   "translation": "- $d : \\mathfrak{D}_\\Gamma$ 是定义 25 的余效应规范，声明从环境所需的依赖；\n- $p : \\mathfrak{P}_\\Gamma := \\mathrm{Set}(K)$ 是*提供项*，声明组件可以提供的余效应键，并且其效应函数所写入的键不会超出 $p$；\n- $e : \\mathfrak{E}_\\Gamma$ 是定义 8 的带见证的效应函数，定义组件活跃时贡献的效应以及撤回这些效应的逆。",
+   "translatable": true,
+   "order": 9,
+   "rect": {
+    "x": 140,
+    "y": 904,
+    "width": 865,
+    "height": 88
+   }
+  },
+  {
+   "bbox": {
+    "x": 0.112,
+    "y": 0.633,
+    "width": 0.776,
+    "height": 0.06
+   },
+   "type": "text",
+   "level": 0,
+   "latex": "",
+   "original": "The two declarations are the two directions of one interface, d what the component reads from the environment and p what the component writes to the environment, and Section 4.2 admits no two fibers of one registry whose provisions meet. Subscripts are taken on Γ throughout, the coeffect context being one of its projections (Definition 32), so the DΣ of Definition 25 is written DΓ here.",
+   "translation": "这两个声明是同一接口的两个方向，$d$ 表示组件从环境中读取的内容，$p$ 表示组件向环境写入的内容，而第 4.2 节不允许同一注册表中的两个纤维的提供项相交。全文中的下标都在 $\\Gamma$ 上取，余效应上下文是其投影之一（定义 32），因此定义 25 中的 $\\mathfrak{D}_\\Sigma$ 在此写作 $\\mathfrak{D}_\\Gamma$。",
+   "translatable": true,
+   "order": 10,
+   "rect": {
+    "x": 127,
+    "y": 1013,
+    "width": 878,
+    "height": 96
+   }
+  },
+  {
+   "bbox": {
+    "x": 0.112,
+    "y": 0.707,
+    "width": 0.776,
+    "height": 0.095
+   },
+   "type": "text",
+   "level": 0,
+   "latex": "",
+   "original": "Disjointness of provisions is where this chapter parts company with Section 3.2.3. The isolation of Definition 28 lets one key resolve through a realm table, so that two fibers may provide the same key in different realms; a calculus carrying realms would relax disjointness to disjointness within a realm and would resolve a declared key against the realm of the fiber declaring it. We do not introduce realms here, and read every key at one shared realm instead, which is what makes the disjointness above the right condition and each key’s provider unique (Definition 45). What it restricts is how often a component may be instantiated: one with a non-empty provision has one fiber at a time, so the many instantiations below are of components",
+   "translation": "提供项的不相交性正是本章与第 3.2.3 节分歧之处。定义 28 的隔离性允许一个键通过领域表解析，因此两个纤维可以在不同领域中提供同一个键；一个携带领域的演算会将不相交性放宽为领域内的不相交性，并会相对于声明该键的纤维所属领域来解析所声明的键。这里不引入领域，而是在一个共享领域上读取每个键，这正是上述不相交性成为正确条件且每个键的提供者唯一的原因（定义 45）。它所限制的是组件可以被实例化的频率：具有非空提供项的组件一次只有一个纤维，因此下文中的许多实例化都是组件的",
+   "translatable": true,
+   "order": 11,
+   "rect": {
+    "x": 127,
+    "y": 1131,
+    "width": 878,
+    "height": 152
+   }
+  },
+  {
+   "bbox": {
+    "x": 0.488,
+    "y": 0.949,
+    "width": 0.024,
+    "height": 0.012
+   },
+   "type": "text",
+   "level": 7,
+   "latex": "",
+   "original": "28",
+   "translation": "28",
+   "translatable": true,
+   "order": 12,
+   "rect": {
+    "x": 552,
+    "y": 1518,
+    "width": 27,
+    "height": 19
+   }
+  }
+ ]
+}

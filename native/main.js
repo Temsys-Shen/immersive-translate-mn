@@ -34,6 +34,8 @@ JSB.require("VisionSchema");
 JSB.require("LayoutCorrect");
 JSB.require("VisionProviders");
 JSB.require("PageAligner");
+JSB.require("LatexText");
+JSB.require("MarkdownText");
 JSB.require("PageComposer");
 JSB.require("PageRaster");
 JSB.require("PageImageCache");

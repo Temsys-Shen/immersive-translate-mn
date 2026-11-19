@@ -5,7 +5,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   var RETRY_DELAY = 15000;
   // 合成算法升级时改这个值，旧页图缓存自动失效。
-  var LAYOUT_VERSION = "ink-align-1";
+  var LAYOUT_VERSION = "md-8";
 
   // 编排单页「精准翻译」：取位图 → 视觉模型 → 版面纠正 → 合成整页图 → 缓存 → 显示。
   function create(config) {
@@ -40,6 +40,8 @@
         out.push({
           rect: { x: b.x * width, y: b.y * height, width: b.width * width, height: b.height * height },
           type: block.type,
+          level: Number(block.level) || 0,
+          latex: block.latex || "",
           translation: block.translation || "",
           translatable: translatable,
         });

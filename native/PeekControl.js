@@ -22,6 +22,11 @@
     var anchorIndex = MNITPeekAnchors.DEFAULT_ANCHOR;
     var dragging = false;
     var panStart = null;
+    var busy = false;
+    var busyDot = null;
+    var iconView = null;
+    var busyTimer = null;
+    var busyPhase = 1;
 
     function surfaceColor(hex) {
       try {
@@ -80,11 +85,22 @@
       } catch (error) {
         // 圆角与阴影属于装饰，缺失时按钮仍可用。
       }
-      var icon = MNITPeekIcon.build(config);
-      if (icon) {
+      iconView = MNITPeekIcon.build(config);
+      if (iconView) {
         var inset = (SIZE - MNITPeekIcon.ICON_SIZE) / 2;
-        icon.frame = { x: inset, y: inset, width: MNITPeekIcon.ICON_SIZE, height: MNITPeekIcon.ICON_SIZE };
-        view.addSubview(icon);
+        iconView.frame = { x: inset, y: inset, width: MNITPeekIcon.ICON_SIZE, height: MNITPeekIcon.ICON_SIZE };
+        view.addSubview(iconView);
+      }
+      try {
+        busyDot = new UIView({ x: SIZE - 11, y: SIZE - 11, width: 7, height: 7 });
+        busyDot.userInteractionEnabled = false;
+        busyDot.hidden = true;
+        busyDot.layer.cornerRadius = 3.5;
+        var dotColor = surfaceColor("#9B978C");
+        if (dotColor) busyDot.backgroundColor = dotColor;
+        view.addSubview(busyDot);
+      } catch (error) {
+        busyDot = null;
       }
       peekGesture = buildPeekGesture();
       if (peekGesture) view.addGestureRecognizer(peekGesture);
@@ -167,29 +183,17 @@
 
     function notifyPeek(hidden) {
       if (!config.onPeek) return;
-      try {
-        config.onPeek(hidden);
-      } catch (error) {
-        // 原文显隐失败不影响按钮位置。
-      }
+      try { config.onPeek(hidden); } catch (error) { /* 原文显隐失败不影响按钮位置。 */ }
     }
 
     function notifyAnchor(index) {
       if (!config.onAnchor) return;
-      try {
-        config.onAnchor(index);
-      } catch (error) {
-        // 停靠点持久化失败不影响本次交互。
-      }
+      try { config.onAnchor(index); } catch (error) { /* 停靠点持久化失败不影响本次交互。 */ }
     }
 
     function setPressed(value) {
       if (!view) return;
-      try {
-        view.alpha = value ? PRESS_ALPHA : 1;
-      } catch (error) {
-        // 不透明度反馈属于装饰。
-      }
+      try { view.alpha = value ? PRESS_ALPHA : 1; } catch (error) { /* 不透明度反馈属于装饰。 */ }
     }
 
     // 长按手势：只负责长按显示原文，不参与拖动。
@@ -209,18 +213,8 @@
     function translationOf(recognizer) {
       var moved = null;
       if (recognizer && typeof recognizer.translationInView === "function") {
-        try {
-          moved = recognizer.translationInView(host);
-        } catch (error) {
-          moved = null;
-        }
-        if (!moved) {
-          try {
-            moved = recognizer.translationInView(view);
-          } catch (error) {
-            moved = null;
-          }
-        }
+        try { moved = recognizer.translationInView(host); } catch (error) { moved = null; }
+        if (!moved) { try { moved = recognizer.translationInView(view); } catch (error) { moved = null; } }
       }
       if (!moved) return { x: 0, y: 0 };
       var x = Number(moved.x);
@@ -257,11 +251,62 @@
       }
     }
 
-    function hide() {
-      if (view) view.hidden = true;
+    function animateWithCoreAnimation() {
+      if (typeof CABasicAnimation === "undefined" || typeof CABasicAnimation.animationWithKeyPath !== "function") return false;
+      if (!busyDot.layer || typeof busyDot.layer.addAnimationForKey !== "function") return false;
+      var animation = CABasicAnimation.animationWithKeyPath("opacity");
+      animation.fromValue = 0.15; animation.toValue = 1; animation.duration = 0.55;
+      animation.repeatCount = 1e9; animation.autoreverse = true;
+      if (typeof CAMediaTimingFunction !== "undefined") animation.timingFunction = CAMediaTimingFunction.functionWithName("easeInEaseOut");
+      busyDot.layer.addAnimationForKey(animation, "mn-busy");
+      return true;
     }
 
+    // 定时器兜底：宿主未暴露 CoreAnimation 时用 NSTimer 逐帧改 alpha，保证图标会呼吸。
+    function animateWithTimer() {
+      if (typeof NSTimer === "undefined" || typeof NSTimer.scheduledTimerWithTimeInterval !== "function") return false;
+      busyPhase = 1;
+      busyTimer = NSTimer.scheduledTimerWithTimeInterval(0.45, true, function () {
+        busyPhase = busyPhase > 0.5 ? 0.25 : 1;
+        if (busyDot) busyDot.alpha = busyPhase;
+        if (iconView) iconView.alpha = busyPhase;
+      });
+      return true;
+    }
+
+    function startBusy() {
+      if (!busyDot) return;
+      busyDot.hidden = false;
+      busyDot.alpha = 1;
+      try {
+        if (!animateWithTimer()) animateWithCoreAnimation();
+      } catch (error) {
+        // 动画能力缺失时保留静态圆点，不影响按钮可用性。
+      }
+    }
+
+    function stopBusy() {
+      if (!busyDot) return;
+      busyDot.hidden = true;
+      busyDot.alpha = 1;
+      if (iconView) iconView.alpha = 1;
+      try {
+        if (busyTimer) { busyTimer.invalidate(); busyTimer = null; }
+        if (busyDot.layer && typeof busyDot.layer.removeAnimationForKey === "function") busyDot.layer.removeAnimationForKey("mn-busy");
+      } catch (error) {
+        // 忽略动画清理失败。
+      }
+    }
+
+    function setBusy(value) {
+      busy = Boolean(value);
+      if (busy) startBusy(); else stopBusy();
+    }
+
+    function hide() { if (view) view.hidden = true; }
+
     function detach() {
+      stopBusy();
       if (view && view.superview && typeof view.removeFromSuperview === "function") {
         try {
           view.removeFromSuperview();
@@ -276,6 +321,7 @@
       place: place,
       hide: hide,
       setPressed: setPressed,
+      setBusy: setBusy,
       handleGesture: handleGesture,
       handlePanGesture: handlePanGesture,
       detach: detach,

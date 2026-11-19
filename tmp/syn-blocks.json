@@ -1,0 +1,170 @@
+[
+ {
+  "bbox": {
+   "x": 0.073,
+   "y": 0.06,
+   "width": 0.69,
+   "height": 0.033
+  },
+  "type": "title",
+  "level": 1,
+  "latex": "",
+  "original": "Attention Mechanisms: A Unified Survey",
+  "translation": "注意力机制：统一综述",
+  "translatable": true,
+  "order": 0,
+  "rect": {
+   "x": 120,
+   "y": 139,
+   "width": 1132,
+   "height": 77
+  }
+ },
+ {
+  "bbox": {
+   "x": 0.073,
+   "y": 0.11,
+   "width": 0.86,
+   "height": 0.034
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "original": "We present a unified framework that characterizes the relationship between sparse and dense attention, and we give the experimental results for several benchmarks under a fixed budget.",
+  "translation": "我们提出了一个统一框架，用于刻画稀疏注意力与稠密注意力之间的关系，并给出了在固定预算下若干基准的实验结果。",
+  "translatable": true,
+  "order": 1,
+  "rect": {
+   "x": 120,
+   "y": 255,
+   "width": 1410,
+   "height": 79
+  }
+ },
+ {
+  "bbox": {
+   "x": 0.073,
+   "y": 0.181,
+   "width": 0.235,
+   "height": 0.022
+  },
+  "type": "heading",
+  "level": 3,
+  "latex": "",
+  "original": "3.1 Sparse Routing",
+  "translation": "3.1 稀疏路由",
+  "translatable": true,
+  "order": 2,
+  "rect": {
+   "x": 120,
+   "y": 420,
+   "width": 385,
+   "height": 51
+  }
+ },
+ {
+  "bbox": {
+   "x": 0.073,
+   "y": 0.217,
+   "width": 0.86,
+   "height": 0.033
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "original": "Routing assigns each token to a small set of experts. The router is trained jointly with the experts and the resulting assignment is stable across restarts of the training procedure.",
+  "translation": "路由将每个 token 分配给一小部分专家。路由器与专家联合训练，并且所得分配在训练过程重启后保持稳定。",
+  "translatable": true,
+  "order": 3,
+  "rect": {
+   "x": 120,
+   "y": 503,
+   "width": 1410,
+   "height": 77
+  }
+ },
+ {
+  "bbox": {
+   "x": 0.073,
+   "y": 0.273,
+   "width": 0.86,
+   "height": 0.033
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "original": "In practice the load balancing loss keeps the assignment close to uniform, which matters when the number of experts grows beyond a few hundred per layer.",
+  "translation": "在实践中，负载均衡损失使分配接近均匀，当每层专家数量增长到数百个以上时，这一点很重要。",
+  "translatable": true,
+  "order": 4,
+  "rect": {
+   "x": 120,
+   "y": 633,
+   "width": 1410,
+   "height": 77
+  }
+ },
+ {
+  "bbox": {
+   "x": 0.073,
+   "y": 0.346,
+   "width": 0.19,
+   "height": 0.022
+  },
+  "type": "heading",
+  "level": 2,
+  "latex": "",
+  "original": "4 Evaluation",
+  "translation": "4 评估",
+  "translatable": true,
+  "order": 5,
+  "rect": {
+   "x": 120,
+   "y": 803,
+   "width": 312,
+   "height": 51
+  }
+ },
+ {
+  "bbox": {
+   "x": 0.073,
+   "y": 0.384,
+   "width": 0.86,
+   "height": 0.033
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "original": "All models are trained on the same corpus with identical schedules, and every reported number is the median of five independent runs.",
+  "translation": "所有模型都在相同语料上以相同的调度进行训练，并且每个报告的数字都是五次独立运行的中位数。",
+  "translatable": true,
+  "order": 6,
+  "rect": {
+   "x": 120,
+   "y": 891,
+   "width": 1410,
+   "height": 77
+  }
+ },
+ {
+  "bbox": {
+   "x": 0.073,
+   "y": 0.462,
+   "width": 0.735,
+   "height": 0.014
+  },
+  "type": "caption",
+  "level": 7,
+  "latex": "",
+  "original": "Figure 2 reports the ablation over routing temperature. Numbers in parentheses are standard deviations over five seeds.",
+  "translation": "图 2 报告了路由温度上的消融结果。括号中的数字是五个随机种子上的标准差。",
+  "translatable": true,
+  "order": 7,
+  "rect": {
+   "x": 120,
+   "y": 1072,
+   "width": 1205,
+   "height": 32
+  }
+ }
+]
