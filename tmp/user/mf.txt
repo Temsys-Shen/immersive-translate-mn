@@ -1,0 +1,1 @@
+blocks 13 meanCenterDev 13 maxCenterDev 73

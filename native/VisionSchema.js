@@ -6,6 +6,9 @@
   // 视觉模型返回的版面块类型。只有可翻译类型会被覆盖，图形与公式保持原样。
   var TRANSLATABLE = ["text", "heading", "title", "caption", "list", "reference", "footnote"];
   var KNOWN = TRANSLATABLE.concat(["formula", "figure", "table", "image", "other"]);
+  // 保护类块：页面里原样保留的区域。视觉模型通常不返回它们的原文与译文，
+  // 但保护区范围必须保留下来，否则公式与图表会被相邻译文覆盖。
+  var PROTECTED = ["formula", "figure", "table", "image", "other"];
 
   function pageDims(raw) {
     var page = raw && raw.page;
@@ -90,8 +93,10 @@
       if (!bbox) return;
       var original = String((item && item.original) || "");
       var translation = String((item && item.translation) || "");
-      if (!original && !translation) return;
       var type = coerceType(item && (item.type || item.kind || item.label));
+      // 保护类块既没有原文也没有译文。丢掉它们会让公式与图表失去保护区，
+      // 页面纵向校准也会因为首尾块缺失而把整页拉伸，因此这类块必须保留。
+      if (!original && !translation && PROTECTED.indexOf(type) < 0) return;
       var level = Number(item && item.level);
       if (!isFinite(level)) level = 0;
       level = Math.max(0, Math.min(7, Math.round(level)));
@@ -217,6 +222,7 @@
 
   return {
     TRANSLATABLE: TRANSLATABLE,
+    PROTECTED: PROTECTED,
     coerceType: coerceType,
     translatable: translatable,
     toMediaRect: toMediaRect,

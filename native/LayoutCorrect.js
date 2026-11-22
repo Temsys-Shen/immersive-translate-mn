@@ -32,6 +32,9 @@
       var copy = {
         bbox: block.translatable === false ? block.bbox : expand(block.bbox, pad),
         type: block.type,
+        // 层级决定标题字号，公式源码决定保护区内容，两者都不能在校正中丢失。
+        level: block.level,
+        latex: block.latex,
         original: block.original,
         translation: block.translation,
         translatable: block.translatable !== false,

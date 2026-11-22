@@ -30,7 +30,7 @@ function setup(): Harness {
   function names() {
     return [...files.entries()]
       .filter(([path, data]) => path.startsWith(root + "/") && data !== "")
-      .map(([path]) => path.slice(root.length + 1).replace(/\.png$/, ""));
+      .map(([path]) => path.slice(root.length + 1).replace(/\.(jpg|png)$/, ""));
   }
 
   const context = vm.createContext({
@@ -44,7 +44,7 @@ function setup(): Harness {
       defaultManager: () => ({
         createDirectoryAtPathWithIntermediateDirectoriesAttributes: () => true,
         fileExistsAtPath: (path: string) => files.has(path),
-        contentsOfDirectoryAtPath: () => names().map((name) => name + ".png"),
+        contentsOfDirectoryAtPath: () => [...files.keys()].map((path) => path.slice(root.length + 1)),
       }),
     },
     NSData: {
@@ -69,9 +69,9 @@ function setup(): Harness {
     create: () => factory.create({ mainPath: "/addon" }),
     files,
     image: () => ({
-      pngData: () => ({
+      jpegData: () => ({
         writeToFileAtomically: (target: string) => {
-          files.set(target, "PNG");
+          files.set(target, "JPEG");
           return true;
         },
       }),

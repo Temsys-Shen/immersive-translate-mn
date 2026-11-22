@@ -32,6 +32,28 @@
     return out;
   }
 
+  // 段首缩进是可靠的段落边界：正文行左边界对齐，段首行向右缩进若干字符。
+  // 行距与段距接近时，仅凭纵向间隔无法切开相邻段落，缩进可以补上这个信号。
+  function splitIndent(parts, width) {
+    var list = parts || [];
+    if (list.length < 2) return [list];
+    var minX = list[0].x0;
+    for (var i = 1; i < list.length; i += 1) if (list[i].x0 < minX) minX = list[i].x0;
+    var cut = Math.max(4, width * 0.012);
+    var out = [];
+    var current = [list[0]];
+    for (var k = 1; k < list.length; k += 1) {
+      if (list[k].x0 - minX > cut) {
+        out.push(current);
+        current = [list[k]];
+      } else {
+        current.push(list[k]);
+      }
+    }
+    out.push(current);
+    return out;
+  }
+
   function boxOf(groups, first, last) {
     var g = groups[first];
     var box = { x0: g.x0, x1: g.x1, y0: g.y0, y1: g.y1 };
@@ -144,6 +166,7 @@
 
   return {
     groupRuns: groupRuns,
+    splitIndent: splitIndent,
     boxOf: boxOf,
     mismatch: mismatch,
     alignGroups: alignGroups,

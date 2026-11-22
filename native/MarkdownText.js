@@ -6,7 +6,14 @@
   // 与 LatexText 相同的公式定界符，先把公式抽成占位符再做 Markdown 解析，
   // 避免 **粗体** 跨公式时把星号当正文残留。
   var MATH = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\))/g;
-  var MARK = /[*_~`]|\[[^\]\n]{0,200}\]\(/;
+  // 标记字符：删除线先于星号判断，否则 ~~ 会被星号规则提前截断。
+  var MARK = /~~|[*_`]|\[[^\]\n]{0,200}\]\(/;
+  // 列表项：有序用「1.」或「1)」，无序用「-」「*」「+」。
+  var ORDERED = /^(\s*)(\d{1,3})[.)]\s+(.*)$/;
+  var UNORDERED = /^(\s*)([-*+])\s+(.*)$/;
+  var HEADING = /^\s{0,3}#{1,6}\s+(.*)$/;
+  // 缩进层级：每两级空格算一层，最多三层。
+  var MAX_LEVEL = 3;
 
   function latex() {
     return typeof MNITLatexText !== "undefined" ? MNITLatexText : null;
@@ -51,15 +58,13 @@
     return lx.renderMath(token.slice(open, token.length - close), display);
   }
 
-  // 行首的标题井号与列表符号换成排版可用的形式；块级类型已由模型给出，不再生成标题标签。
+  // 行首的标题井号去掉：块级类型由视觉模型给出，译文里不再生成标题标签。
   function preprocess(segment) {
-    return String(segment || "")
-      .split("\n")
-      .map(function (line) {
-        var text = line.replace(/^\s{0,3}#{1,6}\s*/, "");
-        return text.replace(/^(\s{0,3})[-*+]\s+/, "$1\u2022 ");
-      })
-      .join("\n");
+    return String(segment || "").split("\n").map(function (line) {
+      var head = HEADING.exec(line);
+      if (head) return head[1];
+      return line;
+    }).join("\n");
   }
 
   function inline(raw) {
@@ -109,8 +114,34 @@
     return out;
   }
 
+  // 列表项的级别：缩进空格每两级算一层。
+  function levelOf(spaces) {
+    var level = Math.floor(String(spaces || "").length / 2);
+    return Math.max(0, Math.min(MAX_LEVEL, level));
+  }
+
+  // 一行是列表项时返回条目信息，否则返回 null。
+  function listItem(line) {
+    var ordered = ORDERED.exec(line);
+    if (ordered) {
+      return { ordered: true, level: levelOf(ordered[1]), marker: ordered[2] + ".", text: ordered[3] };
+    }
+    var unordered = UNORDERED.exec(line);
+    if (unordered) {
+      return { ordered: false, level: levelOf(unordered[1]), marker: "•", text: unordered[2] === "*" ? unordered[3] : unordered[3] };
+    }
+    return null;
+  }
+
+  // 列表项渲染成独立块：首行用负缩进做出悬挂效果，续行与正文对齐。
+  function listHtml(item) {
+    var classes = "md-li " + (item.ordered ? "md-ol" : "md-ul");
+    if (item.level > 0) classes += " md-lv" + item.level;
+    return '<span class="' + classes + '">' + esc(item.marker) + " " + inline(item.text) + "</span>";
+  }
+
   // 译文用 Markdown 表达：**粗体**、*斜体*、~~删除线~~、`行内代码`、[文字](链接)、
-  // 行首 - 列表与 # 标题；$...$ 公式仍然交给 LatexText 渲染。
+  // 数字列表与项目符号列表；$...$ 公式仍然交给 LatexText 渲染。
   function render(text) {
     var source = String(text || "");
     var tokens = [];
@@ -120,7 +151,37 @@
       tokens.push(mathToken(token));
       return mark + (tokens.length - 1) + mark;
     });
-    var html = inline(preprocess(replaced));
+
+    // 按行切分：连续的列表行归成一个列表块，其余行按段落输出。
+    var lines = replaced.split("\n");
+    var html = "";
+    var index = 0;
+    while (index < lines.length) {
+      var item = listItem(lines[index]);
+      if (!item) {
+        var plain = lines[index];
+        var head = HEADING.exec(plain);
+        html += inline(head ? head[1] : plain);
+        index += 1;
+        continue;
+      }
+      var run = [item];
+      index += 1;
+      while (index < lines.length) {
+        var next = listItem(lines[index]);
+        if (!next) break;
+        run.push(next);
+        index += 1;
+      }
+      var ordered = run[0].ordered;
+      var body = run.map(function (entry) {
+        var marker = entry.ordered ? entry.marker : entry.marker;
+        var copy = { ordered: entry.ordered, level: entry.level, marker: marker, text: entry.text };
+        return listHtml(copy);
+      }).join("");
+      html += '<span class="md-list ' + (ordered ? "md-list-ol" : "md-list-ul") + '">' + body + "</span>";
+    }
+
     var back = new RegExp(mark + "(\\d+)" + mark, "g");
     return html.replace(back, function (whole, index) {
       var value = tokens[Number(index)];
@@ -128,5 +189,11 @@
     });
   }
 
-  return { render: render, inline: inline, preprocess: preprocess, leaf: leaf };
+  return {
+    render: render,
+    inline: inline,
+    preprocess: preprocess,
+    leaf: leaf,
+    listItem: listItem,
+  };
 });

@@ -1,0 +1,14 @@
+ 1 caption  dy0=-19 dyc=5 fit=1
+ 2 text     dy0=13 dyc=3 fit=1
+ 3 list     dy0=-6 dyc=7 fit=1
+ 4 list     dy0=12 dyc=1 fit=0.833
+ 5 list     dy0=2 dyc=11 fit=1
+ 6 list     dy0=14 dyc=0 fit=0.979
+ 7 list     dy0=-9 dyc=13 fit=1
+ 8 text     dy0=21 dyc=10 fit=0.964
+ 9 text     dy0=-11 dyc=3 fit=1
+10 text     dy0=-1 dyc=3 fit=1
+11 text     dy0=12 dyc=26 fit=1
+12 text     dy0=17 dyc=73 fit=1
+13 text     dy0=19 dyc=12 fit=0.643
+blocks 13 meanCenterDev 13 maxCenterDev 73

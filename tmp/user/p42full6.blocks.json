@@ -1,0 +1,184 @@
+[
+ {
+  "rect": {
+   "x": 169.56,
+   "y": 118.72399999999999,
+   "width": 948.28,
+   "height": 101.00399999999999
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "translation": "第二次查找是：一个除名称外被剥离掉所有内容的项，对规则而言是不可见的；正因如此，定义 47 才能在它所恢复的状态没有纤维时收回一个纤维，而引理 72 才能移除已删除情节所作出的注册。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 169.56,
+   "y": 221.5,
+   "width": 948.28,
+   "height": 93.91600000000004
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "translation": "**引理 57.（残留项。）** 当 $\\tau_n=\\top$、$\\theta_n=\\mathrm{Inactive}(\\bot)$、$\\sigma_n=\\varnothing$，且不存在 $m$ 使 $\\pi_m=n$ 时，称 $n$ 在 $\\gamma$ 处是残留的；残留项满足 $\\gamma\\approx\\gamma\\setminus n$。若 $n$ 在 $\\gamma$ 处是残留的，则对每个规则以及每个 $m\\ne n$：",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 184.63199999999998,
+   "y": 315.416,
+   "width": 933.208,
+   "height": 120.49600000000001
+  },
+  "type": "list",
+  "level": 0,
+  "latex": "",
+  "translation": "1. 在 $\\gamma$ 处作用于 $m$ 的规则，也在 $\\gamma\\setminus n$ 处作用于 $m$，并且二者到达的状态仅在 $n$ 处的项上不同，而该项保持残留；\n2. 反过来，在 $\\gamma\\setminus n$ 处作用于 $m$ 的规则也在 $\\gamma$ 处适用，除非它是一个 O-Insert，绘制名称 $n$ 或占用 $p_n$ 的一个键。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 169.56,
+   "y": 425.28,
+   "width": 948.28,
+   "height": 141.76000000000002
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "translation": "*证明.* 残留的 $n$ 不会对作用于 $m\\ne n$ 的规则所读取的任何观察前提作出贡献。它不是 Active，因此 $\\sigma_n$ 不会进入任何 $\\sigma_\\gamma$，并且 $n$ 不是任何键的提供者，这使得 $\\gamma\\models d_m$ 与 $\\mathrm{target}_m$ 保持不变；$\\mathrm{installed}_n$ 失败，因此 $n$ 不会为 $\\mathrm{relied}_m$ 贡献任何析取项；没有 $\\pi_m$ 命名 $n$，所以 $m$ 的 O-Remove 的前提 $\\forall m'.\\,\\pi_{m'}\\ne m$ 保持不变；而 $\\theta_n$、$\\tau_n$ 与 $\\pi_n$ 只被作用于 $n$ 的规则读取。第 (2) 条所例外的两个前提，正是该移除所放松的两个前提：缺失的名称是新鲜的，而缺失的提供关系满足其余所有条件。由引理 54，作用于 $m\\ne n$ 的任何规则都不会写入 $n$ 的字段，因此该项得以保留；并且由定义 48，该步骤的状态映射被限制在 $m$ 上，因此它使 $\\sigma_n$ 保持为空。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 169.56,
+   "y": 575.9,
+   "width": 948.28,
+   "height": 209.09599999999998
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "translation": "简化生命周期状态以及与之匹配的规则，会得到一个子演算，而并非每个结果都能在简化后保留。丢弃第 4.3.1 节才是关键情形，它就是第 4.3 节开篇的划分从元理论视角的解读：正是它的守卫确立了定义 58 的条款 (3) 和 (4)，而定理 63 依赖于该守卫所创建的区间，因此没有它，这三个结论都不成立。其余三个小节所添加的内容可以在不干扰下文结果的情况下被简化掉，因为它们各自只是向定义 49 所固定的那一个状态空间添加规则。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 169.56,
+   "y": 786.768,
+   "width": 273.808,
+   "height": 53.160000000000046
+  },
+  "type": "heading",
+  "level": 2,
+  "latex": "",
+  "translation": "4.4.1. 保持性",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 169.56,
+   "y": 845.2439999999999,
+   "width": 948.28,
+   "height": 88.60000000000008
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "translation": "定义 45 固定了注册表的形状，而在下文结果能够向其中添加内容之前，必须依据该形状检查这些规则。本小节识别这些规则所保持的不变式，其中第一个条款就是该形状，其余条款则是那些结果所假设的内容。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 169.56,
+   "y": 971.056,
+   "width": 948.28,
+   "height": 51.38800000000005
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "translation": "**定义 58.** 当对所有 $m,n\\in\\operatorname{dom}(F_\\gamma)$ 以及所有 $k\\in K$ 都满足以下条件时，称注册表 $F_\\gamma$ 是良构的：",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 184.63199999999998,
+   "y": 1004.7239999999999,
+   "width": 933.208,
+   "height": 115.1800000000001
+  },
+  "type": "list",
+  "level": 0,
+  "latex": "",
+  "translation": "1. $\\pi_n\\in\\operatorname{dom}(F_\\gamma)\\cup\\{\\mathrm{root}\\}$；\n2. $m\\ne n\\Rightarrow p_m\\cap p_n=\\varnothing$；\n3. $\\mathrm{installed}_n(\\gamma)\\Rightarrow \\omega_n$ 在 $d_n$ 上全定义，并在 $\\operatorname{dom}(F_\\gamma)$ 中取值；\n4. $\\mathrm{installed}_n(\\gamma)\\land k\\in d_n\\land \\omega_n(k)=m\\Rightarrow \\mathrm{installed}_m(\\gamma)$。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 169.56,
+   "y": 1111.044,
+   "width": 948.28,
+   "height": 79.74000000000007
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "translation": "条款 (1) 就是定义 45 中的树，一次读取一条边，并让父指针落在注册表中。该定义还要求的无环性不需要另设条款，因为一个指针所命名的纤维必定在命名它的纤维之前被注册。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 169.56,
+   "y": 1194.328,
+   "width": 948.28,
+   "height": 65.56400000000006
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "translation": "**定理 59.（保持性。）** 若 $F^t$ 是良构的，则无论步骤 $t$ 应用哪条规则，$F^{t+1}$ 也是良构的。每个条款都在 $\\gamma^{t+1}$ 处由 $\\gamma^t$ 处的全部四个条款建立。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 169.56,
+   "y": 1261.664,
+   "width": 449.64799999999997,
+   "height": 47.844000000000044
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "translation": "*证明.* 设步骤 $t$ 作用于 $n$。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 169.56,
+   "y": 1293.56,
+   "width": 948.28,
+   "height": 70.88000000000007
+  },
+  "type": "text",
+  "level": 0,
+  "latex": "",
+  "translation": "(1) 由表 1，只有 O-Insert 与 O-Remove 会写入 $\\pi$ 或 $\\operatorname{dom}(F_\\gamma)$。O-Insert 以 $\\pi_n\\in\\operatorname{dom}(F^t)\\cup\\{\\mathrm{root}\\}$ 作为前提，这正是针对它所添加的纤维的条款，并且它不改变其他任何 $\\pi$。",
+  "translatable": true
+ },
+ {
+  "rect": {
+   "x": 602.88,
+   "y": 1669.224,
+   "width": 60.28800000000005,
+   "height": 56.70400000000005
+  },
+  "type": "text",
+  "level": 7,
+  "latex": "",
+  "translation": "42",
+  "translatable": true
+ }
+]

@@ -1,0 +1,159 @@
+[
+ {
+  "sourcePage": 4,
+  "targetPage": 1,
+  "sourceBlocks": 11,
+  "targetBlocks": 12,
+  "positioned": 11,
+  "positionRate": 1,
+  "sourceChars": 2530,
+  "targetChars": 856,
+  "residualSourceChars": 0,
+  "residualRate": 0,
+  "overflowRate": 0.36363636363636365,
+  "overflowing": 4,
+  "overflowDetails": [
+   {
+    "ratio": 1.17,
+    "text": "1.Introduction"
+   },
+   {
+    "ratio": 1.2,
+    "text": "1.1.DimensionsofComposability"
+   },
+   {
+    "ratio": 1.2,
+    "text": "1.2.MotivatingExamples"
+   },
+   {
+    "ratio": 1.2,
+    "text": "1.2.1.PluginSystems"
+   }
+  ],
+  "crowdingRate": 0,
+  "crowdingSamples": [],
+  "fidelityChangedRatio": 0.09469507503964507
+ },
+ {
+  "sourcePage": 5,
+  "targetPage": 2,
+  "sourceBlocks": 10,
+  "targetBlocks": 10,
+  "positioned": 10,
+  "positionRate": 1,
+  "sourceChars": 3023,
+  "targetChars": 1219,
+  "residualSourceChars": 0,
+  "residualRate": 0,
+  "overflowRate": 0.2,
+  "overflowing": 2,
+  "overflowDetails": [
+   {
+    "ratio": 1.2,
+    "text": "1.2.2.Self-EvolvingAgentHarnes"
+   },
+   {
+    "ratio": 1.2,
+    "text": "1.2.3.TheCoarse-GrainedWorkaro"
+   }
+  ],
+  "crowdingRate": 0,
+  "crowdingSamples": [],
+  "fidelityChangedRatio": 0.11030300719330867
+ },
+ {
+  "sourcePage": 29,
+  "targetPage": 3,
+  "sourceBlocks": 13,
+  "targetBlocks": 20,
+  "positioned": 13,
+  "positionRate": 1,
+  "sourceChars": 2425,
+  "targetChars": 927,
+  "residualSourceChars": 0,
+  "residualRate": 0,
+  "overflowRate": 0.07692307692307693,
+  "overflowing": 1,
+  "overflowDetails": [
+   {
+    "ratio": 1.25,
+    "text": "L-Reload"
+   }
+  ],
+  "crowdingRate": 0.05,
+  "crowdingSamples": [
+   {
+    "a": "𝖨𝗇𝖺𝖼𝗍𝗂𝗏𝖾𝖠𝖼𝗍",
+    "b": "L-Reload",
+    "overlap": 90
+   }
+  ],
+  "fidelityChangedRatio": 0.07961536994959974
+ },
+ {
+  "sourcePage": 40,
+  "targetPage": 4,
+  "sourceBlocks": 12,
+  "targetBlocks": 20,
+  "positioned": 12,
+  "positionRate": 1,
+  "sourceChars": 2859,
+  "targetChars": 1030,
+  "residualSourceChars": 0,
+  "residualRate": 0,
+  "overflowRate": 0.16666666666666666,
+  "overflowing": 2,
+  "overflowDetails": [
+   {
+    "ratio": 2.27,
+    "text": "O-Insertundefined𝖨𝗇𝖺𝖼𝗍𝗂\ud835"
+   },
+   {
+    "ratio": 1.58,
+    "text": "O-Retireunconstrainedunchanged"
+   }
+  ],
+  "crowdingRate": 0.2,
+  "crowdingSamples": [
+   {
+    "a": "step𝑡=L-Unload(𝑛)",
+    "b": "1.仅当步骤作用于时，写入才位于内；2.仅在",
+    "overlap": 6375
+   },
+   {
+    "a": "installed𝑡𝑛∧¬install",
+    "b": "1.仅当步骤作用于时，写入才位于内；2.仅在",
+    "overlap": 3060
+   },
+   {
+    "a": "installed𝑡𝑛∧¬install",
+    "b": "；5.、、、与随的进入而产生，且不再被写入，",
+    "overlap": 4653
+   },
+   {
+    "a": "𝑚≠𝑛",
+    "b": "（1）一个不写入任何表，第五列未指名任何表，",
+    "overlap": 330
+   }
+  ],
+  "fidelityChangedRatio": 0.08301912608140753
+ },
+ {
+  "sourcePage": 48,
+  "targetPage": 5,
+  "sourceBlocks": 12,
+  "targetBlocks": 15,
+  "positioned": 11,
+  "positionRate": 0.9166666666666666,
+  "sourceChars": 2943,
+  "targetChars": 1049,
+  "residualSourceChars": 33,
+  "residualRate": 0.011213047910295617,
+  "overflowRate": 0,
+  "overflowing": 0,
+  "overflowDetails": [],
+  "crowdingRate": 0,
+  "crowdingSamples": [],
+  "fidelityChangedRatio": 0.09177132141999995
+ }
+]

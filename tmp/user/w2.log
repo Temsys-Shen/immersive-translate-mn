@@ -1,0 +1,136 @@
+$ vitest run
+
+ RUN  v5.1.0 /Users/shenshichao/Projects/immersive-translate
+
+ ✓ tests/pagealigner.test.ts (6 tests) 13ms
+ ✓ tests/batches.test.ts (4 tests) 5ms
+ ✓ tests/startup.test.ts (3 tests) 25ms
+ ✓ tests/vision.test.ts (14 tests) 14ms
+ ✓ tests/native.test.ts (34 tests) 24ms
+ ✓ tests/cache.test.ts (17 tests) 63ms
+ ✓ tests/glossaryStore.test.ts (14 tests) 33ms
+ ✓ tests/peek.test.ts (13 tests) 7ms
+ ✓ tests/latextext.test.ts (9 tests) 9ms
+ ✓ tests/markdowntext.test.ts (9 tests) 28ms
+ ✓ tests/pagetranslate.test.ts (2 tests) 14ms
+ ✓ tests/protectedblocks.test.ts (3 tests) 12ms
+ ✓ tests/protection.test.ts (9 tests) 10ms
+ ❯ tests/pageimage.test.ts (4 tests | 4 failed) 25ms
+   ❯ PageImageCache 页图缓存 (4)
+     × 按页清除只影响同一文档同一页 10ms
+     × 按文档清除覆盖该文档所有页，其他文档保留 2ms
+     × 清除后用空数据覆写，读取视为未命中 7ms
+     × 缺少文档标识时不清理任何页 3ms
+ ✓ tests/providers.test.ts (4 tests) 5ms
+ ✓ tests/precisepeek.test.ts (3 tests) 4ms
+ ✓ tests/overlay.test.ts (5 tests) 7ms
+ ✓ tests/pagecomposer.test.ts (5 tests) 13ms
+ ✓ tests/settings.test.ts (7 tests) 11ms
+ ✓ tests/math.test.ts (11 tests) 7ms
+ ✓ tests/filters.test.ts (4 tests) 7ms
+ ✓ tests/pageraster.test.ts (2 tests) 3ms
+ ✓ tests/glossary.test.ts (11 tests) 4ms
+ ✓ tests/bridge.test.ts (9 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/pageimage.test.ts > PageImageCache 页图缓存 > 按页清除只影响同一文档同一页
+AssertionError: expected [ 'doc_1_a.jpg', 'doc_1_b.jpg', …(2) ] to deeply equal [ 'doc_2_a', 'other_1_a' ]
+
+- Expected
++ Received
+
+  [
+-   "doc_2_a",
+-   "other_1_a",
++   "doc_1_a.jpg",
++   "doc_1_b.jpg",
++   "doc_2_a.jpg",
++   "other_1_a.jpg",
+  ]
+
+ ❯ tests/pageimage.test.ts:93:29
+     91|
+     92|     expect(cache.clearPage("doc", 1)).toBe(2);
+     93|     expect(harness.names()).toEqual(["doc_2_a", "other_1_a"]);
+       |                             ^
+     94|   });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/pageimage.test.ts > PageImageCache 页图缓存 > 按文档清除覆盖该文档所有页，其他文档保留
+AssertionError: expected [ 'doc_1_a.jpg', 'doc_2_a.jpg', …(1) ] to deeply equal [ 'other_1_a' ]
+
+- Expected
++ Received
+
+  [
+-   "other_1_a",
++   "doc_1_a.jpg",
++   "doc_2_a.jpg",
++   "other_1_a.jpg",
+  ]
+
+ ❯ tests/pageimage.test.ts:104:29
+    102|
+    103|     expect(cache.clearDocument("doc")).toBe(2);
+    104|     expect(harness.names()).toEqual(["other_1_a"]);
+       |                             ^
+    105|   });
+    106|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/pageimage.test.ts > PageImageCache 页图缓存 > 清除后用空数据覆写，读取视为未命中
+AssertionError: expected { image: true } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "image": true,
+}
+
+ ❯ tests/pageimage.test.ts:115:50
+    113|     cache.clearPage("doc", 1);
+    114|
+    115|     expect(cache.read(cache.key("doc", 1, "a"))).toBeNull();
+       |                                                  ^
+    116|   });
+    117|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/pageimage.test.ts > PageImageCache 页图缓存 > 缺少文档标识时不清理任何页
+AssertionError: expected [ 'doc_1_a.jpg' ] to deeply equal [ 'doc_1_a' ]
+
+- Expected
++ Received
+
+  [
+-   "doc_1_a",
++   "doc_1_a.jpg",
+  ]
+
+ ❯ tests/pageimage.test.ts:125:29
+    123|     expect(cache.clearPage("", 1)).toBe(0);
+    124|     expect(cache.clearDocument("")).toBe(0);
+    125|     expect(harness.names()).toEqual(["doc_1_a"]);
+       |                             ^
+    126|   });
+    127| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 23 passed (24)
+      Tests  4 failed | 198 passed (202)
+   Start at  13:09:54
+   Duration  656ms (tests 43%, import 31%, transform 14%, worker 11%)
+
+    Isolate  24 workers spawned · ~131ms startup each (spawn + environment, per file)
+             at least ~319ms faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.

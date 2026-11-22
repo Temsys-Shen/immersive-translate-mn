@@ -1,0 +1,5 @@
+page {"width":1240,"height":1754} blocks 14
+0 text y=0.0710 h=0.0430
+1 text y=0.1290 h=0.0390
+2 list y=0.1820 h=0.0540
+3 text y=0.2440 h=0.0660

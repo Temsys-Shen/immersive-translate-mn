@@ -1,0 +1,8 @@
+W 878 H 1200 blocks 7 html 488838
+ 0 table    L0 y=42 h=293 
+ 1 caption  L7 y=347 h=37 表 1 | 各规则作为在其所作用的纤维 $n$ 上执行的写入，其中 $\mathrm{s
+ 2 text     L0 y=388 h=54 **引理 54.** 将表 1 与定义 48 结合解读：对于每个步骤 $t$，以及在 $
+ 3 list     L0 y=429 h=197 1. 仅在 $\mathrm{step}^{t}$ 作用于 $m$ 的位置，才有 $\s
+ 4 text     L0 y=620 h=226 *证明。* 设步骤 $\mathrm{step}$ 在 $n$ 处应用规则 $r$。根据
+ 5 list     L0 y=836 h=300 1. $\mathrm{edit}^{t}$ 不写入任何表项（第五列也未列出任何表项），
+ 6 text     L7 y=1171 h=29 40

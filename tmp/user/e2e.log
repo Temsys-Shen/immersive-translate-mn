@@ -1,0 +1,8 @@
+=== TRACE LINES ===
+[MNIT][translate] | page.start | page=40 | doc=doc
+[MNIT][translate] | page.captured | width=878 | height=1200 | bands=1 | maxEdge=1600
+[MNIT][translate] | page.raster | ms=0 | width=878 | height=1200
+[MNIT][translate] | page.vision | ms=0 | blocks=2 | truncated=false
+[MNIT][translate] | page.blocks | total=2 | translatable=0 | protected=2
+[MNIT][translate] | page.failed | ms=0 | error=识别结果缺少可翻译文本
+=== COUNT === 6

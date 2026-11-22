@@ -1,0 +1,151 @@
+  // 把任意 HTML 渲染成 UIImage（离屏 UIWebView + takeSnapshotWithWidth）。
+  //
+  // 合成任务串行执行：一次只保留一个离屏网页。多个网页同时解码整页底图，
+  // 在 iPad 上会同时压满主线程与内存，表现就是「HTML 加载超时」。
+  var snapshotQueue = Promise.resolve();
+
+  function snapshotHtml(html, width, height, env) {
+    var run = function () { return snapshotAttempt(html, width, height, env, 0); };
+    var job = snapshotQueue.then(run, run);
+    snapshotQueue = job.then(function () {}, function () {});
+    return job;
+  }
+
+  // 加载超时说明离屏网页本身没有起来，换一个新的网页重试一次。
+  function snapshotAttempt(html, width, height, env, retries) {
+    return renderHtml(html, width, height, env).catch(function (error) {
+      var message = String((error && error.message) || error);
+      if (retries >= 1 || message.indexOf("加载超时") < 0) throw error;
+      return snapshotAttempt(html, width, height, env, retries + 1);
+    });
+  }
+
+  function renderHtml(html, width, height, env) {
+    return new Promise(function (resolve, reject) {
+      var parent = parentView(env);
+      if (!parent) {
+        reject(new Error("页面截图失败：找不到可用的宿主视图"));
+        return;
+      }
+      var w = Math.max(1, Math.round(width));
+      var h = Math.max(1, Math.round(height));
+      var size = w + "×" + h;
+      var webview;
+      try {
+        webview = new UIWebView({ x: -5000, y: 0, width: w, height: h });
+        webview.backgroundColor = UIColor.whiteColor();
+        webview.scalesPageToFit = false;
+        webview.hidden = false;
+        webview.userInteractionEnabled = false;
+        parent.addSubview(webview);
+        webview.loadHTMLStringBaseURL(html, NSURL.URLWithString("about:blank"));
+      } catch (error) {
+        reject(new Error("页面截图失败：创建离屏网页失败（" + detailOf(error) + "）"));
+        return;
+      }
+      var done = false;
+      var waiting = false;
+      var imageTries = 0;
+      var snapshotTries = 0;
+      var phase = "load";
+      var phaseTicks = 0;
+      var totalTicks = 0;
+      // 每个阶段单独计时，避免加载阶段的等待吃掉后面的配额。
+      var PHASE_LIMIT = { load: 100, image: 160, snapshot: 60 };
+      function finish(error, image) {
+        if (done) return;
+        done = true;
+        try { webview.removeFromSuperview(); } catch (ignore) { /* ignore */ }
+        if (error) reject(error);
+        else resolve(image);
+      }
+      function setPhase(next) {
+        if (phase === next) return;
+        phase = next;
+        phaseTicks = 0;
+      }
+      function snapshot() {
+        if (done) return;
+        snapshotTries += 1;
+        try {
+          webview.takeSnapshotWithWidth(w, function (image) {
+            if (done) return;
+            if (image) { finish(null, image); return; }
+            if (snapshotTries >= 3) {
+              finish(new Error("页面截图失败：takeSnapshot 返回空（" + size + "）"));
+            } else {
+              waiting = false;
+            }
+          });
+        } catch (error) {
+          finish(new Error("页面截图失败：takeSnapshot 异常（" + detailOf(error) + "）"));
+        }
+      }
+      function imagesReady(callback) {
+        var script = "(function(){if(window.__mnAligned!==true)return 'false';" +
+          "var i=document.images;if(!i.length)return 'true';" +
+          "for(var n=0;n<i.length;n++){if(!i[n].complete)return 'false';}return 'true';})()";
+        try {
+          webview.evaluateJavaScript(script, function (raw) {
+            callback(String(raw) === "true");
+          });
+        } catch (error) {
+          callback(false);
+        }
+      }
+      NSTimer.scheduledTimerWithTimeInterval(0.15, true, function (timer) {
+        if (done) { timer.invalidate(); return; }
+        totalTicks += 1;
+        phaseTicks += 1;
+        if (totalTicks > 700) {
+          timer.invalidate();
+          finish(new Error("页面截图失败：渲染总超时（" + size + "）"));
+          return;
+        }
+        if (phaseTicks > (PHASE_LIMIT[phase] || 160)) {
+          timer.invalidate();
+          finish(new Error("页面截图失败：" +
+            (phase === "load" ? "离屏网页加载超时" : phase === "image" ? "页面底图与版面脚本超时" : "截图超时") +
+            "（" + size + "）"));
+          return;
+        }
+        if (waiting) return;
+        var loading;
+        try { loading = Boolean(webview.loading); } catch (error) { loading = false; }
+        if (loading) return;
+        setPhase("image");
+        waiting = true;
+        imagesReady(function (ready) {
+          if (done) return;
+          if (!ready) {
+            waiting = false;
+            imageTries += 1;
+            return;
+          }
+          setPhase("snapshot");
+          try { webview.evaluateJavaScript("window.scrollTo(0,0)", function () {}); } catch (error) { /* ignore */ }
+          // 读回对齐诊断数据并记日志，便于核对模型框与最终落位的偏差。
+          try {
+            webview.evaluateJavaScript(
+              "(function(){var d=document.getElementById('mn-diag');return d?d.textContent:'';})()",
+              function (raw) {
+                var text = String(raw || "");
+                if (!text) return;
+                try {
+                  var data = JSON.parse(text);
+                  MNITTrace.write("align", "placement", data);
+                } catch (error) {
+                  MNITTrace.write("align", "placement.raw", { text: text.slice(0, 400) });
+                }
+              },
+            );
+          } catch (error) { /* ignore */ }
+          NSTimer.scheduledTimerWithTimeInterval(0.1, false, function () {
+            if (done) return;
+            waiting = false;
+            snapshot();
+          });
+        });
+      });
+    });
+  }

@@ -7,12 +7,15 @@
   function create(config) {
     var imageCache = MNITPageImageCache.create({ mainPath: config.mainPath });
     var imageView = MNITPageImageView.create();
-    var engine = MNITPageTranslate.create({
+    var engine = MNITLayerPage.create({
       getSettings: config.getSettings,
       getWindow: config.getWindow,
       imageCache: imageCache,
       imageView: imageView,
       notify: config.notify,
+      typst: config.typst,
+      service: config.service,
+      currentDoc: config.currentDoc,
     });
 
     function update(candidates, currentPageNo, docMd5) {

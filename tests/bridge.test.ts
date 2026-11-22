@@ -20,6 +20,7 @@ const STATE = {
     visionModel: "",
     imageMaxEdge: 1600,
     precisionLevel: "standard",
+    renderEngine: "typst",
     sourceLang: "auto",
     targetLang: "zh",
   },

@@ -1,0 +1,5054 @@
+{
+ "pdf": "/Users/shenshichao/Downloads/A Programming Paradigm for Spatiotemporal Composability.pdf",
+ "pages": [
+  {
+   "page": 4,
+   "width": 595.2755737304688,
+   "height": 841.8897705078125,
+   "bodySize": 11,
+   "images": [],
+   "figureRegions": [],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 100.01237487792969,
+      "w": 94.60099029541016,
+      "h": 12.713996887207031
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "1. Introduction",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 100.01237487792969,
+        "w": 94.60099029541016,
+        "h": 12.713996887207031
+       },
+       "size": 13,
+       "lines": [
+        {
+         "text": "1. Introduction",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 100.01237487792969,
+          "w": 94.60099029541016,
+          "h": 12.713996887207031
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "ZAMMCR+TeXGyrePagella-Bold",
+           "size": 13,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "1. Introduction",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 100.01237487792969,
+            "w": 94.60099029541016,
+            "h": 12.713996887207031
+           }
+          }
+         ],
+         "size": 13,
+         "baseline": 109.37237548828125
+        }
+       ]
+      }
+     ],
+     "text": "1. Introduction",
+     "size": 13,
+     "lineCount": 1,
+     "charCount": 14,
+     "boldChars": 14,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 1,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p4b1",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 129.04837036132812,
+      "w": 455.7434768676758,
+      "h": 134.03500366210938
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Composition—assembling complex systems from simpler parts—is a foundational principle of\nsoftware engineering [1]. Traditionally, composition isstatic: function calls, module imports,\nand class inheritance are resolved at compile time and remain fixed throughout execution.\nHowever, modern software increasingly demandsdynamiccomposition, where components\nare loaded, unloaded, and reconfigured at runtime. Plugin architectures [2] and self-evolving\nagent harnesses both require systems that can safely add and remove functionality on the\nfly, yet current practice defers to coarse-grained mechanisms [3] that reconfigure only by\nrestarting, discarding runtime state. Despite the growing practical importance of dynamic\ncomposition, its theoretical foundations remain underdeveloped, compared to the rich formal\nframeworks available for static composition.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 129.04837036132812,
+        "w": 455.7434768676758,
+        "h": 134.03500366210938
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "Composition—assembling complex systems from simpler parts—is a foundational principle of",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 129.04837036132812,
+          "w": 453.54334259033203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Composition—assembling complex systems from simpler parts—is a foundational principle of",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 129.04837036132812,
+            "w": 453.54334259033203,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 137.03436279296875
+        },
+        {
+         "text": "software engineering [1]. Traditionally, composition isstatic: function calls, module imports,",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 142.6333465576172,
+          "w": 455.74329376220703,
+          "h": 11.154006958007812
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "software engineering [1]. Traditionally, composition is",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 142.71035766601562,
+            "w": 267.8456497192383,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "JGVJKB+TeXGyrePagella-Italic",
+           "size": 11,
+           "bold": false,
+           "italic": true,
+           "mono": false,
+           "math": false,
+           "text": "static",
+           "bbox": {
+            "x": 342.39593505859375,
+            "y": 142.6333465576172,
+            "w": 23.63897705078125,
+            "h": 11.0989990234375
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": ": function calls, module imports,",
+           "bbox": {
+            "x": 366.034912109375,
+            "y": 142.71035766601562,
+            "w": 160.57452392578125,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 150.69635009765625
+        },
+        {
+         "text": "and class inheritance are resolved at compile time and remain fixed throughout execution.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 156.37240600585938,
+          "w": 455.7434768676758,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "and class inheritance are resolved at compile time and remain fixed throughout execution.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 156.37240600585938,
+            "w": 455.7434768676758,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 164.3583984375
+        },
+        {
+         "text": "However, modern software increasingly demandsdynamiccomposition, where components",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 169.95738220214844,
+          "w": 453.54334259033203,
+          "h": 11.154006958007812
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "However, modern software increasingly demands",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 170.03439331054688,
+            "w": 246.81363677978516,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "JGVJKB+TeXGyrePagella-Italic",
+           "size": 11,
+           "bold": false,
+           "italic": true,
+           "mono": false,
+           "math": false,
+           "text": "dynamic",
+           "bbox": {
+            "x": 321.71295166015625,
+            "y": 169.95738220214844,
+            "w": 38.092987060546875,
+            "h": 11.0989990234375
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "composition, where components",
+           "bbox": {
+            "x": 363.8391418457031,
+            "y": 170.03439331054688,
+            "w": 160.57034301757812,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 178.0203857421875
+        },
+        {
+         "text": "are loaded, unloaded, and reconfigured at runtime. Plugin architectures [2] and self-evolving",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 183.69638061523438,
+          "w": 453.54334259033203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "are loaded, unloaded, and reconfigured at runtime. Plugin architectures [2] and self-evolving",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 183.69638061523438,
+            "w": 453.54334259033203,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 191.682373046875
+        },
+        {
+         "text": "agent harnesses both require systems that can safely add and remove functionality on the",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 197.35836791992188,
+          "w": 453.5434036254883,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "agent harnesses both require systems that can safely add and remove functionality on the",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 197.35836791992188,
+            "w": 453.5434036254883,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 205.3443603515625
+        },
+        {
+         "text": "fly, yet current practice defers to coarse-grained mechanisms [3] that reconfigure only by",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 211.02035522460938,
+          "w": 453.54334259033203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "fly, yet current practice defers to coarse-grained mechanisms [3] that reconfigure only by",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 211.02035522460938,
+            "w": 453.54334259033203,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 219.00634765625
+        },
+        {
+         "text": "restarting, discarding runtime state. Despite the growing practical importance of dynamic",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 224.68234252929688,
+          "w": 453.5434036254883,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "restarting, discarding runtime state. Despite the growing practical importance of dynamic",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 224.68234252929688,
+            "w": 453.5434036254883,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 232.6683349609375
+        },
+        {
+         "text": "composition, its theoretical foundations remain underdeveloped, compared to the rich formal",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 238.34439086914062,
+          "w": 453.54346466064453,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "composition, its theoretical foundations remain underdeveloped, compared to the rich formal",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 238.34439086914062,
+            "w": 453.54346466064453,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 246.33038330078125
+        },
+        {
+         "text": "frameworks available for static composition.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 252.00637817382812,
+          "w": 213.55399322509766,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "frameworks available for static composition.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 252.00637817382812,
+            "w": 213.55399322509766,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 259.99237060546875
+        }
+       ]
+      }
+     ],
+     "text": "Composition—assembling complex systems from simpler parts—is a foundational principle of\nsoftware engineering [1]. Traditionally, composition isstatic: function calls, module imports,\nand class inheritance are resolved at compile time and remain fixed throughout execution.\nHowever, modern software increasingly demandsdynamiccomposition, where components\nare loaded, unloaded, and reconfigured at runtime. Plugin architectures [2] and self-evolving\nagent harnesses both require systems that can safely add and remove functionality on the\nfly, yet current practice defers to coarse-grained mechanisms [3] that reconfigure only by\nrestarting, discarding runtime state. Despite the growing practical importance of dynamic\ncomposition, its theoretical foundations remain underdeveloped, compared to the rich formal\nframeworks available for static composition.",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 751,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b2",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 288.3033752441406,
+      "w": 176.0109634399414,
+      "h": 10.758026123046875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "1.1. Dimensions of Composability",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 288.3033752441406,
+        "w": 176.0109634399414,
+        "h": 10.758026123046875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "1.1. Dimensions of Composability",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 288.3033752441406,
+          "w": 176.0109634399414,
+          "h": 10.758026123046875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "ZAMMCR+TeXGyrePagella-Bold",
+           "size": 11,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "1.1. Dimensions of Composability",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 288.3033752441406,
+            "w": 176.0109634399414,
+            "h": 10.758026123046875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 296.223388671875
+        }
+       ]
+      }
+     ],
+     "text": "1.1. Dimensions of Composability",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 29,
+     "boldChars": 29,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 1,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p4b3",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 312.8993835449219,
+      "w": 455.55799102783203,
+      "h": 24.738983154296875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "To characterize the requirements of dynamic composition, we identify two orthogonal dimen­\nsions beyond the well-studied algebraic aspects of composition:",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 312.8993835449219,
+        "w": 455.55799102783203,
+        "h": 24.738983154296875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "To characterize the requirements of dynamic composition, we identify two orthogonal dimen­",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 312.8993835449219,
+          "w": 455.55799102783203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "To characterize the requirements of dynamic composition, we identify two orthogonal dimen­",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 312.8993835449219,
+            "w": 455.55799102783203,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 320.8853759765625
+        },
+        {
+         "text": "sions beyond the well-studied algebraic aspects of composition:",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 326.5613708496094,
+          "w": 307.50504302978516,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "sions beyond the well-studied algebraic aspects of composition:",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 326.5613708496094,
+            "w": 307.50504302978516,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 334.54736328125
+        }
+       ]
+      }
+     ],
+     "text": "To characterize the requirements of dynamic composition, we identify two orthogonal dimen­\nsions beyond the well-studied algebraic aspects of composition:",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 135,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b4",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 87.36614227294922,
+      "y": 346.9463806152344,
+      "w": 439.24341583251953,
+      "h": 120.44998168945312
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "•Temporal composabilityaddresses thetimedimension: upon removal of a component,\nthe modifications the component made to the shared environment must be completely\nand safely reversed. This requires tracking every resource allocation, event registration,\nand state mutation the component performs, and guaranteeing their orderly reclamation\nupon removal.\n•Spatial composabilityaddresses thespacedimension: components must be able to\ndeclare, discover, and resolve their dependencies on one another in a structured and\nverifiable manner. This requires managing dependency topology and coordinating com­\nponent lifecycles in response to dependency changes.",
+       "bbox": {
+        "x": 87.36614227294922,
+        "y": 346.9463806152344,
+        "w": 439.24341583251953,
+        "h": 120.44998168945312
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "•Temporal composabilityaddresses thetimedimension: upon removal of a component,",
+         "bbox": {
+          "x": 87.36614227294922,
+          "y": 346.9463806152344,
+          "w": 439.24329376220703,
+          "h": 11.15399169921875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "•",
+           "bbox": {
+            "x": 87.36614227294922,
+            "y": 347.02337646484375,
+            "w": 6.159996032714844,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "ZAMMCR+TeXGyrePagella-Bold",
+           "size": 11,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Temporal composability",
+           "bbox": {
+            "x": 99.02613830566406,
+            "y": 347.08935546875,
+            "w": 122.22673034667969,
+            "h": 10.758026123046875
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "addresses the",
+           "bbox": {
+            "x": 224.63560485839844,
+            "y": 347.02337646484375,
+            "w": 66.62174987792969,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "JGVJKB+TeXGyrePagella-Italic",
+           "size": 11,
+           "bold": false,
+           "italic": true,
+           "mono": false,
+           "math": false,
+           "text": "time",
+           "bbox": {
+            "x": 294.64007568359375,
+            "y": 346.9463806152344,
+            "w": 19.5579833984375,
+            "h": 11.0989990234375
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "dimension: upon removal of a component,",
+           "bbox": {
+            "x": 317.5807800292969,
+            "y": 347.02337646484375,
+            "w": 209.02865600585938,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 355.0093688964844
+        },
+        {
+         "text": "the modifications the component made to the shared environment must be completely",
+         "bbox": {
+          "x": 99.02613830566406,
+          "y": 360.68536376953125,
+          "w": 425.38340759277344,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "the modifications the component made to the shared environment must be completely",
+           "bbox": {
+            "x": 99.02613830566406,
+            "y": 360.68536376953125,
+            "w": 425.38340759277344,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 368.6713562011719
+        },
+        {
+         "text": "and safely reversed. This requires tracking every resource allocation, event registration,",
+         "bbox": {
+          "x": 99.02613830566406,
+          "y": 374.3473815917969,
+          "w": 427.5834197998047,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "and safely reversed. This requires tracking every resource allocation, event registration,",
+           "bbox": {
+            "x": 99.02613830566406,
+            "y": 374.3473815917969,
+            "w": 427.5834197998047,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 382.3333740234375
+        },
+        {
+         "text": "and state mutation the component performs, and guaranteeing their orderly reclamation",
+         "bbox": {
+          "x": 99.02613830566406,
+          "y": 388.0093688964844,
+          "w": 425.38340759277344,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "and state mutation the component performs, and guaranteeing their orderly reclamation",
+           "bbox": {
+            "x": 99.02613830566406,
+            "y": 388.0093688964844,
+            "w": 425.38340759277344,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 395.995361328125
+        },
+        {
+         "text": "upon removal.",
+         "bbox": {
+          "x": 99.02613830566406,
+          "y": 401.67138671875,
+          "w": 70.79600524902344,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "upon removal.",
+           "bbox": {
+            "x": 99.02613830566406,
+            "y": 401.67138671875,
+            "w": 70.79600524902344,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 409.6573791503906
+        },
+        {
+         "text": "•Spatial composabilityaddresses thespacedimension: components must be able to",
+         "bbox": {
+          "x": 87.36614227294922,
+          "y": 415.2563781738281,
+          "w": 437.04322052001953,
+          "h": 11.15399169921875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "•",
+           "bbox": {
+            "x": 87.36614227294922,
+            "y": 415.3333740234375,
+            "w": 6.159996032714844,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "ZAMMCR+TeXGyrePagella-Bold",
+           "size": 11,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Spatial composability",
+           "bbox": {
+            "x": 99.02613830566406,
+            "y": 415.39935302734375,
+            "w": 111.96482849121094,
+            "h": 10.758026123046875
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "addresses the",
+           "bbox": {
+            "x": 216.310791015625,
+            "y": 415.3333740234375,
+            "w": 68.55886840820312,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "JGVJKB+TeXGyrePagella-Italic",
+           "size": 11,
+           "bold": false,
+           "italic": true,
+           "mono": false,
+           "math": false,
+           "text": "space",
+           "bbox": {
+            "x": 290.189453125,
+            "y": 415.2563781738281,
+            "w": 23.41900634765625,
+            "h": 11.0989990234375
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "dimension: components must be able to",
+           "bbox": {
+            "x": 318.92828369140625,
+            "y": 415.3333740234375,
+            "w": 205.4810791015625,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 423.3193664550781
+        },
+        {
+         "text": "declare, discover, and resolve their dependencies on one another in a structured and",
+         "bbox": {
+          "x": 99.02613830566406,
+          "y": 428.9953918457031,
+          "w": 425.38340759277344,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "declare, discover, and resolve their dependencies on one another in a structured and",
+           "bbox": {
+            "x": 99.02613830566406,
+            "y": 428.9953918457031,
+            "w": 425.38340759277344,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 436.98138427734375
+        },
+        {
+         "text": "verifiable manner. This requires managing dependency topology and coordinating com­",
+         "bbox": {
+          "x": 99.02613830566406,
+          "y": 442.6573791503906,
+          "w": 427.3979949951172,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "verifiable manner. This requires managing dependency topology and coordinating com­",
+           "bbox": {
+            "x": 99.02613830566406,
+            "y": 442.6573791503906,
+            "w": 427.3979949951172,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 450.64337158203125
+        },
+        {
+         "text": "ponent lifecycles in response to dependency changes.",
+         "bbox": {
+          "x": 99.02613830566406,
+          "y": 456.3193664550781,
+          "w": 258.12599182128906,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "ponent lifecycles in response to dependency changes.",
+           "bbox": {
+            "x": 99.02613830566406,
+            "y": 456.3193664550781,
+            "w": 258.12599182128906,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 464.30535888671875
+        }
+       ]
+      }
+     ],
+     "text": "•Temporal composabilityaddresses thetimedimension: upon removal of a component,\nthe modifications the component made to the shared environment must be completely\nand safely reversed. This requires tracking every resource allocation, event registration,\nand state mutation the component performs, and guaranteeing their orderly reclamation\nupon removal.\n•Spatial composabilityaddresses thespacedimension: components must be able to\ndeclare, discover, and resolve their dependencies on one another in a structured and\nverifiable manner. This requires managing dependency topology and coordinating com­\nponent lifecycles in response to dependency changes.",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 571,
+     "boldChars": 41,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0.07180385288966724,
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b5",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 476.7813720703125,
+      "w": 455.74329376220703,
+      "h": 79.38702392578125
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "In the static setting, temporal composability reduces to lexical scoping (e.g., RAII [4],\nbracket patterns [5]), and spatial composability reduces to module import resolution [6].\nIn the dynamic setting, where components arrive and depart at runtime, both dimensions\nbecome significantly harder: temporal composability must handle long-lived, stateful effects\nwhose scope is not lexically bounded; and spatial composability must handle dependencies\nthat appear, disappear, or change identity during execution.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 476.7813720703125,
+        "w": 455.74329376220703,
+        "h": 79.38702392578125
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "In the static setting, temporal composability reduces to lexical scoping (e.g., RAII [4],",
+         "bbox": {
+          "x": 87.36614227294922,
+          "y": 476.7813720703125,
+          "w": 439.24329376220703,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "In the static setting, temporal composability reduces to lexical scoping (e.g., RAII [4],",
+           "bbox": {
+            "x": 87.36614227294922,
+            "y": 476.7813720703125,
+            "w": 439.24329376220703,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 484.7673645019531
+        },
+        {
+         "text": "bracket patterns [5]), and spatial composability reduces to module import resolution [6].",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 490.4433898925781,
+          "w": 455.74329376220703,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "bracket patterns [5]), and spatial composability reduces to module import resolution [6].",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 490.4433898925781,
+            "w": 455.74329376220703,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 498.42938232421875
+        },
+        {
+         "text": "In the dynamic setting, where components arrive and depart at runtime, both dimensions",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 504.1053771972656,
+          "w": 453.5434036254883,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "In the dynamic setting, where components arrive and depart at runtime, both dimensions",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 504.1053771972656,
+            "w": 453.5434036254883,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 512.0913696289062
+        },
+        {
+         "text": "become significantly harder: temporal composability must handle long-lived, stateful effects",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 517.767333984375,
+          "w": 453.54334259033203,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "become significantly harder: temporal composability must handle long-lived, stateful effects",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 517.767333984375,
+            "w": 453.54334259033203,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 525.7533569335938
+        },
+        {
+         "text": "whose scope is not lexically bounded; and spatial composability must handle dependencies",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 531.4293212890625,
+          "w": 453.5434036254883,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "whose scope is not lexically bounded; and spatial composability must handle dependencies",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 531.4293212890625,
+            "w": 453.5434036254883,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 539.4153442382812
+        },
+        {
+         "text": "that appear, disappear, or change identity during execution.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 545.0913696289062,
+          "w": 290.0919876098633,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "that appear, disappear, or change identity during execution.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 545.0913696289062,
+            "w": 290.0919876098633,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 553.077392578125
+        }
+       ]
+      }
+     ],
+     "text": "In the static setting, temporal composability reduces to lexical scoping (e.g., RAII [4],\nbracket patterns [5]), and spatial composability reduces to module import resolution [6].\nIn the dynamic setting, where components arrive and depart at runtime, both dimensions\nbecome significantly harder: temporal composability must handle long-lived, stateful effects\nwhose scope is not lexically bounded; and spatial composability must handle dependencies\nthat appear, disappear, or change identity during execution.",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 442,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b6",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 581.3883666992188,
+      "w": 131.4939956665039,
+      "h": 10.75799560546875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "1.2. Motivating Examples",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 581.3883666992188,
+        "w": 131.4939956665039,
+        "h": 10.75799560546875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "1.2. Motivating Examples",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 581.3883666992188,
+          "w": 131.4939956665039,
+          "h": 10.75799560546875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "ZAMMCR+TeXGyrePagella-Bold",
+           "size": 11,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "1.2. Motivating Examples",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 581.3883666992188,
+            "w": 131.4939956665039,
+            "h": 10.75799560546875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 589.308349609375
+        }
+       ]
+      }
+     ],
+     "text": "1.2. Motivating Examples",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 22,
+     "boldChars": 22,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 1,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p4b7",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 623.7733764648438,
+      "w": 107.48101043701172,
+      "h": 10.967041015625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "1.2.1. Plugin Systems",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 623.7733764648438,
+        "w": 107.48101043701172,
+        "h": 10.967041015625
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "1.2.1. Plugin Systems",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 623.7733764648438,
+          "w": 107.48101043701172,
+          "h": 10.967041015625
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "WPJEQM+TeXGyrePagella-BoldItali",
+           "size": 11,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "1.2.1. Plugin Systems",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 623.7733764648438,
+            "w": 107.48101043701172,
+            "h": 10.967041015625
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 631.7593994140625
+        }
+       ]
+      }
+     ],
+     "text": "1.2.1. Plugin Systems",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 19,
+     "boldChars": 19,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 1,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p4b8",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 648.4353637695312,
+      "w": 453.5434036254883,
+      "h": 24.739013671875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Plugin systems are a canonical instance of dynamic composition. We use Visual Studio Code\n(VSCode), one of the most widely-used extensible IDEs, as a representative example.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 648.4353637695312,
+        "w": 453.5434036254883,
+        "h": 24.739013671875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "Plugin systems are a canonical instance of dynamic composition. We use Visual Studio Code",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 648.4353637695312,
+          "w": 453.5434036254883,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Plugin systems are a canonical instance of dynamic composition. We use Visual Studio Code",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 648.4353637695312,
+            "w": 453.5434036254883,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 656.42138671875
+        },
+        {
+         "text": "(VSCode), one of the most widely-used extensible IDEs, as a representative example.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 662.0973510742188,
+          "w": 412.18103790283203,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "(VSCode), one of the most widely-used extensible IDEs, as a representative example.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 662.0973510742188,
+            "w": 412.18103790283203,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 670.0833740234375
+        }
+       ]
+      }
+     ],
+     "text": "Plugin systems are a canonical instance of dynamic composition. We use Visual Studio Code\n(VSCode), one of the most widely-used extensible IDEs, as a representative example.",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 148,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b9",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 682.559326171875,
+      "w": 453.5435256958008,
+      "h": 65.72503662109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Temporal limitation.VSCode runs all extensions in a shared process called the extension\nhost. Although extensions can be installed dynamically, this host provides no mechanism to\nunload an individual extension’s code at runtime. Once an extension’sactivatefunction has\nexecuted, disabling or uninstalling it requires restarting the entire host, affecting all loaded\nextensions. Purely declarative extensions such as themes, keybindings, and snippets carry no",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 682.559326171875,
+        "w": 453.5435256958008,
+        "h": 65.72503662109375
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "Temporal limitation.VSCode runs all extensions in a shared process called the extension",
+         "bbox": {
+          "x": 87.36614227294922,
+          "y": 682.559326171875,
+          "w": 437.0434036254883,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "ZAMMCR+TeXGyrePagella-Bold",
+           "size": 11,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Temporal limitation.",
+           "bbox": {
+            "x": 87.36614227294922,
+            "y": 682.6253662109375,
+            "w": 103.6797866821289,
+            "h": 10.75799560546875
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "VSCode runs all extensions in a shared process called the extension",
+           "bbox": {
+            "x": 194.14169311523438,
+            "y": 682.559326171875,
+            "w": 330.2678527832031,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 690.5453491210938
+        },
+        {
+         "text": "host. Although extensions can be installed dynamically, this host provides no mechanism to",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 696.2213745117188,
+          "w": 453.54334259033203,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "host. Although extensions can be installed dynamically, this host provides no mechanism to",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 696.2213745117188,
+            "w": 453.54334259033203,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 704.2073974609375
+        },
+        {
+         "text": "unload an individual extension’s code at runtime. Once an extension’sactivatefunction has",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 709.8833618164062,
+          "w": 453.54334259033203,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "unload an individual extension’s code at runtime. Once an extension’s",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 709.8833618164062,
+            "w": 344.23477935791016,
+            "h": 11.0770263671875
+           }
+          },
+          {
+           "font": "QFHPJQ+DejaVuSansMono",
+           "size": 8.800000190734863,
+           "bold": false,
+           "italic": false,
+           "mono": true,
+           "math": false,
+           "text": "activate",
+           "bbox": {
+            "x": 418.30926513671875,
+            "y": 711.1834716796875,
+            "w": 42.38079833984375,
+            "h": 8.79998779296875
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "function has",
+           "bbox": {
+            "x": 463.90203857421875,
+            "y": 709.8833618164062,
+            "w": 60.5074462890625,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 717.869384765625
+        },
+        {
+         "text": "executed, disabling or uninstalling it requires restarting the entire host, affecting all loaded",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 723.5453491210938,
+          "w": 453.5435256958008,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "executed, disabling or uninstalling it requires restarting the entire host, affecting all loaded",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 723.5453491210938,
+            "w": 453.5435256958008,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 731.5313720703125
+        },
+        {
+         "text": "extensions. Purely declarative extensions such as themes, keybindings, and snippets carry no",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 737.2073364257812,
+          "w": 453.5434036254883,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "extensions. Purely declarative extensions such as themes, keybindings, and snippets carry no",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 737.2073364257812,
+            "w": 453.5434036254883,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 745.193359375
+        }
+       ]
+      }
+     ],
+     "text": "Temporal limitation.VSCode runs all extensions in a shared process called the extension\nhost. Although extensions can be installed dynamically, this host provides no mechanism to\nunload an individual extension’s code at runtime. Once an extension’sactivatefunction has\nexecuted, disabling or uninstalling it requires restarting the entire host, affecting all loaded\nextensions. Purely declarative extensions such as themes, keybindings, and snippets carry no",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 398,
+     "boldChars": 19,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0.04773869346733668,
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b10",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 294.8877868652344,
+      "y": 781.9881591796875,
+      "w": 5.5,
+      "h": 11.0770263671875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "4",
+       "bbox": {
+        "x": 294.8877868652344,
+        "y": 781.9881591796875,
+        "w": 5.5,
+        "h": 11.0770263671875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "4",
+         "bbox": {
+          "x": 294.8877868652344,
+          "y": 781.9881591796875,
+          "w": 5.5,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "4",
+           "bbox": {
+            "x": 294.8877868652344,
+            "y": 781.9881591796875,
+            "w": 5.5,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 789.9741821289062
+        }
+       ]
+      }
+     ],
+     "text": "4",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 1,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p4b11",
+     "slots": []
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "width": 595.2755737304688,
+   "height": 841.8897705078125,
+   "bodySize": 11,
+   "images": [],
+   "figureRegions": [],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 84.66536712646484,
+      "w": 453.5434036254883,
+      "h": 79.38700103759766
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "code and can be removed freely. Among the top 100 extensions by install count, however, 87\n1\ncontain executable code and will therefore require such a restart upon removal. Although\nVSCode provides adeactivatehook, it serves only as a graceful shutdown callback during the\nhost process’ termination, and thus does not enable live removal. Moreover, the hook separates\neffect disposal from effect creation (inactivate), violating locality of concern and making\ncomplete cleanup difficult to verify.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 84.66536712646484,
+        "w": 453.5434036254883,
+        "h": 79.38700103759766
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "code and can be removed freely. Among the top 100 extensions by install count, however, 87",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 84.66536712646484,
+          "w": 453.5434036254883,
+          "h": 11.077003479003906
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "code and can be removed freely. Among the top 100 extensions by install count, however, 87",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 84.66536712646484,
+            "w": 453.5434036254883,
+            "h": 11.077003479003906
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 92.6513671875
+        },
+        {
+         "text": "1",
+         "bbox": {
+          "x": 188.9973602294922,
+          "y": 96.25276947021484,
+          "w": 3.3000030517578125,
+          "h": 6.646202087402344
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 6.599999904632568,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "1",
+           "bbox": {
+            "x": 188.9973602294922,
+            "y": 96.25276947021484,
+            "w": 3.3000030517578125,
+            "h": 6.646202087402344
+           }
+          }
+         ],
+         "size": 6.599999904632568,
+         "baseline": 101.04437255859375
+        },
+        {
+         "text": "contain executable code and will therefore require such a restart upon removal. Although",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 98.32735443115234,
+          "w": 453.5432815551758,
+          "h": 11.077003479003906
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "contain executable code and will therefore require such a restart upon removal. Although",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 98.32735443115234,
+            "w": 453.5432815551758,
+            "h": 11.077003479003906
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 106.3133544921875
+        },
+        {
+         "text": "VSCode provides adeactivatehook, it serves only as a graceful shutdown callback during the",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 111.98934173583984,
+          "w": 453.5432815551758,
+          "h": 11.077003479003906
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "VSCode provides a",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 111.98934173583984,
+            "w": 92.34154510498047,
+            "h": 11.077003479003906
+           }
+          },
+          {
+           "font": "QFHPJQ+DejaVuSansMono",
+           "size": 8.800000190734863,
+           "bold": false,
+           "italic": false,
+           "mono": true,
+           "math": false,
+           "text": "deactivate",
+           "bbox": {
+            "x": 165.70846557617188,
+            "y": 113.2894058227539,
+            "w": 52.97601318359375,
+            "h": 8.799995422363281
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "hook, it serves only as a graceful shutdown callback during the",
+           "bbox": {
+            "x": 221.18971252441406,
+            "y": 111.98934173583984,
+            "w": 303.21971130371094,
+            "h": 11.077003479003906
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 119.975341796875
+        },
+        {
+         "text": "host process’ termination, and thus does not enable live removal. Moreover, the hook separates",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 125.6513900756836,
+          "w": 453.5434036254883,
+          "h": 11.077003479003906
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "host process’ termination, and thus does not enable live removal. Moreover, the hook separates",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 125.6513900756836,
+            "w": 453.5434036254883,
+            "h": 11.077003479003906
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 133.63739013671875
+        },
+        {
+         "text": "effect disposal from effect creation (inactivate), violating locality of concern and making",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 139.31338500976562,
+          "w": 453.54334259033203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "effect disposal from effect creation (in",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 139.31338500976562,
+            "w": 190.96866607666016,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "QFHPJQ+DejaVuSansMono",
+           "size": 8.800000190734863,
+           "bold": false,
+           "italic": false,
+           "mono": true,
+           "math": false,
+           "text": "activate",
+           "bbox": {
+            "x": 266.089111328125,
+            "y": 140.61343383789062,
+            "w": 42.38079833984375,
+            "h": 8.800003051757812
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "), violating locality of concern and making",
+           "bbox": {
+            "x": 308.4734802246094,
+            "y": 139.31338500976562,
+            "w": 215.93600463867188,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 147.29937744140625
+        },
+        {
+         "text": "complete cleanup difficult to verify.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 152.97537231445312,
+          "w": 171.43497467041016,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "complete cleanup difficult to verify.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 152.97537231445312,
+            "w": 171.43497467041016,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 160.96136474609375
+        }
+       ]
+      }
+     ],
+     "text": "code and can be removed freely. Among the top 100 extensions by install count, however, 87\n1\ncontain executable code and will therefore require such a restart upon removal. Although\nVSCode provides adeactivatehook, it serves only as a graceful shutdown callback during the\nhost process’ termination, and thus does not enable live removal. Moreover, the hook separates\neffect disposal from effect creation (inactivate), violating locality of concern and making\ncomplete cleanup difficult to verify.",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 424,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b1",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 173.43734741210938,
+      "w": 455.7434768676758,
+      "h": 147.69699096679688
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Spatial limitation.VSCode does provideextensionDependenciesfor declaring dependen­\ncies between extensions, but it sees little use: among the top 100 extensions by install count,\n1\nonly 7 declareextensionDependencieson non-built-in extensions. This scarcity reflects the\nshape of the extension API, which exposes fixed, surface-level extension points such as com­\nmands, views, and language features. Extensions contribute to the host through these points\nrather than depending on one another, so inter-extension dependencies rarely arise. Moreover,\nVSCode’s mechanism for inter-extension interaction provides no structural contract: it exposes\nan extension’s functionality to others throughvscode.extensions.getExtension(...).exports,\nbut the returned value is untyped (anyby default), so the dependent cannot rely on a checked\ninterface. In short, VSCode steers extensions toward a fixed set of host-provided extension\npoints, and offers no safe, structured way for them to depend on one another.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 173.43734741210938,
+        "w": 455.7434768676758,
+        "h": 147.69699096679688
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "Spatial limitation.VSCode does provideextensionDependenciesfor declaring dependen­",
+         "bbox": {
+          "x": 87.36614227294922,
+          "y": 173.43734741210938,
+          "w": 439.05799102783203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "ZAMMCR+TeXGyrePagella-Bold",
+           "size": 11,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Spatial limitation.",
+           "bbox": {
+            "x": 87.36614227294922,
+            "y": 173.5033416748047,
+            "w": 91.86087799072266,
+            "h": 10.75799560546875
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "VSCode does provide",
+           "bbox": {
+            "x": 182.70289611816406,
+            "y": 173.43734741210938,
+            "w": 106.78773498535156,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "QFHPJQ+DejaVuSansMono",
+           "size": 8.800000190734863,
+           "bold": false,
+           "italic": false,
+           "mono": true,
+           "math": false,
+           "text": "extensionDependencies",
+           "bbox": {
+            "x": 292.96649169921875,
+            "y": 174.73739624023438,
+            "w": 111.24960327148438,
+            "h": 8.800003051757812
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "for declaring dependen­",
+           "bbox": {
+            "x": 407.70135498046875,
+            "y": 173.43734741210938,
+            "w": 118.7227783203125,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 181.42333984375
+        },
+        {
+         "text": "cies between extensions, but it sees little use: among the top 100 extensions by install count,",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 187.09939575195312,
+          "w": 455.7433547973633,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "cies between extensions, but it sees little use: among the top 100 extensions by install count,",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 187.09939575195312,
+            "w": 455.7433547973633,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 195.08538818359375
+        },
+        {
+         "text": "1",
+         "bbox": {
+          "x": 395.2771301269531,
+          "y": 198.68679809570312,
+          "w": 3.29998779296875,
+          "h": 6.6461944580078125
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 6.599999904632568,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "1",
+           "bbox": {
+            "x": 395.2771301269531,
+            "y": 198.68679809570312,
+            "w": 3.29998779296875,
+            "h": 6.6461944580078125
+           }
+          }
+         ],
+         "size": 6.599999904632568,
+         "baseline": 203.4783935546875
+        },
+        {
+         "text": "only 7 declareextensionDependencieson non-built-in extensions. This scarcity reflects the",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 200.76138305664062,
+          "w": 453.5432815551758,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "only 7 declare",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 200.76138305664062,
+            "w": 70.94066619873047,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "QFHPJQ+DejaVuSansMono",
+           "size": 8.800000190734863,
+           "bold": false,
+           "italic": false,
+           "mono": true,
+           "math": false,
+           "text": "extensionDependencies",
+           "bbox": {
+            "x": 146.2076416015625,
+            "y": 202.06143188476562,
+            "w": 111.24960327148438,
+            "h": 8.800003051757812
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "on non-built-in extensions. This scarcity reflects the",
+           "bbox": {
+            "x": 261.867431640625,
+            "y": 200.76138305664062,
+            "w": 262.5419921875,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 208.74737548828125
+        },
+        {
+         "text": "shape of the extension API, which exposes fixed, surface-level extension points such as com­",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 214.42337036132812,
+          "w": 455.55799102783203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "shape of the extension API, which exposes fixed, surface-level extension points such as com­",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 214.42337036132812,
+            "w": 455.55799102783203,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 222.40936279296875
+        },
+        {
+         "text": "mands, views, and language features. Extensions contribute to the host through these points",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 228.08535766601562,
+          "w": 453.5434036254883,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "mands, views, and language features. Extensions contribute to the host through these points",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 228.08535766601562,
+            "w": 453.5434036254883,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 236.07135009765625
+        },
+        {
+         "text": "rather than depending on one another, so inter-extension dependencies rarely arise. Moreover,",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 241.74740600585938,
+          "w": 455.7434768676758,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "rather than depending on one another, so inter-extension dependencies rarely arise. Moreover,",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 241.74740600585938,
+            "w": 455.7434768676758,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 249.7333984375
+        },
+        {
+         "text": "VSCode’s mechanism for inter-extension interaction provides no structural contract: it exposes",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 255.40939331054688,
+          "w": 453.54346466064453,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "VSCode’s mechanism for inter-extension interaction provides no structural contract: it exposes",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 255.40939331054688,
+            "w": 453.54346466064453,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 263.3953857421875
+        },
+        {
+         "text": "an extension’s functionality to others throughvscode.extensions.getExtension(...).exports,",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 269.0713806152344,
+          "w": 455.74329376220703,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "an extension’s functionality to others through",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 269.0713806152344,
+            "w": 222.17304229736328,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "QFHPJQ+DejaVuSansMono",
+           "size": 8.800000190734863,
+           "bold": false,
+           "italic": false,
+           "mono": true,
+           "math": false,
+           "text": "vscode.extensions.getExtension(...).exports",
+           "bbox": {
+            "x": 296.0434265136719,
+            "y": 270.3714294433594,
+            "w": 227.79690551757812,
+            "h": 8.800018310546875
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": ",",
+           "bbox": {
+            "x": 523.8594360351562,
+            "y": 269.0713806152344,
+            "w": 2.75,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 277.057373046875
+        },
+        {
+         "text": "but the returned value is untyped (anyby default), so the dependent cannot rely on a checked",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 282.7333679199219,
+          "w": 453.54334259033203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "but the returned value is untyped (",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 282.7333679199219,
+            "w": 170.67443084716797,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "QFHPJQ+DejaVuSansMono",
+           "size": 8.800000190734863,
+           "bold": false,
+           "italic": false,
+           "mono": true,
+           "math": false,
+           "text": "any",
+           "bbox": {
+            "x": 241.5405731201172,
+            "y": 284.0334167480469,
+            "w": 15.892807006835938,
+            "h": 8.800018310546875
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "by default), so the dependent cannot rely on a checked",
+           "bbox": {
+            "x": 260.02679443359375,
+            "y": 282.7333679199219,
+            "w": 264.3826904296875,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 290.7193603515625
+        },
+        {
+         "text": "interface. In short, VSCode steers extensions toward a fixed set of host-provided extension",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 296.3953552246094,
+          "w": 453.54346466064453,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "interface. In short, VSCode steers extensions toward a fixed set of host-provided extension",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 296.3953552246094,
+            "w": 453.54346466064453,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 304.38134765625
+        },
+        {
+         "text": "points, and offers no safe, structured way for them to depend on one another.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 310.0573425292969,
+          "w": 374.55008697509766,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "points, and offers no safe, structured way for them to depend on one another.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 310.0573425292969,
+            "w": 374.55008697509766,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 318.0433349609375
+        }
+       ]
+      }
+     ],
+     "text": "Spatial limitation.VSCode does provideextensionDependenciesfor declaring dependen­\ncies between extensions, but it sees little use: among the top 100 extensions by install count,\n1\nonly 7 declareextensionDependencieson non-built-in extensions. This scarcity reflects the\nshape of the extension API, which exposes fixed, surface-level extension points such as com­\nmands, views, and language features. Extensions contribute to the host through these points\nrather than depending on one another, so inter-extension dependencies rarely arise. Moreover,\nVSCode’s mechanism for inter-extension interaction provides no structural contract: it exposes\nan extension’s functionality to others throughvscode.extensions.getExtension(...).exports,\nbut the returned value is untyped (anyby default), so the dependent cannot rely on a checked\ninterface. In short, VSCode steers extensions toward a fixed set of host-provided extension\npoints, and offers no safe, structured way for them to depend on one another.",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 868,
+     "boldChars": 18,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0.020737327188940093,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b2",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 330.5193786621094,
+      "w": 453.54334259033203,
+      "h": 24.738983154296875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "These two limitations are not unique to VSCode; they recur across plugin systems generally\n[2, 7], differing only in degree.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 330.5193786621094,
+        "w": 453.54334259033203,
+        "h": 24.738983154296875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "These two limitations are not unique to VSCode; they recur across plugin systems generally",
+         "bbox": {
+          "x": 87.36614227294922,
+          "y": 330.5193786621094,
+          "w": 437.04334259033203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "These two limitations are not unique to VSCode; they recur across plugin systems generally",
+           "bbox": {
+            "x": 87.36614227294922,
+            "y": 330.5193786621094,
+            "w": 437.04334259033203,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 338.50537109375
+        },
+        {
+         "text": "[2, 7], differing only in degree.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 344.1813659667969,
+          "w": 148.59899139404297,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "[2, 7], differing only in degree.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 344.1813659667969,
+            "w": 148.59899139404297,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 352.1673583984375
+        }
+       ]
+      }
+     ],
+     "text": "These two limitations are not unique to VSCode; they recur across plugin systems generally\n[2, 7], differing only in degree.",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 105,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b3",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 377.8323669433594,
+      "w": 182.22602081298828,
+      "h": 10.96697998046875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "1.2.2. Self-Evolving Agent Harnesses",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 377.8323669433594,
+        "w": 182.22602081298828,
+        "h": 10.96697998046875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "1.2.2. Self-Evolving Agent Harnesses",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 377.8323669433594,
+          "w": 182.22602081298828,
+          "h": 10.96697998046875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "WPJEQM+TeXGyrePagella-BoldItali",
+           "size": 11,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "1.2.2. Self-Evolving Agent Harnesses",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 377.8323669433594,
+            "w": 182.22602081298828,
+            "h": 10.96697998046875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 385.818359375
+        }
+       ]
+      }
+     ],
+     "text": "1.2.2. Self-Evolving Agent Harnesses",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 33,
+     "boldChars": 33,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 1,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p5b4",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 402.494384765625,
+      "w": 455.74329376220703,
+      "h": 106.71099853515625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Modern AI agents rely on runtime agent harnesses [8–10]. These systems may compose diverse\ntool suites [11] and execution environments, govern permissions and sandboxing, maintain\nsession state and persistence, provide context management and memory systems [12], orches­\ntrate subagents and multi-agent workflows [13], and expose interfaces to users and automation.\nA future harness may generate and deploy modifications to its own components while contin­\nuously serving requests. Model-synthesized reusable tools provide a narrower precursor to\ncomponent-level self-modification [14]. Each such modification is itself an instance of dynamic\ncomposition.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 402.494384765625,
+        "w": 455.74329376220703,
+        "h": 106.71099853515625
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "Modern AI agents rely on runtime agent harnesses [8–10]. These systems may compose diverse",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 402.494384765625,
+          "w": 453.5432815551758,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Modern AI agents rely on runtime agent harnesses [8–10]. These systems may compose diverse",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 402.494384765625,
+            "w": 453.5432815551758,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 410.4803771972656
+        },
+        {
+         "text": "tool suites [11] and execution environments, govern permissions and sandboxing, maintain",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 416.1563720703125,
+          "w": 453.54334259033203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "tool suites [11] and execution environments, govern permissions and sandboxing, maintain",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 416.1563720703125,
+            "w": 453.54334259033203,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 424.1423645019531
+        },
+        {
+         "text": "session state and persistence, provide context management and memory systems [12], orches­",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 429.8183898925781,
+          "w": 455.55799102783203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "session state and persistence, provide context management and memory systems [12], orches­",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 429.8183898925781,
+            "w": 455.55799102783203,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 437.80438232421875
+        },
+        {
+         "text": "trate subagents and multi-agent workflows [13], and expose interfaces to users and automation.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 443.4803771972656,
+          "w": 455.74329376220703,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "trate subagents and multi-agent workflows [13], and expose interfaces to users and automation.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 443.4803771972656,
+            "w": 455.74329376220703,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 451.46636962890625
+        },
+        {
+         "text": "A future harness may generate and deploy modifications to its own components while contin­",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 457.1423645019531,
+          "w": 455.55799102783203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "A future harness may generate and deploy modifications to its own components while contin­",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 457.1423645019531,
+            "w": 455.55799102783203,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 465.12835693359375
+        },
+        {
+         "text": "uously serving requests. Model-synthesized reusable tools provide a narrower precursor to",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 470.80438232421875,
+          "w": 453.54334259033203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "uously serving requests. Model-synthesized reusable tools provide a narrower precursor to",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 470.80438232421875,
+            "w": 453.54334259033203,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 478.7903747558594
+        },
+        {
+         "text": "component-level self-modification [14]. Each such modification is itself an instance of dynamic",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 484.46636962890625,
+          "w": 453.5432815551758,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "component-level self-modification [14]. Each such modification is itself an instance of dynamic",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 484.46636962890625,
+            "w": 453.5432815551758,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 492.4523620605469
+        },
+        {
+         "text": "composition.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 498.1283874511719,
+          "w": 62.722007751464844,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "composition.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 498.1283874511719,
+            "w": 62.722007751464844,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 506.1143798828125
+        }
+       ]
+      }
+     ],
+     "text": "Modern AI agents rely on runtime agent harnesses [8–10]. These systems may compose diverse\ntool suites [11] and execution environments, govern permissions and sandboxing, maintain\nsession state and persistence, provide context management and memory systems [12], orches­\ntrate subagents and multi-agent workflows [13], and expose interfaces to users and automation.\nA future harness may generate and deploy modifications to its own components while contin­\nuously serving requests. Model-synthesized reusable tools provide a narrower precursor to\ncomponent-level self-modification [14]. Each such modification is itself an instance of dynamic\ncomposition.",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 568,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b5",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 518.59033203125,
+      "w": 455.7434768676758,
+      "h": 120.373046875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Because these modifications occur continuously and with limited or no human oversight,\ndynamic composability becomes indispensable. Without temporal composability, each self-\nmodification forces a full restart that discards all process-local accumulated state; at such\nfrequency the cumulative unavailability becomes substantial, and in-flight tasks are disrupted\nrepeatedly; even worse, a faulty self-modification can disable the very process needed to\nrecover. Without spatial composability, each module must itself detect and adapt to changes in\nthe modules it depends on as they appear, disappear, or change identity, and can do so only by\nad hoc means; even worse, a naive code-replacement strategy may silently break dependents\nor introduce circular dependencies that surface only at reload time.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 518.59033203125,
+        "w": 455.7434768676758,
+        "h": 120.373046875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "Because these modifications occur continuously and with limited or no human oversight,",
+         "bbox": {
+          "x": 87.36614227294922,
+          "y": 518.59033203125,
+          "w": 439.2434768676758,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Because these modifications occur continuously and with limited or no human oversight,",
+           "bbox": {
+            "x": 87.36614227294922,
+            "y": 518.59033203125,
+            "w": 439.2434768676758,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 526.5763549804688
+        },
+        {
+         "text": "dynamic composability becomes indispensable. Without temporal composability, each self-",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 532.2523193359375,
+          "w": 455.55799102783203,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "dynamic composability becomes indispensable. Without temporal composability, each self-",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 532.2523193359375,
+            "w": 455.55799102783203,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 540.2383422851562
+        },
+        {
+         "text": "modification forces a full restart that discards all process-local accumulated state; at such",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 545.9143676757812,
+          "w": 453.54334259033203,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "modification forces a full restart that discards all process-local accumulated state; at such",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 545.9143676757812,
+            "w": 453.54334259033203,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 553.900390625
+        },
+        {
+         "text": "frequency the cumulative unavailability becomes substantial, and in-flight tasks are disrupted",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 559.5763549804688,
+          "w": 453.5432815551758,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "frequency the cumulative unavailability becomes substantial, and in-flight tasks are disrupted",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 559.5763549804688,
+            "w": 453.5432815551758,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 567.5623779296875
+        },
+        {
+         "text": "repeatedly; even worse, a faulty self-modification can disable the very process needed to",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 573.2383422851562,
+          "w": 453.54346466064453,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "repeatedly; even worse, a faulty self-modification can disable the very process needed to",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 573.2383422851562,
+            "w": 453.54346466064453,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 581.224365234375
+        },
+        {
+         "text": "recover. Without spatial composability, each module must itself detect and adapt to changes in",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 586.9003295898438,
+          "w": 453.54334259033203,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "recover. Without spatial composability, each module must itself detect and adapt to changes in",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 586.9003295898438,
+            "w": 453.54334259033203,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 594.8863525390625
+        },
+        {
+         "text": "the modules it depends on as they appear, disappear, or change identity, and can do so only by",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 600.5623168945312,
+          "w": 453.54346466064453,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "the modules it depends on as they appear, disappear, or change identity, and can do so only by",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 600.5623168945312,
+            "w": 453.54346466064453,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 608.54833984375
+        },
+        {
+         "text": "ad hoc means; even worse, a naive code-replacement strategy may silently break dependents",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 614.224365234375,
+          "w": 453.5434036254883,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "ad hoc means; even worse, a naive code-replacement strategy may silently break dependents",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 614.224365234375,
+            "w": 453.5434036254883,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 622.2103881835938
+        },
+        {
+         "text": "or introduce circular dependencies that surface only at reload time.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 627.8863525390625,
+          "w": 325.8310317993164,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "or introduce circular dependencies that surface only at reload time.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 627.8863525390625,
+            "w": 325.8310317993164,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 635.8723754882812
+        }
+       ]
+      }
+     ],
+     "text": "Because these modifications occur continuously and with limited or no human oversight,\ndynamic composability becomes indispensable. Without temporal composability, each self-\nmodification forces a full restart that discards all process-local accumulated state; at such\nfrequency the cumulative unavailability becomes substantial, and in-flight tasks are disrupted\nrepeatedly; even worse, a faulty self-modification can disable the very process needed to\nrecover. Without spatial composability, each module must itself detect and adapt to changes in\nthe modules it depends on as they appear, disappear, or change identity, and can do so only by\nad hoc means; even worse, a naive code-replacement strategy may silently break dependents\nor introduce circular dependencies that surface only at reload time.",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 690,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b6",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 661.537353515625,
+      "w": 195.1509780883789,
+      "h": 10.967041015625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "1.2.3. The Coarse-Grained Workaround",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 661.537353515625,
+        "w": 195.1509780883789,
+        "h": 10.967041015625
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "1.2.3. The Coarse-Grained Workaround",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 661.537353515625,
+          "w": 195.1509780883789,
+          "h": 10.967041015625
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "WPJEQM+TeXGyrePagella-BoldItali",
+           "size": 11,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "1.2.3. The Coarse-Grained Workaround",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 661.537353515625,
+            "w": 195.1509780883789,
+            "h": 10.967041015625
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 669.5233764648438
+        }
+       ]
+      }
+     ],
+     "text": "1.2.3. The Coarse-Grained Workaround",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 33,
+     "boldChars": 33,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 1,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p5b7",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 686.1993408203125,
+      "w": 453.54346466064453,
+      "h": 38.40106201171875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "One reason dynamic composability has received limited formal attention is that operating\nsystems and container orchestrators already provide a coarse-grained substitute. Operating\nsystems yield temporal composability at the granularity of a process; container orchestrators",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 686.1993408203125,
+        "w": 453.54346466064453,
+        "h": 38.40106201171875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "One reason dynamic composability has received limited formal attention is that operating",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 686.1993408203125,
+          "w": 453.54346466064453,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "One reason dynamic composability has received limited formal attention is that operating",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 686.1993408203125,
+            "w": 453.54346466064453,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 694.1853637695312
+        },
+        {
+         "text": "systems and container orchestrators already provide a coarse-grained substitute. Operating",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 699.861328125,
+          "w": 453.5434036254883,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "systems and container orchestrators already provide a coarse-grained substitute. Operating",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 699.861328125,
+            "w": 453.5434036254883,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 707.8473510742188
+        },
+        {
+         "text": "systems yield temporal composability at the granularity of a process; container orchestrators",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 713.5233764648438,
+          "w": 453.54334259033203,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "systems yield temporal composability at the granularity of a process; container orchestrators",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 713.5233764648438,
+            "w": 453.54334259033203,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 721.5093994140625
+        }
+       ]
+      }
+     ],
+     "text": "One reason dynamic composability has received limited formal attention is that operating\nsystems and container orchestrators already provide a coarse-grained substitute. Operating\nsystems yield temporal composability at the granularity of a process; container orchestrators",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 240,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b8",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 79.86614227294922,
+      "y": 748.6189575195312,
+      "w": 291.16800689697266,
+      "h": 10.76043701171875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "1\nData retrieved from the Visual Studio Code Marketplace on June 9, 2026.",
+       "bbox": {
+        "x": 79.86614227294922,
+        "y": 748.6189575195312,
+        "w": 291.16800689697266,
+        "h": 10.76043701171875
+       },
+       "size": 9,
+       "lines": [
+        {
+         "text": "1",
+         "bbox": {
+          "x": 79.86614227294922,
+          "y": 748.6189575195312,
+          "w": 2.6999969482421875,
+          "h": 5.43780517578125
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 5.400000095367432,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "1",
+           "bbox": {
+            "x": 79.86614227294922,
+            "y": 748.6189575195312,
+            "w": 2.6999969482421875,
+            "h": 5.43780517578125
+           }
+          }
+         ],
+         "size": 5.400000095367432,
+         "baseline": 752.5393676757812
+        },
+        {
+         "text": "Data retrieved from the Visual Studio Code Marketplace on June 9, 2026.",
+         "bbox": {
+          "x": 83.01614379882812,
+          "y": 750.31640625,
+          "w": 288.01800537109375,
+          "h": 9.06298828125
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Data retrieved from the Visual Studio Code Marketplace on June 9, 2026.",
+           "bbox": {
+            "x": 83.01614379882812,
+            "y": 750.31640625,
+            "w": 288.01800537109375,
+            "h": 9.06298828125
+           }
+          }
+         ],
+         "size": 9,
+         "baseline": 756.8504028320312
+        }
+       ]
+      }
+     ],
+     "text": "1\nData retrieved from the Visual Studio Code Marketplace on June 9, 2026.",
+     "size": 9,
+     "lineCount": 1,
+     "charCount": 61,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b9",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 294.8877868652344,
+      "y": 781.9881591796875,
+      "w": 5.5,
+      "h": 11.0770263671875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "5",
+       "bbox": {
+        "x": 294.8877868652344,
+        "y": 781.9881591796875,
+        "w": 5.5,
+        "h": 11.0770263671875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "5",
+         "bbox": {
+          "x": 294.8877868652344,
+          "y": 781.9881591796875,
+          "w": 5.5,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "5",
+           "bbox": {
+            "x": 294.8877868652344,
+            "y": 781.9881591796875,
+            "w": 5.5,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 789.9741821289062
+        }
+       ]
+      }
+     ],
+     "text": "5",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 1,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p5b10",
+     "slots": []
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "width": 595.2755737304688,
+   "height": 841.8897705078125,
+   "bodySize": 11,
+   "images": [],
+   "figureRegions": [],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 84.66536712646484,
+      "w": 453.54346466064453,
+      "h": 24.738990783691406
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "providing nothing, which is the common case of a component that only consumes, or that\nregisters others.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 84.66536712646484,
+        "w": 453.54346466064453,
+        "h": 24.738990783691406
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "providing nothing, which is the common case of a component that only consumes, or that",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 84.66536712646484,
+          "w": 453.54346466064453,
+          "h": 11.077003479003906
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "providing nothing, which is the common case of a component that only consumes, or that",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 84.66536712646484,
+            "w": 453.54346466064453,
+            "h": 11.077003479003906
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 92.6513671875
+        },
+        {
+         "text": "registers others.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 98.32735443115234,
+          "w": 77.02201080322266,
+          "h": 11.077003479003906
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "registers others.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 98.32735443115234,
+            "w": 77.02201080322266,
+            "h": 11.077003479003906
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 106.3133544921875
+        }
+       ]
+      }
+     ],
+     "text": "providing nothing, which is the common case of a component that only consumes, or that\nregisters others.",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 88,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p29b1",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 118.78939056396484,
+      "w": 454.36829376220703,
+      "h": 79.38700103759766
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "A component instantiated in a running system is activated and deactivated over time, so\nit carries alifecycle state, and atransitionis what moves it from one lifecycle state to another:\nanactivationexecutes",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 118.78939056396484,
+        "w": 454.36829376220703,
+        "h": 38.400978088378906
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "A component instantiated in a running system is activated and deactivated over time, so",
+         "bbox": {
+          "x": 87.36614227294922,
+          "y": 118.78939056396484,
+          "w": 437.04346466064453,
+          "h": 11.077003479003906
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "A component instantiated in a running system is activated and deactivated over time, so",
+           "bbox": {
+            "x": 87.36614227294922,
+            "y": 118.78939056396484,
+            "w": 437.04346466064453,
+            "h": 11.077003479003906
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 126.775390625
+        },
+        {
+         "text": "it carries alifecycle state, and atransitionis what moves it from one lifecycle state to another:",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 132.37437438964844,
+          "w": 454.36829376220703,
+          "h": 11.154006958007812
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "it carries a",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 132.45138549804688,
+            "w": 51.65563201904297,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "JGVJKB+TeXGyrePagella-Italic",
+           "size": 11,
+           "bold": false,
+           "italic": true,
+           "mono": false,
+           "math": false,
+           "text": "lifecycle state",
+           "bbox": {
+            "x": 126.14608001708984,
+            "y": 132.37437438964844,
+            "w": 58.646324157714844,
+            "h": 11.0989990234375
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": ", and a",
+           "bbox": {
+            "x": 184.79238891601562,
+            "y": 132.45138549804688,
+            "w": 34.12162780761719,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "JGVJKB+TeXGyrePagella-Italic",
+           "size": 11,
+           "bold": false,
+           "italic": true,
+           "mono": false,
+           "math": false,
+           "text": "transition",
+           "bbox": {
+            "x": 222.538330078125,
+            "y": 132.37437438964844,
+            "w": 43.725006103515625,
+            "h": 11.0989990234375
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "is what moves it from one lifecycle state to another:",
+           "bbox": {
+            "x": 269.88763427734375,
+            "y": 132.45138549804688,
+            "w": 255.3468017578125,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 140.4373779296875
+        },
+        {
+         "text": "anactivationexecutes",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 146.03636169433594,
+          "w": 102.30976104736328,
+          "h": 11.154006958007812
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "an",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 146.11337280273438,
+            "w": 11.902000427246094,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "JGVJKB+TeXGyrePagella-Italic",
+           "size": 11,
+           "bold": false,
+           "italic": true,
+           "mono": false,
+           "math": false,
+           "text": "activation",
+           "bbox": {
+            "x": 85.47351837158203,
+            "y": 146.03636169433594,
+            "w": 44.021995544433594,
+            "h": 11.0989990234375
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "executes",
+           "bbox": {
+            "x": 132.20089721679688,
+            "y": 146.11337280273438,
+            "w": 40.975006103515625,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 154.099365234375
+        }
+       ]
+      },
+      {
+       "category": "math",
+       "text": "푒",
+       "bbox": {
+        "x": 175.8812713623047,
+        "y": 145.23336791992188,
+        "w": 5.126007080078125,
+        "h": 11
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "푒",
+         "bbox": {
+          "x": 175.8812713623047,
+          "y": 145.23336791992188,
+          "w": 5.126007080078125,
+          "h": 11
+         },
+         "category": "math",
+         "spans": [
+          {
+           "font": "GEVTBB+NewCMMath-Book",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": true,
+           "text": "푒",
+           "bbox": {
+            "x": 175.8812713623047,
+            "y": 145.23336791992188,
+            "w": 5.126007080078125,
+            "h": 11
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 154.099365234375
+        }
+       ]
+      },
+      {
+       "category": "text",
+       "text": ", accumulating side effects on the context, and adeactivationapplies the\naccumulator to recover the context. In its simplest form the lifecycle is the two-state model of\nFigure 1, which Section 4.2 gives rules for; Section 4.3 refines it as each control-flow feature is\nadmitted.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 146.03636169433594,
+        "w": 453.5434036254883,
+        "h": 52.14002990722656
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": ", accumulating side effects on the context, and adeactivationapplies the",
+         "bbox": {
+          "x": 181.0072784423828,
+          "y": 146.03636169433594,
+          "w": 343.4021453857422,
+          "h": 11.154006958007812
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": ", accumulating side effects on the context, and a",
+           "bbox": {
+            "x": 181.0072784423828,
+            "y": 146.11337280273438,
+            "w": 231.0500030517578,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "JGVJKB+TeXGyrePagella-Italic",
+           "size": 11,
+           "bold": false,
+           "italic": true,
+           "mono": false,
+           "math": false,
+           "text": "deactivation",
+           "bbox": {
+            "x": 414.7626953125,
+            "y": 146.03636169433594,
+            "w": 53.800994873046875,
+            "h": 11.0989990234375
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "applies the",
+           "bbox": {
+            "x": 471.2690734863281,
+            "y": 146.11337280273438,
+            "w": 53.140350341796875,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 154.099365234375
+        },
+        {
+         "text": "accumulator to recover the context. In its simplest form the lifecycle is the two-state model of",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 159.77536010742188,
+          "w": 453.5434036254883,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "accumulator to recover the context. In its simplest form the lifecycle is the two-state model of",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 159.77536010742188,
+            "w": 453.5434036254883,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 167.7613525390625
+        },
+        {
+         "text": "Figure 1, which Section 4.2 gives rules for; Section 4.3 refines it as each control-flow feature is",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 173.43734741210938,
+          "w": 453.54334259033203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Figure 1, which Section 4.2 gives rules for; Section 4.3 refines it as each control-flow feature is",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 173.43734741210938,
+            "w": 453.54334259033203,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 181.42333984375
+        },
+        {
+         "text": "admitted.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 187.09939575195312,
+          "w": 47.00299835205078,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "admitted.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 187.09939575195312,
+            "w": 47.00299835205078,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 195.08538818359375
+        }
+       ]
+      }
+     ],
+     "text": "A component instantiated in a running system is activated and deactivated over time, so\nit carries alifecycle state, and atransitionis what moves it from one lifecycle state to another:\nanactivationexecutes\n, accumulating side effects on the context, and adeactivationapplies the\naccumulator to recover the context. In its simplest form the lifecycle is the two-state model of\nFigure 1, which Section 4.2 gives rules for; Section 4.3 refines it as each control-flow feature is\nadmitted.",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 413,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p29b2",
+     "slots": [
+      {
+       "category": "math",
+       "text": "푒",
+       "bbox": {
+        "x": 175.8812713623047,
+        "y": 145.23336791992188,
+        "w": 5.126007080078125,
+        "h": 11
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "푒",
+         "bbox": {
+          "x": 175.8812713623047,
+          "y": 145.23336791992188,
+          "w": 5.126007080078125,
+          "h": 11
+         },
+         "category": "math",
+         "spans": [
+          {
+           "font": "GEVTBB+NewCMMath-Book",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": true,
+           "text": "푒",
+           "bbox": {
+            "x": 175.8812713623047,
+            "y": 145.23336791992188,
+            "w": 5.126007080078125,
+            "h": 11
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 154.099365234375
+        }
+       ],
+       "index": 0
+      }
+     ]
+    },
+    {
+     "bbox": {
+      "x": 280.5570373535156,
+      "y": 225.69837951660156,
+      "w": 34.1614990234375,
+      "h": 8.55950927734375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "L-Reload",
+       "bbox": {
+        "x": 280.5570373535156,
+        "y": 225.69837951660156,
+        "w": 34.1614990234375,
+        "h": 8.55950927734375
+       },
+       "size": 8.5,
+       "lines": [
+        {
+         "text": "L-Reload",
+         "bbox": {
+          "x": 280.5570373535156,
+          "y": 225.69837951660156,
+          "w": 34.1614990234375,
+          "h": 8.55950927734375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 8.5,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "L-Reload",
+           "bbox": {
+            "x": 280.5570373535156,
+            "y": 225.69837951660156,
+            "w": 34.1614990234375,
+            "h": 8.55950927734375
+           }
+          }
+         ],
+         "size": 8.5,
+         "baseline": 231.869384765625
+        }
+       ]
+      }
+     ],
+     "text": "L-Reload",
+     "size": 8.5,
+     "lineCount": 1,
+     "charCount": 8,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p29b4",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 220.93280029296875,
+      "y": 244.69935607910156,
+      "w": 153.41006469726562,
+      "h": 10.069992065429688
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Figure 1 | Base component lifecycle",
+       "bbox": {
+        "x": 220.93280029296875,
+        "y": 244.69935607910156,
+        "w": 153.41006469726562,
+        "h": 10.069992065429688
+       },
+       "size": 10,
+       "lines": [
+        {
+         "text": "Figure 1 | Base component lifecycle",
+         "bbox": {
+          "x": 220.93280029296875,
+          "y": 244.69935607910156,
+          "w": 153.41006469726562,
+          "h": 10.069992065429688
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 10,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Figure 1 | Base component lifecycle",
+           "bbox": {
+            "x": 220.93280029296875,
+            "y": 244.69935607910156,
+            "w": 153.41006469726562,
+            "h": 10.069992065429688
+           }
+          }
+         ],
+         "size": 10,
+         "baseline": 251.9593505859375
+        }
+       ]
+      }
+     ],
+     "text": "Figure 1 | Base component lifecycle",
+     "size": 10,
+     "lineCount": 1,
+     "charCount": 30,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "caption",
+     "translatable": true,
+     "id": "p29b5",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 264.4353942871094,
+      "w": 453.5435256958008,
+      "h": 52.062957763671875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Fibers.One component may be instantiated many times over, each instantiation carrying a\nlifecycle state of its own. We name such an instantiation afiber. A fiber records the component\nthat produced it, the fiber it was instantiated under, the coeffects it provides, and where in its\nlifecycle it stands.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 264.4353942871094,
+        "w": 453.5435256958008,
+        "h": 52.062957763671875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "Fibers.One component may be instantiated many times over, each instantiation carrying a",
+         "bbox": {
+          "x": 87.36614227294922,
+          "y": 264.4353942871094,
+          "w": 437.0434036254883,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "ZAMMCR+TeXGyrePagella-Bold",
+           "size": 11,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Fibers.",
+           "bbox": {
+            "x": 87.36614227294922,
+            "y": 264.5013732910156,
+            "w": 34.0780029296875,
+            "h": 10.758026123046875
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "One component may be instantiated many times over, each instantiation carrying a",
+           "bbox": {
+            "x": 124.11275482177734,
+            "y": 264.4353942871094,
+            "w": 400.29679107666016,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 272.42138671875
+        },
+        {
+         "text": "lifecycle state of its own. We name such an instantiation afiber. A fiber records the component",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 278.0203857421875,
+          "w": 453.54334259033203,
+          "h": 11.15399169921875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "lifecycle state of its own. We name such an instantiation a",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 278.0973815917969,
+            "w": 277.6414566040039,
+            "h": 11.076995849609375
+           }
+          },
+          {
+           "font": "JGVJKB+TeXGyrePagella-Italic",
+           "size": 11,
+           "bold": false,
+           "italic": true,
+           "mono": false,
+           "math": false,
+           "text": "fiber",
+           "bbox": {
+            "x": 351.27972412109375,
+            "y": 278.0203857421875,
+            "w": 19.458984375,
+            "h": 11.0989990234375
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": ". A fiber records the component",
+           "bbox": {
+            "x": 370.7387390136719,
+            "y": 278.0973815917969,
+            "w": 153.67074584960938,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 286.0833740234375
+        },
+        {
+         "text": "that produced it, the fiber it was instantiated under, the coeffects it provides, and where in its",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 291.7593688964844,
+          "w": 453.5435256958008,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "that produced it, the fiber it was instantiated under, the coeffects it provides, and where in its",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 291.7593688964844,
+            "w": 453.5435256958008,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 299.745361328125
+        },
+        {
+         "text": "lifecycle it stands.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 305.4213562011719,
+          "w": 85.34900665283203,
+          "h": 11.076995849609375
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "lifecycle it stands.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 305.4213562011719,
+            "w": 85.34900665283203,
+            "h": 11.076995849609375
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 313.4073486328125
+        }
+       ]
+      }
+     ],
+     "text": "Fibers.One component may be instantiated many times over, each instantiation carrying a\nlifecycle state of its own. We name such an instantiation afiber. A fiber records the component\nthat produced it, the fiber it was instantiated under, the coeffects it provides, and where in its\nlifecycle it stands.",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 256,
+     "boldChars": 7,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0.02734375,
+     "kind": "body",
+     "translatable": true,
+     "id": "p29b6",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 583.1253662109375,
+      "w": 453.5432815551758,
+      "h": 24.739013671875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Registry.A state holds its fibers under their names, and both the identity of a fiber and the\ncoeffect context of Section 3.2 are read off that arrangement.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 583.1253662109375,
+        "w": 453.5432815551758,
+        "h": 24.739013671875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "Registry.A state holds its fibers under their names, and both the identity of a fiber and the",
+         "bbox": {
+          "x": 87.36614227294922,
+          "y": 583.1253662109375,
+          "w": 437.0432815551758,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "ZAMMCR+TeXGyrePagella-Bold",
+           "size": 11,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Registry.",
+           "bbox": {
+            "x": 87.36614227294922,
+            "y": 583.19140625,
+            "w": 44.52800750732422,
+            "h": 10.75799560546875
+           }
+          },
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "A state holds its fibers under their names, and both the identity of a fiber and the",
+           "bbox": {
+            "x": 134.47215270996094,
+            "y": 583.1253662109375,
+            "w": 389.93727111816406,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 591.1113891601562
+        },
+        {
+         "text": "coeffect context of Section 3.2 are read off that arrangement.",
+         "bbox": {
+          "x": 70.86614227294922,
+          "y": 596.787353515625,
+          "w": 289.26700592041016,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "coeffect context of Section 3.2 are read off that arrangement.",
+           "bbox": {
+            "x": 70.86614227294922,
+            "y": 596.787353515625,
+            "w": 289.26700592041016,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 604.7733764648438
+        }
+       ]
+      }
+     ],
+     "text": "Registry.A state holds its fibers under their names, and both the identity of a fiber and the\ncoeffect context of Section 3.2 are read off that arrangement.",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 130,
+     "boldChars": 9,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0.06923076923076923,
+     "kind": "body",
+     "translatable": true,
+     "id": "p29b10",
+     "slots": []
+    },
+    {
+     "bbox": {
+      "x": 292.1377868652344,
+      "y": 781.9881591796875,
+      "w": 11,
+      "h": 11.0770263671875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "29",
+       "bbox": {
+        "x": 292.1377868652344,
+        "y": 781.9881591796875,
+        "w": 11,
+        "h": 11.0770263671875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "29",
+         "bbox": {
+          "x": 292.1377868652344,
+          "y": 781.9881591796875,
+          "w": 11,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "29",
+           "bbox": {
+            "x": 292.1377868652344,
+            "y": 781.9881591796875,
+            "w": 11,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 789.9741821289062
+        }
+       ]
+      }
+     ],
+     "text": "29",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 2,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p29b14",
+     "slots": []
+    }
+   ]
+  },
+  {
+   "page": 40,
+   "width": 595.2755737304688,
+   "height": 841.8897705078125,
+   "bodySize": 11,
+   "images": [],
+   "figureRegions": [],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 94.12252044677734,
+      "y": 90.65937805175781,
+      "w": 18.580001831054688,
+      "h": 9.779998779296875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "rule",
+       "bbox": {
+        "x": 94.12252044677734,
+        "y": 90.65937805175781,
+        "w": 18.580001831054688,
+        "h": 9.779998779296875
+       },
+       "size": 10,
+       "lines": [
+        {
+         "text": "rule",
+         "bbox": {
+          "x": 94.12252044677734,
+          "y": 90.65937805175781,
+          "w": 18.580001831054688,
+          "h": 9.779998779296875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "ZAMMCR+TeXGyrePagella-Bold",
+           "size": 10,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "rule",
+           "bbox": {
+            "x": 94.12252044677734,
+            "y": 90.65937805175781,
+            "w": 18.580001831054688,
+            "h": 9.779998779296875
+           }
+          }
+         ],
+         "size": 10,
+         "baseline": 94.2393798828125
+        }
+       ]
+      },
+      {
+       "category": "math",
+       "text": "휃푡",
+       "bbox": {
+        "x": 152.6625213623047,
+        "y": 88.59738159179688,
+        "w": 9.175994873046875,
+        "h": 11.212005615234375
+       },
+       "size": 10,
+       "lines": [
+        {
+         "text": "휃푡",
+         "bbox": {
+          "x": 152.6625213623047,
+          "y": 88.59738159179688,
+          "w": 9.175994873046875,
+          "h": 11.212005615234375
+         },
+         "category": "math",
+         "spans": [
+          {
+           "font": "JHEFCK+NewCMMath-Bold",
+           "size": 10,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": true,
+           "text": "휃",
+           "bbox": {
+            "x": 152.6625213623047,
+            "y": 89.80938720703125,
+            "w": 5.6199951171875,
+            "h": 10
+           }
+          },
+          {
+           "font": "JHEFCK+NewCMMath-Bold",
+           "size": 7,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": true,
+           "text": "푡",
+           "bbox": {
+            "x": 158.42251586914062,
+            "y": 88.59738159179688,
+            "w": 3.4160003662109375,
+            "h": 7
+           }
+          }
+         ],
+         "size": 10,
+         "baseline": 94.2393798828125
+        }
+       ]
+      }
+     ],
+     "text": "rule",
+     "size": 10,
+     "lineCount": 1,
+     "charCount": 4,
+     "boldChars": 4,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 1,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p40b2",
+     "slots": [
+      {
+       "category": "math",
+       "text": "휃푡",
+       "bbox": {
+        "x": 152.6625213623047,
+        "y": 88.59738159179688,
+        "w": 9.175994873046875,
+        "h": 11.212005615234375
+       },
+       "size": 10,
+       "lines": [
+        {
+         "text": "휃푡",
+         "bbox": {
+          "x": 152.6625213623047,
+          "y": 88.59738159179688,
+          "w": 9.175994873046875,
+          "h": 11.212005615234375
+         },
+         "category": "math",
+         "spans": [
+          {
+           "font": "JHEFCK+NewCMMath-Bold",
+           "size": 10,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": true,
+           "text": "휃",
+           "bbox": {
+            "x": 152.6625213623047,
+            "y": 89.80938720703125,
+            "w": 5.6199951171875,
+            "h": 10
+           }
+          },
+          {
+           "font": "JHEFCK+NewCMMath-Bold",
+           "size": 7,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": true,
+           "text": "푡",
+           "bbox": {
+            "x": 158.42251586914062,
+            "y": 88.59738159179688,
+            "w": 3.4160003662109375,
+            "h": 7
+           }
+          }
+         ],
+         "size": 10,
+         "baseline": 94.2393798828125
+        }
+       ],
+       "index": 0
+      }
+     ]
+    },
+    {
+     "bbox": {
+      "x": 292.1377868652344,
+      "y": 781.9881591796875,
+      "w": 11,
+      "h": 11.0770263671875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "40",
+       "bbox": {
+        "x": 292.1377868652344,
+        "y": 781.9881591796875,
+        "w": 11,
+        "h": 11.0770263671875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "40",
+         "bbox": {
+          "x": 292.1377868652344,
+          "y": 781.9881591796875,
+          "w": 11,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "40",
+           "bbox": {
+            "x": 292.1377868652344,
+            "y": 781.9881591796875,
+            "w": 11,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 789.9741821289062
+        }
+       ]
+      }
+     ],
+     "text": "40",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 2,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p40b21",
+     "slots": []
+    }
+   ]
+  },
+  {
+   "page": 48,
+   "width": 595.2755737304688,
+   "height": 841.8897705078125,
+   "bodySize": 11,
+   "images": [],
+   "figureRegions": [],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 292.1377868652344,
+      "y": 781.9881591796875,
+      "w": 11,
+      "h": 11.0770263671875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "48",
+       "bbox": {
+        "x": 292.1377868652344,
+        "y": 781.9881591796875,
+        "w": 11,
+        "h": 11.0770263671875
+       },
+       "size": 11,
+       "lines": [
+        {
+         "text": "48",
+         "bbox": {
+          "x": 292.1377868652344,
+          "y": 781.9881591796875,
+          "w": 11,
+          "h": 11.0770263671875
+         },
+         "category": "text",
+         "spans": [
+          {
+           "font": "RNQCRL+TeXGyrePagella-Regular",
+           "size": 11,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "48",
+           "bbox": {
+            "x": 292.1377868652344,
+            "y": 781.9881591796875,
+            "w": 11,
+            "h": 11.0770263671875
+           }
+          }
+         ],
+         "size": 11,
+         "baseline": 789.9741821289062
+        }
+       ]
+      }
+     ],
+     "text": "48",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 2,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p48b29",
+     "slots": []
+    }
+   ]
+  }
+ ],
+ "slotFiles": {
+  "p29b2": [
+   {
+    "file": "29-p29b2-0.png",
+    "width": 31,
+    "height": 58,
+    "pointWidth": 7.126007080078125,
+    "pointHeight": 13.64
+   }
+  ],
+  "p40b2": [
+   {
+    "file": "40-p40b2-0.png",
+    "width": 48,
+    "height": 59,
+    "pointWidth": 11.175994873046875,
+    "pointHeight": 13.902886962890625
+   }
+  ]
+ }
+}

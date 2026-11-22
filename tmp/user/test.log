@@ -1,0 +1,37 @@
+$ vitest run
+
+ RUN  v5.1.0 /Users/shenshichao/Projects/immersive-translate
+
+ ✓ tests/math.test.ts (11 tests) 9ms
+ ✓ tests/pagecomposer.test.ts (5 tests) 11ms
+ ✓ tests/cache.test.ts (17 tests) 54ms
+ ✓ tests/vision.test.ts (14 tests) 29ms
+ ✓ tests/startup.test.ts (3 tests) 69ms
+ ✓ tests/glossaryStore.test.ts (14 tests) 74ms
+ ✓ tests/native.test.ts (34 tests) 93ms
+ ✓ tests/markdowntext.test.ts (9 tests) 14ms
+ ✓ tests/pagetranslate.test.ts (2 tests) 16ms
+ ✓ tests/overlay.test.ts (5 tests) 15ms
+ ✓ tests/peek.test.ts (13 tests) 10ms
+ ✓ tests/protection.test.ts (9 tests) 17ms
+ ✓ tests/pagealigner.test.ts (6 tests) 19ms
+ ✓ tests/latextext.test.ts (9 tests) 25ms
+ ✓ tests/pageimage.test.ts (4 tests) 10ms
+ ✓ tests/providers.test.ts (4 tests) 5ms
+ ✓ tests/filters.test.ts (4 tests) 13ms
+ ✓ tests/batches.test.ts (4 tests) 14ms
+ ✓ tests/precisepeek.test.ts (3 tests) 4ms
+ ✓ tests/glossary.test.ts (11 tests) 9ms
+ ✓ tests/protectedblocks.test.ts (3 tests) 5ms
+ ✓ tests/settings.test.ts (7 tests) 4ms
+ ✓ tests/pageraster.test.ts (2 tests) 3ms
+ ✓ tests/bridge.test.ts (9 tests) 4ms
+
+ Test Files  24 passed (24)
+      Tests  202 passed (202)
+   Start at  12:37:17
+   Duration  840ms (tests 41%, import 30%, transform 18%, worker 10%)
+
+    Isolate  24 workers spawned · ~161ms startup each (spawn + environment, per file)
+             at least ~391ms faster with isolate: false — reuses workers across files instead of one per file
+

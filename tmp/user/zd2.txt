@@ -1,0 +1,6 @@
+ 1 caption  model 338 - 376 final 345 - 386 fit 1 scale 1
+ 2 text     model 393 - 446 final 373 - 434 fit 1 scale 1
+ 3 list     model 432 - 628 final 426 - 616 fit 0.99 scale 0.99
+ 4 text     model 625 - 852 final 608 - 855 fit 1 scale 1
+ 5 list     model 846 - 1145 final 847 - 1164 fit 1 scale 1
+ 6 text     model 1171 - 1200 final 1184 - 1200 fit 1 scale 1

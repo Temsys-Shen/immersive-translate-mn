@@ -1,0 +1,85 @@
+$ vitest run
+
+ RUN  v5.1.0 /Users/shenshichao/Projects/immersive-translate
+
+ ✓ tests/markdowntext.test.ts (9 tests) 11ms
+ ✓ tests/pagealigner.test.ts (6 tests) 17ms
+ ✓ tests/latextext.test.ts (9 tests) 8ms
+ ✓ tests/glossaryStore.test.ts (14 tests) 32ms
+ ✓ tests/startup.test.ts (3 tests) 37ms
+ ✓ tests/native.test.ts (34 tests) 31ms
+ ✓ tests/cache.test.ts (17 tests) 38ms
+ ✓ tests/glossary.test.ts (11 tests) 4ms
+ ✓ tests/math.test.ts (11 tests) 6ms
+ ✓ tests/vision.test.ts (14 tests) 7ms
+ ✓ tests/protectedblocks.test.ts (3 tests) 8ms
+ ❯ tests/pagetranslate.test.ts (2 tests | 1 failed) 20ms
+   ❯ PageTranslate 忙碌窗口与重试 (2)
+     ✓ 发起请求立即通知，识别期间保持进行中 7ms
+     × 首次识别失败后按退避重试，并用两条横带并行识别 8ms
+ ✓ tests/filters.test.ts (4 tests) 12ms
+ ✓ tests/peek.test.ts (13 tests) 11ms
+ ✓ tests/batches.test.ts (4 tests) 5ms
+ ✓ tests/pagecomposer.test.ts (5 tests) 6ms
+ ✓ tests/precisepeek.test.ts (3 tests) 6ms
+ ✓ tests/protection.test.ts (9 tests) 11ms
+ ✓ tests/overlay.test.ts (5 tests) 8ms
+ ✓ tests/pageimage.test.ts (4 tests) 6ms
+ ✓ tests/providers.test.ts (4 tests) 4ms
+ ✓ tests/pageraster.test.ts (2 tests) 3ms
+ ✓ tests/settings.test.ts (7 tests) 4ms
+ ✓ tests/bridge.test.ts (9 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/pagetranslate.test.ts > PageTranslate 忙碌窗口与重试 > 首次识别失败后按退避重试，并用两条横带并行识别
+AssertionError: expected 'pending' to be 'error' // Object.is equality
+
+Expected: "error"
+Received: "pending"
+
+ ❯ tests/pagetranslate.test.ts:165:45
+    163|     h.engine.request(h.page);
+    164|     await flush();
+    165|     expect(h.engine.request(h.page).status).toBe("error");
+       |                                             ^
+    166|
+    167|     expect(h.engine.request(h.page).status).toBe("error");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: MNITTrace.flush is not a function
+ ❯ evalmachine.<anonymous>:181:21
+
+This error originated in "tests/pagetranslate.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "发起请求立即通知，识别期间保持进行中". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: MNITTrace.flush is not a function
+ ❯ evalmachine.<anonymous>:181:21
+
+This error originated in "tests/pagetranslate.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "首次识别失败后按退避重试，并用两条横带并行识别". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed | 23 passed (24)
+      Tests  1 failed | 201 passed (202)
+     Errors  2 errors
+   Start at  12:47:54
+   Duration  565ms (tests 46%, import 30%, transform 12%, worker 11%)
+
+    Isolate  24 workers spawned · ~114ms startup each (spawn + environment, per file)
+             at least ~277ms faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -62,7 +62,7 @@ beforeAll(() => {
     isFinite,
     encodeURIComponent,
   });
-  for (const name of ["VisionSchema", "LayoutCorrect", "VisionProviders"]) {
+  for (const name of ["VisionPrompt", "VisionSchema", "LayoutCorrect", "VisionProviders"]) {
     const path = fileURLToPath(new URL(`../native/${name}.js`, import.meta.url));
     vm.runInContext(readFileSync(path, "utf8"), context);
   }
@@ -163,7 +163,8 @@ describe("VisionProviders", () => {
     const base = providers.prompt({ sourceLang: "auto", targetLang: "zh" });
     expect(base).not.toContain('"original"');
     const band = providers.prompt({ sourceLang: "auto", targetLang: "zh" }, { band: 2, bands: 3 });
-    expect(band).toContain("vertical band 2 of 3");
+    expect(band).toContain("第 2 条");
+    expect(band).toContain("共 3 条");
   });
 
   it("解析 OpenAI 与 Gemini 的模型列表", () => {

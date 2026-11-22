@@ -79,7 +79,7 @@ function scope() {
       create: () => ({ write: () => true, read: () => null, key: () => "key" }),
     },
     // 视觉模型每次刷新都会重新贴回页图，与真实实现一致。
-    MNITPageTranslate: {
+    MNITLayerPage: {
       create: (config: { imageView: { show(pageNo: number, image: unknown, key: string): void } }) => ({
         request(page: { pageNo: number }) {
           config.imageView.show(page.pageNo, { page: page.pageNo }, "key-" + page.pageNo);

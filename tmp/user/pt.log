@@ -1,0 +1,10 @@
+
+ RUN  v5.1.0 /Users/shenshichao/Projects/immersive-translate
+
+ ✓ tests/protectedblocks.test.ts (3 tests) 4ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  12:32:26
+   Duration  113ms (transform 52%, import 20%, tests 18%, worker 9%)
+

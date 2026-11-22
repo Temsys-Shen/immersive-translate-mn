@@ -1,0 +1,10 @@
+
+ RUN  v5.1.0 /Users/shenshichao/Projects/immersive-translate
+
+ ✓ tests/pagecomposer.test.ts (5 tests) 7ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:09:27
+   Duration  119ms (tests 40%, import 31%, transform 16%, worker 14%)
+

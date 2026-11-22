@@ -1,0 +1,11 @@
+W 878 H 1200 blocks 10 html 487144
+ 0 table    L0 y=42 h=290 
+ 1 caption  L7 y=341 h=37 表 1 | 规则对其所作用的纤维 $n$ 所执行的写入，其中 $\mathrm{step
+ 2 text     L0 y=382 h=56 **引理 54。** 结合表 1 与定义 48，对于每个步骤 $t$ 以及在 $\gam
+ 3 list     L0 y=430 h=182 1. $\sigma_n^{t+1} \ne \sigma_n^t$ 仅在 $\math
+ 4 text     L0 y=612 h=213 *证明。* 设步骤 $t$ 在 $n$ 处应用 $r$。根据定义 53，它可分解为 $\
+ 5 text     L0 y=825 h=55 (1) $\mathrm{edit}^{t}$ 不写入任何表值，第五列也未命名任何表值；
+ 6 text     L0 y=878 h=101 (2) $\omega_n$ 是 $\theta_n$ 的组成部分，而 $\theta_
+ 7 text     L0 y=978 h=61 (3) 在第四列中，累加器仅出现在 `L-Unload` 处：其他规则采用前向映射 $\
+ 8 text     L0 y=1035 h=78 (4) $\mathrm{installed}_n$ 就是 $\theta_n \ne 
+ 9 text     L7 y=1178 h=22 40

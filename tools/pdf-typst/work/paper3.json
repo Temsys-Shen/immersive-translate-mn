@@ -1,0 +1,3080 @@
+{
+ "pdf": "/Users/shenshichao/Downloads/A Programming Paradigm for Spatiotemporal Composability.pdf",
+ "pages": [
+  {
+   "page": 4,
+   "width": 595.2755737304688,
+   "height": 841.8897705078125,
+   "bodySize": 11,
+   "images": [],
+   "vectorCount": 0,
+   "figureRegions": [],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 100.01237487792969,
+      "w": 94.60099029541016,
+      "h": 12.713996887207031
+     },
+     "parts": [
+      {
+       "text": "1. Introduction",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 100.01237487792969,
+        "w": 94.60099029541016,
+        "h": 12.713996887207031
+       }
+      }
+     ],
+     "slots": [],
+     "text": "1. Introduction",
+     "size": 13,
+     "lineCount": 1,
+     "charCount": 14,
+     "boldChars": 14,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 1,
+     "category": "text",
+     "kind": "heading",
+     "translatable": true,
+     "id": "p4b1"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 129.04837036132812,
+      "w": 455.7434768676758,
+      "h": 134.03500366210938
+     },
+     "parts": [
+      {
+       "text": "Composition—assembling complex systems from simpler parts—is a foundational principle of\nsoftware engineering [1]. Traditionally, composition isstatic: function calls, module imports,\nand class inheritance are resolved at compile time and remain fixed throughout execution.\nHowever, modern software increasingly demandsdynamiccomposition, where components\nare loaded, unloaded, and reconfigured at runtime. Plugin architectures [2] and self-evolving\nagent harnesses both require systems that can safely add and remove functionality on the\nfly, yet current practice defers to coarse-grained mechanisms [3] that reconfigure only by\nrestarting, discarding runtime state. Despite the growing practical importance of dynamic\ncomposition, its theoretical foundations remain underdeveloped, compared to the rich formal\nframeworks available for static composition.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 129.04837036132812,
+        "w": 455.7434768676758,
+        "h": 134.03500366210938
+       }
+      }
+     ],
+     "slots": [],
+     "text": "Composition—assembling complex systems from simpler parts—is a foundational principle of\nsoftware engineering [1]. Traditionally, composition isstatic: function calls, module imports,\nand class inheritance are resolved at compile time and remain fixed throughout execution.\nHowever, modern software increasingly demandsdynamiccomposition, where components\nare loaded, unloaded, and reconfigured at runtime. Plugin architectures [2] and self-evolving\nagent harnesses both require systems that can safely add and remove functionality on the\nfly, yet current practice defers to coarse-grained mechanisms [3] that reconfigure only by\nrestarting, discarding runtime state. Despite the growing practical importance of dynamic\ncomposition, its theoretical foundations remain underdeveloped, compared to the rich formal\nframeworks available for static composition.",
+     "size": 11,
+     "lineCount": 10,
+     "charCount": 751,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b2"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 288.3033752441406,
+      "w": 176.0109634399414,
+      "h": 10.758026123046875
+     },
+     "parts": [
+      {
+       "text": "1.1. Dimensions of Composability",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 288.3033752441406,
+        "w": 176.0109634399414,
+        "h": 10.758026123046875
+       }
+      }
+     ],
+     "slots": [],
+     "text": "1.1. Dimensions of Composability",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 29,
+     "boldChars": 29,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 1,
+     "category": "text",
+     "kind": "heading",
+     "translatable": true,
+     "id": "p4b3"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 312.8993835449219,
+      "w": 455.55799102783203,
+      "h": 24.738983154296875
+     },
+     "parts": [
+      {
+       "text": "To characterize the requirements of dynamic composition, we identify two orthogonal dimen­\nsions beyond the well-studied algebraic aspects of composition:",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 312.8993835449219,
+        "w": 455.55799102783203,
+        "h": 24.738983154296875
+       }
+      }
+     ],
+     "slots": [],
+     "text": "To characterize the requirements of dynamic composition, we identify two orthogonal dimen­\nsions beyond the well-studied algebraic aspects of composition:",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 135,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b4"
+    },
+    {
+     "bbox": {
+      "x": 87.36614227294922,
+      "y": 346.9463806152344,
+      "w": 439.24341583251953,
+      "h": 120.44998168945312
+     },
+     "parts": [
+      {
+       "text": "•Temporal composabilityaddresses thetimedimension: upon removal of a component,\nthe modifications the component made to the shared environment must be completely\nand safely reversed. This requires tracking every resource allocation, event registration,\nand state mutation the component performs, and guaranteeing their orderly reclamation\nupon removal.\n•Spatial composabilityaddresses thespacedimension: components must be able to\ndeclare, discover, and resolve their dependencies on one another in a structured and\nverifiable manner. This requires managing dependency topology and coordinating com­\nponent lifecycles in response to dependency changes.",
+       "bbox": {
+        "x": 87.36614227294922,
+        "y": 346.9463806152344,
+        "w": 439.24341583251953,
+        "h": 120.44998168945312
+       }
+      }
+     ],
+     "slots": [],
+     "text": "•Temporal composabilityaddresses thetimedimension: upon removal of a component,\nthe modifications the component made to the shared environment must be completely\nand safely reversed. This requires tracking every resource allocation, event registration,\nand state mutation the component performs, and guaranteeing their orderly reclamation\nupon removal.\n•Spatial composabilityaddresses thespacedimension: components must be able to\ndeclare, discover, and resolve their dependencies on one another in a structured and\nverifiable manner. This requires managing dependency topology and coordinating com­\nponent lifecycles in response to dependency changes.",
+     "size": 11,
+     "lineCount": 9,
+     "charCount": 571,
+     "boldChars": 41,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0.07180385288966724,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b5"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 476.7813720703125,
+      "w": 455.74329376220703,
+      "h": 79.38702392578125
+     },
+     "parts": [
+      {
+       "text": "In the static setting, temporal composability reduces to lexical scoping (e.g., RAII [4],\nbracket patterns [5]), and spatial composability reduces to module import resolution [6].\nIn the dynamic setting, where components arrive and depart at runtime, both dimensions\nbecome significantly harder: temporal composability must handle long-lived, stateful effects\nwhose scope is not lexically bounded; and spatial composability must handle dependencies\nthat appear, disappear, or change identity during execution.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 476.7813720703125,
+        "w": 455.74329376220703,
+        "h": 79.38702392578125
+       }
+      }
+     ],
+     "slots": [],
+     "text": "In the static setting, temporal composability reduces to lexical scoping (e.g., RAII [4],\nbracket patterns [5]), and spatial composability reduces to module import resolution [6].\nIn the dynamic setting, where components arrive and depart at runtime, both dimensions\nbecome significantly harder: temporal composability must handle long-lived, stateful effects\nwhose scope is not lexically bounded; and spatial composability must handle dependencies\nthat appear, disappear, or change identity during execution.",
+     "size": 11,
+     "lineCount": 6,
+     "charCount": 442,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b6"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 581.3883666992188,
+      "w": 131.4939956665039,
+      "h": 10.75799560546875
+     },
+     "parts": [
+      {
+       "text": "1.2. Motivating Examples",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 581.3883666992188,
+        "w": 131.4939956665039,
+        "h": 10.75799560546875
+       }
+      }
+     ],
+     "slots": [],
+     "text": "1.2. Motivating Examples",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 22,
+     "boldChars": 22,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 1,
+     "category": "text",
+     "kind": "heading",
+     "translatable": true,
+     "id": "p4b7"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 623.7733764648438,
+      "w": 107.48101043701172,
+      "h": 10.967041015625
+     },
+     "parts": [
+      {
+       "text": "1.2.1. Plugin Systems",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 623.7733764648438,
+        "w": 107.48101043701172,
+        "h": 10.967041015625
+       }
+      }
+     ],
+     "slots": [],
+     "text": "1.2.1. Plugin Systems",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 19,
+     "boldChars": 19,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 1,
+     "category": "text",
+     "kind": "heading",
+     "translatable": true,
+     "id": "p4b8"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 648.4353637695312,
+      "w": 453.5434036254883,
+      "h": 24.739013671875
+     },
+     "parts": [
+      {
+       "text": "Plugin systems are a canonical instance of dynamic composition. We use Visual Studio Code\n(VSCode), one of the most widely-used extensible IDEs, as a representative example.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 648.4353637695312,
+        "w": 453.5434036254883,
+        "h": 24.739013671875
+       }
+      }
+     ],
+     "slots": [],
+     "text": "Plugin systems are a canonical instance of dynamic composition. We use Visual Studio Code\n(VSCode), one of the most widely-used extensible IDEs, as a representative example.",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 148,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b9"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 682.559326171875,
+      "w": 453.5435256958008,
+      "h": 65.72503662109375
+     },
+     "parts": [
+      {
+       "text": "Temporal limitation.VSCode runs all extensions in a shared process called the extension\nhost. Although extensions can be installed dynamically, this host provides no mechanism to\nunload an individual extension’s code at runtime. Once an extension’sactivatefunction has\nexecuted, disabling or uninstalling it requires restarting the entire host, affecting all loaded\nextensions. Purely declarative extensions such as themes, keybindings, and snippets carry no",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 682.559326171875,
+        "w": 453.5435256958008,
+        "h": 65.72503662109375
+       }
+      }
+     ],
+     "slots": [],
+     "text": "Temporal limitation.VSCode runs all extensions in a shared process called the extension\nhost. Although extensions can be installed dynamically, this host provides no mechanism to\nunload an individual extension’s code at runtime. Once an extension’sactivatefunction has\nexecuted, disabling or uninstalling it requires restarting the entire host, affecting all loaded\nextensions. Purely declarative extensions such as themes, keybindings, and snippets carry no",
+     "size": 11,
+     "lineCount": 5,
+     "charCount": 398,
+     "boldChars": 19,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0.04773869346733668,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b10"
+    },
+    {
+     "bbox": {
+      "x": 294.8877868652344,
+      "y": 781.9881591796875,
+      "w": 5.5,
+      "h": 11.0770263671875
+     },
+     "parts": [
+      {
+       "text": "4",
+       "bbox": {
+        "x": 294.8877868652344,
+        "y": 781.9881591796875,
+        "w": 5.5,
+        "h": 11.0770263671875
+       }
+      }
+     ],
+     "slots": [],
+     "text": "4",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 1,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "margin",
+     "translatable": false,
+     "id": "p4b11"
+    }
+   ]
+  },
+  {
+   "page": 48,
+   "width": 595.2755737304688,
+   "height": 841.8897705078125,
+   "bodySize": 11,
+   "images": [],
+   "vectorCount": 0,
+   "figureRegions": [],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 87.36614227294922,
+      "y": 84.66536712646484,
+      "w": 157.20963287353516,
+      "h": 11.077003479003906
+     },
+     "parts": [
+      {
+       "text": "•",
+       "bbox": {
+        "x": 87.36614227294922,
+        "y": 84.66536712646484,
+        "w": 6.159996032714844,
+        "h": 11.077003479003906
+       }
+      },
+      {
+       "text": "with",
+       "bbox": {
+        "x": 222.09176635742188,
+        "y": 84.66536712646484,
+        "w": 22.4840087890625,
+        "h": 11.077003479003906
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 99.02613830566406,
+        "y": 82.45218658447266,
+        "w": 119.14419555664062,
+        "h": 12.333183288574219
+       },
+       "text": "휃푡= 햱햾헅허햺햽헂헇헀(−, −, 휔 )"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 104.18514251708984,
+        "y": 82.45218658447266,
+        "w": 176.39246368408203,
+        "h": 14.409957885742188
+       },
+       "text": "target푡\n푛 푛"
+      }
+     ],
+     "text": "•\nwith",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 5,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "list",
+     "translatable": true,
+     "id": "p48b1"
+    },
+    {
+     "bbox": {
+      "x": 99.02613830566406,
+      "y": 84.66536712646484,
+      "w": 425.38328552246094,
+      "h": 24.738990783691406
+     },
+     "parts": [
+      {
+       "text": ": whichever of L-Iter, L-Finish, and L-Raise\nthe value of",
+       "bbox": {
+        "x": 99.02613830566406,
+        "y": 84.66536712646484,
+        "w": 425.38328552246094,
+        "h": 24.738990783691406
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 277.251220703125,
+        "y": 83.78536987304688,
+        "w": 32.99951171875,
+        "h": 13.076774597167969
+       },
+       "text": "푛= 휔푛"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 158.8551483154297,
+        "y": 96.11417388916016,
+        "w": 7.12139892578125,
+        "h": 12.333183288574219
+       },
+       "text": "푖푡"
+      }
+     ],
+     "text": ": whichever of L-Iter, L-Finish, and L-Raise\nthe value of",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 48,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b2"
+    },
+    {
+     "bbox": {
+      "x": 87.36614227294922,
+      "y": 98.32735443115234,
+      "w": 175.64362335205078,
+      "h": 24.738990783691406
+     },
+     "parts": [
+      {
+       "text": "selects applies;",
+       "bbox": {
+        "x": 190.95974731445312,
+        "y": 98.32735443115234,
+        "w": 72.05001831054688,
+        "h": 11.077003479003906
+       }
+      },
+      {
+       "text": "•",
+       "bbox": {
+        "x": 87.36614227294922,
+        "y": 111.98934173583984,
+        "w": 6.159996032714844,
+        "h": 11.077003479003906
+       }
+      },
+      {
+       "text": "with",
+       "bbox": {
+        "x": 222.06617736816406,
+        "y": 111.98934173583984,
+        "w": 22.483993530273438,
+        "h": 11.077003479003906
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 168.7023468017578,
+        "y": 96.11417388916016,
+        "w": 19.507400512695312,
+        "h": 12.333183288574219
+       },
+       "text": "(훾푡)"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 162.650146484375,
+        "y": 102.8241958618164,
+        "w": 5.4362030029296875,
+        "h": 7.6999969482421875
+       },
+       "text": "푛"
+      },
+      {
+       "index": 2,
+       "bbox": {
+        "x": 99.02613830566406,
+        "y": 109.77616119384766,
+        "w": 119.14419555664062,
+        "h": 12.333183288574219
+       },
+       "text": "휃푡= 햱햾헅허햺햽헂헇헀(−, −, 휔 )"
+      },
+      {
+       "index": 3,
+       "bbox": {
+        "x": 104.18514251708984,
+        "y": 109.77616119384766,
+        "w": 176.34125518798828,
+        "h": 14.410018920898438
+       },
+       "text": "target푡\n푛 푛"
+      }
+     ],
+     "text": "selects applies;\n•\nwith",
+     "size": 11,
+     "lineCount": 3,
+     "charCount": 20,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b3"
+    },
+    {
+     "bbox": {
+      "x": 87.36614227294922,
+      "y": 111.98934173583984,
+      "w": 439.05799102783203,
+      "h": 38.401039123535156
+     },
+     "parts": [
+      {
+       "text": "raises, and other­",
+       "bbox": {
+        "x": 440.55438232421875,
+        "y": 111.98934173583984,
+        "w": 85.8697509765625,
+        "h": 11.077003479003906
+       }
+      },
+      {
+       "text": "wise L-Divert does, landing that iteration rather than aborting it;\n•",
+       "bbox": {
+        "x": 87.36614227294922,
+        "y": 125.6513900756836,
+        "w": 324.6100540161133,
+        "h": 24.738990783691406
+       }
+      },
+      {
+       "text": "with",
+       "bbox": {
+        "x": 191.333984375,
+        "y": 139.31338500976562,
+        "w": 22.4840087890625,
+        "h": 11.076995849609375
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 417.1511535644531,
+        "y": 109.77616119384766,
+        "w": 19.50738525390625,
+        "h": 12.333183288574219
+       },
+       "text": "(훾푡)"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 411.09893798828125,
+        "y": 116.4861831665039,
+        "w": 5.436187744140625,
+        "h": 7.6999969482421875
+       },
+       "text": "푛"
+      },
+      {
+       "index": 2,
+       "bbox": {
+        "x": 99.02613830566406,
+        "y": 137.10018920898438,
+        "w": 89.557861328125,
+        "h": 12.33319091796875
+       },
+       "text": "휃푡= 햠햼헍헂헏햾(−, 휔 )"
+      },
+      {
+       "index": 3,
+       "bbox": {
+        "x": 104.18514251708984,
+        "y": 137.10018920898438,
+        "w": 144.46324920654297,
+        "h": 14.40997314453125
+       },
+       "text": "target푡\n푛 푛"
+      }
+     ],
+     "text": "raises, and other­\nwise L-Divert does, landing that iteration rather than aborting it;\n•\nwith",
+     "size": 11,
+     "lineCount": 4,
+     "charCount": 79,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b4"
+    },
+    {
+     "bbox": {
+      "x": 310.8155212402344,
+      "y": 111.98934173583984,
+      "w": 92.59255981445312,
+      "h": 11.077003479003906
+     },
+     "parts": [
+      {
+       "text": ": L-Raise applies if",
+       "bbox": {
+        "x": 310.8155212402344,
+        "y": 111.98934173583984,
+        "w": 92.59255981445312,
+        "h": 11.077003479003906
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 286.3077697753906,
+        "y": 111.10934448242188,
+        "w": 18.45556640625,
+        "h": 11
+       },
+       "text": "≠ 휔"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 277.20001220703125,
+        "y": 109.77616119384766,
+        "w": 137.22531127929688,
+        "h": 14.410018920898438
+       },
+       "text": "푖푡\n푛 푛"
+      }
+     ],
+     "text": ": L-Raise applies if",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 17,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b5"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 139.31338500976562,
+      "w": 292.6173782348633,
+      "h": 24.738983154296875
+     },
+     "parts": [
+      {
+       "text": ": L-Leave applies.\nLet no fiber be of any of these kinds, leaving some",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 139.31338500976562,
+        "w": 292.6173782348633,
+        "h": 24.738983154296875
+       }
+      },
+      {
+       "text": "with",
+       "bbox": {
+        "x": 324.6710510253906,
+        "y": 152.97537231445312,
+        "w": 22.4840087890625,
+        "h": 11.076995849609375
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 245.32199096679688,
+        "y": 138.43338012695312,
+        "w": 32.999481201171875,
+        "h": 13.0767822265625
+       },
+       "text": "푛≠ 휔푛"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 307.99920654296875,
+        "y": 152.09536743164062,
+        "w": 9.657989501953125,
+        "h": 11
+       },
+       "text": "푚"
+      },
+      {
+       "index": 2,
+       "bbox": {
+        "x": 317.6572265625,
+        "y": 150.76217651367188,
+        "w": 40.153778076171875,
+        "h": 14.40997314453125
+       },
+       "text": "휃푡\n0"
+      }
+     ],
+     "text": ": L-Leave applies.\nLet no fiber be of any of these kinds, leaving some\nwith",
+     "size": 11,
+     "lineCount": 3,
+     "charCount": 61,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b6"
+    },
+    {
+     "bbox": {
+      "x": 122.09622192382812,
+      "y": 152.97537231445312,
+      "w": 402.3132629394531,
+      "h": 25.243927001953125
+     },
+     "parts": [
+      {
+       "text": ". Construct",
+       "bbox": {
+        "x": 471.79290771484375,
+        "y": 152.97537231445312,
+        "w": 52.6165771484375,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "as follows: given",
+       "bbox": {
+        "x": 122.09622192382812,
+        "y": 167.14230346679688,
+        "w": 80.80264282226562,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "in",
+       "bbox": {
+        "x": 222.67457580566406,
+        "y": 167.14230346679688,
+        "w": 9.559005737304688,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": ", either",
+       "bbox": {
+        "x": 281.3414001464844,
+        "y": 167.14230346679688,
+        "w": 33.872833251953125,
+        "h": 11.076995849609375
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 354.33062744140625,
+        "y": 152.09536743164062,
+        "w": 117.46224975585938,
+        "h": 13.0767822265625
+       },
+       "text": "푚= 햴헇헅허햺햽헂헇헀(−, −, −)"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 161.1472625732422,
+        "w": 295.0177993774414,
+        "h": 16.115036010742188
+       },
+       "text": "0\n푚 , 푚 , …"
+      },
+      {
+       "index": 2,
+       "bbox": {
+        "x": 205.82867431640625,
+        "y": 166.26229858398438,
+        "w": 9.658004760742188,
+        "h": 11
+       },
+       "text": "푚"
+      },
+      {
+       "index": 3,
+       "bbox": {
+        "x": 235.1634063720703,
+        "y": 166.26229858398438,
+        "w": 46.17799377441406,
+        "h": 11
+       },
+       "text": "햴헇헅허햺햽헂헇헀"
+      },
+      {
+       "index": 4,
+       "bbox": {
+        "x": 80.52413940429688,
+        "y": 164.92904663085938,
+        "w": 276.4286193847656,
+        "h": 14.4100341796875
+       },
+       "text": "¬ relied푡\n0 1 푗"
+      }
+     ],
+     "text": ". Construct\nas follows: given\nin\n, either",
+     "size": 11,
+     "lineCount": 4,
+     "charCount": 34,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b7"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 167.14230346679688,
+      "w": 453.5432815551758,
+      "h": 26.250335693359375
+     },
+     "parts": [
+      {
+       "text": ", in which case L-Unload applies",
+       "bbox": {
+        "x": 365.7153625488281,
+        "y": 167.14230346679688,
+        "w": 158.69406127929688,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "to",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 182.31564331054688,
+        "w": 9.48199462890625,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "and the construction stops, or there are",
+       "bbox": {
+        "x": 104.83344268798828,
+        "y": 182.31564331054688,
+        "w": 204.75960540771484,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "and",
+       "bbox": {
+        "x": 373.03546142578125,
+        "y": 182.31564331054688,
+        "w": 18.62298583984375,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "with",
+       "bbox": {
+        "x": 412.2167663574219,
+        "y": 182.31564331054688,
+        "w": 22.4840087890625,
+        "h": 11.076995849609375
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 353.6263732910156,
+        "y": 171.63906860351562,
+        "w": 7.80780029296875,
+        "h": 7.70001220703125
+       },
+       "text": "푚"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 361.4341735839844,
+        "y": 175.31419372558594,
+        "w": 3.2340087890625,
+        "h": 5.5
+       },
+       "text": "푗"
+      },
+      {
+       "index": 2,
+       "bbox": {
+        "x": 85.63274383544922,
+        "y": 181.43563842773438,
+        "w": 9.657997131347656,
+        "h": 11
+       },
+       "text": "푚"
+      },
+      {
+       "index": 3,
+       "bbox": {
+        "x": 314.87762451171875,
+        "y": 181.43563842773438,
+        "w": 48.6151123046875,
+        "h": 11
+       },
+       "text": "푚 ≠ 푚"
+      },
+      {
+       "index": 4,
+       "bbox": {
+        "x": 396.94305419921875,
+        "y": 181.43563842773438,
+        "w": 5.730987548828125,
+        "h": 11
+       },
+       "text": "푘"
+      },
+      {
+       "index": 5,
+       "bbox": {
+        "x": 95.29074096679688,
+        "y": 180.10244750976562,
+        "w": 388.4239807128906,
+        "h": 14.4100341796875
+       },
+       "text": "installed푡\n푗 푗+1 푗 푗"
+      }
+     ],
+     "text": ", in which case L-Unload applies\nto\nand the construction stops, or there are\nand\nwith",
+     "size": 11,
+     "lineCount": 5,
+     "charCount": 70,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b8"
+    },
+    {
+     "bbox": {
+      "x": 505.7864685058594,
+      "y": 182.31564331054688,
+      "w": 18.623016357421875,
+      "h": 11.076995849609375
+     },
+     "parts": [
+      {
+       "text": "and",
+       "bbox": {
+        "x": 505.7864685058594,
+        "y": 182.31564331054688,
+        "w": 18.623016357421875,
+        "h": 11.076995849609375
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 480.3883361816406,
+        "y": 186.81246948242188,
+        "w": 7.80780029296875,
+        "h": 7.70001220703125
+       },
+       "text": "푚"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 190.48753356933594,
+        "w": 428.58850860595703,
+        "h": 17.121566772460938
+       },
+       "text": "푗+1\n휔푡"
+      }
+     ],
+     "text": "and",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 3,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b9"
+    },
+    {
+     "bbox": {
+      "x": 146.47195434570312,
+      "y": 197.48910522460938,
+      "w": 85.08500671386719,
+      "h": 11.076995849609375
+     },
+     "parts": [
+      {
+       "text": ". In the latter case",
+       "bbox": {
+        "x": 146.47195434570312,
+        "y": 197.48910522460938,
+        "w": 85.08500671386719,
+        "h": 11.076995849609375
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 77.70814514160156,
+        "y": 196.60910034179688,
+        "w": 68.14781188964844,
+        "h": 13.0767822265625
+       },
+       "text": "푚(푘푗) = 푚푗"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 85.51594543457031,
+        "y": 205.66099548339844,
+        "w": 11.258491516113281,
+        "h": 5.5
+       },
+       "text": "푗+1"
+      }
+     ],
+     "text": ". In the latter case",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 16,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b10"
+    },
+    {
+     "bbox": {
+      "x": 206.38674926757812,
+      "y": 220.32925415039062,
+      "w": 97.89999389648438,
+      "h": 15.885086059570312
+     },
+     "parts": [],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 206.38674926757812,
+        "y": 220.32925415039062,
+        "w": 97.89999389648438,
+        "h": 15.885086059570312
+       },
+       "text": "푘 ∈ 푑 ∩ dom(휎푡\n푗 푚푗+1"
+      }
+     ],
+     "text": "푘 ∈ 푑 ∩ dom(휎푡\n푗 푚푗+1",
+     "size": 15.885086059570312,
+     "lineCount": 1,
+     "charCount": 15,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 1,
+     "boldRatio": 0,
+     "category": "math",
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b11"
+    },
+    {
+     "bbox": {
+      "x": 300.69635009765625,
+      "y": 221.66244506835938,
+      "w": 87.14529418945312,
+      "h": 14.551895141601562
+     },
+     "parts": [],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 300.69635009765625,
+        "y": 221.66244506835938,
+        "w": 87.14529418945312,
+        "h": 14.551895141601562
+       },
+       "text": "푚) ⊆ 푑푚∩ 푝푚\n푗 푗+1 푗"
+      }
+     ],
+     "text": "푚) ⊆ 푑푚∩ 푝푚\n푗 푗+1 푗",
+     "size": 14.551895141601562,
+     "lineCount": 1,
+     "charCount": 13,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 1,
+     "boldRatio": 0,
+     "category": "math",
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b12"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 248.75088500976562,
+      "w": 425.5293655395508,
+      "h": 24.791778564453125
+     },
+     "parts": [
+      {
+       "text": "the second membership being Theorem 63(3) at the episode of",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 248.75088500976562,
+        "w": 302.13245391845703,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "that",
+       "bbox": {
+        "x": 402.2551574707031,
+        "y": 248.75088500976562,
+        "w": 19.238983154296875,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "lies in, so that",
+       "bbox": {
+        "x": 430.4337158203125,
+        "y": 248.75088500976562,
+        "w": 65.9617919921875,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": ". Moreover",
+       "bbox": {
+        "x": 95.15414428710938,
+        "y": 262.4656677246094,
+        "w": 53.1158447265625,
+        "h": 11.076995849609375
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 375.4828796386719,
+        "y": 247.87088012695312,
+        "w": 23.6719970703125,
+        "h": 13.0767822265625
+       },
+       "text": "푚푗+1"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 423.9784240722656,
+        "y": 247.87088012695312,
+        "w": 3.97100830078125,
+        "h": 11
+       },
+       "text": "푡"
+      },
+      {
+       "index": 2,
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 247.87088012695312,
+        "w": 453.5432815551758,
+        "h": 24.71478271484375
+       },
+       "text": "푚푗≺\n푚"
+      },
+      {
+       "index": 3,
+       "bbox": {
+        "x": 80.52413940429688,
+        "y": 260.2524719238281,
+        "w": 103.04606628417969,
+        "h": 14.4100341796875
+       },
+       "text": "target푡\n푗+1"
+      }
+     ],
+     "text": "the second membership being Theorem 63(3) at the episode of\nthat\nlies in, so that\n. Moreover",
+     "size": 11,
+     "lineCount": 4,
+     "charCount": 76,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b13"
+    },
+    {
+     "bbox": {
+      "x": 180.24380493164062,
+      "y": 260.2524719238281,
+      "w": 45.061004638671875,
+      "h": 15.88507080078125
+     },
+     "parts": [],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 180.24380493164062,
+        "y": 260.2524719238281,
+        "w": 45.061004638671875,
+        "h": 15.88507080078125
+       },
+       "text": "≠ 휔푡\n푚푗+1"
+      }
+     ],
+     "text": "≠ 휔푡\n푚푗+1",
+     "size": 15.88507080078125,
+     "lineCount": 1,
+     "charCount": 7,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 1,
+     "boldRatio": 0,
+     "category": "math",
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b14"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 262.4656677246094,
+      "w": 453.5432815551758,
+      "h": 67.34201049804688
+     },
+     "parts": [
+      {
+       "text": ": an",
+       "bbox": {
+        "x": 241.98191833496094,
+        "y": 262.4656677246094,
+        "w": 17.871841430664062,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "fiber is outside the union defni ing",
+       "bbox": {
+        "x": 312.4714050292969,
+        "y": 262.4656677246094,
+        "w": 167.0521240234375,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": ", so",
+       "bbox": {
+        "x": 494.5606994628906,
+        "y": 262.4656677246094,
+        "w": 16.63983154296875,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "at",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 277.6390686035156,
+        "w": 9.08599853515625,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "is unprovided or provided by a fbi er other than",
+       "bbox": {
+        "x": 98.01104736328125,
+        "y": 277.6390686035156,
+        "w": 239.25302124023438,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": ". Were",
+       "bbox": {
+        "x": 355.0979309082031,
+        "y": 277.6390686035156,
+        "w": 31.83575439453125,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "in",
+       "bbox": {
+        "x": 419.05718994140625,
+        "y": 277.6390686035156,
+        "w": 9.55902099609375,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "or",
+       "bbox": {
+        "x": 465.2276916503906,
+        "y": 277.6390686035156,
+        "w": 10.35101318359375,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "it would then be of one of the four kinds excluded, so it is in",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 291.3538513183594,
+        "w": 299.4903030395508,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "and the construction\ncontinues. The",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 291.3538513183594,
+        "w": 453.5432815551758,
+        "h": 24.738983154296875
+       }
+      },
+      {
+       "text": "are",
+       "bbox": {
+        "x": 162.78492736816406,
+        "y": 305.0158386230469,
+        "w": 15.113983154296875,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "-increasing, hence distinct by acyclicity, and",
+       "bbox": {
+        "x": 189.7354736328125,
+        "y": 305.0158386230469,
+        "w": 213.996826171875,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "is finite, so the",
+       "bbox": {
+        "x": 452.841796875,
+        "y": 305.0158386230469,
+        "w": 71.567626953125,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "construction stops.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 318.7306823730469,
+        "w": 91.25598907470703,
+        "h": 11.076995849609375
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 221.868408203125,
+        "y": 266.9624938964844,
+        "w": 7.80780029296875,
+        "h": 7.70001220703125
+       },
+       "text": "푚"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 263.0735778808594,
+        "y": 261.5856628417969,
+        "w": 46.178009033203125,
+        "h": 11
+       },
+       "text": "햴헇헅허햺햽헂헇헀"
+      },
+      {
+       "index": 2,
+       "bbox": {
+        "x": 482.7433776855469,
+        "y": 261.5856628417969,
+        "w": 10.9010009765625,
+        "h": 13.07684326171875
+       },
+       "text": "휎훾"
+      },
+      {
+       "index": 3,
+       "bbox": {
+        "x": 229.67620849609375,
+        "y": 261.5856628417969,
+        "w": 294.11724853515625,
+        "h": 14.5518798828125
+       },
+       "text": "푘푗\n푗+1"
+      },
+      {
+       "index": 4,
+       "bbox": {
+        "x": 83.8698959350586,
+        "y": 275.4258728027344,
+        "w": 9.607398986816406,
+        "h": 12.33319091796875
+       },
+       "text": "훾푡"
+      },
+      {
+       "index": 5,
+       "bbox": {
+        "x": 341.18182373046875,
+        "y": 276.7590637207031,
+        "w": 9.657989501953125,
+        "h": 11
+       },
+       "text": "푚"
+      },
+      {
+       "index": 6,
+       "bbox": {
+        "x": 390.8514404296875,
+        "y": 276.7590637207031,
+        "w": 9.657989501953125,
+        "h": 11
+       },
+       "text": "푚"
+      },
+      {
+       "index": 7,
+       "bbox": {
+        "x": 432.533935546875,
+        "y": 276.7590637207031,
+        "w": 28.7760009765625,
+        "h": 11
+       },
+       "text": "햠햼헍헂헏햾"
+      },
+      {
+       "index": 8,
+       "bbox": {
+        "x": 350.83984375,
+        "y": 276.7590637207031,
+        "w": 173.56964111328125,
+        "h": 13.0767822265625
+       },
+       "text": "햱햾헅허햺햽헂헇헀\n푗 푗+1"
+      },
+      {
+       "index": 9,
+       "bbox": {
+        "x": 373.68890380859375,
+        "y": 290.4738464355469,
+        "w": 46.178009033203125,
+        "h": 11
+       },
+       "text": "햴헇헅허햺햽헂헇헀"
+      },
+      {
+       "index": 10,
+       "bbox": {
+        "x": 145.5902557373047,
+        "y": 304.1358337402344,
+        "w": 9.658004760742188,
+        "h": 11
+       },
+       "text": "푚"
+      },
+      {
+       "index": 11,
+       "bbox": {
+        "x": 181.17747497558594,
+        "y": 304.1358337402344,
+        "w": 8.557998657226562,
+        "h": 11
+       },
+       "text": "≺"
+      },
+      {
+       "index": 12,
+       "bbox": {
+        "x": 407.01080322265625,
+        "y": 302.8027038574219,
+        "w": 42.552398681640625,
+        "h": 12.3331298828125
+       },
+       "text": "dom(퐹푡)"
+      },
+      {
+       "index": 13,
+       "bbox": {
+        "x": 155.24826049804688,
+        "y": 309.5126647949219,
+        "w": 3.6421051025390625,
+        "h": 7.70001220703125
+       },
+       "text": "푗"
+      }
+     ],
+     "text": ": an\nfiber is outside the union defni ing\n, so\nat\nis unprovided or provided by a fbi er other than\n. Were\nin\nor\nit would then be of one of the four kinds excluded, so it is in\nand the construction\ncontinues. The\nare\n-increasing, hence distinct by acyclicity, and\nis finite, so the\nconstruction stops.",
+     "size": 11,
+     "lineCount": 15,
+     "charCount": 242,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b15"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 339.1156921386719,
+      "w": 176.8689956665039,
+      "h": 11.15399169921875
+     },
+     "parts": [
+      {
+       "text": "Termination.Two claims bound",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 339.1156921386719,
+        "w": 148.8080062866211,
+        "h": 11.15399169921875
+       }
+      },
+      {
+       "text": ".",
+       "bbox": {
+        "x": 244.98513793945312,
+        "y": 339.19268798828125,
+        "w": 2.75,
+        "h": 11.076995849609375
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 222.4241485595703,
+        "y": 338.31268310546875,
+        "w": 22.561004638671875,
+        "h": 11
+       },
+       "text": "푆(푛)"
+      }
+     ],
+     "text": "Termination.Two claims bound\n.",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 27,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b16"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 359.6546630859375,
+      "w": 189.29007720947266,
+      "h": 11.076995849609375
+     },
+     "parts": [
+      {
+       "text": "(A) Over a maximal interval on which",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 359.6546630859375,
+        "w": 189.29007720947266,
+        "h": 11.076995849609375
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 263.2750549316406,
+        "y": 357.44146728515625,
+        "w": 32.08038330078125,
+        "h": 12.33319091796875
+       },
+       "text": "target푡"
+      }
+     ],
+     "text": "(A) Over a maximal interval on which",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 30,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b17"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 359.6546630859375,
+      "w": 455.74329376220703,
+      "h": 79.38702392578125
+     },
+     "parts": [
+      {
+       "text": "is constant at",
+       "bbox": {
+        "x": 301.2001037597656,
+        "y": 359.6546630859375,
+        "w": 64.00970458984375,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": ", at most",
+       "bbox": {
+        "x": 379.74664306640625,
+        "y": 359.6546630859375,
+        "w": 41.877685546875,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "steps act on",
+       "bbox": {
+        "x": 456.8959045410156,
+        "y": 359.6546630859375,
+        "w": 57.244720458984375,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": ".",
+       "bbox": {
+        "x": 523.8594360351562,
+        "y": 359.6546630859375,
+        "w": 2.75,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "Reading the",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 373.3166809082031,
+        "w": 57.742286682128906,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "columns of Table 1, from",
+       "bbox": {
+        "x": 143.8742218017578,
+        "y": 373.3166809082031,
+        "w": 117.17414855957031,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "with",
+       "bbox": {
+        "x": 322.8382873535156,
+        "y": 373.3166809082031,
+        "w": 22.4840087890625,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "the fiber takes an L-Leave and",
+       "bbox": {
+        "x": 382.4159851074219,
+        "y": 373.3166809082031,
+        "w": 141.99349975585938,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "an L-Unload and then, if",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 386.9786682128906,
+        "w": 119.60196685791016,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": ", an L-Begin and at most",
+       "bbox": {
+        "x": 227.9372100830078,
+        "y": 386.9786682128906,
+        "w": 118.33396911621094,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "landings, plus a second",
+       "bbox": {
+        "x": 410.469482421875,
+        "y": 386.9786682128906,
+        "w": 113.94000244140625,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "L-Unload where the last landing is an L-Raise; from",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 400.64068603515625,
+        "w": 253.06488800048828,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "against an",
+       "bbox": {
+        "x": 374.841552734375,
+        "y": 400.64068603515625,
+        "w": 49.4957275390625,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "it takes an L-\nDivert in place of the L-Leave, and from any other state a suffix of that sequence. No further\nL-Divert or L-Leave falls in the interval, the",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 400.64068603515625,
+        "w": 455.55799102783203,
+        "h": 38.4010009765625
+       }
+      },
+      {
+       "text": "that the L-Begin writes being",
+       "bbox": {
+        "x": 293.1241455078125,
+        "y": 427.9646911621094,
+        "w": 140.8453369140625,
+        "h": 11.076995849609375
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 368.3286437988281,
+        "y": 357.44146728515625,
+        "w": 10.802001953125,
+        "h": 12.33319091796875
+       },
+       "text": "휔∗"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 424.7431640625,
+        "y": 358.774658203125,
+        "w": 29.033905029296875,
+        "h": 11
+       },
+       "text": "퐾 + 4"
+      },
+      {
+       "index": 2,
+       "bbox": {
+        "x": 517.2594604492188,
+        "y": 358.774658203125,
+        "w": 6.5999755859375,
+        "h": 11
+       },
+       "text": "푛"
+      },
+      {
+       "index": 3,
+       "bbox": {
+        "x": 292.029052734375,
+        "y": 364.1514587402344,
+        "w": 5.436187744140625,
+        "h": 7.70001220703125
+       },
+       "text": "푛"
+      },
+      {
+       "index": 4,
+       "bbox": {
+        "x": 130.63572692871094,
+        "y": 372.4366760253906,
+        "w": 5.15899658203125,
+        "h": 11
+       },
+       "text": "휃"
+      },
+      {
+       "index": 5,
+       "bbox": {
+        "x": 263.07568359375,
+        "y": 372.4366760253906,
+        "w": 57.735321044921875,
+        "h": 11
+       },
+       "text": "햠햼헍헂헏햾(−, 휔)"
+      },
+      {
+       "index": 6,
+       "bbox": {
+        "x": 347.3495788574219,
+        "y": 371.10345458984375,
+        "w": 32.423126220703125,
+        "h": 12.333221435546875
+       },
+       "text": "휔 ≠ 휔∗"
+      },
+      {
+       "index": 7,
+       "bbox": {
+        "x": 135.7947235107422,
+        "y": 377.8134765625,
+        "w": 5.4362030029296875,
+        "h": 7.70001220703125
+       },
+       "text": "푛"
+      },
+      {
+       "index": 8,
+       "bbox": {
+        "x": 193.29209899902344,
+        "y": 384.7654724121094,
+        "w": 34.645111083984375,
+        "h": 12.33319091796875
+       },
+       "text": "휔∗≠ ⊥"
+      },
+      {
+       "index": 9,
+       "bbox": {
+        "x": 349.09515380859375,
+        "y": 386.0986633300781,
+        "w": 57.80230712890625,
+        "h": 11
+       },
+       "text": "len(푒 ) ≤ 퐾"
+      },
+      {
+       "index": 10,
+       "bbox": {
+        "x": 372.55816650390625,
+        "y": 391.4754638671875,
+        "w": 5.436187744140625,
+        "h": 7.70001220703125
+       },
+       "text": "푛"
+      },
+      {
+       "index": 11,
+       "bbox": {
+        "x": 326.9298095703125,
+        "y": 399.76068115234375,
+        "w": 44.912994384765625,
+        "h": 11
+       },
+       "text": "햱햾헅허햺햽헂헇헀"
+      },
+      {
+       "index": 12,
+       "bbox": {
+        "x": 427.3360290527344,
+        "y": 398.4274597167969,
+        "w": 32.423126220703125,
+        "h": 12.333221435546875
+       },
+       "text": "휔 ≠ 휔∗"
+      },
+      {
+       "index": 13,
+       "bbox": {
+        "x": 283.4438171386719,
+        "y": 427.0846862792969,
+        "w": 6.842010498046875,
+        "h": 11
+       },
+       "text": "휔"
+      },
+      {
+       "index": 14,
+       "bbox": {
+        "x": 436.69781494140625,
+        "y": 425.75146484375,
+        "w": 32.08038330078125,
+        "h": 12.333221435546875
+       },
+       "text": "target푡"
+      }
+     ],
+     "text": "is constant at\n, at most\nsteps act on\n.\nReading the\ncolumns of Table 1, from\nwith\nthe fiber takes an L-Leave and\nan L-Unload and then, if\n, an L-Begin and at most\nlandings, plus a second\nL-Unload where the last landing is an L-Raise; from\nagainst an\nit takes an L-\nDivert in place of the L-Leave, and from any other state a suffix of that sequence. No further\nL-Divert or L-Leave falls in the interval, the\nthat the L-Begin writes being",
+     "size": 11,
+     "lineCount": 17,
+     "charCount": 352,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b18"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 427.9646911621094,
+      "w": 455.74329376220703,
+      "h": 24.738983154296875
+     },
+     "parts": [
+      {
+       "text": "itself,",
+       "bbox": {
+        "x": 500.3194580078125,
+        "y": 427.9646911621094,
+        "w": 26.28997802734375,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "and at",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 441.6266784667969,
+        "w": 30.458999633789062,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": ", at",
+       "bbox": {
+        "x": 166.27647399902344,
+        "y": 441.6266784667969,
+        "w": 14.58599853515625,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "with",
+       "bbox": {
+        "x": 238.95347595214844,
+        "y": 441.6266784667969,
+        "w": 22.483993530273438,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": ", and at",
+       "bbox": {
+        "x": 298.83258056640625,
+        "y": 441.6266784667969,
+        "w": 35.958984375,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "no rule applies at all.",
+       "bbox": {
+        "x": 389.53857421875,
+        "y": 441.6266784667969,
+        "w": 101.71701049804688,
+        "h": 11.076995849609375
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 474.5595703125,
+        "y": 425.75146484375,
+        "w": 22.415557861328125,
+        "h": 12.333221435546875
+       },
+       "text": "= 휔∗"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 465.4518127441406,
+        "y": 432.4614562988281,
+        "w": 5.436187744140625,
+        "h": 7.70001220703125
+       },
+       "text": "푛"
+      },
+      {
+       "index": 2,
+       "bbox": {
+        "x": 104.07514190673828,
+        "y": 439.4134521484375,
+        "w": 62.20134735107422,
+        "h": 12.333221435546875
+       },
+       "text": "햠햼헍헂헏햾(−, 휔∗)"
+      },
+      {
+       "index": 3,
+       "bbox": {
+        "x": 183.6124725341797,
+        "y": 440.7466735839844,
+        "w": 52.59100341796875,
+        "h": 11
+       },
+       "text": "햨헇햺햼헍헂헏햾(⊥)"
+      },
+      {
+       "index": 4,
+       "bbox": {
+        "x": 264.1874694824219,
+        "y": 439.4134521484375,
+        "w": 34.6451416015625,
+        "h": 12.333221435546875
+       },
+       "text": "휔∗= ⊥"
+      },
+      {
+       "index": 5,
+       "bbox": {
+        "x": 337.5415954589844,
+        "y": 440.7466735839844,
+        "w": 49.246978759765625,
+        "h": 11
+       },
+       "text": "햨헇햺햼헍헂헏햾(휉)"
+      }
+     ],
+     "text": "itself,\nand at\n, at\nwith\n, and at\nno rule applies at all.",
+     "size": 11,
+     "lineCount": 6,
+     "charCount": 44,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b19"
+    },
+    {
+     "bbox": {
+      "x": 133.03671264648438,
+      "y": 459.8754577636719,
+      "w": 63.173614501953125,
+      "h": 14.410003662109375
+     },
+     "parts": [],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 133.03671264648438,
+        "y": 459.8754577636719,
+        "w": 63.173614501953125,
+        "h": 14.410003662109375
+       },
+       "text": "≠ target푡+1\n푛"
+      }
+     ],
+     "text": "≠ target푡+1\n푛",
+     "size": 14.410003662109375,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 1,
+     "boldRatio": 0,
+     "category": "math",
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b20"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 462.08868408203125,
+      "w": 28.769790649414062,
+      "h": 11.076995849609375
+     },
+     "parts": [
+      {
+       "text": "(B) If",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 462.08868408203125,
+        "w": 28.769790649414062,
+        "h": 11.076995849609375
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 104.28271484375,
+        "y": 459.8754577636719,
+        "w": 32.08039855957031,
+        "h": 12.333221435546875
+       },
+       "text": "target푡"
+      }
+     ],
+     "text": "(B) If",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 5,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b21"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 462.08868408203125,
+      "w": 453.54334259033203,
+      "h": 65.7249755859375
+     },
+     "parts": [
+      {
+       "text": "and step",
+       "bbox": {
+        "x": 201.47311401367188,
+        "y": 462.08868408203125,
+        "w": 43.234771728515625,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "acts on",
+       "bbox": {
+        "x": 257.97247314453125,
+        "y": 462.08868408203125,
+        "w": 35.68878173828125,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": ", then either",
+       "bbox": {
+        "x": 307.966064453125,
+        "y": 462.08868408203125,
+        "w": 62.060577392578125,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "or step",
+       "bbox": {
+        "x": 410.247314453125,
+        "y": 462.08868408203125,
+        "w": 34.9627685546875,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "writes",
+       "bbox": {
+        "x": 458.47467041015625,
+        "y": 462.08868408203125,
+        "w": 30.19500732421875,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": ". By\nDefinition 46 the value of",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 462.08868408203125,
+        "w": 453.54334259033203,
+        "h": 24.738983154296875
+       }
+      },
+      {
+       "text": "is a function of",
+       "bbox": {
+        "x": 237.34805297851562,
+        "y": 475.75067138671875,
+        "w": 73.69732666015625,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "and of the tables of the providers of the\nkeys of",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 475.75067138671875,
+        "w": 453.54322052001953,
+        "h": 24.739013671875
+       }
+      },
+      {
+       "text": "; a provider satisfies",
+       "bbox": {
+        "x": 120.66448211669922,
+        "y": 489.4126892089844,
+        "w": 98.50371551513672,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": "and hence",
+       "bbox": {
+        "x": 313.01934814453125,
+        "y": 489.4126892089844,
+        "w": 50.08258056640625,
+        "h": 11.076995849609375
+       }
+      },
+      {
+       "text": ", and a table changes only\nat a step acting on its own fiber by Lemma 54(1). Acyclicity gives",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 489.4126892089844,
+        "w": 453.54334259033203,
+        "h": 24.738983154296875
+       }
+      },
+      {
+       "text": "in the first case, and\nthe monotonicity of Lemma 54(5) admits the second at one",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 503.0746765136719,
+        "w": 453.5432815551758,
+        "h": 24.738983154296875
+       }
+      },
+      {
+       "text": "per fiber.",
+       "bbox": {
+        "x": 367.8441467285156,
+        "y": 516.7366333007812,
+        "w": 43.417022705078125,
+        "h": 11.0770263671875
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 182.51202392578125,
+        "y": 466.58544921875,
+        "w": 5.4362030029296875,
+        "h": 7.70001220703125
+       },
+       "text": "푛"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 249.3546905517578,
+        "y": 461.20867919921875,
+        "w": 3.9709930419921875,
+        "h": 11
+       },
+       "text": "푡"
+      },
+      {
+       "index": 2,
+       "bbox": {
+        "x": 298.30804443359375,
+        "y": 461.20867919921875,
+        "w": 9.657989501953125,
+        "h": 11
+       },
+       "text": "푚"
+      },
+      {
+       "index": 3,
+       "bbox": {
+        "x": 374.67340087890625,
+        "y": 461.20867919921875,
+        "w": 30.9271240234375,
+        "h": 11
+       },
+       "text": "푚 ≺ 푛"
+      },
+      {
+       "index": 4,
+       "bbox": {
+        "x": 449.85687255859375,
+        "y": 461.20867919921875,
+        "w": 3.97100830078125,
+        "h": 11
+       },
+       "text": "푡"
+      },
+      {
+       "index": 5,
+       "bbox": {
+        "x": 493.31646728515625,
+        "y": 461.20867919921875,
+        "w": 10.243194580078125,
+        "h": 13.0767822265625
+       },
+       "text": "휏푛"
+      },
+      {
+       "index": 6,
+       "bbox": {
+        "x": 199.21707153320312,
+        "y": 474.87066650390625,
+        "w": 34.19020080566406,
+        "h": 13.076812744140625
+       },
+       "text": "target푛"
+      },
+      {
+       "index": 7,
+       "bbox": {
+        "x": 314.37017822265625,
+        "y": 474.87066650390625,
+        "w": 10.243194580078125,
+        "h": 13.076812744140625
+       },
+       "text": "휏푛"
+      },
+      {
+       "index": 8,
+       "bbox": {
+        "x": 108.89228057861328,
+        "y": 488.5326843261719,
+        "w": 11.156204223632812,
+        "h": 13.0767822265625
+       },
+       "text": "푑푛"
+      },
+      {
+       "index": 9,
+       "bbox": {
+        "x": 222.40176391601562,
+        "y": 488.5326843261719,
+        "w": 86.76800537109375,
+        "h": 13.0767822265625
+       },
+       "text": "푘 ∈ dom(휎푚) ∩ 푑푛"
+      },
+      {
+       "index": 10,
+       "bbox": {
+        "x": 366.3354797363281,
+        "y": 488.5326843261719,
+        "w": 30.9271240234375,
+        "h": 11
+       },
+       "text": "푚 ≺ 푛"
+      },
+      {
+       "index": 11,
+       "bbox": {
+        "x": 392.5932312011719,
+        "y": 502.1946716308594,
+        "w": 30.9271240234375,
+        "h": 10.999969482421875
+       },
+       "text": "푚 ≠ 푛"
+      },
+      {
+       "index": 12,
+       "bbox": {
+        "x": 361.1231384277344,
+        "y": 515.8566284179688,
+        "w": 3.97100830078125,
+        "h": 11
+       },
+       "text": "푡"
+      }
+     ],
+     "text": "and step\nacts on\n, then either\nor step\nwrites\n. By\nDefinition 46 the value of\nis a function of\nand of the tables of the providers of the\nkeys of\n; a provider satisfies\nand hence\n, and a table changes only\nat a step acting on its own fiber by Lemma 54(1). Acyclicity gives\nin the first case, and\nthe monotonicity of Lemma 54(5) admits the second at one\nper fiber.",
+     "size": 11,
+     "lineCount": 17,
+     "charCount": 289,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b22"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 537.1986694335938,
+      "w": 453.54334259033203,
+      "h": 38.4010009765625
+     },
+     "parts": [
+      {
+       "text": "By (A) the interval count bounds",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 537.1986694335938,
+        "w": 163.89197540283203,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": "as",
+       "bbox": {
+        "x": 263.5023498535156,
+        "y": 537.1986694335938,
+        "w": 10.16400146484375,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": ", and by (B) each turn of",
+       "bbox": {
+        "x": 403.00982666015625,
+        "y": 537.1986694335938,
+        "w": 121.399658203125,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": "either consumes a step of a fiber strictly",
+       "bbox": {
+        "x": 109.41344451904297,
+        "y": 550.8606567382812,
+        "w": 198.70075225830078,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": "-below",
+       "bbox": {
+        "x": 320.4132995605469,
+        "y": 550.8606567382812,
+        "w": 33.121002197265625,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": "or is the one turn",
+       "bbox": {
+        "x": 367.61651611328125,
+        "y": 550.8606567382812,
+        "w": 87.36642456054688,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": "affords, so",
+       "bbox": {
+        "x": 473.3243713378906,
+        "y": 550.8606567382812,
+        "w": 51.085052490234375,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": ". Since",
+       "bbox": {
+        "x": 187.32608032226562,
+        "y": 564.5226440429688,
+        "w": 30.98699951171875,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": "is acyclic and",
+       "bbox": {
+        "x": 232.37107849121094,
+        "y": 564.5226440429688,
+        "w": 64.07502746582031,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": "is finite, the recursion",
+       "bbox": {
+        "x": 311.945068359375,
+        "y": 564.5226440429688,
+        "w": 105.01699829101562,
+        "h": 11.0770263671875
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 237.84974670410156,
+        "y": 536.3186645507812,
+        "w": 22.560989379882812,
+        "h": 11
+       },
+       "text": "푆(푛)"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 276.7579650878906,
+        "y": 536.3186645507812,
+        "w": 126.25186157226562,
+        "h": 11
+       },
+       "text": "푆(푛) ≤ (퐾 + 4)(푉 (푛) + 1)"
+      },
+      {
+       "index": 2,
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 549.9806518554688,
+        "w": 34.19020080566406,
+        "h": 13.0767822265625
+       },
+       "text": "target푛"
+      },
+      {
+       "index": 3,
+       "bbox": {
+        "x": 311.85528564453125,
+        "y": 549.9806518554688,
+        "w": 8.558013916015625,
+        "h": 11
+       },
+       "text": "≺"
+      },
+      {
+       "index": 4,
+       "bbox": {
+        "x": 357.275390625,
+        "y": 549.9806518554688,
+        "w": 6.600006103515625,
+        "h": 11
+       },
+       "text": "푛"
+      },
+      {
+       "index": 5,
+       "bbox": {
+        "x": 458.7240295410156,
+        "y": 549.9806518554688,
+        "w": 10.243194580078125,
+        "h": 13.0767822265625
+       },
+       "text": "휏푛"
+      },
+      {
+       "index": 6,
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 563.6426391601562,
+        "w": 116.4599380493164,
+        "h": 11
+       },
+       "text": "푉 (푛) ≤ 1 + ∑ 푆(푚)"
+      },
+      {
+       "index": 7,
+       "bbox": {
+        "x": 221.06307983398438,
+        "y": 563.6426391601562,
+        "w": 8.557998657226562,
+        "h": 11
+       },
+       "text": "≺"
+      },
+      {
+       "index": 8,
+       "bbox": {
+        "x": 299.1960754394531,
+        "y": 563.6426391601562,
+        "w": 8.8330078125,
+        "h": 11
+       },
+       "text": "푁"
+      },
+      {
+       "index": 9,
+       "bbox": {
+        "x": 140.0231475830078,
+        "y": 571.2525024414062,
+        "w": 19.234603881835938,
+        "h": 7.699951171875
+       },
+       "text": "푚≺푛"
+      }
+     ],
+     "text": "By (A) the interval count bounds\nas\n, and by (B) each turn of\neither consumes a step of a fiber strictly\n-below\nor is the one turn\naffords, so\n. Since\nis acyclic and\nis finite, the recursion",
+     "size": 11,
+     "lineCount": 10,
+     "charCount": 152,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b23"
+    },
+    {
+     "bbox": {
+      "x": 215.85987854003906,
+      "y": 596.7645263671875,
+      "w": 123.58219909667969,
+      "h": 11
+     },
+     "parts": [],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 215.85987854003906,
+        "y": 596.7645263671875,
+        "w": 123.58219909667969,
+        "h": 11
+       },
+       "text": "퐵(푛) ≔ (퐾 + 4)(2 + ∑"
+      }
+     ],
+     "text": "퐵(푛) ≔ (퐾 + 4)(2 + ∑",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 14,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 1,
+     "boldRatio": 0,
+     "category": "math",
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b24"
+    },
+    {
+     "bbox": {
+      "x": 342.9507141113281,
+      "y": 596.7645263671875,
+      "w": 36.464996337890625,
+      "h": 11
+     },
+     "parts": [],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 342.9507141113281,
+        "y": 596.7645263671875,
+        "w": 36.464996337890625,
+        "h": 11
+       },
+       "text": "퐵(푚))"
+      }
+     ],
+     "text": "퐵(푚))",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 5,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 1,
+     "boldRatio": 0,
+     "category": "math",
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b25"
+    },
+    {
+     "bbox": {
+      "x": 321.8827819824219,
+      "y": 610.974365234375,
+      "w": 19.234588623046875,
+      "h": 7.699951171875
+     },
+     "parts": [],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 321.8827819824219,
+        "y": 610.974365234375,
+        "w": 19.234588623046875,
+        "h": 7.699951171875
+       },
+       "text": "푚≺푛"
+      }
+     ],
+     "text": "푚≺푛",
+     "size": 7.699951171875,
+     "lineCount": 1,
+     "charCount": 3,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 1,
+     "boldRatio": 0,
+     "category": "math",
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b26"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 631.8015747070312,
+      "w": 455.74329376220703,
+      "h": 25.531005859375
+     },
+     "parts": [
+      {
+       "text": "is well founded and defines",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 631.8015747070312,
+        "w": 132.72977447509766,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": "with",
+       "bbox": {
+        "x": 217.04530334472656,
+        "y": 631.8015747070312,
+        "w": 22.483993530273438,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": "; hence",
+       "bbox": {
+        "x": 302.9541015625,
+        "y": 631.8015747070312,
+        "w": 33.388702392578125,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": "is finite and",
+       "bbox": {
+        "x": 365.0931701660156,
+        "y": 631.8015747070312,
+        "w": 56.338409423828125,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": ".",
+       "bbox": {
+        "x": 523.8594360351562,
+        "y": 631.8015747070312,
+        "w": 2.75,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": "By (1) a sequence that cannot be extended is quiescent.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 646.2555541992188,
+        "w": 267.88297271728516,
+        "h": 11.0770263671875
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 206.00860595703125,
+        "y": 630.9215698242188,
+        "w": 8.3489990234375,
+        "h": 11
+       },
+       "text": "퐵"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 241.94200134277344,
+        "y": 630.9215698242188,
+        "w": 61.01210021972656,
+        "h": 11
+       },
+       "text": "푆(푛) ≤ 퐵(푛)"
+      },
+      {
+       "index": 2,
+       "bbox": {
+        "x": 338.7554931640625,
+        "y": 630.9215698242188,
+        "w": 23.92498779296875,
+        "h": 11
+       },
+       "text": "푉 (푛)"
+      },
+      {
+       "index": 3,
+       "bbox": {
+        "x": 423.8442687988281,
+        "y": 630.9215698242188,
+        "w": 100.01516723632812,
+        "h": 11
+       },
+       "text": "∑ 푆(푛) ≤ ∑ 퐵(푛)"
+      },
+      {
+       "index": 4,
+       "bbox": {
+        "x": 435.46026611328125,
+        "y": 638.5313720703125,
+        "w": 62.1678466796875,
+        "h": 7.699951171875
+       },
+       "text": "푛 푛"
+      },
+      {
+       "index": 5,
+       "bbox": {
+        "x": 515.8514404296875,
+        "y": 645.3755493164062,
+        "w": 8.5579833984375,
+        "h": 11
+       },
+       "text": "□"
+      }
+     ],
+     "text": "is well founded and defines\nwith\n; hence\nis finite and\n.\nBy (1) a sequence that cannot be extended is quiescent.",
+     "size": 11,
+     "lineCount": 6,
+     "charCount": 91,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b27"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 674.0175170898438,
+      "w": 453.5435256958008,
+      "h": 79.3870849609375
+     },
+     "parts": [
+      {
+       "text": "Finiteness of",
+       "bbox": {
+        "x": 87.36614227294922,
+        "y": 674.0175170898438,
+        "w": 62.492027282714844,
+        "h": 11.0770263671875
+       }
+      },
+      {
+       "text": "is assumed rather than derived, and one condition on the components\ndelivers it. The components a host holds are finitely many programs given before anything\nruns, so if no component can register, however indirectly, a fiber of a component that registers\none of its own, the registrations form a tree of bounded depth, and",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 674.0175170898438,
+        "w": 453.5435256958008,
+        "h": 52.06304931640625
+       }
+      },
+      {
+       "text": "bounds its\nbranching. What the assumption rules out is a component that registers instances of itself\nwithout bound.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 715.0035400390625,
+        "w": 453.54346466064453,
+        "h": 38.40106201171875
+       }
+      }
+     ],
+     "slots": [
+      {
+       "index": 0,
+       "bbox": {
+        "x": 154.21519470214844,
+        "y": 673.1375122070312,
+        "w": 8.832992553710938,
+        "h": 11
+       },
+       "text": "푁"
+      },
+      {
+       "index": 1,
+       "bbox": {
+        "x": 410.2996826171875,
+        "y": 714.12353515625,
+        "w": 57.802276611328125,
+        "h": 13.0767822265625
+       },
+       "text": "len(푒푛) ≤ 퐾"
+      }
+     ],
+     "text": "Finiteness of\nis assumed rather than derived, and one condition on the components\ndelivers it. The components a host holds are finitely many programs given before anything\nruns, so if no component can register, however indirectly, a fiber of a component that registers\none of its own, the registrations form a tree of bounded depth, and\nbounds its\nbranching. What the assumption rules out is a component that registers instances of itself\nwithout bound.",
+     "size": 11,
+     "lineCount": 8,
+     "charCount": 380,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "body",
+     "translatable": true,
+     "id": "p48b28"
+    },
+    {
+     "bbox": {
+      "x": 292.1377868652344,
+      "y": 781.9881591796875,
+      "w": 11,
+      "h": 11.0770263671875
+     },
+     "parts": [
+      {
+       "text": "48",
+       "bbox": {
+        "x": 292.1377868652344,
+        "y": 781.9881591796875,
+        "w": 11,
+        "h": 11.0770263671875
+       }
+      }
+     ],
+     "slots": [],
+     "text": "48",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 2,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "category": "text",
+     "kind": "margin",
+     "translatable": false,
+     "id": "p48b29"
+    }
+   ]
+  }
+ ]
+}

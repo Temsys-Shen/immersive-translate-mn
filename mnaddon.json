@@ -6,6 +6,7 @@
   "marginnote_version_min": "4.5.0",
   "immersiveOnly": true,
   "panel": "index.html",
+  "events": ["composePing"],
   "icon": "icon.png",
   "panelWidth": 340,
   "panelMaxHeight": 680

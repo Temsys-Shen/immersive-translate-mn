@@ -1,0 +1,15 @@
+W 878 H 1200 blocks 14 html 489032
+ 0 table    L0 y=52 h=230 
+ 1 caption  L7 y=290 h=35 **表 1**：各规则对它们所作用的纤维 $n$ 进行写入，其中 $\mathrm{st
+ 2 text     L0 y=320 h=72 **引理 54.** 将表 1 与定义 48 结合起来看，对于每个步骤 $t$ 以及所有
+ 3 list     L0 y=386 h=35 1. 仅当步骤 $t$ 作用于 $m$、且该写入位于 $\Psi^t$ 内时，才有 $\
+ 4 list     L0 y=412 h=54 2. $\omega_n$ 仅在 $\mathrm{step}^t = \text{L-
+ 5 list     L0 y=457 h=35 3. 仅当 $\mathrm{step}^t = \text{L-Unload}(n)$
+ 6 list     L0 y=488 h=58 4. $\neg \mathrm{installed}_n^t \land \mathr
+ 7 list     L0 y=535 h=56 5. $\pi_n$、$d_n$、$p_n$ 和 $e_n$ 随 $n$ 的条目一起产生
+ 8 text     L0 y=589 h=169 *证明.* 设步骤 $t$ 在 $n$ 处应用 $r$。根据定义 53，它分解为 $\m
+ 9 text     L0 y=763 h=54 （1）$\mathrm{edit}^t$ 不写入任何表，第五列也没有命名任何表；并且对于
+10 text     L0 y=815 h=85 （2）$\omega_n$ 是 $\theta_n$ 的组成部分，只有 $\mathrm
+11 text     L0 y=898 h=54 （3）第四列中，累加器仅出现在 `L-Unload` 处：其他规则采用前向映射 $\ma
+12 text     L0 y=949 h=79 （4）$\mathrm{installed}_n$ 即 $\theta_n \neq \
+13 text     L7 y=1165 h=31 第 40 页

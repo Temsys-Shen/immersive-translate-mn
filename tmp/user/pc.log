@@ -1,0 +1,45 @@
+
+ RUN  v5.1.0 /Users/shenshichao/Projects/immersive-translate
+
+ ❯ tests/pagecomposer.test.ts (5 tests | 2 failed) 10016ms
+   ❯ PageComposer 版面合成 (5)
+     ✓ 转义译文并跳过不可译块 2ms
+     ✓ 根据矩形高度挑字号，不会小于 8 1ms
+     × 等待图片就绪并在截图返回 nil 时重试，父视图优先用控制器视图 5007ms
+     ✓ 底图无法编码时抛出实际错误文本 4ms
+     × 截图始终为空时抛出实际错误文本 5002ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/pagecomposer.test.ts > PageComposer 版面合成 > 等待图片就绪并在截图返回 nil 时重试，父视图优先用控制器视图
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/pagecomposer.test.ts:135:3
+    133|   });
+    134|
+    135|   it("等待图片就绪并在截图返回 nil 时重试，父视图优先用控制器视图", async () => {
+       |   ^
+    136|     const harness = setup();
+    137|     const { composer, webviews, studyView } = harness;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/pagecomposer.test.ts > PageComposer 版面合成 > 截图始终为空时抛出实际错误文本
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/pagecomposer.test.ts:165:3
+    163|   });
+    164|
+    165|   it("截图始终为空时抛出实际错误文本", async () => {
+       |   ^
+    166|     const harness = setup({ snapshotAlwaysEmpty: true });
+    167|     const result = harness.composer.snapshotHtml("<html></html>", 100,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  13:08:50
+   Duration  10.14s (tests 100%)
+

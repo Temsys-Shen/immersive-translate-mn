@@ -42,7 +42,7 @@ pnpm package
 
 ## 精准翻译
 
-精准模式不依赖宿主的文本层。插件把当前可见页面渲染成位图，按所选视觉服务（OpenAI、OpenAI Responses、Anthropic、Gemini 或兼容接口）发送图片与识别指令。模型返回每段文字的归一化外接框、类型、层级与译文；外接框只作初定位，插件会在合成用的离屏页面里用真实文字墨迹重新贴合每个块的覆盖矩形与字号：公式/图表的框先吸附到真实墨迹行再作为保护区，覆盖矩形按保护区分片，字号以全页单行墨迹中位高为基准统一层级、再做一次全局缩放让译文都落在框内，最后合成一张整页图片覆盖在页面视图上。译文里的行内数学用 `$...$` 书写，合成时按轻量 LaTeX 规则渲染。
+精准模式不依赖宿主的文本层。插件把当前可见页面渲染成位图，按所选视觉服务（OpenAI、OpenAI Responses、Anthropic、Gemini 或兼容接口）发送图片与识别指令。模型返回每段文字的归一化外接框、类型、层级与译文；外接框只作初定位，插件会在合成用的离屏页面里用真实文字墨迹重新贴合每个块的覆盖矩形与字号：纵向逐块就近对齐到墨迹行，公式与图表的框作为保护区，覆盖矩形按保护区分片，字号以全页单行墨迹中位高为基准统一层级、再按正文可容纳比例缩放让译文落在框内，最后合成一张整页图片覆盖在页面视图上。保护类块（表格、图表、公式）在解析阶段保留，不会因为没有原文与译文被丢弃。译文里的行内数学用 `$...$` 书写，合成时按轻量 LaTeX 规则渲染。
 
 1. 在面板选择 `精准`，点摘要行右侧的 `配置` 展开详细设置；默认只显示当前服务与模型，面板保持清爽。
 2. 选择 `服务`（OpenAI、OpenAI Responses、Anthropic、Gemini 或 System One），填写 `地址`（必填，一般填到版本段，如 `/v1` 或 `/v1beta`；Anthropic 官方 host 不带版本时插件会自动补齐）、`模型` 与 `密钥`；地址失焦后会自动获取可用模型并填入首个。
@@ -114,7 +114,18 @@ pnpm doctor
 
 `tests/native.test.ts` 覆盖行聚类与分段、连字符合并、栏目切分、字号拟合、Bing 与 Google 响应解析以及令牌过期时间解析。`tests/glossary.test.ts`、`tests/batches.test.ts`、`tests/providers.test.ts`、`tests/filters.test.ts` 覆盖术语合并与还原、批处理、服务注册与区域分类。`tests/math.test.ts` 覆盖数学字符识别与公式判定，`tests/protection.test.ts` 覆盖占位符保护与还原，`tests/glossaryStore.test.ts` 覆盖术语表的学习集隔离与保存。`tests/vision.test.ts` 覆盖精准翻译的版面 JSON 解析、坐标归一化与外扩，`tests/pagealigner.test.ts` 覆盖墨迹行聚合、标题切分、DP 区块分配与生成脚本语法，`tests/latextext.test.ts` 覆盖 LaTeX 行内公式与字体命令。
 
-原生模块位于 `native/`，面板代码位于 `src/`。`native/main.js` 是入口，其余模块通过 `JSB.require` 载入。分段规则在 `native/TextBlocks.js`，栏目切分在 `native/TextColumns.js`，表格、公式与噪声过滤在 `native/TextFilters.js`，正文区裁剪在 `native/OverlayBounds.js`，原文对照按钮在 `native/PeekControl.js`。数学字符识别在 `native/MathText.js`，占位符保护在 `native/TextProtection.js`，术语表存储、模型与状态在 `native/GlossaryStore.js`、`native/GlossaryModel.js` 与 `native/GlossaryState.js`。精准模式的版面匹配由 `native/PageAlignModel.js` 承担，合成页面的对齐脚本由 `native/PageAligner.js` 生成。
+### 调试埋点
+
+翻译全流程的耗时与关键输出通过 `native/Trace.js` 记录，输出到 MarginNote 的日志。默认关闭，打开方式二选一：
+
+```bash
+defaults write top.museday.imtrans.trace 1   # 改为 0 关闭
+defaults read  top.museday.imtrans.trace
+```
+
+也可以给进程设置环境变量 `MNIT_TRACE=1`。打开后每条日志以 `[MNIT][阶段]` 开头，阶段分为 `translate`（取图、栅格、识别、合成、落位）与 `vision`（请求耗时、原始返回、解析块数），`align` 记录模型框与最终落位的逐块偏差，可直接用来判断版面是否原位替换。日志同时写入文档目录下的 `.plugin/top.museday.imtrans/trace.log`，宿主控制台取不到日志时从该文件读取。
+
+原生模块位于 `native/`，面板代码位于 `src/`。`native/main.js` 是入口，其余模块通过 `JSB.require` 载入。视觉提示词单独维护在 `native/VisionPrompt.js`。分段规则在 `native/TextBlocks.js`，栏目切分在 `native/TextColumns.js`，表格、公式与噪声过滤在 `native/TextFilters.js`，正文区裁剪在 `native/OverlayBounds.js`，原文对照按钮在 `native/PeekControl.js`。数学字符识别在 `native/MathText.js`，占位符保护在 `native/TextProtection.js`，术语表存储、模型与状态在 `native/GlossaryStore.js`、`native/GlossaryModel.js` 与 `native/GlossaryState.js`。精准模式的版面匹配由 `native/PageAlignModel.js` 承担，合成页面的对齐脚本由 `native/PageAligner.js` 生成。
 
 ## 第三方资源
 

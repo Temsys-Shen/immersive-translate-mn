@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>面板通道自检</title></head>
+<body>
+<script>
+  window.__MNIT_TYPST_BASE__ = "/typst/";
+  window.__RESULT__ = null;
+  window.mn = {
+    call: function (name, payload) {
+      if (name === "typstResult") window.__RESULT__ = payload;
+      return Promise.resolve({ ok: true });
+    }
+  };
+</script>
+<script src="/typst/typst-render.js"></script>
+<script>
+  fetch("/typst/test-job.json").then(function (r) { return r.json(); }).then(function (job) {
+    job.token = "panel-test";
+    window.dispatchEvent(new CustomEvent("mn:job", { detail: job }));
+  }).catch(function (error) {
+    window.__RESULT__ = { ok: false, error: String(error) };
+  });
+</script>
+</body>
+</html>

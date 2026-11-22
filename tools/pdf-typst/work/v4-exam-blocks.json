@@ -1,0 +1,7026 @@
+{
+ "pdf": "/Users/shenshichao/Downloads/（final）考研英语真题翻译练习本2000-2009.pdf",
+ "pages": [
+  {
+   "page": 3,
+   "width": 595.2999877929688,
+   "height": 841.9000244140625,
+   "bodySize": 12,
+   "images": [],
+   "figureRegions": [],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 84.7199935913086,
+      "y": 45.47602844238281,
+      "w": 452.9969253540039,
+      "h": 12.26700210571289
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "考研英语真题翻译练习本 2000-2009",
+       "bbox": {
+        "x": 84.7199935913086,
+        "y": 45.47602844238281,
+        "w": 452.9969253540039,
+        "h": 12.26700210571289
+       },
+       "size": 9,
+       "runs": [
+        {
+         "category": "text",
+         "text": "考研英语真题翻译练习本 2000-2009",
+         "bbox": {
+          "x": 84.7199935913086,
+          "y": 45.47602844238281,
+          "w": 452.9969253540039,
+          "h": 12.26700210571289
+         },
+         "size": 9,
+         "spans": [
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "考研英语真题翻译练习本 ",
+           "bbox": {
+            "x": 84.7199935913086,
+            "y": 47.10503005981445,
+            "w": 98.99999237060547,
+            "h": 10.63800048828125
+           }
+          },
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "2000-2009",
+           "bbox": {
+            "x": 498.7200012207031,
+            "y": 45.47602844238281,
+            "w": 38.996917724609375,
+            "h": 11.808002471923828
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "考研英语真题翻译练习本 2000-2009",
+     "size": 9,
+     "lineCount": 1,
+     "charCount": 20,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p3b1"
+    },
+    {
+     "bbox": {
+      "x": 296.2799987792969,
+      "y": 70.8747329711914,
+      "w": 33.360015869140625,
+      "h": 44.087242126464844
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "2000T ext 1",
+       "bbox": {
+        "x": 296.2799987792969,
+        "y": 70.8747329711914,
+        "w": 33.360015869140625,
+        "h": 44.087242126464844
+       },
+       "size": 14.050000190734863,
+       "runs": [
+        {
+         "category": "text",
+         "text": "2000",
+         "bbox": {
+          "x": 296.2799987792969,
+          "y": 70.8747329711914,
+          "w": 28.024993896484375,
+          "h": 18.43360137939453
+         },
+         "size": 14.050000190734863,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 14.050000190734863,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "2000",
+           "bbox": {
+            "x": 296.2799987792969,
+            "y": 70.8747329711914,
+            "w": 28.024993896484375,
+            "h": 18.43360137939453
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "T ext 1",
+         "bbox": {
+          "x": 297.3589782714844,
+          "y": 99.21797943115234,
+          "w": 32.281036376953125,
+          "h": 15.743995666503906
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "T ext 1",
+           "bbox": {
+            "x": 297.3589782714844,
+            "y": 99.21797943115234,
+            "w": 32.281036376953125,
+            "h": 15.743995666503906
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "2000T ext 1",
+     "size": 14.050000190734863,
+     "lineCount": 2,
+     "charCount": 9,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p3b2"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 125.27000427246094,
+      "w": 76.31999969482422,
+      "h": 16.583999633789062
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 1：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 125.27000427246094,
+        "w": 76.31999969482422,
+        "h": 16.583999633789062
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 1：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 125.27000427246094,
+          "w": 76.31999969482422,
+          "h": 16.583999633789062
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 1",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 125.27000427246094,
+            "w": 64.31999969482422,
+            "h": 15.972000122070312
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 127.67000579833984,
+            "w": 12,
+            "h": 14.183998107910156
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 1：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p3b3"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 152.6179962158203,
+      "w": 443.1052017211914,
+      "h": 29.543991088867188
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "A history of long and effortless success can be a dreadful handicap, but, if properly handled,it may become a driving force.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 152.6179962158203,
+        "w": 443.1052017211914,
+        "h": 29.543991088867188
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "A history of long and effortless success can be a dreadful handicap, but, if properly handled,",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 152.6179962158203,
+          "w": 443.1052017211914,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "A history of long and effortless success can be a dreadful handicap, but, if properly handled,",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 152.6179962158203,
+            "w": 443.1052017211914,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "it may become a driving force.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 166.41798400878906,
+          "w": 147.23999786376953,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "it may become a driving force.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 166.41798400878906,
+            "w": 147.23999786376953,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "A history of long and effortless success can be a dreadful handicap, but, if properly handled,it may become a driving force.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 104,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b4"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 192.2179718017578,
+      "w": 447.1755142211914,
+      "h": 43.34403991699219
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "When the United States entered just such a glowing period after the end of the Second WorldWar, it had a market eight times larger than any competitor, giving its industries unparalleledeconomies of scale.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 192.2179718017578,
+        "w": 447.1755142211914,
+        "h": 43.34403991699219
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "When the United States entered just such a glowing period after the end of the Second World",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 192.2179718017578,
+          "w": 447.1755142211914,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "When the United States entered just such a glowing period after the end of the Second World",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 192.2179718017578,
+            "w": 447.1755142211914,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "War, it had a market eight times larger than any competitor, giving its industries unparalleled",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 206.01795959472656,
+          "w": 447.13907623291016,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "War, it had a market eight times larger than any competitor, giving its industries unparalleled",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 206.01795959472656,
+            "w": 447.13907623291016,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "economies of scale.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 219.81800842285156,
+          "w": 94.20000457763672,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "economies of scale.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 219.81800842285156,
+            "w": 94.20000457763672,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "When the United States entered just such a glowing period after the end of the Second WorldWar, it had a market eight times larger than any competitor, giving its industries unparalleledeconomies of scale.",
+     "size": 12,
+     "lineCount": 3,
+     "charCount": 173,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b5"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 245.6179962158203,
+      "w": 306.23999786376953,
+      "h": 15.744003295898438
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Its scientists were the world’s best; its workers the most skilled.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 245.6179962158203,
+        "w": 306.23999786376953,
+        "h": 15.744003295898438
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Its scientists were the world’s best; its workers the most skilled.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 245.6179962158203,
+          "w": 306.23999786376953,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Its scientists were the world’s best; its workers the most skilled.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 245.6179962158203,
+            "w": 306.23999786376953,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Its scientists were the world’s best; its workers the most skilled.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 57,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b6"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 271.4179992675781,
+      "w": 432.5015640258789,
+      "h": 29.544036865234375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "America and Americans were prosperous beyond the dreams of the Europeans and Asianswhose economies the war had destroyed.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 271.4179992675781,
+        "w": 432.5015640258789,
+        "h": 29.544036865234375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "America and Americans were prosperous beyond the dreams of the Europeans and Asians",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 271.4179992675781,
+          "w": 432.5015640258789,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "America and Americans were prosperous beyond the dreams of the Europeans and Asians",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 271.4179992675781,
+            "w": 432.5015640258789,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "whose economies the war had destroyed.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 285.2180480957031,
+          "w": 196.56000518798828,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "whose economies the war had destroyed.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 285.2180480957031,
+            "w": 196.56000518798828,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "America and Americans were prosperous beyond the dreams of the Europeans and Asianswhose economies the war had destroyed.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 104,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b7"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 311.26898193359375,
+      "w": 76.31999969482422,
+      "h": 16.583984375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 2：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 311.26898193359375,
+        "w": 76.31999969482422,
+        "h": 16.583984375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 2：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 311.26898193359375,
+          "w": 76.31999969482422,
+          "h": 16.583984375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 2",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 311.26898193359375,
+            "w": 64.31999969482422,
+            "h": 15.97198486328125
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 313.6689758300781,
+            "w": 12,
+            "h": 14.183990478515625
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 2：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p3b8"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 338.6180114746094,
+      "w": 420.4789810180664,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "It was inevitable that this primacy should have narrowed as other countries grew richer.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 338.6180114746094,
+        "w": 420.4789810180664,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "It was inevitable that this primacy should have narrowed as other countries grew richer.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 338.6180114746094,
+          "w": 420.4789810180664,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "It was inevitable that this primacy should have narrowed as other countries grew richer.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 338.6180114746094,
+            "w": 420.4789810180664,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "It was inevitable that this primacy should have narrowed as other countries grew richer.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 75,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b9"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 364.4179992675781,
+      "w": 310.5600051879883,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Just as inevitably, the retreat from predominance proved painful.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 364.4179992675781,
+        "w": 310.5600051879883,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Just as inevitably, the retreat from predominance proved painful.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 364.4179992675781,
+          "w": 310.5600051879883,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Just as inevitably, the retreat from predominance proved painful.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 364.4179992675781,
+            "w": 310.5600051879883,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Just as inevitably, the retreat from predominance proved painful.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 57,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b10"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 390.218017578125,
+      "w": 421.51624298095703,
+      "h": 29.543975830078125
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "By the mid-1980s Americans had found themselves at a loss over their fading industrialcompetitiveness.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 390.218017578125,
+        "w": 421.51624298095703,
+        "h": 29.543975830078125
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "By the mid-1980s Americans had found themselves at a loss over their fading industrial",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 390.218017578125,
+          "w": 421.51624298095703,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "By the mid-1980s Americans had found themselves at a loss over their fading industrial",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 390.218017578125,
+            "w": 421.51624298095703,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "competitiveness.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 404.01800537109375,
+          "w": 80.27899932861328,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "competitiveness.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 404.01800537109375,
+            "w": 80.27899932861328,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "By the mid-1980s Americans had found themselves at a loss over their fading industrialcompetitiveness.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 89,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b11"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 429.8179931640625,
+      "w": 446.76956939697266,
+      "h": 29.54400634765625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Some huge American industries, such as consumer electronics, had shrunk or vanished in theface of foreign competition.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 429.8179931640625,
+        "w": 446.76956939697266,
+        "h": 29.54400634765625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Some huge American industries, such as consumer electronics, had shrunk or vanished in the",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 429.8179931640625,
+          "w": 446.76956939697266,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Some huge American industries, such as consumer electronics, had shrunk or vanished in the",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 429.8179931640625,
+            "w": 446.76956939697266,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "face of foreign competition.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 443.6180114746094,
+          "w": 133.91999053955078,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "face of foreign competition.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 443.6180114746094,
+            "w": 133.91999053955078,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Some huge American industries, such as consumer electronics, had shrunk or vanished in theface of foreign competition.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 102,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b12"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 469.4179992675781,
+      "w": 326.5199966430664,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "By 1987 there was only one American television maker left, Zenith.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 469.4179992675781,
+        "w": 326.5199966430664,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "By 1987 there was only one American television maker left, Zenith.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 469.4179992675781,
+          "w": 326.5199966430664,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "By 1987 there was only one American television maker left, Zenith.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 469.4179992675781,
+            "w": 326.5199966430664,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "By 1987 there was only one American television maker left, Zenith.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 56,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b13"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 495.218017578125,
+      "w": 436.84488677978516,
+      "h": 29.54400634765625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "(Now there is none: Zenith was bought by South Korea’s LG Electronics in July.) Foreign-made cars and textiles were sweeping into the domestic market.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 495.218017578125,
+        "w": 436.84488677978516,
+        "h": 29.54400634765625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "(Now there is none: Zenith was bought by South Korea’s LG Electronics in July.) Foreign-",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 495.218017578125,
+          "w": 436.84488677978516,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "(Now there is none: Zenith was bought by South Korea’s LG Electronics in July.) Foreign-",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 495.218017578125,
+            "w": 436.84488677978516,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "made cars and textiles were sweeping into the domestic market.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 509.0180358886719,
+          "w": 305.76001739501953,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "made cars and textiles were sweeping into the domestic market.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 509.0180358886719,
+            "w": 305.76001739501953,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "(Now there is none: Zenith was bought by South Korea’s LG Electronics in July.) Foreign-made cars and textiles were sweeping into the domestic market.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 127,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b14"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 534.8179931640625,
+      "w": 244.91999053955078,
+      "h": 15.7440185546875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "America’s machine-tool industry was on the ropes.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 534.8179931640625,
+        "w": 244.91999053955078,
+        "h": 15.7440185546875
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "America’s machine-tool industry was on the ropes.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 534.8179931640625,
+          "w": 244.91999053955078,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "America’s machine-tool industry was on the ropes.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 534.8179931640625,
+            "w": 244.91999053955078,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "America’s machine-tool industry was on the ropes.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 43,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b15"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 560.6179809570312,
+      "w": 441.5187759399414,
+      "h": 29.5440673828125
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "For a while it looked as though the making of semiconductors, which America had inventedand which sat at the heart of the new computer age, was going to be the next casualty.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 560.6179809570312,
+        "w": 441.5187759399414,
+        "h": 29.5440673828125
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "For a while it looked as though the making of semiconductors, which America had invented",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 560.6179809570312,
+          "w": 441.5187759399414,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "For a while it looked as though the making of semiconductors, which America had invented",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 560.6179809570312,
+            "w": 441.5187759399414,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "and which sat at the heart of the new computer age, was going to be the next casualty.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 574.4180297851562,
+          "w": 412.07898712158203,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "and which sat at the heart of the new computer age, was going to be the next casualty.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 574.4180297851562,
+            "w": 412.07898712158203,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "For a while it looked as though the making of semiconductors, which America had inventedand which sat at the heart of the new computer age, was going to be the next casualty.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 143,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b16"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 600.468994140625,
+      "w": 76.31999969482422,
+      "h": 16.583984375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 3：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 600.468994140625,
+        "w": 76.31999969482422,
+        "h": 16.583984375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 3：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 600.468994140625,
+          "w": 76.31999969482422,
+          "h": 16.583984375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 3",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 600.468994140625,
+            "w": 64.31999969482422,
+            "h": 15.97198486328125
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 602.8689575195312,
+            "w": 12,
+            "h": 14.18402099609375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 3：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p3b17"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 627.8179931640625,
+      "w": 192.59998321533203,
+      "h": 15.7440185546875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "All of this caused a crisis of confidence.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 627.8179931640625,
+        "w": 192.59998321533203,
+        "h": 15.7440185546875
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "All of this caused a crisis of confidence.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 627.8179931640625,
+          "w": 192.59998321533203,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "All of this caused a crisis of confidence.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 627.8179931640625,
+            "w": 192.59998321533203,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "All of this caused a crisis of confidence.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 35,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b18"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 653.6179809570312,
+      "w": 235.91999053955078,
+      "h": 15.7440185546875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Americans stopped taking prosperity for granted.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 653.6179809570312,
+        "w": 235.91999053955078,
+        "h": 15.7440185546875
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Americans stopped taking prosperity for granted.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 653.6179809570312,
+          "w": 235.91999053955078,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Americans stopped taking prosperity for granted.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 653.6179809570312,
+            "w": 235.91999053955078,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Americans stopped taking prosperity for granted.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 43,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b19"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 679.4180297851562,
+      "w": 430.4657974243164,
+      "h": 29.54400634765625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "They began to believe that their way of doing business was failing, and that their incomeswould therefore shortly begin to fall as well.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 679.4180297851562,
+        "w": 430.4657974243164,
+        "h": 29.54400634765625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "They began to believe that their way of doing business was failing, and that their incomes",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 679.4180297851562,
+          "w": 430.4657974243164,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "They began to believe that their way of doing business was failing, and that their incomes",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 679.4180297851562,
+            "w": 430.4657974243164,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "would therefore shortly begin to fall as well.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 693.218017578125,
+          "w": 213.23999786376953,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "would therefore shortly begin to fall as well.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 693.218017578125,
+            "w": 213.23999786376953,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "They began to believe that their way of doing business was failing, and that their incomeswould therefore shortly begin to fall as well.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 114,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b20"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 719.0180053710938,
+      "w": 426.0762710571289,
+      "h": 29.54400634765625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "The mid-1980s brought one inquiry after another into the causes of America’ s industrialdecline.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 719.0180053710938,
+        "w": 426.0762710571289,
+        "h": 29.54400634765625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "The mid-1980s brought one inquiry after another into the causes of America’ s industrial",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 719.0180053710938,
+          "w": 426.0762710571289,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "The mid-1980s brought one inquiry after another into the causes of America’ s industrial",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 719.0180053710938,
+            "w": 426.0762710571289,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "decline.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 732.8179931640625,
+          "w": 37.55999755859375,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "decline.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 732.8179931640625,
+            "w": 37.55999755859375,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "The mid-1980s brought one inquiry after another into the causes of America’ s industrialdecline.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 83,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p3b21"
+    },
+    {
+     "bbox": {
+      "x": 85.68000030517578,
+      "y": 779.635986328125,
+      "w": 455.99999237060547,
+      "h": 12.26702880859375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+       "bbox": {
+        "x": 85.68000030517578,
+        "y": 779.635986328125,
+        "w": 455.99999237060547,
+        "h": 12.26702880859375
+       },
+       "size": 9,
+       "runs": [
+        {
+         "category": "text",
+         "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+         "bbox": {
+          "x": 85.68000030517578,
+          "y": 779.635986328125,
+          "w": 455.99999237060547,
+          "h": 12.26702880859375
+         },
+         "size": 9,
+         "spans": [
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 ",
+           "bbox": {
+            "x": 85.68000030517578,
+            "y": 781.2650146484375,
+            "w": 224.99999237060547,
+            "h": 10.63800048828125
+           }
+          },
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "MarginNote",
+           "bbox": {
+            "x": 434.6400146484375,
+            "y": 779.635986328125,
+            "w": 43.97998046875,
+            "h": 11.80804443359375
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "考研英语工具包",
+           "bbox": {
+            "x": 478.67999267578125,
+            "y": 781.2650146484375,
+            "w": 63,
+            "h": 10.63800048828125
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+     "size": 9,
+     "lineCount": 1,
+     "charCount": 42,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p3b22"
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "width": 595.2999877929688,
+   "height": 841.9000244140625,
+   "bodySize": 12,
+   "images": [
+    {
+     "bbox": {
+      "x": 337.79998779296875,
+      "y": 235.4399871826172,
+      "w": 7.32000732421875,
+      "h": 0.4799957275390625
+     }
+    },
+    {
+     "bbox": {
+      "x": 174.95999145507812,
+      "y": 329.0400085449219,
+      "w": 8.279998779296875,
+      "h": 0.480010986328125
+     }
+    },
+    {
+     "bbox": {
+      "x": 235.55999755859375,
+      "y": 141.6000213623047,
+      "w": 3.3600006103515625,
+      "h": 0.4799957275390625
+     }
+    },
+    {
+     "bbox": {
+      "x": 297.9599914550781,
+      "y": 282.1199645996094,
+      "w": 10.67999267578125,
+      "h": 0.480010986328125
+     }
+    }
+   ],
+   "figureRegions": [
+    {
+     "x": 337.79998779296875,
+     "y": 235.4399871826172,
+     "w": 7.32000732421875,
+     "h": 0.4799957275390625
+    },
+    {
+     "x": 174.95999145507812,
+     "y": 329.0400085449219,
+     "w": 8.279998779296875,
+     "h": 0.480010986328125
+    },
+    {
+     "x": 235.55999755859375,
+     "y": 141.6000213623047,
+     "w": 3.3600006103515625,
+     "h": 0.4799957275390625
+    },
+    {
+     "x": 297.9599914550781,
+     "y": 282.1199645996094,
+     "w": 10.67999267578125,
+     "h": 0.480010986328125
+    }
+   ],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 84.7199935913086,
+      "y": 45.47602844238281,
+      "w": 452.9969253540039,
+      "h": 12.26700210571289
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "考研英语真题翻译练习本 2000-2009",
+       "bbox": {
+        "x": 84.7199935913086,
+        "y": 45.47602844238281,
+        "w": 452.9969253540039,
+        "h": 12.26700210571289
+       },
+       "size": 9,
+       "runs": [
+        {
+         "category": "text",
+         "text": "考研英语真题翻译练习本 2000-2009",
+         "bbox": {
+          "x": 84.7199935913086,
+          "y": 45.47602844238281,
+          "w": 452.9969253540039,
+          "h": 12.26700210571289
+         },
+         "size": 9,
+         "spans": [
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "考研英语真题翻译练习本 ",
+           "bbox": {
+            "x": 84.7199935913086,
+            "y": 47.10503005981445,
+            "w": 98.99999237060547,
+            "h": 10.63800048828125
+           }
+          },
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "2000-2009",
+           "bbox": {
+            "x": 498.7200012207031,
+            "y": 45.47602844238281,
+            "w": 38.996917724609375,
+            "h": 11.808002471923828
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "考研英语真题翻译练习本 2000-2009",
+     "size": 9,
+     "lineCount": 1,
+     "charCount": 20,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p4b1"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 71.1369857788086,
+      "w": 395.1952896118164,
+      "h": 29.425025939941406
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Their sometimes sensational findings were filled with warnings about the growingcompetition from overseas.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 71.1369857788086,
+        "w": 395.1952896118164,
+        "h": 29.425025939941406
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Their sometimes sensational findings were filled with warnings about the growing",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 71.1369857788086,
+          "w": 395.1952896118164,
+          "h": 15.743995666503906
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Their sometimes sensational findings were filled with warnings about the growing",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 71.1369857788086,
+            "w": 395.1952896118164,
+            "h": 15.743995666503906
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "competition from overseas.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 84.8180160522461,
+          "w": 130.91999053955078,
+          "h": 15.743995666503906
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "competition from overseas.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 84.8180160522461,
+            "w": 130.91999053955078,
+            "h": 15.743995666503906
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Their sometimes sensational findings were filled with warnings about the growingcompetition from overseas.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 94,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b2"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 110.98997497558594,
+      "w": 76.31999969482422,
+      "h": 16.583999633789062
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 4：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 110.98997497558594,
+        "w": 76.31999969482422,
+        "h": 16.583999633789062
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 4：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 110.98997497558594,
+          "w": 76.31999969482422,
+          "h": 16.583999633789062
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 4",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 110.98997497558594,
+            "w": 64.31999969482422,
+            "h": 15.972000122070312
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 113.38997650146484,
+            "w": 12,
+            "h": 14.183998107910156
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 4：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p4b3"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 138.2179718017578,
+      "w": 427.13675689697266,
+      "h": 29.543991088867188
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "How things have changed! In 1995 the United States can look back on five years of solidgrowth while Japan has been struggling.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 138.2179718017578,
+        "w": 427.13675689697266,
+        "h": 29.543991088867188
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "How things have changed! In 1995 the United States can look back on five years of solid",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 138.2179718017578,
+          "w": 427.13675689697266,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "How things have changed! In 1995 the United States can look back on five years of solid",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 138.2179718017578,
+            "w": 427.13675689697266,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "growth while Japan has been struggling.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 152.01795959472656,
+          "w": 193.19998931884766,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "growth while Japan has been struggling.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 152.01795959472656,
+            "w": 193.19998931884766,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "How things have changed! In 1995 the United States can look back on five years of solidgrowth while Japan has been struggling.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 105,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b4"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 177.81800842285156,
+      "w": 450.22330474853516,
+      "h": 29.543991088867188
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Few Americans attribute this solely to such obvious causes as a devalued dollar or the turningof the business cycle.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 177.81800842285156,
+        "w": 450.22330474853516,
+        "h": 29.543991088867188
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Few Americans attribute this solely to such obvious causes as a devalued dollar or the turning",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 177.81800842285156,
+          "w": 450.22330474853516,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Few Americans attribute this solely to such obvious causes as a devalued dollar or the turning",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 177.81800842285156,
+            "w": 450.22330474853516,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "of the business cycle.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 191.6179962158203,
+          "w": 102.5999984741211,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "of the business cycle.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 191.6179962158203,
+            "w": 102.5999984741211,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Few Americans attribute this solely to such obvious causes as a devalued dollar or the turningof the business cycle.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 98,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b5"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 217.41798400878906,
+      "w": 178.56000518798828,
+      "h": 15.744003295898438
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Self-doubt has yielded to blind pride.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 217.41798400878906,
+        "w": 178.56000518798828,
+        "h": 15.744003295898438
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Self-doubt has yielded to blind pride.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 217.41798400878906,
+          "w": 178.56000518798828,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Self-doubt has yielded to blind pride.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 217.41798400878906,
+            "w": 178.56000518798828,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Self-doubt has yielded to blind pride.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 33,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b6"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 243.2179718017578,
+      "w": 443.8154067993164,
+      "h": 43.34403991699219
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "American industry has changed its structure, has gone on a diet, has learnt to be more quick-witted,\" according to Richard Cavanaugh, executive dean of Harvard’ s Kennedy School ofGovernment.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 243.2179718017578,
+        "w": 443.8154067993164,
+        "h": 43.34403991699219
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "American industry has changed its structure, has gone on a diet, has learnt to be more quick-",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 243.2179718017578,
+          "w": 443.8154067993164,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "American industry has changed its structure, has gone on a diet, has learnt to be more quick-",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 243.2179718017578,
+            "w": 443.8154067993164,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "witted,\" according to Richard Cavanaugh, executive dean of Harvard’ s Kennedy School of",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 257.0179748535156,
+          "w": 438.7559585571289,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "witted,\" according to Richard Cavanaugh, executive dean of Harvard’ s Kennedy School of",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 257.0179748535156,
+            "w": 438.7559585571289,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "Government.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 270.8180236816406,
+          "w": 62.879005432128906,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Government.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 270.8180236816406,
+            "w": 62.879005432128906,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "American industry has changed its structure, has gone on a diet, has learnt to be more quick-witted,\" according to Richard Cavanaugh, executive dean of Harvard’ s Kennedy School ofGovernment.",
+     "size": 12,
+     "lineCount": 3,
+     "charCount": 163,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b7"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 296.6180114746094,
+      "w": 428.78897857666016,
+      "h": 29.543975830078125
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "\"It makes me proud to be an American just to see how our businesses are improving theirproductivity,\"says Stephen Moore of the Cato Institute, a think-tank in Washington, DC.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 296.6180114746094,
+        "w": 428.78897857666016,
+        "h": 29.543975830078125
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "\"It makes me proud to be an American just to see how our businesses are improving their",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 296.6180114746094,
+          "w": 428.78897857666016,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "\"It makes me proud to be an American just to see how our businesses are improving their",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 296.6180114746094,
+            "w": 428.78897857666016,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "productivity,\"says Stephen Moore of the Cato Institute, a think-tank in Washington, DC.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 310.4179992675781,
+          "w": 425.1600112915039,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "productivity,\"says Stephen Moore of the Cato Institute, a think-tank in Washington, DC.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 310.4179992675781,
+            "w": 425.1600112915039,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "\"It makes me proud to be an American just to see how our businesses are improving theirproductivity,\"says Stephen Moore of the Cato Institute, a think-tank in Washington, DC.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 147,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b8"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 336.218017578125,
+      "w": 447.84000396728516,
+      "h": 29.543975830078125
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "And William Sahlman of the Harvard Business School believes that people will look back onthis period as \"a golden age of business management in the United States.\"",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 336.218017578125,
+        "w": 447.84000396728516,
+        "h": 29.543975830078125
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "And William Sahlman of the Harvard Business School believes that people will look back on",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 336.218017578125,
+          "w": 447.84000396728516,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "And William Sahlman of the Harvard Business School believes that people will look back on",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 336.218017578125,
+            "w": 447.84000396728516,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "this period as \"a golden age of business management in the United States.\"",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 350.01800537109375,
+          "w": 358.65601348876953,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "this period as \"a golden age of business management in the United States.\"",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 350.01800537109375,
+            "w": 358.65601348876953,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "And William Sahlman of the Harvard Business School believes that people will look back onthis period as \"a golden age of business management in the United States.\"",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 137,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p4b9"
+    },
+    {
+     "bbox": {
+      "x": 85.68000030517578,
+      "y": 779.635986328125,
+      "w": 455.99999237060547,
+      "h": 12.26702880859375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+       "bbox": {
+        "x": 85.68000030517578,
+        "y": 779.635986328125,
+        "w": 455.99999237060547,
+        "h": 12.26702880859375
+       },
+       "size": 9,
+       "runs": [
+        {
+         "category": "text",
+         "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+         "bbox": {
+          "x": 85.68000030517578,
+          "y": 779.635986328125,
+          "w": 455.99999237060547,
+          "h": 12.26702880859375
+         },
+         "size": 9,
+         "spans": [
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 ",
+           "bbox": {
+            "x": 85.68000030517578,
+            "y": 781.2650146484375,
+            "w": 224.99999237060547,
+            "h": 10.63800048828125
+           }
+          },
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "MarginNote",
+           "bbox": {
+            "x": 434.6400146484375,
+            "y": 779.635986328125,
+            "w": 43.97998046875,
+            "h": 11.80804443359375
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "考研英语工具包",
+           "bbox": {
+            "x": 478.67999267578125,
+            "y": 781.2650146484375,
+            "w": 63,
+            "h": 10.63800048828125
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+     "size": 9,
+     "lineCount": 1,
+     "charCount": 42,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p4b10"
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "width": 595.2999877929688,
+   "height": 841.9000244140625,
+   "bodySize": 12,
+   "images": [
+    {
+     "bbox": {
+      "x": 201.72000122070312,
+      "y": 175.0800323486328,
+      "w": 0.1199951171875,
+      "h": 1.0800018310546875
+     }
+    }
+   ],
+   "figureRegions": [
+    {
+     "x": 201.72000122070312,
+     "y": 175.0800323486328,
+     "w": 0.1199951171875,
+     "h": 1.0800018310546875
+    }
+   ],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 84.7199935913086,
+      "y": 45.47602844238281,
+      "w": 452.9969253540039,
+      "h": 12.26700210571289
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "考研英语真题翻译练习本 2000-2009",
+       "bbox": {
+        "x": 84.7199935913086,
+        "y": 45.47602844238281,
+        "w": 452.9969253540039,
+        "h": 12.26700210571289
+       },
+       "size": 9,
+       "runs": [
+        {
+         "category": "text",
+         "text": "考研英语真题翻译练习本 2000-2009",
+         "bbox": {
+          "x": 84.7199935913086,
+          "y": 45.47602844238281,
+          "w": 452.9969253540039,
+          "h": 12.26700210571289
+         },
+         "size": 9,
+         "spans": [
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "考研英语真题翻译练习本 ",
+           "bbox": {
+            "x": 84.7199935913086,
+            "y": 47.10503005981445,
+            "w": 98.99999237060547,
+            "h": 10.63800048828125
+           }
+          },
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "2000-2009",
+           "bbox": {
+            "x": 498.7200012207031,
+            "y": 45.47602844238281,
+            "w": 38.996917724609375,
+            "h": 11.808002471923828
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "考研英语真题翻译练习本 2000-2009",
+     "size": 9,
+     "lineCount": 1,
+     "charCount": 20,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p5b1"
+    },
+    {
+     "bbox": {
+      "x": 294.1199951171875,
+      "y": 70.90898132324219,
+      "w": 32.279998779296875,
+      "h": 15.972000122070312
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Text 2",
+       "bbox": {
+        "x": 294.1199951171875,
+        "y": 70.90898132324219,
+        "w": 32.279998779296875,
+        "h": 15.972000122070312
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Text 2",
+         "bbox": {
+          "x": 294.1199951171875,
+          "y": 70.90898132324219,
+          "w": 32.279998779296875,
+          "h": 15.972000122070312
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Text 2",
+           "bbox": {
+            "x": 294.1199951171875,
+            "y": 70.90898132324219,
+            "w": 32.279998779296875,
+            "h": 15.972000122070312
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Text 2",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 5,
+     "boldChars": 5,
+     "boldRatio": 1,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p5b2"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 97.18998718261719,
+      "w": 76.31999969482422,
+      "h": 16.583999633789062
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 1：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 97.18998718261719,
+        "w": 76.31999969482422,
+        "h": 16.583999633789062
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 1：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 97.18998718261719,
+          "w": 76.31999969482422,
+          "h": 16.583999633789062
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 1",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 97.18998718261719,
+            "w": 64.31999969482422,
+            "h": 15.972000122070312
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 99.5899887084961,
+            "w": 12,
+            "h": 14.183998107910156
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 1：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p5b3"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 124.4179916381836,
+      "w": 196.91999053955078,
+      "h": 15.743995666503906
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Being a man has always been dangerous.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 124.4179916381836,
+        "w": 196.91999053955078,
+        "h": 15.743995666503906
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Being a man has always been dangerous.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 124.4179916381836,
+          "w": 196.91999053955078,
+          "h": 15.743995666503906
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Being a man has always been dangerous.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 124.4179916381836,
+            "w": 196.91999053955078,
+            "h": 15.743995666503906
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Being a man has always been dangerous.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 32,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b4"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 150.2179718017578,
+      "w": 443.7697525024414,
+      "h": 29.543991088867188
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "There are about 105 males born for every 100 females, but this ratio drops to near balance atthe age of maturity, and among 70-year-olds there are twice as many women as men.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 150.2179718017578,
+        "w": 443.7697525024414,
+        "h": 29.543991088867188
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "There are about 105 males born for every 100 females, but this ratio drops to near balance at",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 150.2179718017578,
+          "w": 443.7697525024414,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "There are about 105 males born for every 100 females, but this ratio drops to near balance at",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 150.2179718017578,
+            "w": 443.7697525024414,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "the age of maturity, and among 70-year-olds there are twice as many women as men.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 164.01795959472656,
+          "w": 407.8789749145508,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "the age of maturity, and among 70-year-olds there are twice as many women as men.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 164.01795959472656,
+            "w": 407.8789749145508,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "There are about 105 males born for every 100 females, but this ratio drops to near balance atthe age of maturity, and among 70-year-olds there are twice as many women as men.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 143,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b5"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 189.81800842285156,
+      "w": 281.8789749145508,
+      "h": 15.744003295898438
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "But the great universal of male mortality is being changed.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 189.81800842285156,
+        "w": 281.8789749145508,
+        "h": 15.744003295898438
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "But the great universal of male mortality is being changed.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 189.81800842285156,
+          "w": 281.8789749145508,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "But the great universal of male mortality is being changed.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 189.81800842285156,
+            "w": 281.8789749145508,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "But the great universal of male mortality is being changed.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 50,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b6"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 215.6179962158203,
+      "w": 246.23999786376953,
+      "h": 15.744003295898438
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Now, boy babies survive almost as well as girls do.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 215.6179962158203,
+        "w": 246.23999786376953,
+        "h": 15.744003295898438
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Now, boy babies survive almost as well as girls do.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 215.6179962158203,
+          "w": 246.23999786376953,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Now, boy babies survive almost as well as girls do.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 215.6179962158203,
+            "w": 246.23999786376953,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Now, boy babies survive almost as well as girls do.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 42,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b7"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 241.41798400878906,
+      "w": 447.1913833618164,
+      "h": 29.544052124023438
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "This means that, for the first time, there will be an excess of boys in those crucial years whenthey are searching for a mate.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 241.41798400878906,
+        "w": 447.1913833618164,
+        "h": 29.544052124023438
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "This means that, for the first time, there will be an excess of boys in those crucial years when",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 241.41798400878906,
+          "w": 447.1913833618164,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "This means that, for the first time, there will be an excess of boys in those crucial years when",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 241.41798400878906,
+            "w": 447.1913833618164,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "they are searching for a mate.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 255.21803283691406,
+          "w": 141.84000396728516,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "they are searching for a mate.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 255.21803283691406,
+            "w": 141.84000396728516,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "This means that, for the first time, there will be an excess of boys in those crucial years whenthey are searching for a mate.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 103,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b8"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 281.0179748535156,
+      "w": 345.4789810180664,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "More important, another chance for natural selection has been removed.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 281.0179748535156,
+        "w": 345.4789810180664,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "More important, another chance for natural selection has been removed.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 281.0179748535156,
+          "w": 345.4789810180664,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "More important, another chance for natural selection has been removed.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 281.0179748535156,
+            "w": 345.4789810180664,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "More important, another chance for natural selection has been removed.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 61,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b9"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 306.8180236816406,
+      "w": 425.09522247314453,
+      "h": 29.543975830078125
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Fifty years ago, the chance of a baby (particularly a boy baby) surviving depended on itsweight.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 306.8180236816406,
+        "w": 425.09522247314453,
+        "h": 29.543975830078125
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Fifty years ago, the chance of a baby (particularly a boy baby) surviving depended on its",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 306.8180236816406,
+          "w": 425.09522247314453,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Fifty years ago, the chance of a baby (particularly a boy baby) surviving depended on its",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 306.8180236816406,
+            "w": 425.09522247314453,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "weight.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 320.6180114746094,
+          "w": 35.639991760253906,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "weight.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 320.6180114746094,
+            "w": 35.639991760253906,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Fifty years ago, the chance of a baby (particularly a boy baby) surviving depended on itsweight.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 81,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b10"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 346.4179992675781,
+      "w": 296.1600112915039,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "A kilogram too light or too heavy meant almost certain death.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 346.4179992675781,
+        "w": 296.1600112915039,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "A kilogram too light or too heavy meant almost certain death.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 346.4179992675781,
+          "w": 296.1600112915039,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "A kilogram too light or too heavy meant almost certain death.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 346.4179992675781,
+            "w": 296.1600112915039,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "A kilogram too light or too heavy meant almost certain death.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 51,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b11"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 372.218017578125,
+      "w": 178.56000518798828,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Today it makes almost no difference.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 372.218017578125,
+        "w": 178.56000518798828,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Today it makes almost no difference.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 372.218017578125,
+          "w": 178.56000518798828,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Today it makes almost no difference.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 372.218017578125,
+            "w": 178.56000518798828,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Today it makes almost no difference.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 31,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b12"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 398.01800537109375,
+      "w": 396.12000274658203,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Since much of the variation is due to genes, one more agent of evolution has gone.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 398.01800537109375,
+        "w": 396.12000274658203,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Since much of the variation is due to genes, one more agent of evolution has gone.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 398.01800537109375,
+          "w": 396.12000274658203,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Since much of the variation is due to genes, one more agent of evolution has gone.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 398.01800537109375,
+            "w": 396.12000274658203,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Since much of the variation is due to genes, one more agent of evolution has gone.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 67,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b13"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 424.19000244140625,
+      "w": 76.31999969482422,
+      "h": 16.583984375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 2：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 424.19000244140625,
+        "w": 76.31999969482422,
+        "h": 16.583984375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 2：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 424.19000244140625,
+          "w": 76.31999969482422,
+          "h": 16.583984375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 2",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 424.19000244140625,
+            "w": 64.31999969482422,
+            "h": 15.97198486328125
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 426.5899963378906,
+            "w": 12,
+            "h": 14.183990478515625
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 2：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p5b14"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 451.4179992675781,
+      "w": 428.1600112915039,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "There is another way to commit evolutionary suicide: stay alive, but have fewer children.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 451.4179992675781,
+        "w": 428.1600112915039,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "There is another way to commit evolutionary suicide: stay alive, but have fewer children.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 451.4179992675781,
+          "w": 428.1600112915039,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "There is another way to commit evolutionary suicide: stay alive, but have fewer children.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 451.4179992675781,
+            "w": 428.1600112915039,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "There is another way to commit evolutionary suicide: stay alive, but have fewer children.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 76,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b15"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 477.218017578125,
+      "w": 186.23999786376953,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Few people are as fertile as in the past.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 477.218017578125,
+        "w": 186.23999786376953,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Few people are as fertile as in the past.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 477.218017578125,
+          "w": 186.23999786376953,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Few people are as fertile as in the past.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 477.218017578125,
+            "w": 186.23999786376953,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Few people are as fertile as in the past.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 33,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b16"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 503.0180358886719,
+      "w": 356.5199966430664,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Except in some religious communities, very few women have 15 children.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 503.0180358886719,
+        "w": 356.5199966430664,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Except in some religious communities, very few women have 15 children.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 503.0180358886719,
+          "w": 356.5199966430664,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Except in some religious communities, very few women have 15 children.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 503.0180358886719,
+            "w": 356.5199966430664,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Except in some religious communities, very few women have 15 children.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 60,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b17"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 528.8179931640625,
+      "w": 360.12000274658203,
+      "h": 15.7440185546875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Nowadays the number of births, like the age of death, has become average.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 528.8179931640625,
+        "w": 360.12000274658203,
+        "h": 15.7440185546875
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Nowadays the number of births, like the age of death, has become average.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 528.8179931640625,
+          "w": 360.12000274658203,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Nowadays the number of births, like the age of death, has become average.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 528.8179931640625,
+            "w": 360.12000274658203,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Nowadays the number of births, like the age of death, has become average.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 61,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b18"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 554.6179809570312,
+      "w": 265.19998931884766,
+      "h": 15.7440185546875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Most of us have roughly the same number of offspring.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 554.6179809570312,
+        "w": 265.19998931884766,
+        "h": 15.7440185546875
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Most of us have roughly the same number of offspring.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 554.6179809570312,
+          "w": 265.19998931884766,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Most of us have roughly the same number of offspring.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 554.6179809570312,
+            "w": 265.19998931884766,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Most of us have roughly the same number of offspring.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 44,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b19"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 580.4180297851562,
+      "w": 449.4269790649414,
+      "h": 29.54400634765625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Again, differences between people and the opportunity for natural selection to take advantageof it have diminished.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 580.4180297851562,
+        "w": 449.4269790649414,
+        "h": 29.54400634765625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Again, differences between people and the opportunity for natural selection to take advantage",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 580.4180297851562,
+          "w": 449.4269790649414,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Again, differences between people and the opportunity for natural selection to take advantage",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 580.4180297851562,
+            "w": 449.4269790649414,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "of it have diminished.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 594.218017578125,
+          "w": 104.5199966430664,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "of it have diminished.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 594.218017578125,
+            "w": 104.5199966430664,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Again, differences between people and the opportunity for natural selection to take advantageof it have diminished.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 100,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b20"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 620.0180053710938,
+      "w": 150.9599838256836,
+      "h": 15.7440185546875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "India shows what is happening.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 620.0180053710938,
+        "w": 150.9599838256836,
+        "h": 15.7440185546875
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "India shows what is happening.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 620.0180053710938,
+          "w": 150.9599838256836,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "India shows what is happening.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 620.0180053710938,
+            "w": 150.9599838256836,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "India shows what is happening.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 26,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b21"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 645.8179931640625,
+      "w": 430.4330825805664,
+      "h": 29.54400634765625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "The country offers wealth for a few in the great cities and poverty for the remaining tribalpeoples.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 645.8179931640625,
+        "w": 430.4330825805664,
+        "h": 29.54400634765625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "The country offers wealth for a few in the great cities and poverty for the remaining tribal",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 645.8179931640625,
+          "w": 430.4330825805664,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "The country offers wealth for a few in the great cities and poverty for the remaining tribal",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 645.8179931640625,
+            "w": 430.4330825805664,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "peoples.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 659.6179809570312,
+          "w": 39.599998474121094,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "peoples.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 659.6179809570312,
+            "w": 39.599998474121094,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "The country offers wealth for a few in the great cities and poverty for the remaining tribalpeoples.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 84,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b22"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 685.4180297851562,
+      "w": 449.4704360961914,
+      "h": 15.7440185546875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "The grand mediocrity of today - everyone being the same in survival and number of offspring",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 685.4180297851562,
+        "w": 449.4704360961914,
+        "h": 15.7440185546875
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "The grand mediocrity of today - everyone being the same in survival and number of offspring",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 685.4180297851562,
+          "w": 449.4704360961914,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "The grand mediocrity of today - everyone being the same in survival and number of offspring",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 685.4180297851562,
+            "w": 449.4704360961914,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "The grand mediocrity of today - everyone being the same in survival and number of offspring",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 76,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b23"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 699.218017578125,
+      "w": 450.5070571899414,
+      "h": 29.54400634765625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "- means that natural selection has lost 80% of its power in upper-middle-class India comparedto the tribes.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 699.218017578125,
+        "w": 450.5070571899414,
+        "h": 29.54400634765625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "- means that natural selection has lost 80% of its power in upper-middle-class India compared",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 699.218017578125,
+          "w": 450.5070571899414,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "- means that natural selection has lost 80% of its power in upper-middle-class India compared",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 699.218017578125,
+            "w": 450.5070571899414,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "to the tribes.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 713.0180053710938,
+          "w": 59.64000701904297,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "to the tribes.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 713.0180053710938,
+            "w": 59.64000701904297,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "- means that natural selection has lost 80% of its power in upper-middle-class India comparedto the tribes.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 91,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "list",
+     "translatable": true,
+     "id": "p5b24"
+    },
+    {
+     "bbox": {
+      "x": 85.68000030517578,
+      "y": 779.635986328125,
+      "w": 455.99999237060547,
+      "h": 12.26702880859375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+       "bbox": {
+        "x": 85.68000030517578,
+        "y": 779.635986328125,
+        "w": 455.99999237060547,
+        "h": 12.26702880859375
+       },
+       "size": 9,
+       "runs": [
+        {
+         "category": "text",
+         "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+         "bbox": {
+          "x": 85.68000030517578,
+          "y": 779.635986328125,
+          "w": 455.99999237060547,
+          "h": 12.26702880859375
+         },
+         "size": 9,
+         "spans": [
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 ",
+           "bbox": {
+            "x": 85.68000030517578,
+            "y": 781.2650146484375,
+            "w": 224.99999237060547,
+            "h": 10.63800048828125
+           }
+          },
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "MarginNote",
+           "bbox": {
+            "x": 434.6400146484375,
+            "y": 779.635986328125,
+            "w": 43.97998046875,
+            "h": 11.80804443359375
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "考研英语工具包",
+           "bbox": {
+            "x": 478.67999267578125,
+            "y": 781.2650146484375,
+            "w": 63,
+            "h": 10.63800048828125
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+     "size": 9,
+     "lineCount": 1,
+     "charCount": 42,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p5b25"
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "width": 595.2999877929688,
+   "height": 841.9000244140625,
+   "bodySize": 12,
+   "images": [],
+   "figureRegions": [],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 84.7199935913086,
+      "y": 45.47602844238281,
+      "w": 452.9969253540039,
+      "h": 12.26700210571289
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "考研英语真题翻译练习本 2000-2009",
+       "bbox": {
+        "x": 84.7199935913086,
+        "y": 45.47602844238281,
+        "w": 452.9969253540039,
+        "h": 12.26700210571289
+       },
+       "size": 9,
+       "runs": [
+        {
+         "category": "text",
+         "text": "考研英语真题翻译练习本 2000-2009",
+         "bbox": {
+          "x": 84.7199935913086,
+          "y": 45.47602844238281,
+          "w": 452.9969253540039,
+          "h": 12.26700210571289
+         },
+         "size": 9,
+         "spans": [
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "考研英语真题翻译练习本 ",
+           "bbox": {
+            "x": 84.7199935913086,
+            "y": 47.10503005981445,
+            "w": 98.99999237060547,
+            "h": 10.63800048828125
+           }
+          },
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "2000-2009",
+           "bbox": {
+            "x": 498.7200012207031,
+            "y": 45.47602844238281,
+            "w": 38.996917724609375,
+            "h": 11.808002471923828
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "考研英语真题翻译练习本 2000-2009",
+     "size": 9,
+     "lineCount": 1,
+     "charCount": 20,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p20b1"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 71.1369857788086,
+      "w": 438.42008209228516,
+      "h": 29.425025939941406
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "In cars, too, concentration is increasing-witness Daimler and Chrysler, Renault and Nissan-but it does not appear that consumers are being hurt.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 71.1369857788086,
+        "w": 438.42008209228516,
+        "h": 29.425025939941406
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "In cars, too, concentration is increasing-witness Daimler and Chrysler, Renault and Nissan-",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 71.1369857788086,
+          "w": 438.42008209228516,
+          "h": 15.743995666503906
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "In cars, too, concentration is increasing-witness Daimler and Chrysler, Renault and Nissan-",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 71.1369857788086,
+            "w": 438.42008209228516,
+            "h": 15.743995666503906
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "but it does not appear that consumers are being hurt.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 84.8180160522461,
+          "w": 251.1600112915039,
+          "h": 15.743995666503906
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "but it does not appear that consumers are being hurt.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 84.8180160522461,
+            "w": 251.1600112915039,
+            "h": 15.743995666503906
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "In cars, too, concentration is increasing-witness Daimler and Chrysler, Renault and Nissan-but it does not appear that consumers are being hurt.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 124,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p20b2"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 110.98997497558594,
+      "w": 76.31999969482422,
+      "h": 16.583999633789062
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 5：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 110.98997497558594,
+        "w": 76.31999969482422,
+        "h": 16.583999633789062
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 5：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 110.98997497558594,
+          "w": 76.31999969482422,
+          "h": 16.583999633789062
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 5",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 110.98997497558594,
+            "w": 64.31999969482422,
+            "h": 15.972000122070312
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 113.38997650146484,
+            "w": 12,
+            "h": 14.183998107910156
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 5：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p20b3"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 138.2179718017578,
+      "w": 312.83997344970703,
+      "h": 15.744003295898438
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Yet the fact remains that the merger movement must be watched.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 138.2179718017578,
+        "w": 312.83997344970703,
+        "h": 15.744003295898438
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Yet the fact remains that the merger movement must be watched.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 138.2179718017578,
+          "w": 312.83997344970703,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Yet the fact remains that the merger movement must be watched.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 138.2179718017578,
+            "w": 312.83997344970703,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Yet the fact remains that the merger movement must be watched.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 52,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p20b4"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 164.01795959472656,
+      "w": 444.1199722290039,
+      "h": 15.744003295898438
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "A few weeks ago, Alan Greenspan warned against the megamergers in the banking industry.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 164.01795959472656,
+        "w": 444.1199722290039,
+        "h": 15.744003295898438
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "A few weeks ago, Alan Greenspan warned against the megamergers in the banking industry.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 164.01795959472656,
+          "w": 444.1199722290039,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "A few weeks ago, Alan Greenspan warned against the megamergers in the banking industry.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 164.01795959472656,
+            "w": 444.1199722290039,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "A few weeks ago, Alan Greenspan warned against the megamergers in the banking industry.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 74,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p20b5"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 189.81800842285156,
+      "w": 421.2026138305664,
+      "h": 43.34397888183594
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Who is going to supervise, regulate and operate as lender of last resort with the giganticbanks that are being created? Won't multinationals shift production from one place toanother when a nation gets too strict about infringements to fair competition?",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 189.81800842285156,
+        "w": 421.2026138305664,
+        "h": 43.34397888183594
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Who is going to supervise, regulate and operate as lender of last resort with the gigantic",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 189.81800842285156,
+          "w": 421.2026138305664,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Who is going to supervise, regulate and operate as lender of last resort with the gigantic",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 189.81800842285156,
+            "w": 421.2026138305664,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "banks that are being created? Won't multinationals shift production from one place to",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 203.6179962158203,
+          "w": 412.29358673095703,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "banks that are being created? Won't multinationals shift production from one place to",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 203.6179962158203,
+            "w": 412.29358673095703,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "another when a nation gets too strict about infringements to fair competition?",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 217.41798400878906,
+          "w": 373.7956008911133,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "another when a nation gets too strict about infringements to fair competition?",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 217.41798400878906,
+            "w": 373.7956008911133,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Who is going to supervise, regulate and operate as lender of last resort with the giganticbanks that are being created? Won't multinationals shift production from one place toanother when a nation gets too strict about infringements to fair competition?",
+     "size": 12,
+     "lineCount": 3,
+     "charCount": 215,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p20b6"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 243.2179718017578,
+      "w": 434.5033950805664,
+      "h": 29.543991088867188
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "And should one country take upon itself the role of “defending competition” on issues thataffect many other nations, as in the U S.vs.Microsoft case ?",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 243.2179718017578,
+        "w": 434.5033950805664,
+        "h": 29.543991088867188
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "And should one country take upon itself the role of “defending competition” on issues that",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 243.2179718017578,
+          "w": 434.5033950805664,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "And should one country take upon itself the role of “defending competition” on issues that",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 243.2179718017578,
+            "w": 434.5033950805664,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "affect many other nations, as in the U S.vs.Microsoft case ?",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 257.0179748535156,
+          "w": 285.51599884033203,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "affect many other nations, as in the U S.vs.Microsoft case ?",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 257.0179748535156,
+            "w": 285.51599884033203,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "And should one country take upon itself the role of “defending competition” on issues thataffect many other nations, as in the U S.vs.Microsoft case ?",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 126,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p20b7"
+    },
+    {
+     "bbox": {
+      "x": 85.68000030517578,
+      "y": 779.635986328125,
+      "w": 455.99999237060547,
+      "h": 12.26702880859375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+       "bbox": {
+        "x": 85.68000030517578,
+        "y": 779.635986328125,
+        "w": 455.99999237060547,
+        "h": 12.26702880859375
+       },
+       "size": 9,
+       "runs": [
+        {
+         "category": "text",
+         "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+         "bbox": {
+          "x": 85.68000030517578,
+          "y": 779.635986328125,
+          "w": 455.99999237060547,
+          "h": 12.26702880859375
+         },
+         "size": 9,
+         "spans": [
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 ",
+           "bbox": {
+            "x": 85.68000030517578,
+            "y": 781.2650146484375,
+            "w": 224.99999237060547,
+            "h": 10.63800048828125
+           }
+          },
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "MarginNote",
+           "bbox": {
+            "x": 434.6400146484375,
+            "y": 779.635986328125,
+            "w": 43.97998046875,
+            "h": 11.80804443359375
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "考研英语工具包",
+           "bbox": {
+            "x": 478.67999267578125,
+            "y": 781.2650146484375,
+            "w": 63,
+            "h": 10.63800048828125
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+     "size": 9,
+     "lineCount": 1,
+     "charCount": 42,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p20b8"
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "width": 595.2999877929688,
+   "height": 841.9000244140625,
+   "bodySize": 12,
+   "images": [],
+   "figureRegions": [],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 84.7199935913086,
+      "y": 45.47602844238281,
+      "w": 452.9969253540039,
+      "h": 12.26700210571289
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "考研英语真题翻译练习本 2000-2009",
+       "bbox": {
+        "x": 84.7199935913086,
+        "y": 45.47602844238281,
+        "w": 452.9969253540039,
+        "h": 12.26700210571289
+       },
+       "size": 9,
+       "runs": [
+        {
+         "category": "text",
+         "text": "考研英语真题翻译练习本 2000-2009",
+         "bbox": {
+          "x": 84.7199935913086,
+          "y": 45.47602844238281,
+          "w": 452.9969253540039,
+          "h": 12.26700210571289
+         },
+         "size": 9,
+         "spans": [
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "考研英语真题翻译练习本 ",
+           "bbox": {
+            "x": 84.7199935913086,
+            "y": 47.10503005981445,
+            "w": 98.99999237060547,
+            "h": 10.63800048828125
+           }
+          },
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "2000-2009",
+           "bbox": {
+            "x": 498.7200012207031,
+            "y": 45.47602844238281,
+            "w": 38.996917724609375,
+            "h": 11.808002471923828
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "考研英语真题翻译练习本 2000-2009",
+     "size": 9,
+     "lineCount": 1,
+     "charCount": 20,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p50b1"
+    },
+    {
+     "bbox": {
+      "x": 297.3589782714844,
+      "y": 71.1369857788086,
+      "w": 32.281036376953125,
+      "h": 15.743995666503906
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "T ext 4",
+       "bbox": {
+        "x": 297.3589782714844,
+        "y": 71.1369857788086,
+        "w": 32.281036376953125,
+        "h": 15.743995666503906
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "T ext 4",
+         "bbox": {
+          "x": 297.3589782714844,
+          "y": 71.1369857788086,
+          "w": 32.281036376953125,
+          "h": 15.743995666503906
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "T ext 4",
+           "bbox": {
+            "x": 297.3589782714844,
+            "y": 71.1369857788086,
+            "w": 32.281036376953125,
+            "h": 15.743995666503906
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "T ext 4",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 5,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b2"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 97.18998718261719,
+      "w": 76.31999969482422,
+      "h": 16.583999633789062
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 1：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 97.18998718261719,
+        "w": 76.31999969482422,
+        "h": 16.583999633789062
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 1：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 97.18998718261719,
+          "w": 76.31999969482422,
+          "h": 16.583999633789062
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 1",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 97.18998718261719,
+            "w": 64.31999969482422,
+            "h": 15.972000122070312
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 99.5899887084961,
+            "w": 12,
+            "h": 14.183998107910156
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 1：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p50b3"
+    },
+    {
+     "bbox": {
+      "x": 85.44000244140625,
+      "y": 124.4179916381836,
+      "w": 282,
+      "h": 15.743995666503906
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Americans today don't place a very high value on intellect.",
+       "bbox": {
+        "x": 85.44000244140625,
+        "y": 124.4179916381836,
+        "w": 282,
+        "h": 15.743995666503906
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Americans today don't place a very high value on intellect.",
+         "bbox": {
+          "x": 85.44000244140625,
+          "y": 124.4179916381836,
+          "w": 282,
+          "h": 15.743995666503906
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Americans today don't place a very high value on intellect.",
+           "bbox": {
+            "x": 85.44000244140625,
+            "y": 124.4179916381836,
+            "w": 282,
+            "h": 15.743995666503906
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Americans today don't place a very high value on intellect.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 50,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b4"
+    },
+    {
+     "bbox": {
+      "x": 85.44000244140625,
+      "y": 150.2179718017578,
+      "w": 330.47900390625,
+      "h": 15.744003295898438
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Our heroes are athletes, entertainers, and entrepreneurs, not scholars.",
+       "bbox": {
+        "x": 85.44000244140625,
+        "y": 150.2179718017578,
+        "w": 330.47900390625,
+        "h": 15.744003295898438
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Our heroes are athletes, entertainers, and entrepreneurs, not scholars.",
+         "bbox": {
+          "x": 85.44000244140625,
+          "y": 150.2179718017578,
+          "w": 330.47900390625,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Our heroes are athletes, entertainers, and entrepreneurs, not scholars.",
+           "bbox": {
+            "x": 85.44000244140625,
+            "y": 150.2179718017578,
+            "w": 330.47900390625,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Our heroes are athletes, entertainers, and entrepreneurs, not scholars.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 63,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b5"
+    },
+    {
+     "bbox": {
+      "x": 85.44000244140625,
+      "y": 176.01795959472656,
+      "w": 434.70062255859375,
+      "h": 29.544052124023438
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Even our schools are where we send our children to get a practical education-not to pursueknowledge for the sake of knowledge.",
+       "bbox": {
+        "x": 85.44000244140625,
+        "y": 176.01795959472656,
+        "w": 434.70062255859375,
+        "h": 29.544052124023438
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Even our schools are where we send our children to get a practical education-not to pursue",
+         "bbox": {
+          "x": 85.44000244140625,
+          "y": 176.01795959472656,
+          "w": 434.70062255859375,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Even our schools are where we send our children to get a practical education-not to pursue",
+           "bbox": {
+            "x": 85.44000244140625,
+            "y": 176.01795959472656,
+            "w": 434.70062255859375,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "knowledge for the sake of knowledge.",
+         "bbox": {
+          "x": 85.44000244140625,
+          "y": 189.81800842285156,
+          "w": 183.239990234375,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "knowledge for the sake of knowledge.",
+           "bbox": {
+            "x": 85.44000244140625,
+            "y": 189.81800842285156,
+            "w": 183.239990234375,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Even our schools are where we send our children to get a practical education-not to pursueknowledge for the sake of knowledge.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 106,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b6"
+    },
+    {
+     "bbox": {
+      "x": 85.44000244140625,
+      "y": 215.6179962158203,
+      "w": 390.718994140625,
+      "h": 15.744003295898438
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Symptoms of pervasive anti-intellectualism in our schools aren't difficult to find.",
+       "bbox": {
+        "x": 85.44000244140625,
+        "y": 215.6179962158203,
+        "w": 390.718994140625,
+        "h": 15.744003295898438
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Symptoms of pervasive anti-intellectualism in our schools aren't difficult to find.",
+         "bbox": {
+          "x": 85.44000244140625,
+          "y": 215.6179962158203,
+          "w": 390.718994140625,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Symptoms of pervasive anti-intellectualism in our schools aren't difficult to find.",
+           "bbox": {
+            "x": 85.44000244140625,
+            "y": 215.6179962158203,
+            "w": 390.718994140625,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Symptoms of pervasive anti-intellectualism in our schools aren't difficult to find.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 73,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b7"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 241.7899627685547,
+      "w": 76.31999969482422,
+      "h": 16.583999633789062
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 2：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 241.7899627685547,
+        "w": 76.31999969482422,
+        "h": 16.583999633789062
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 2：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 241.7899627685547,
+          "w": 76.31999969482422,
+          "h": 16.583999633789062
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 2",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 241.7899627685547,
+            "w": 64.31999969482422,
+            "h": 15.972000122070312
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 244.18997192382812,
+            "w": 12,
+            "h": 14.183990478515625
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 2：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p50b8"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 269.0179748535156,
+      "w": 440.87979888916016,
+      "h": 29.544036865234375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "\"Schools have always been in a society where practical is more important than intellectual,\"says education writer Diane Ravitch.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 269.0179748535156,
+        "w": 440.87979888916016,
+        "h": 29.544036865234375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "\"Schools have always been in a society where practical is more important than intellectual,\"",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 269.0179748535156,
+          "w": 440.87979888916016,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "\"Schools have always been in a society where practical is more important than intellectual,\"",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 269.0179748535156,
+            "w": 440.87979888916016,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "says education writer Diane Ravitch.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 282.8180236816406,
+          "w": 176.87897491455078,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "says education writer Diane Ravitch.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 282.8180236816406,
+            "w": 176.87897491455078,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "\"Schools have always been in a society where practical is more important than intellectual,\"says education writer Diane Ravitch.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 111,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b9"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 308.6180114746094,
+      "w": 284.1600112915039,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "\"Schools could be a counterbalance.\" Ravitch's latest book.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 308.6180114746094,
+        "w": 284.1600112915039,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "\"Schools could be a counterbalance.\" Ravitch's latest book.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 308.6180114746094,
+          "w": 284.1600112915039,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "\"Schools could be a counterbalance.\" Ravitch's latest book.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 308.6180114746094,
+            "w": 284.1600112915039,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "\"Schools could be a counterbalance.\" Ravitch's latest book.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 52,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b10"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 334.4179992675781,
+      "w": 446.55594635009766,
+      "h": 43.343994140625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Left Back: A Century ofFailed School Reforms, traces the roots of anti-intellectualism in ourschools, concluding they are anything but a counterbalance to the American distaste forintellectual pursuits.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 334.4179992675781,
+        "w": 446.55594635009766,
+        "h": 43.343994140625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Left Back: A Century ofFailed School Reforms, traces the roots of anti-intellectualism in our",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 334.4179992675781,
+          "w": 446.55594635009766,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Left Back: A Century ofFailed School Reforms, traces the roots of anti-intellectualism in our",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 334.4179992675781,
+            "w": 446.55594635009766,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "schools, concluding they are anything but a counterbalance to the American distaste for",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 348.218017578125,
+          "w": 420.1920852661133,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "schools, concluding they are anything but a counterbalance to the American distaste for",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 348.218017578125,
+            "w": 420.1920852661133,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "intellectual pursuits.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 362.01800537109375,
+          "w": 97.31999969482422,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "intellectual pursuits.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 362.01800537109375,
+            "w": 97.31999969482422,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Left Back: A Century ofFailed School Reforms, traces the roots of anti-intellectualism in ourschools, concluding they are anything but a counterbalance to the American distaste forintellectual pursuits.",
+     "size": 12,
+     "lineCount": 3,
+     "charCount": 176,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b11"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 388.19000244140625,
+      "w": 76.31999969482422,
+      "h": 16.583984375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 3：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 388.19000244140625,
+        "w": 76.31999969482422,
+        "h": 16.583984375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 3：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 388.19000244140625,
+          "w": 76.31999969482422,
+          "h": 16.583984375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 3",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 388.19000244140625,
+            "w": 64.31999969482422,
+            "h": 15.97198486328125
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 390.5899963378906,
+            "w": 12,
+            "h": 14.183990478515625
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 3：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p50b12"
+    },
+    {
+     "bbox": {
+      "x": 84.84000396728516,
+      "y": 415.4179992675781,
+      "w": 143.39998626708984,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "But they could and should be.",
+       "bbox": {
+        "x": 84.84000396728516,
+        "y": 415.4179992675781,
+        "w": 143.39998626708984,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "But they could and should be.",
+         "bbox": {
+          "x": 84.84000396728516,
+          "y": 415.4179992675781,
+          "w": 143.39998626708984,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "But they could and should be.",
+           "bbox": {
+            "x": 84.84000396728516,
+            "y": 415.4179992675781,
+            "w": 143.39998626708984,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "But they could and should be.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 24,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b13"
+    },
+    {
+     "bbox": {
+      "x": 84.84000396728516,
+      "y": 441.218017578125,
+      "w": 427.84481048583984,
+      "h": 29.543975830078125
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Encouraging kids to reject the life of the mind leaves them vulnerable to exploitation andcontrol.",
+       "bbox": {
+        "x": 84.84000396728516,
+        "y": 441.218017578125,
+        "w": 427.84481048583984,
+        "h": 29.543975830078125
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Encouraging kids to reject the life of the mind leaves them vulnerable to exploitation and",
+         "bbox": {
+          "x": 84.84000396728516,
+          "y": 441.218017578125,
+          "w": 427.84481048583984,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Encouraging kids to reject the life of the mind leaves them vulnerable to exploitation and",
+           "bbox": {
+            "x": 84.84000396728516,
+            "y": 441.218017578125,
+            "w": 427.84481048583984,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "control.",
+         "bbox": {
+          "x": 84.84000396728516,
+          "y": 455.01800537109375,
+          "w": 36.959999084472656,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "control.",
+           "bbox": {
+            "x": 84.84000396728516,
+            "y": 455.01800537109375,
+            "w": 36.959999084472656,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Encouraging kids to reject the life of the mind leaves them vulnerable to exploitation andcontrol.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 84,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b14"
+    },
+    {
+     "bbox": {
+      "x": 84.84000396728516,
+      "y": 480.8179931640625,
+      "w": 449.56502532958984,
+      "h": 29.54400634765625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Without the ability to think critically, to defend their ideas and understand the ideas of others,they cannot fully participate in our democracy.",
+       "bbox": {
+        "x": 84.84000396728516,
+        "y": 480.8179931640625,
+        "w": 449.56502532958984,
+        "h": 29.54400634765625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Without the ability to think critically, to defend their ideas and understand the ideas of others,",
+         "bbox": {
+          "x": 84.84000396728516,
+          "y": 480.8179931640625,
+          "w": 449.56502532958984,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Without the ability to think critically, to defend their ideas and understand the ideas of others,",
+           "bbox": {
+            "x": 84.84000396728516,
+            "y": 480.8179931640625,
+            "w": 449.56502532958984,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "they cannot fully participate in our democracy.",
+         "bbox": {
+          "x": 84.84000396728516,
+          "y": 494.6180114746094,
+          "w": 224.99999237060547,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "they cannot fully participate in our democracy.",
+           "bbox": {
+            "x": 84.84000396728516,
+            "y": 494.6180114746094,
+            "w": 224.99999237060547,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Without the ability to think critically, to defend their ideas and understand the ideas of others,they cannot fully participate in our democracy.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 124,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b15"
+    },
+    {
+     "bbox": {
+      "x": 84.84000396728516,
+      "y": 520.4180297851562,
+      "w": 402.80773162841797,
+      "h": 29.54400634765625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Continuing along this path, says writer Earl Shorris, \"We will become a second-ratecountry.We will have a less civil society.\"",
+       "bbox": {
+        "x": 84.84000396728516,
+        "y": 520.4180297851562,
+        "w": 402.80773162841797,
+        "h": 29.54400634765625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Continuing along this path, says writer Earl Shorris, \"We will become a second-rate",
+         "bbox": {
+          "x": 84.84000396728516,
+          "y": 520.4180297851562,
+          "w": 402.80773162841797,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Continuing along this path, says writer Earl Shorris, \"We will become a second-rate",
+           "bbox": {
+            "x": 84.84000396728516,
+            "y": 520.4180297851562,
+            "w": 402.80773162841797,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "country.We will have a less civil society.\"",
+         "bbox": {
+          "x": 84.84000396728516,
+          "y": 534.218017578125,
+          "w": 202.17598724365234,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "country.We will have a less civil society.\"",
+           "bbox": {
+            "x": 84.84000396728516,
+            "y": 534.218017578125,
+            "w": 202.17598724365234,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Continuing along this path, says writer Earl Shorris, \"We will become a second-ratecountry.We will have a less civil society.\"",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 108,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b16"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 560.3900146484375,
+      "w": 76.31999969482422,
+      "h": 16.583984375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 4：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 560.3900146484375,
+        "w": 76.31999969482422,
+        "h": 16.583984375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 4：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 560.3900146484375,
+          "w": 76.31999969482422,
+          "h": 16.583984375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 4",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 560.3900146484375,
+            "w": 64.31999969482422,
+            "h": 15.97198486328125
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 562.7899780273438,
+            "w": 12,
+            "h": 14.18402099609375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 4：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p50b17"
+    },
+    {
+     "bbox": {
+      "x": 85.08000183105469,
+      "y": 587.6179809570312,
+      "w": 456.8367462158203,
+      "h": 43.34405517578125
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "\"Intellect is resented as a form of power or privilege,\" writes historian and professor RichardHofstadter in Anti-intellectualism in American Life, a Pulitzer-Prize winning book on the rootsof anti-intellectualism in US politics, religion, and education.",
+       "bbox": {
+        "x": 85.08000183105469,
+        "y": 587.6179809570312,
+        "w": 456.8367462158203,
+        "h": 43.34405517578125
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "\"Intellect is resented as a form of power or privilege,\" writes historian and professor Richard",
+         "bbox": {
+          "x": 85.08000183105469,
+          "y": 587.6179809570312,
+          "w": 444.54518127441406,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "\"Intellect is resented as a form of power or privilege,\" writes historian and professor Richard",
+           "bbox": {
+            "x": 85.08000183105469,
+            "y": 587.6179809570312,
+            "w": 444.54518127441406,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "Hofstadter in Anti-intellectualism in American Life, a Pulitzer-Prize winning book on the roots",
+         "bbox": {
+          "x": 85.08000183105469,
+          "y": 601.4180297851562,
+          "w": 456.8367462158203,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Hofstadter in Anti-intellectualism in American Life, a Pulitzer-Prize winning book on the roots",
+           "bbox": {
+            "x": 85.08000183105469,
+            "y": 601.4180297851562,
+            "w": 456.8367462158203,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "of anti-intellectualism in US politics, religion, and education.",
+         "bbox": {
+          "x": 85.08000183105469,
+          "y": 615.218017578125,
+          "w": 293.8789825439453,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "of anti-intellectualism in US politics, religion, and education.",
+           "bbox": {
+            "x": 85.08000183105469,
+            "y": 615.218017578125,
+            "w": 293.8789825439453,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "\"Intellect is resented as a form of power or privilege,\" writes historian and professor RichardHofstadter in Anti-intellectualism in American Life, a Pulitzer-Prize winning book on the rootsof anti-intellectualism in US politics, religion, and education.",
+     "size": 12,
+     "lineCount": 3,
+     "charCount": 221,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b18"
+    },
+    {
+     "bbox": {
+      "x": 85.08000183105469,
+      "y": 641.0180053710938,
+      "w": 438.20179748535156,
+      "h": 29.54400634765625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "From the beginning of our history, says Hofstadter, our democratic and populist urges havedriven us to reject anything that smells of elitism.",
+       "bbox": {
+        "x": 85.08000183105469,
+        "y": 641.0180053710938,
+        "w": 438.20179748535156,
+        "h": 29.54400634765625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "From the beginning of our history, says Hofstadter, our democratic and populist urges have",
+         "bbox": {
+          "x": 85.08000183105469,
+          "y": 641.0180053710938,
+          "w": 438.20179748535156,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "From the beginning of our history, says Hofstadter, our democratic and populist urges have",
+           "bbox": {
+            "x": 85.08000183105469,
+            "y": 641.0180053710938,
+            "w": 438.20179748535156,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "driven us to reject anything that smells of elitism.",
+         "bbox": {
+          "x": 85.08000183105469,
+          "y": 654.8179931640625,
+          "w": 237.59999084472656,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "driven us to reject anything that smells of elitism.",
+           "bbox": {
+            "x": 85.08000183105469,
+            "y": 654.8179931640625,
+            "w": 237.59999084472656,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "From the beginning of our history, says Hofstadter, our democratic and populist urges havedriven us to reject anything that smells of elitism.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 121,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b19"
+    },
+    {
+     "bbox": {
+      "x": 85.08000183105469,
+      "y": 680.6179809570312,
+      "w": 453.45399475097656,
+      "h": 29.5440673828125
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Practicality, common sense, and native intelligence have been considered more noble qualitiesthan anything you could learn from a book.",
+       "bbox": {
+        "x": 85.08000183105469,
+        "y": 680.6179809570312,
+        "w": 453.45399475097656,
+        "h": 29.5440673828125
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Practicality, common sense, and native intelligence have been considered more noble qualities",
+         "bbox": {
+          "x": 85.08000183105469,
+          "y": 680.6179809570312,
+          "w": 453.45399475097656,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Practicality, common sense, and native intelligence have been considered more noble qualities",
+           "bbox": {
+            "x": 85.08000183105469,
+            "y": 680.6179809570312,
+            "w": 453.45399475097656,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "than anything you could learn from a book.",
+         "bbox": {
+          "x": 85.08000183105469,
+          "y": 694.4180297851562,
+          "w": 207.83998107910156,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "than anything you could learn from a book.",
+           "bbox": {
+            "x": 85.08000183105469,
+            "y": 694.4180297851562,
+            "w": 207.83998107910156,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Practicality, common sense, and native intelligence have been considered more noble qualitiesthan anything you could learn from a book.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 117,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p50b20"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 720.5900268554688,
+      "w": 76.31999969482422,
+      "h": 16.583984375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 5：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 720.5900268554688,
+        "w": 76.31999969482422,
+        "h": 16.583984375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 5：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 720.5900268554688,
+          "w": 76.31999969482422,
+          "h": 16.583984375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 5",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 720.5900268554688,
+            "w": 64.31999969482422,
+            "h": 15.97198486328125
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 722.989990234375,
+            "w": 12,
+            "h": 14.18402099609375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 5：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p50b21"
+    },
+    {
+     "bbox": {
+      "x": 85.68000030517578,
+      "y": 779.635986328125,
+      "w": 455.99999237060547,
+      "h": 12.26702880859375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+       "bbox": {
+        "x": 85.68000030517578,
+        "y": 779.635986328125,
+        "w": 455.99999237060547,
+        "h": 12.26702880859375
+       },
+       "size": 9,
+       "runs": [
+        {
+         "category": "text",
+         "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+         "bbox": {
+          "x": 85.68000030517578,
+          "y": 779.635986328125,
+          "w": 455.99999237060547,
+          "h": 12.26702880859375
+         },
+         "size": 9,
+         "spans": [
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 ",
+           "bbox": {
+            "x": 85.68000030517578,
+            "y": 781.2650146484375,
+            "w": 224.99999237060547,
+            "h": 10.63800048828125
+           }
+          },
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "MarginNote",
+           "bbox": {
+            "x": 434.6400146484375,
+            "y": 779.635986328125,
+            "w": 43.97998046875,
+            "h": 11.80804443359375
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "考研英语工具包",
+           "bbox": {
+            "x": 478.67999267578125,
+            "y": 781.2650146484375,
+            "w": 63,
+            "h": 10.63800048828125
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+     "size": 9,
+     "lineCount": 1,
+     "charCount": 42,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p50b22"
+    }
+   ]
+  }
+ ],
+ "slotFiles": {}
+}

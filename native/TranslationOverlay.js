@@ -11,6 +11,7 @@
       setPeekAnchor: config.setPeekAnchor,
       mainPath: config.mainPath,
       hud: config.hud,
+      typst: config.typst,
     });
     var peekControl = MNITPeekControl.create({
       peekTarget: config.peekTarget,

@@ -24,26 +24,10 @@
     return root + (path.charAt(0) === "/" ? path : "/" + path);
   }
 
+  // 提示词单独维护在 VisionPrompt 模块，这里只做取用，避免两处文本不一致。
   function prompt(settings, meta) {
-    var source = settings.sourceLang || "auto";
-    var target = settings.targetLang || "zh";
-    var lines = [
-      "You are an OCR layout analyst. Translate a scanned PDF page into " + target + ".",
-      "Detect every text region and return STRICT JSON only, no prose, no markdown fence.",
-      'Schema: {"page":{"width":<px>,"height":<px>},"blocks":[{"bbox":{"x":0-1,"y":0-1,"width":0-1,"height":0-1},"type":"text|heading|title|caption|list|formula|figure|table","level":0-7,"latex":"...","translation":"..."}]}',
-      "Never echo the source text: omit any original field, return the translation only.",
-      "bbox is normalized to the page with origin at the TOP-LEFT. Cover each paragraph tightly. Set level to 0 for body text, 1-6 for heading levels, 7 for small print, captions and footnotes.",
-      "Keep formulas, figures and tables as their own blocks with type formula/figure/table and empty translation; put the LaTeX source of formulas in the latex field.",
-      "Inside translations, wrap every inline math token with $...$ and keep the formula unchanged, never convert it to plain text or to Unicode look-alikes.",
-      "Express the translation as light Markdown so emphasis survives: **bold**, *italic*, ~~strike~~, `code`, '- ' for list items. Never add headings, fences, links or tables, and never wrap a whole block in Markdown.",
-      "A paragraph block must cover all its lines, formula-heavy lines included; never drop a visible text line.",
-      "Source language: " + source + ". Preserve reading order from top to bottom.",
-    ];
-    if (meta && Number(meta.bands) > 1) {
-      lines.push("This image is vertical band " + Number(meta.band) + " of " + Number(meta.bands) +
-        " cut from the same page. Return bboxes relative to this band only.");
-    }
-    return lines.join("\n");
+    if (typeof MNITVisionPrompt === "undefined" || !MNITVisionPrompt) return "";
+    return MNITVisionPrompt.prompt(settings || {}, meta);
   }
 
   function bodyFor(api, settings, raster, meta) {
@@ -189,11 +173,7 @@
       return Promise.reject(new Error("未配置 API 密钥"));
     }
     var spec;
-    try {
-      spec = modelsRequest(api, options);
-    } catch (error) {
-      return Promise.reject(error);
-    }
+    try { spec = modelsRequest(api, options); } catch (error) { return Promise.reject(error); }
     return MNITProviders.request(spec.url, {
       method: "GET",
       headers: spec.headers,
@@ -241,22 +221,42 @@
     } catch (error) {
       return Promise.reject(error);
     }
+    var meta = options && options.meta;
+    var trace = MNITTrace.begin("vision", "request.start", {
+      api: api, model: String(settings.visionModel || ""),
+      band: meta && meta.band ? meta.band + "/" + meta.bands : "1/1",
+      image: (raster && raster.width) + "x" + (raster && raster.height),
+      promptChars: prompt(settings, meta).length,
+    });
     return MNITProviders.request(spec.url, {
       method: "POST",
       headers: spec.headers,
       body: spec.body,
       timeout: 90,
     }).then(function (result) {
-      if (result.error) throw new Error("视觉服务请求失败：" + String(result.error).slice(0, 120));
+      if (result.error) {
+        trace.mark("request.failed", { error: String(result.error).slice(0, 160) });
+        throw new Error("视觉服务请求失败：" + String(result.error).slice(0, 120));
+      }
       var json;
       try {
         json = JSON.parse(result.text);
       } catch (error) {
+        trace.mark("request.unparsable", { bytes: String(result.text || "").length });
         throw new Error("视觉服务返回了无法解析的内容", { cause: error });
       }
       var text = extractText(api, json);
       if (!text) throw new Error("视觉服务返回了空结果");
-      return MNITVisionSchema.parseBlocks(text);
+      trace.mark("request.done", { chars: text.length });
+      // 原始返回完整落盘，便于核对模型的块划分与提示词约束是否生效。
+      MNITTrace.write("vision", "raw.output", { text: text });
+      var parsed = MNITVisionSchema.parseBlocks(text);
+      MNITTrace.write("vision", "parsed.blocks", {
+        blocks: parsed.blocks.length,
+        truncated: Boolean(parsed.truncated),
+        types: parsed.blocks.map(function (block) { return block.type; }).join(","),
+      });
+      return parsed;
     });
   }
 

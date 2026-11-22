@@ -1,0 +1,9 @@
+ENABLED = true
+--- logs ---
+[MNIT][translate] | page.start | page=40 | doc=abc123
+[MNIT][translate] | page.captured | width=878 | height=1200 | bands=1
+[MNIT][translate] | page.raster | ms=0 | width=878 | height=1200
+[MNIT][translate] | page.vision | ms=0 | blocks=10 | truncated=false
+[MNIT][translate] | page.compose | ms=0 | translated=8
+[MNIT][vision] | parsed.blocks | blocks=10 | types=table,caption,text
+--- count --- 6

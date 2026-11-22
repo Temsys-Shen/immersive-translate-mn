@@ -1,0 +1,2220 @@
+{
+ "pdf": "/Users/shenshichao/Downloads/A Programming Paradigm for Spatiotemporal Composability.pdf",
+ "pages": [
+  {
+   "page": 48,
+   "width": 595.2755737304688,
+   "height": 841.8897705078125,
+   "bodySize": 11,
+   "images": [],
+   "vectorCount": 0,
+   "figureRegions": [],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 87.36614227294922,
+      "y": 82.45218658447266,
+      "w": 193.21146392822266,
+      "h": 14.409957885742188
+     },
+     "lines": [
+      {
+       "text": "• 휃푡= 햱햾헅허햺햽헂헇헀(−, −, 휔 ) with target푡",
+       "bbox": {
+        "x": 87.36614227294922,
+        "y": 82.45218658447266,
+        "w": 193.21146392822266,
+        "h": 13.290184020996094
+       },
+       "size": 11
+      },
+      {
+       "text": "푛 푛",
+       "bbox": {
+        "x": 104.18514251708984,
+        "y": 89.16214752197266,
+        "w": 109.0901870727539,
+        "h": 7.6999969482421875
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "• 휃푡= 햱햾헅허햺햽헂헇헀(−, −, 휔 ) with target푡\n푛 푛",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 33,
+     "boldChars": 0,
+     "mathRatio": 0.8484848484848485,
+     "taintRatio": 0.45454545454545453,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b1"
+    },
+    {
+     "bbox": {
+      "x": 99.02613830566406,
+      "y": 83.78536987304688,
+      "w": 428.13328552246094,
+      "h": 25.618988037109375
+     },
+     "lines": [
+      {
+       "text": "푛= 휔푛: whichever of L-Iter, L-Finish, and L-Raise ",
+       "bbox": {
+        "x": 277.251220703125,
+        "y": 83.78536987304688,
+        "w": 249.908203125,
+        "h": 13.076774597167969
+       },
+       "size": 11
+      },
+      {
+       "text": "the value of 푖푡",
+       "bbox": {
+        "x": 99.02613830566406,
+        "y": 96.11417388916016,
+        "w": 66.95040893554688,
+        "h": 13.290184020996094
+       },
+       "size": 11
+      }
+     ],
+     "text": "푛= 휔푛: whichever of L-Iter, L-Finish, and L-Raise \nthe value of 푖푡",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 54,
+     "boldChars": 0,
+     "mathRatio": 0.1111111111111111,
+     "taintRatio": 0.09259259259259259,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b2"
+    },
+    {
+     "bbox": {
+      "x": 87.36614227294922,
+      "y": 96.11417388916016,
+      "w": 193.1602554321289,
+      "h": 28.072006225585938
+     },
+     "lines": [
+      {
+       "text": "(훾푡) selects applies;",
+       "bbox": {
+        "x": 168.7023468017578,
+        "y": 96.11417388916016,
+        "w": 94.30741882324219,
+        "h": 13.290184020996094
+       },
+       "size": 11
+      },
+      {
+       "text": "푛",
+       "bbox": {
+        "x": 162.650146484375,
+        "y": 102.8241958618164,
+        "w": 5.4362030029296875,
+        "h": 7.6999969482421875
+       },
+       "size": 7.699999809265137
+      },
+      {
+       "text": "• 휃푡= 햱햾헅허햺햽헂헇헀(−, −, 휔 ) with target푡",
+       "bbox": {
+        "x": 87.36614227294922,
+        "y": 109.77616119384766,
+        "w": 193.1602554321289,
+        "h": 13.290184020996094
+       },
+       "size": 11
+      },
+      {
+       "text": "푛 푛",
+       "bbox": {
+        "x": 104.18514251708984,
+        "y": 116.4861831665039,
+        "w": 109.0901870727539,
+        "h": 7.6999969482421875
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "(훾푡) selects applies;\n푛\n• 휃푡= 햱햾헅허햺햽헂헇헀(−, −, 휔 ) with target푡\n푛 푛",
+     "size": 11,
+     "lineCount": 4,
+     "charCount": 53,
+     "boldChars": 0,
+     "mathRatio": 0.6226415094339622,
+     "taintRatio": 0.33962264150943394,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b3"
+    },
+    {
+     "bbox": {
+      "x": 87.36614227294922,
+      "y": 109.77616119384766,
+      "w": 439.05799102783203,
+      "h": 41.73400115966797
+     },
+     "lines": [
+      {
+       "text": "(훾푡) raises, and other­",
+       "bbox": {
+        "x": 417.1511535644531,
+        "y": 109.77616119384766,
+        "w": 109.27297973632812,
+        "h": 13.290184020996094
+       },
+       "size": 11
+      },
+      {
+       "text": "푛",
+       "bbox": {
+        "x": 411.09893798828125,
+        "y": 116.4861831665039,
+        "w": 5.436187744140625,
+        "h": 7.6999969482421875
+       },
+       "size": 7.699999809265137
+      },
+      {
+       "text": "wise L-Divert does, landing that iteration rather than aborting it;",
+       "bbox": {
+        "x": 99.02613830566406,
+        "y": 125.6513900756836,
+        "w": 312.95005798339844,
+        "h": 11.077003479003906
+       },
+       "size": 11
+      },
+      {
+       "text": "• 휃푡= 햠햼헍헂헏햾(−, 휔 ) with target푡",
+       "bbox": {
+        "x": 87.36614227294922,
+        "y": 137.10018920898438,
+        "w": 161.2822494506836,
+        "h": 13.290191650390625
+       },
+       "size": 11
+      },
+      {
+       "text": "푛 푛",
+       "bbox": {
+        "x": 104.18514251708984,
+        "y": 143.81015014648438,
+        "w": 79.50385284423828,
+        "h": 7.70001220703125
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "(훾푡) raises, and other­\n푛\nwise L-Divert does, landing that iteration rather than aborting it;\n• 휃푡= 햠햼헍헂헏햾(−, 휔 ) with target푡\n푛 푛",
+     "size": 11,
+     "lineCount": 5,
+     "charCount": 107,
+     "boldChars": 0,
+     "mathRatio": 0.2616822429906542,
+     "taintRatio": 0.14018691588785046,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b4"
+    },
+    {
+     "bbox": {
+      "x": 277.20001220703125,
+      "y": 109.77616119384766,
+      "w": 137.22531127929688,
+      "h": 14.410018920898438
+     },
+     "lines": [
+      {
+       "text": "≠ 휔: L-Raise applies if 푖푡",
+       "bbox": {
+        "x": 286.3077697753906,
+        "y": 109.77616119384766,
+        "w": 128.1175537109375,
+        "h": 13.290184020996094
+       },
+       "size": 11
+      },
+      {
+       "text": "푛 푛",
+       "bbox": {
+        "x": 277.20001220703125,
+        "y": 116.4861831665039,
+        "w": 32.99951171875,
+        "h": 7.6999969482421875
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "≠ 휔: L-Raise applies if 푖푡\n푛 푛",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 23,
+     "boldChars": 0,
+     "mathRatio": 0.2608695652173913,
+     "taintRatio": 0.21739130434782608,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b5"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 138.43338012695312,
+      "w": 292.6173782348633,
+      "h": 26.73876953125
+     },
+     "lines": [
+      {
+       "text": "푛≠ 휔푛: L-Leave applies.",
+       "bbox": {
+        "x": 245.32199096679688,
+        "y": 138.43338012695312,
+        "w": 118.16152954101562,
+        "h": 13.0767822265625
+       },
+       "size": 11
+      },
+      {
+       "text": "Let no fiber be of any of these kinds, leaving some 푚 with 휃푡",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 150.76217651367188,
+        "w": 286.94486236572266,
+        "h": 13.290191650390625
+       },
+       "size": 11
+      },
+      {
+       "text": "0",
+       "bbox": {
+        "x": 317.6572265625,
+        "y": 157.47213745117188,
+        "w": 4.38128662109375,
+        "h": 7.70001220703125
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "푛≠ 휔푛: L-Leave applies.\nLet no fiber be of any of these kinds, leaving some 푚 with 휃푡\n0",
+     "size": 11,
+     "lineCount": 3,
+     "charCount": 69,
+     "boldChars": 0,
+     "mathRatio": 0.11594202898550725,
+     "taintRatio": 0.08695652173913043,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b6"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 152.09536743164062,
+      "w": 456.29334259033203,
+      "h": 27.24371337890625
+     },
+     "lines": [
+      {
+       "text": "푚 = 햴헇헅허햺햽헂헇헀(−, −, −). Construct ",
+       "bbox": {
+        "x": 354.33062744140625,
+        "y": 152.09536743164062,
+        "w": 172.828857421875,
+        "h": 15.618896484375
+       },
+       "size": 11
+      },
+      {
+       "text": "0",
+       "bbox": {
+        "x": 362.138427734375,
+        "y": 161.1472625732422,
+        "w": 3.745513916015625,
+        "h": 5.5
+       },
+       "size": 5.5
+      },
+      {
+       "text": "푚 , 푚 , … as follows: given 푚 in 햴헇헅허햺햽헂헇헀, either ¬ relied푡",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 164.92904663085938,
+        "w": 286.0866165161133,
+        "h": 13.290252685546875
+       },
+       "size": 11
+      },
+      {
+       "text": "0 1 푗",
+       "bbox": {
+        "x": 80.52413940429688,
+        "y": 171.63906860351562,
+        "w": 138.60464477539062,
+        "h": 7.70001220703125
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "푚 = 햴헇헅허햺햽헂헇헀(−, −, −). Construct \n0\n푚 , 푚 , … as follows: given 푚 in 햴헇헅허햺햽헂헇헀, either ¬ relied푡\n0 1 푗",
+     "size": 11,
+     "lineCount": 4,
+     "charCount": 79,
+     "boldChars": 0,
+     "mathRatio": 0.569620253164557,
+     "taintRatio": 0.3037974683544304,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b7"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 167.14230346679688,
+      "w": 456.2932815551758,
+      "h": 28.0103759765625
+     },
+     "lines": [
+      {
+       "text": "푚, in which case L-Unload applies ",
+       "bbox": {
+        "x": 353.6263732910156,
+        "y": 167.14230346679688,
+        "w": 173.53305053710938,
+        "h": 12.19677734375
+       },
+       "size": 11
+      },
+      {
+       "text": "푗",
+       "bbox": {
+        "x": 361.4341735839844,
+        "y": 175.31419372558594,
+        "w": 3.2340087890625,
+        "h": 5.5
+       },
+       "size": 5.5
+      },
+      {
+       "text": "to 푚 and the construction stops, or there are 푚 ≠ 푚 and 푘 with installed푡",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 180.10244750976562,
+        "w": 412.8485794067383,
+        "h": 13.290191650390625
+       },
+       "size": 11
+      },
+      {
+       "text": "푗 푗+1 푗 푗",
+       "bbox": {
+        "x": 95.29074096679688,
+        "y": 184.15267944335938,
+        "w": 311.025390625,
+        "h": 11
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "푚, in which case L-Unload applies \n푗\nto 푚 and the construction stops, or there are 푚 ≠ 푚 and 푘 with installed푡\n푗 푗+1 푗 푗",
+     "size": 11,
+     "lineCount": 4,
+     "charCount": 93,
+     "boldChars": 0,
+     "mathRatio": 0.24731182795698925,
+     "taintRatio": 0.11827956989247312,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b8"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 182.31564331054688,
+      "w": 456.29334259033203,
+      "h": 25.29345703125
+     },
+     "lines": [
+      {
+       "text": "푚 and ",
+       "bbox": {
+        "x": 480.3883361816406,
+        "y": 182.31564331054688,
+        "w": 46.771148681640625,
+        "h": 12.19683837890625
+       },
+       "size": 11
+      },
+      {
+       "text": "푗+1",
+       "bbox": {
+        "x": 488.1961364746094,
+        "y": 190.48753356933594,
+        "w": 11.258514404296875,
+        "h": 5.5
+       },
+       "size": 5.5
+      },
+      {
+       "text": "휔푡",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 195.27584838867188,
+        "w": 10.278396606445312,
+        "h": 12.333251953125
+       },
+       "size": 11
+      }
+     ],
+     "text": "푚 and \n푗+1\n휔푡",
+     "size": 11,
+     "lineCount": 3,
+     "charCount": 9,
+     "boldChars": 0,
+     "mathRatio": 0.6666666666666666,
+     "taintRatio": 0.4444444444444444,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b9"
+    },
+    {
+     "bbox": {
+      "x": 77.70814514160156,
+      "y": 196.60910034179688,
+      "w": 153.84881591796875,
+      "h": 14.551895141601562
+     },
+     "lines": [
+      {
+       "text": "푚(푘푗) = 푚푗. In the latter case",
+       "bbox": {
+        "x": 77.70814514160156,
+        "y": 196.60910034179688,
+        "w": 153.84881591796875,
+        "h": 13.0767822265625
+       },
+       "size": 11
+      },
+      {
+       "text": "푗+1",
+       "bbox": {
+        "x": 85.51594543457031,
+        "y": 205.66099548339844,
+        "w": 11.258491516113281,
+        "h": 5.5
+       },
+       "size": 5.5
+      }
+     ],
+     "text": "푚(푘푗) = 푚푗. In the latter case\n푗+1",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 27,
+     "boldChars": 0,
+     "mathRatio": 0.4074074074074074,
+     "taintRatio": 0.2222222222222222,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b10"
+    },
+    {
+     "bbox": {
+      "x": 206.38674926757812,
+      "y": 220.32925415039062,
+      "w": 97.89999389648438,
+      "h": 16.95208740234375
+     },
+     "lines": [
+      {
+       "text": "푘 ∈ 푑 ∩ dom(휎푡",
+       "bbox": {
+        "x": 206.38674926757812,
+        "y": 220.32925415039062,
+        "w": 97.89999389648438,
+        "h": 12.33319091796875
+       },
+       "size": 11
+      },
+      {
+       "text": "푗 푚푗+1 ",
+       "bbox": {
+        "x": 212.1177520751953,
+        "y": 226.28134155273438,
+        "w": 45.98414611816406,
+        "h": 11
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "푘 ∈ 푑 ∩ dom(휎푡\n푗 푚푗+1",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 15,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 0.4666666666666667,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b11"
+    },
+    {
+     "bbox": {
+      "x": 300.69635009765625,
+      "y": 221.66244506835938,
+      "w": 87.14529418945312,
+      "h": 15.618896484375
+     },
+     "lines": [
+      {
+       "text": "푚) ⊆ 푑푚 ∩ 푝푚",
+       "bbox": {
+        "x": 300.69635009765625,
+        "y": 221.66244506835938,
+        "w": 83.91128540039062,
+        "h": 15.618896484375
+       },
+       "size": 7.699999809265137
+      },
+      {
+       "text": "푗 푗+1 푗",
+       "bbox": {
+        "x": 308.504150390625,
+        "y": 230.71434020996094,
+        "w": 79.33749389648438,
+        "h": 5.5
+       },
+       "size": 5.5
+      }
+     ],
+     "text": "푚) ⊆ 푑푚 ∩ 푝푚\n푗 푗+1 푗",
+     "size": 7.699999809265137,
+     "lineCount": 2,
+     "charCount": 13,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 0.6153846153846154,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b12"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 247.87088012695312,
+      "w": 453.5432815551758,
+      "h": 26.7916259765625
+     },
+     "lines": [
+      {
+       "text": "the second membership being Theorem 63(3) at the episode of 푚푗+1 that 푡 lies in, so that 푚푗≺",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 247.87088012695312,
+        "w": 453.5432815551758,
+        "h": 13.0767822265625
+       },
+       "size": 11
+      },
+      {
+       "text": "푚. Moreover target푡",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 260.2524719238281,
+        "w": 112.70406341552734,
+        "h": 13.290191650390625
+       },
+       "size": 11
+      },
+      {
+       "text": "푗+1",
+       "bbox": {
+        "x": 80.52413940429688,
+        "y": 266.9624938964844,
+        "w": 14.014007568359375,
+        "h": 7.70001220703125
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "the second membership being Theorem 63(3) at the episode of 푚푗+1 that 푡 lies in, so that 푚푗≺\n푚. Moreover target푡\n푗+1",
+     "size": 11,
+     "lineCount": 3,
+     "charCount": 95,
+     "boldChars": 0,
+     "mathRatio": 0.2,
+     "taintRatio": 0.08421052631578947,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b13"
+    },
+    {
+     "bbox": {
+      "x": 180.24380493164062,
+      "y": 260.2524719238281,
+      "w": 45.061004638671875,
+      "h": 16.95208740234375
+     },
+     "lines": [
+      {
+       "text": "≠ 휔푡",
+       "bbox": {
+        "x": 203.41285705566406,
+        "y": 260.2524719238281,
+        "w": 21.891952514648438,
+        "h": 12.33319091796875
+       },
+       "size": 11
+      },
+      {
+       "text": "푚푗+1 ",
+       "bbox": {
+        "x": 180.24380493164062,
+        "y": 266.2045593261719,
+        "w": 23.169052124023438,
+        "h": 11
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "≠ 휔푡\n푚푗+1",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 7,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 0.5714285714285714,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b14"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 261.5856628417969,
+      "w": 456.29334259033203,
+      "h": 68.22201538085938
+     },
+     "lines": [
+      {
+       "text": "푚: an 햴헇헅허햺햽헂헇헀 fiber is outside the union defni ing 휎훾, so 푘푗 ",
+       "bbox": {
+        "x": 221.868408203125,
+        "y": 261.5856628417969,
+        "w": 305.291015625,
+        "h": 13.07684326171875
+       },
+       "size": 11
+      },
+      {
+       "text": "푗+1",
+       "bbox": {
+        "x": 229.67620849609375,
+        "y": 270.6375427246094,
+        "w": 11.258499145507812,
+        "h": 5.5
+       },
+       "size": 5.5
+      },
+      {
+       "text": "at 훾푡 is unprovided or provided by a fbi er other than 푚. Were 푚 in 햠햼헍헂헏햾 or 햱햾헅허햺햽헂헇헀 ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 275.4258728027344,
+        "w": 456.2932815551758,
+        "h": 13.290191650390625
+       },
+       "size": 11
+      },
+      {
+       "text": "푗 푗+1",
+       "bbox": {
+        "x": 350.83984375,
+        "y": 282.1358337402344,
+        "w": 63.683563232421875,
+        "h": 7.70001220703125
+       },
+       "size": 7.699999809265137
+      },
+      {
+       "text": "it would then be of one of the four kinds excluded, so it is in 햴헇헅허햺햽헂헇헀 and the construction ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 290.4738464355469,
+        "w": 456.29334259033203,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      },
+      {
+       "text": "continues. The 푚 are ≺-increasing, hence distinct by acyclicity, and dom(퐹푡) is finite, so the ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 302.8027038574219,
+        "w": 456.29334259033203,
+        "h": 13.290130615234375
+       },
+       "size": 11
+      },
+      {
+       "text": "푗",
+       "bbox": {
+        "x": 155.24826049804688,
+        "y": 309.5126647949219,
+        "w": 3.6421051025390625,
+        "h": 7.70001220703125
+       },
+       "size": 7.699999809265137
+      },
+      {
+       "text": "construction stops.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 318.7306823730469,
+        "w": 91.25598907470703,
+        "h": 11.076995849609375
+       },
+       "size": 11
+      }
+     ],
+     "text": "푚: an 햴헇헅허햺햽헂헇헀 fiber is outside the union defni ing 휎훾, so 푘푗 \n푗+1\nat 훾푡 is unprovided or provided by a fbi er other than 푚. Were 푚 in 햠햼헍헂헏햾 or 햱햾헅허햺햽헂헇헀 \n푗 푗+1\nit would then be of one of the four kinds excluded, so it is in 햴헇헅허햺햽헂헇헀 and the construction \ncontinues. The 푚 are ≺-increasing, hence distinct by acyclicity, and dom(퐹푡) is finite, so the \n푗\nconstruction stops.",
+     "size": 11,
+     "lineCount": 8,
+     "charCount": 301,
+     "boldChars": 0,
+     "mathRatio": 0.19601328903654486,
+     "taintRatio": 0.16279069767441862,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b15"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 338.31268310546875,
+      "w": 176.8689956665039,
+      "h": 11.957000732421875
+     },
+     "lines": [
+      {
+       "text": "Termination. Two claims bound 푆(푛).",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 338.31268310546875,
+        "w": 176.8689956665039,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      }
+     ],
+     "text": "Termination. Two claims bound 푆(푛).",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 31,
+     "boldChars": 0,
+     "mathRatio": 0.12903225806451613,
+     "taintRatio": 0.06451612903225806,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b16"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 357.44146728515625,
+      "w": 224.48929595947266,
+      "h": 13.290191650390625
+     },
+     "lines": [
+      {
+       "text": "(A) Over a maximal interval on which target푡",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 357.44146728515625,
+        "w": 224.48929595947266,
+        "h": 13.290191650390625
+       },
+       "size": 11
+      }
+     ],
+     "text": "(A) Over a maximal interval on which target푡",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 37,
+     "boldChars": 0,
+     "mathRatio": 0.1891891891891892,
+     "taintRatio": 0.02702702702702703,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b17"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 357.44146728515625,
+      "w": 458.49329376220703,
+      "h": 81.6002197265625
+     },
+     "lines": [
+      {
+       "text": " is constant at 휔∗, at most 퐾 + 4 steps act on 푛. ",
+       "bbox": {
+        "x": 298.0812683105469,
+        "y": 357.44146728515625,
+        "w": 231.27816772460938,
+        "h": 13.290191650390625
+       },
+       "size": 11
+      },
+      {
+       "text": "푛",
+       "bbox": {
+        "x": 292.029052734375,
+        "y": 364.1514587402344,
+        "w": 5.436187744140625,
+        "h": 7.70001220703125
+       },
+       "size": 7.699999809265137
+      },
+      {
+       "text": "Reading the 휃 columns of Table 1, from 햠햼헍헂헏햾(−, 휔) with 휔 ≠ 휔∗ the fiber takes an L-Leave and ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 371.10345458984375,
+        "w": 456.2932815551758,
+        "h": 13.29022216796875
+       },
+       "size": 11
+      },
+      {
+       "text": "푛",
+       "bbox": {
+        "x": 135.7947235107422,
+        "y": 377.8134765625,
+        "w": 5.4362030029296875,
+        "h": 7.70001220703125
+       },
+       "size": 7.699999809265137
+      },
+      {
+       "text": "an L-Unload and then, if 휔∗≠ ⊥, an L-Begin and at most len(푒 ) ≤ 퐾 landings, plus a second ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 384.7654724121094,
+        "w": 456.2932815551758,
+        "h": 13.290191650390625
+       },
+       "size": 11
+      },
+      {
+       "text": "푛",
+       "bbox": {
+        "x": 372.55816650390625,
+        "y": 391.4754638671875,
+        "w": 5.436187744140625,
+        "h": 7.70001220703125
+       },
+       "size": 7.699999809265137
+      },
+      {
+       "text": "L-Unload where the last landing is an L-Raise; from 햱햾헅허햺햽헂헇헀 against an 휔 ≠ 휔∗ it takes an L-",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 398.4274597167969,
+        "w": 455.55799102783203,
+        "h": 13.29022216796875
+       },
+       "size": 11
+      },
+      {
+       "text": "Divert in place of the L-Leave, and from any other state a suffix of that sequence. No further ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 414.30267333984375,
+        "w": 456.29334259033203,
+        "h": 11.076995849609375
+       },
+       "size": 11
+      },
+      {
+       "text": "L-Divert or L-Leave falls in the interval, the 휔 that the L-Begin writes being target푡",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 425.75146484375,
+        "w": 397.9120559692383,
+        "h": 13.29022216796875
+       },
+       "size": 11
+      }
+     ],
+     "text": "is constant at 휔∗, at most 퐾 + 4 steps act on 푛. \n푛\nReading the 휃 columns of Table 1, from 햠햼헍헂헏햾(−, 휔) with 휔 ≠ 휔∗ the fiber takes an L-Leave and \n푛\nan L-Unload and then, if 휔∗≠ ⊥, an L-Begin and at most len(푒 ) ≤ 퐾 landings, plus a second \n푛\nL-Unload where the last landing is an L-Raise; from 햱햾헅허햺햽헂헇헀 against an 휔 ≠ 휔∗ it takes an L-\nDivert in place of the L-Leave, and from any other state a suffix of that sequence. No further \nL-Divert or L-Leave falls in the interval, the 휔 that the L-Begin writes being target푡",
+     "size": 11,
+     "lineCount": 9,
+     "charCount": 410,
+     "boldChars": 0,
+     "mathRatio": 0.14146341463414633,
+     "taintRatio": 0.07804878048780488,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b18"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 425.75146484375,
+      "w": 458.49329376220703,
+      "h": 26.95220947265625
+     },
+     "lines": [
+      {
+       "text": "= 휔∗ itself, ",
+       "bbox": {
+        "x": 474.5595703125,
+        "y": 425.75146484375,
+        "w": 54.79986572265625,
+        "h": 13.29022216796875
+       },
+       "size": 11
+      },
+      {
+       "text": "푛",
+       "bbox": {
+        "x": 465.4518127441406,
+        "y": 432.4614562988281,
+        "w": 5.436187744140625,
+        "h": 7.70001220703125
+       },
+       "size": 7.699999809265137
+      },
+      {
+       "text": "and at 햠햼헍헂헏햾(−, 휔∗), at 햨헇햺햼헍헂헏햾(⊥) with 휔∗= ⊥, and at 햨헇햺햼헍헂헏햾(휉) no rule applies at all.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 439.4134521484375,
+        "w": 420.38944244384766,
+        "h": 13.29022216796875
+       },
+       "size": 11
+      }
+     ],
+     "text": "= 휔∗ itself, \n푛\nand at 햠햼헍헂헏햾(−, 휔∗), at 햨헇햺햼헍헂헏햾(⊥) with 휔∗= ⊥, and at 햨헇햺햼헍헂헏햾(휉) no rule applies at all.",
+     "size": 11,
+     "lineCount": 3,
+     "charCount": 86,
+     "boldChars": 0,
+     "mathRatio": 0.4883720930232558,
+     "taintRatio": 0.313953488372093,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b19"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 459.8754577636719,
+      "w": 65.4969711303711,
+      "h": 13.29022216796875
+     },
+     "lines": [
+      {
+       "text": "(B) If target푡",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 459.8754577636719,
+        "w": 65.4969711303711,
+        "h": 13.29022216796875
+       },
+       "size": 11
+      }
+     ],
+     "text": "(B) If target푡",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 12,
+     "boldChars": 0,
+     "mathRatio": 0.5833333333333334,
+     "taintRatio": 0.08333333333333333,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b20"
+    },
+    {
+     "bbox": {
+      "x": 133.03671264648438,
+      "y": 459.8754577636719,
+      "w": 63.173614501953125,
+      "h": 14.410003662109375
+     },
+     "lines": [
+      {
+       "text": "≠ target푡+1",
+       "bbox": {
+        "x": 142.14447021484375,
+        "y": 459.8754577636719,
+        "w": 54.06585693359375,
+        "h": 12.333221435546875
+       },
+       "size": 11
+      },
+      {
+       "text": "푛",
+       "bbox": {
+        "x": 133.03671264648438,
+        "y": 466.58544921875,
+        "w": 5.4362030029296875,
+        "h": 7.70001220703125
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "≠ target푡+1\n푛",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 11,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 0.18181818181818182,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b21"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 461.20867919921875,
+      "w": 456.2932815551758,
+      "h": 66.60498046875
+     },
+     "lines": [
+      {
+       "text": "푛 and step 푡 acts on 푚, then either 푚 ≺ 푛 or step 푡 writes 휏푛. By ",
+       "bbox": {
+        "x": 182.51202392578125,
+        "y": 461.20867919921875,
+        "w": 344.64739990234375,
+        "h": 13.0767822265625
+       },
+       "size": 11
+      },
+      {
+       "text": "Definition 46 the value of target푛 is a function of 휏푛 and of the tables of the providers of the ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 474.87066650390625,
+        "w": 456.2932815551758,
+        "h": 13.076812744140625
+       },
+       "size": 11
+      },
+      {
+       "text": "keys of 푑푛; a provider satisfies 푘 ∈ dom(휎푚) ∩ 푑푛 and hence 푚 ≺ 푛, and a table changes only ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 488.5326843261719,
+        "w": 456.2932815551758,
+        "h": 13.0767822265625
+       },
+       "size": 11
+      },
+      {
+       "text": "at a step acting on its own fiber by Lemma 54(1). Acyclicity gives 푚 ≠ 푛 in the first case, and ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 502.1946716308594,
+        "w": 456.2932815551758,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      },
+      {
+       "text": "the monotonicity of Lemma 54(5) admits the second at one 푡 per fiber.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 515.8566284179688,
+        "w": 340.39502716064453,
+        "h": 11.95703125
+       },
+       "size": 11
+      }
+     ],
+     "text": "푛 and step 푡 acts on 푚, then either 푚 ≺ 푛 or step 푡 writes 휏푛. By \nDefinition 46 the value of target푛 is a function of 휏푛 and of the tables of the providers of the \nkeys of 푑푛; a provider satisfies 푘 ∈ dom(휎푚) ∩ 푑푛 and hence 푚 ≺ 푛, and a table changes only \nat a step acting on its own fiber by Lemma 54(1). Acyclicity gives 푚 ≠ 푛 in the first case, and \nthe monotonicity of Lemma 54(5) admits the second at one 푡 per fiber.",
+     "size": 11,
+     "lineCount": 5,
+     "charCount": 328,
+     "boldChars": 0,
+     "mathRatio": 0.11890243902439024,
+     "taintRatio": 0.0701219512195122,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b22"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 536.3186645507812,
+      "w": 456.29334259033203,
+      "h": 42.6337890625
+     },
+     "lines": [
+      {
+       "text": "By (A) the interval count bounds 푆(푛) as 푆(푛) ≤ (퐾 + 4)(푉 (푛) + 1), and by (B) each turn of ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 536.3186645507812,
+        "w": 456.2932815551758,
+        "h": 11.95703125
+       },
+       "size": 11
+      },
+      {
+       "text": "target푛 either consumes a step of a fiber strictly ≺-below 푛 or is the one turn 휏푛 affords, so ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 549.9806518554688,
+        "w": 456.29334259033203,
+        "h": 13.0767822265625
+       },
+       "size": 11
+      },
+      {
+       "text": "푉 (푛) ≤ 1 + ∑ 푆(푚). Since ≺ is acyclic and 푁 is finite, the recursion",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 563.6426391601562,
+        "w": 346.0959243774414,
+        "h": 11.95703125
+       },
+       "size": 11
+      },
+      {
+       "text": "푚≺푛",
+       "bbox": {
+        "x": 140.0231475830078,
+        "y": 571.2525024414062,
+        "w": 19.234603881835938,
+        "h": 7.699951171875
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "By (A) the interval count bounds 푆(푛) as 푆(푛) ≤ (퐾 + 4)(푉 (푛) + 1), and by (B) each turn of \ntarget푛 either consumes a step of a fiber strictly ≺-below 푛 or is the one turn 휏푛 affords, so \n푉 (푛) ≤ 1 + ∑ 푆(푚). Since ≺ is acyclic and 푁 is finite, the recursion\n푚≺푛",
+     "size": 11,
+     "lineCount": 4,
+     "charCount": 202,
+     "boldChars": 0,
+     "mathRatio": 0.24752475247524752,
+     "taintRatio": 0.0891089108910891,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b23"
+    },
+    {
+     "bbox": {
+      "x": 215.85987854003906,
+      "y": 596.7645263671875,
+      "w": 123.58219909667969,
+      "h": 11
+     },
+     "lines": [
+      {
+       "text": "퐵(푛) ≔ (퐾 + 4)(2 + ∑",
+       "bbox": {
+        "x": 215.85987854003906,
+        "y": 596.7645263671875,
+        "w": 123.58219909667969,
+        "h": 11
+       },
+       "size": 11
+      }
+     ],
+     "text": "퐵(푛) ≔ (퐾 + 4)(2 + ∑",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 14,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 0.21428571428571427,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b24"
+    },
+    {
+     "bbox": {
+      "x": 342.9507141113281,
+      "y": 596.7645263671875,
+      "w": 36.464996337890625,
+      "h": 11
+     },
+     "lines": [
+      {
+       "text": "퐵(푚))",
+       "bbox": {
+        "x": 342.9507141113281,
+        "y": 596.7645263671875,
+        "w": 36.464996337890625,
+        "h": 11
+       },
+       "size": 11
+      }
+     ],
+     "text": "퐵(푚))",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 5,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 0.4,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b25"
+    },
+    {
+     "bbox": {
+      "x": 321.8827819824219,
+      "y": 610.974365234375,
+      "w": 19.234588623046875,
+      "h": 7.699951171875
+     },
+     "lines": [
+      {
+       "text": "푚≺푛",
+       "bbox": {
+        "x": 321.8827819824219,
+        "y": 610.974365234375,
+        "w": 19.234588623046875,
+        "h": 7.699951171875
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "푚≺푛",
+     "size": 7.699999809265137,
+     "lineCount": 1,
+     "charCount": 3,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 0.6666666666666666,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b26"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 630.9215698242188,
+      "w": 458.49329376220703,
+      "h": 26.4110107421875
+     },
+     "lines": [
+      {
+       "text": "is well founded and defines 퐵 with 푆(푛) ≤ 퐵(푛); hence 푉 (푛) is finite and ∑ 푆(푛) ≤ ∑ 퐵(푛). ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 630.9215698242188,
+        "w": 458.49329376220703,
+        "h": 11.95703125
+       },
+       "size": 11
+      },
+      {
+       "text": "푛 푛",
+       "bbox": {
+        "x": 435.46026611328125,
+        "y": 638.5313720703125,
+        "w": 62.1678466796875,
+        "h": 7.699951171875
+       },
+       "size": 7.699999809265137
+      },
+      {
+       "text": "By (1) a sequence that cannot be extended is quiescent.□",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 645.3755493164062,
+        "w": 453.5432815551758,
+        "h": 11.95703125
+       },
+       "size": 11
+      }
+     ],
+     "text": "is well founded and defines 퐵 with 푆(푛) ≤ 퐵(푛); hence 푉 (푛) is finite and ∑ 푆(푛) ≤ ∑ 퐵(푛). \n푛 푛\nBy (1) a sequence that cannot be extended is quiescent.□",
+     "size": 11,
+     "lineCount": 3,
+     "charCount": 119,
+     "boldChars": 0,
+     "mathRatio": 0.23529411764705882,
+     "taintRatio": 0.1092436974789916,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b27"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 673.1375122070312,
+      "w": 456.29346466064453,
+      "h": 80.26708984375
+     },
+     "lines": [
+      {
+       "text": "Finiteness of 푁 is assumed rather than derived, and one condition on the components ",
+       "bbox": {
+        "x": 87.36614227294922,
+        "y": 673.1375122070312,
+        "w": 439.7934036254883,
+        "h": 11.95703125
+       },
+       "size": 11
+      },
+      {
+       "text": "delivers it. The components a host holds are finitely many programs given before anything ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 687.6795654296875,
+        "w": 456.29346466064453,
+        "h": 11.0770263671875
+       },
+       "size": 11
+      },
+      {
+       "text": "runs, so if no component can register, however indirectly, a fiber of a component that registers ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 701.341552734375,
+        "w": 456.29334259033203,
+        "h": 11.0770263671875
+       },
+       "size": 11
+      },
+      {
+       "text": "one of its own, the registrations form a tree of bounded depth, and len(푒푛) ≤ 퐾 bounds its ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 714.12353515625,
+        "w": 456.2932815551758,
+        "h": 13.0767822265625
+       },
+       "size": 11
+      },
+      {
+       "text": "branching. What the assumption rules out is a component that registers instances of itself ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 728.66552734375,
+        "w": 456.29346466064453,
+        "h": 11.0770263671875
+       },
+       "size": 11
+      },
+      {
+       "text": "without bound.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 742.3275756835938,
+        "w": 76.05400848388672,
+        "h": 11.0770263671875
+       },
+       "size": 11
+      }
+     ],
+     "text": "Finiteness of 푁 is assumed rather than derived, and one condition on the components \ndelivers it. The components a host holds are finitely many programs given before anything \nruns, so if no component can register, however indirectly, a fiber of a component that registers \none of its own, the registrations form a tree of bounded depth, and len(푒푛) ≤ 퐾 bounds its \nbranching. What the assumption rules out is a component that registers instances of itself \nwithout bound.",
+     "size": 11,
+     "lineCount": 6,
+     "charCount": 390,
+     "boldChars": 0,
+     "mathRatio": 0.02564102564102564,
+     "taintRatio": 0.010256410256410256,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p48b28"
+    },
+    {
+     "bbox": {
+      "x": 292.1377868652344,
+      "y": 781.9881591796875,
+      "w": 11,
+      "h": 11.0770263671875
+     },
+     "lines": [
+      {
+       "text": "48",
+       "bbox": {
+        "x": 292.1377868652344,
+        "y": 781.9881591796875,
+        "w": 11,
+        "h": 11.0770263671875
+       },
+       "size": 11
+      }
+     ],
+     "text": "48",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 2,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p48b29"
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "width": 595.2755737304688,
+   "height": 841.8897705078125,
+   "bodySize": 11,
+   "images": [],
+   "vectorCount": 0,
+   "figureRegions": [],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 83.78536987304688,
+      "w": 458.49329376220703,
+      "h": 148.96640014648438
+     },
+     "lines": [
+      {
+       "text": "Proof. Order the names of dom(퐹훾) by the index of the step that registered each, which Defin­",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 83.78536987304688,
+        "w": 455.55799102783203,
+        "h": 13.076774597167969
+       },
+       "size": 11
+      },
+      {
+       "text": "ition 53 supplies by starting the sequence at an empty registry. The parent half of ⊲ descends ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 97.57717895507812,
+        "w": 456.2932815551758,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      },
+      {
+       "text": "in that index: an O-Insert has 휋 ∈ dom(퐹훾) as a premise, so a parent pointer names a fiber ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 111.23916625976562,
+        "w": 456.2932815551758,
+        "h": 13.076774597167969
+       },
+       "size": 11
+      },
+      {
+       "text": "registered earlier, and iterating it reaches the whole ancestry of a name in finitely many steps. ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 125.91097259521484,
+        "w": 458.49329376220703,
+        "h": 11.077003479003906
+       },
+       "size": 11
+      },
+      {
+       "text": "A cycle therefore has to use ≺, and since ≺ is acyclic it has to mix the two, which needs some ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 138.69296264648438,
+        "w": 456.29322052001953,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      },
+      {
+       "text": "푚 to declare a key that a fiber of 푚’s own subtree may provide. Such a fiber is registered by an ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 152.35494995117188,
+        "w": 456.2932815551758,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      },
+      {
+       "text": "activation of 푚 or of one of 푚’s descendants, hence at a step after the L-Begin of 푚; that L-Begin ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 166.01693725585938,
+        "w": 456.2932815551758,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      },
+      {
+       "text": "has 훾 ⊧ 푑푚 as a premise, so a fiber providing the key is 햠햼헍헂헏햾 already before it, and clause (2) ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 179.67898559570312,
+        "w": 456.2932815551758,
+        "h": 13.0767822265625
+       },
+       "size": 11
+      },
+      {
+       "text": "of Definition 58 leaves the key no second possible provider. The fbi er that would close the cycle ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 194.22097778320312,
+        "w": 456.29346466064453,
+        "h": 11.076995849609375
+       },
+       "size": 11
+      },
+      {
+       "text": "is therefore never registered, and the edge is absent from dom(퐹훾). A well-founded recursion ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 207.00296020507812,
+        "w": 456.2932815551758,
+        "h": 13.0767822265625
+       },
+       "size": 11
+      },
+      {
+       "text": "has one solution, and the clauses read the four fields alone.□",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 220.79476928710938,
+        "w": 453.5432815551758,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      }
+     ],
+     "text": "Proof. Order the names of dom(퐹훾) by the index of the step that registered each, which Defin­\nition 53 supplies by starting the sequence at an empty registry. The parent half of ⊲ descends \nin that index: an O-Insert has 휋 ∈ dom(퐹훾) as a premise, so a parent pointer names a fiber \nregistered earlier, and iterating it reaches the whole ancestry of a name in finitely many steps. \nA cycle therefore has to use ≺, and since ≺ is acyclic it has to mix the two, which needs some \n푚 to declare a key that a fiber of 푚’s own subtree may provide. Such a fiber is registered by an \nactivation of 푚 or of one of 푚’s descendants, hence at a step after the L-Begin of 푚; that L-Begin \nhas 훾 ⊧ 푑푚 as a premise, so a fiber providing the key is 햠햼헍헂헏햾 already before it, and clause (2) \nof Definition 58 leaves the key no second possible provider. The fbi er that would close the cycle \nis therefore never registered, and the edge is absent from dom(퐹훾). A well-founded recursion \nhas one solution, and the clauses read the four fields alone.□",
+     "size": 11,
+     "lineCount": 11,
+     "charCount": 827,
+     "boldChars": 0,
+     "mathRatio": 0.05078597339782346,
+     "taintRatio": 0.02539298669891173,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p50b1"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 248.55673217773438,
+      "w": 456.29334259033203,
+      "h": 53.072845458984375
+     },
+     "lines": [
+      {
+       "text": "The last clause reads 푝, the keys a component may provide, whereas the target reads ",
+       "bbox": {
+        "x": 87.36614227294922,
+        "y": 248.55673217773438,
+        "w": 439.79334259033203,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      },
+      {
+       "text": "dom(휎훾), the keys its fibers have installed, and Definition 43 relates the two by dom(휎푛) ⊆",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 262.2187805175781,
+        "w": 453.5432815551758,
+        "h": 13.0767822265625
+       },
+       "size": 11
+      },
+      {
+       "text": "푝푛 alone. The support set therefore over-approximates the 햠햼헍헂헏햾 fibers in general, and the ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 276.0105895996094,
+        "w": 456.2932815551758,
+        "h": 13.0767822265625
+       },
+       "size": 11
+      },
+      {
+       "text": "condition that closes the gap is the following.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 290.5525817871094,
+        "w": 219.46100616455078,
+        "h": 11.076995849609375
+       },
+       "size": 11
+      }
+     ],
+     "text": "The last clause reads 푝, the keys a component may provide, whereas the target reads \ndom(휎훾), the keys its fibers have installed, and Definition 43 relates the two by dom(휎푛) ⊆\n푝푛 alone. The support set therefore over-approximates the 햠햼헍헂헏햾 fibers in general, and the \ncondition that closes the gap is the following.",
+     "size": 11,
+     "lineCount": 4,
+     "charCount": 263,
+     "boldChars": 0,
+     "mathRatio": 0.09125475285171103,
+     "taintRatio": 0.049429657794676805,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p50b2"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 314.1346130371094,
+      "w": 456.2932815551758,
+      "h": 26.73876953125
+     },
+     "lines": [
+      {
+       "text": "Definition 69. A component (푑, 푝, 푒) is total on its provision when an activation of it that finishes ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 314.1346130371094,
+        "w": 456.2932815551758,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      },
+      {
+       "text": "has installed every key of 푝, so that dom(휎푛) = 푝푛 at every 햠햼헍헂헏햾 fiber instantiating it.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 327.79656982421875,
+        "w": 414.19348907470703,
+        "h": 13.076812744140625
+       },
+       "size": 11
+      }
+     ],
+     "text": "Definition 69. A component (푑, 푝, 푒) is total on its provision when an activation of it that finishes \nhas installed every key of 푝, so that dom(휎푛) = 푝푛 at every 햠햼헍헂헏햾 fiber instantiating it.",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 157,
+     "boldChars": 13,
+     "mathRatio": 0.15286624203821655,
+     "taintRatio": 0.08917197452229299,
+     "boldRatio": 0.08280254777070063,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p50b3"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 353.1385803222656,
+      "w": 456.2935256958008,
+      "h": 79.38699340820312
+     },
+     "lines": [
+      {
+       "text": "Like independence (Definition 60) this is a condition on the components alone, mentioning ",
+       "bbox": {
+        "x": 87.36614227294922,
+        "y": 353.1385803222656,
+        "w": 439.7932815551758,
+        "h": 11.076995849609375
+       },
+       "size": 11
+      },
+      {
+       "text": "no lifecycle state and no step, and independence already bounds how far it can fail: were a ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 366.8005676269531,
+        "w": 456.29346466064453,
+        "h": 11.076995849609375
+       },
+       "size": 11
+      },
+      {
+       "text": "component to install a key only at context states another component’s effects reach, its forward ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 380.46258544921875,
+        "w": 456.2935256958008,
+        "h": 11.076995849609375
+       },
+       "size": 11
+      },
+      {
+       "text": "map would not commute with that component’s, so the keys a fiber installs are fixed by its ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 394.12457275390625,
+        "w": 456.29346466064453,
+        "h": 11.076995849609375
+       },
+       "size": 11
+      },
+      {
+       "text": "component rather than by the schedule. What totality adds is that the fixed set is all of 푝 rather ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 406.9065856933594,
+        "w": 456.2932815551758,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      },
+      {
+       "text": "than a proper subset of it.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 421.4485778808594,
+        "w": 124.5530014038086,
+        "h": 11.076995849609375
+       },
+       "size": 11
+      }
+     ],
+     "text": "Like independence (Definition 60) this is a condition on the components alone, mentioning \nno lifecycle state and no step, and independence already bounds how far it can fail: were a \ncomponent to install a key only at context states another component’s effects reach, its forward \nmap would not commute with that component’s, so the keys a fiber installs are fixed by its \ncomponent rather than by the schedule. What totality adds is that the fixed set is all of 푝 rather \nthan a proper subset of it.",
+     "size": 11,
+     "lineCount": 6,
+     "charCount": 410,
+     "boldChars": 0,
+     "mathRatio": 0.0024390243902439024,
+     "taintRatio": 0.0024390243902439024,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p50b4"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 445.03057861328125,
+      "w": 458.49329376220703,
+      "h": 39.281005859375
+     },
+     "lines": [
+      {
+       "text": "Lemma 70. (Support at quiescence.) Let ≺ be acyclic, let quiet(훾), let no fiber of 훾 be failed, ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 445.03057861328125,
+        "w": 458.49329376220703,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      },
+      {
+       "text": "and let every component of 훾 be total on its provision (Definition 69). Then the support set is ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 458.69256591796875,
+        "w": 456.2932815551758,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      },
+      {
+       "text": "the set of 햠햼헍헂헏햾 fibers:",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 472.3545837402344,
+        "w": 108.1520004272461,
+        "h": 11.957000732421875
+       },
+       "size": 11
+      }
+     ],
+     "text": "Lemma 70. (Support at quiescence.) Let ≺ be acyclic, let quiet(훾), let no fiber of 훾 be failed, \nand let every component of 훾 be total on its provision (Definition 69). Then the support set is \nthe set of 햠햼헍헂헏햾 fibers:",
+     "size": 11,
+     "lineCount": 3,
+     "charCount": 177,
+     "boldChars": 30,
+     "mathRatio": 0.096045197740113,
+     "taintRatio": 0.05084745762711865,
+     "boldRatio": 0.1694915254237288,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p50b5"
+    },
+    {
+     "bbox": {
+      "x": 230.182861328125,
+      "y": 493.4545593261719,
+      "w": 294.2265625,
+      "h": 13.076812744140625
+     },
+     "lines": [
+      {
+       "text": "퐴 = {푛 : 휃푛= 햠햼헍헂헏햾(−, −)} (64)",
+       "bbox": {
+        "x": 230.182861328125,
+        "y": 493.4545593261719,
+        "w": 294.2265625,
+        "h": 13.076812744140625
+       },
+       "size": 11
+      }
+     ],
+     "text": "퐴 = {푛 : 휃푛= 햠햼헍헂헏햾(−, −)} (64)",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 24,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 0.4166666666666667,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p50b6"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 518.6773681640625,
+      "w": 456.2932815551758,
+      "h": 26.95220947265625
+     },
+     "lines": [
+      {
+       "text": "Proof. Write 퐴′ for the right-hand side. No fbi er being failed, the quiet of Definition 49 leaves ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 518.6773681640625,
+        "w": 456.2932815551758,
+        "h": 13.29022216796875
+       },
+       "size": 11
+      },
+      {
+       "text": "햨헇햺햼헍헂헏햾(⊥) and 햠햼헍헂헏햾 as the only states and reads",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 533.6725463867188,
+        "w": 241.25199127197266,
+        "h": 11.95703125
+       },
+       "size": 11
+      }
+     ],
+     "text": "Proof. Write 퐴′ for the right-hand side. No fbi er being failed, the quiet of Definition 49 leaves \n햨헇햺햼헍헂헏햾(⊥) and 햠햼헍헂헏햾 as the only states and reads",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 124,
+     "boldChars": 0,
+     "mathRatio": 0.1935483870967742,
+     "taintRatio": 0.12096774193548387,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p50b7"
+    },
+    {
+     "bbox": {
+      "x": 233.68507385253906,
+      "y": 550.757568359375,
+      "w": 127.90544128417969,
+      "h": 17.06976318359375
+     },
+     "lines": [
+      {
+       "text": "푛 ∈ 퐴′ ⟺ target (훾) ≠ ⊥",
+       "bbox": {
+        "x": 233.68507385253906,
+        "y": 550.757568359375,
+        "w": 127.90544128417969,
+        "h": 14.99298095703125
+       },
+       "size": 11
+      },
+      {
+       "text": "푛",
+       "bbox": {
+        "x": 317.4721984863281,
+        "y": 560.1273803710938,
+        "w": 5.436187744140625,
+        "h": 7.699951171875
+       },
+       "size": 7.699999809265137
+      }
+     ],
+     "text": "푛 ∈ 퐴′ ⟺ target (훾) ≠ ⊥\n푛",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 17,
+     "boldChars": 0,
+     "mathRatio": 1,
+     "taintRatio": 0.23529411764705882,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p50b8"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 578.0065307617188,
+      "w": 458.49329376220703,
+      "h": 81.56396484375
+     },
+     "lines": [
+      {
+       "text": "By Definition 46 the right side holds exactly when ¬휏푛 and every 푘 ∈ 푑푛 lies in dom(휎훾), and ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 578.0065307617188,
+        "w": 456.2932815551758,
+        "h": 13.07684326171875
+       },
+       "size": 11
+      },
+      {
+       "text": "dom(휎훾) = ⋃  푝푚 by Definition 69. The middle clause is the one the target no longer carries, ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 591.6773681640625,
+        "w": 458.49329376220703,
+        "h": 13.9666748046875
+       },
+       "size": 11
+      },
+      {
+       "text": "푚∈퐴′",
+       "bbox": {
+        "x": 137.3705596923828,
+        "y": 599.0770874023438,
+        "w": 22.24749755859375,
+        "h": 8.15203857421875
+       },
+       "size": 7.699999809265137
+      },
+      {
+       "text": "and registration supplies it: a fiber with 휋푛≠ 헋허허헍 is registered only by an activation of 휋푛, and ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 606.62744140625,
+        "w": 456.29334259033203,
+        "h": 13.0767822265625
+       },
+       "size": 11
+      },
+      {
+       "text": "if 휋 ∉ 퐴′ then 휋 is not 햠햼헍헂헏햾, so its accumulator has run and retired 푛 by Definition 47, giving ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 618.956298828125,
+        "w": 456.29334259033203,
+        "h": 13.2901611328125
+       },
+       "size": 11
+      },
+      {
+       "text": "푛 푛",
+       "bbox": {
+        "x": 86.11602783203125,
+        "y": 625.6663208007812,
+        "w": 69.35017395019531,
+        "h": 7.699951171875
+       },
+       "size": 7.699999809265137
+      },
+      {
+       "text": "휏. Hence 퐴′ satisfies the clauses of Definition 67, and Lemma 68 gives them one solution, so ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 632.6182861328125,
+        "w": 456.2932815551758,
+        "h": 13.2901611328125
+       },
+       "size": 11
+      },
+      {
+       "text": "푛",
+       "bbox": {
+        "x": 75.67314147949219,
+        "y": 639.3283081054688,
+        "w": 5.4362030029296875,
+        "h": 7.699951171875
+       },
+       "size": 7.699999809265137
+      },
+      {
+       "text": "퐴 = 퐴′.□",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 646.2802734375,
+        "w": 453.5432815551758,
+        "h": 13.29022216796875
+       },
+       "size": 11
+      }
+     ],
+     "text": "By Definition 46 the right side holds exactly when ¬휏푛 and every 푘 ∈ 푑푛 lies in dom(휎훾), and \ndom(휎훾) = ⋃  푝푚 by Definition 69. The middle clause is the one the target no longer carries, \n푚∈퐴′\nand registration supplies it: a fiber with 휋푛≠ 헋허허헍 is registered only by an activation of 휋푛, and \nif 휋 ∉ 퐴′ then 휋 is not 햠햼헍헂헏햾, so its accumulator has run and retired 푛 by Definition 47, giving \n푛 푛\n휏. Hence 퐴′ satisfies the clauses of Definition 67, and Lemma 68 gives them one solution, so \n푛\n퐴 = 퐴′.□",
+     "size": 11,
+     "lineCount": 9,
+     "charCount": 395,
+     "boldChars": 0,
+     "mathRatio": 0.15443037974683543,
+     "taintRatio": 0.09620253164556962,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p50b9"
+    },
+    {
+     "bbox": {
+      "x": 70.86614227294922,
+      "y": 678.0422973632812,
+      "w": 456.29334259033203,
+      "h": 26.9521484375
+     },
+     "lines": [
+      {
+       "text": "Lemma 71. (Transposition.) Let the steps be pairwise independent and 퐹푡 well formed, and ",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 678.0422973632812,
+        "w": 456.29334259033203,
+        "h": 13.2901611328125
+       },
+       "size": 11
+      },
+      {
+       "text": "let steps 푡 and 푡 + 1 act on distinct fibers 푚 and 푛.",
+       "bbox": {
+        "x": 70.86614227294922,
+        "y": 693.0374145507812,
+        "w": 239.46387481689453,
+        "h": 11.95703125
+       },
+       "size": 11
+      }
+     ],
+     "text": "Lemma 71. (Transposition.) Let the steps be pairwise independent and 퐹푡 well formed, and \nlet steps 푡 and 푡 + 1 act on distinct fibers 푚 and 푛.",
+     "size": 11,
+     "lineCount": 2,
+     "charCount": 115,
+     "boldChars": 24,
+     "mathRatio": 0.06956521739130435,
+     "taintRatio": 0.05217391304347826,
+     "boldRatio": 0.20869565217391303,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p50b10"
+    },
+    {
+     "bbox": {
+      "x": 87.36614227294922,
+      "y": 706.699462890625,
+      "w": 439.79334259033203,
+      "h": 39.281005859375
+     },
+     "lines": [
+      {
+       "text": "1. If both apply an activation rule, namely L-Begin, L-Iter, or L-Finish, and step 푡 + 1 is ",
+       "bbox": {
+        "x": 87.36614227294922,
+        "y": 706.699462890625,
+        "w": 439.79334259033203,
+        "h": 11.95703125
+       },
+       "size": 11
+      },
+      {
+       "text": "applicable at 훾푡, then step 푡 is applicable at the state step 푡 + 1 produces from 훾푡, and the ",
+       "bbox": {
+        "x": 101.11614227294922,
+        "y": 719.0283203125,
+        "w": 426.0432815551758,
+        "h": 13.2901611328125
+       },
+       "size": 11
+      },
+      {
+       "text": "two orders reach the same 훾푡+2.",
+       "bbox": {
+        "x": 101.11614227294922,
+        "y": 732.6903076171875,
+        "w": 153.57430267333984,
+        "h": 13.2901611328125
+       },
+       "size": 11
+      }
+     ],
+     "text": "1. If both apply an activation rule, namely L-Begin, L-Iter, or L-Finish, and step 푡 + 1 is \napplicable at 훾푡, then step 푡 is applicable at the state step 푡 + 1 produces from 훾푡, and the \ntwo orders reach the same 훾푡+2.",
+     "size": 11,
+     "lineCount": 3,
+     "charCount": 174,
+     "boldChars": 0,
+     "mathRatio": 0.08620689655172414,
+     "taintRatio": 0.05172413793103448,
+     "boldRatio": 0,
+     "kind": "formula",
+     "translatable": false,
+     "id": "p50b11"
+    },
+    {
+     "bbox": {
+      "x": 292.1377868652344,
+      "y": 781.9881591796875,
+      "w": 11,
+      "h": 11.0770263671875
+     },
+     "lines": [
+      {
+       "text": "50",
+       "bbox": {
+        "x": 292.1377868652344,
+        "y": 781.9881591796875,
+        "w": 11,
+        "h": 11.0770263671875
+       },
+       "size": 11
+      }
+     ],
+     "text": "50",
+     "size": 11,
+     "lineCount": 1,
+     "charCount": 2,
+     "boldChars": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "boldRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p50b12"
+    }
+   ]
+  }
+ ]
+}

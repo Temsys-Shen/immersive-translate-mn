@@ -1,0 +1,15 @@
+pageMed 19 groups 10 alignMs 53
+ 0 text     model 28 - 122 final 17 - 104 dy0 -11 lines 3 fit 1
+ 1 text     model 135 - 231 final 133 - 233 dy0 -2 lines 0 fit 1
+ 2 list     model 218 - 338 final 91 - 469 dy0 -127 lines 15 fit 1
+ 3 text     model 395 - 565 final 454 - 660 dy0 59 lines 7 fit 1
+ 4 text     model 588 - 748 final 586 - 750 dy0 -2 lines 0 fit 1
+ 5 heading  model 734 - 771 final 636 - 699 dy0 -98 lines 1 fit 1
+ 6 text     model 777 - 858 final 684 - 783 dy0 -93 lines 3 fit 1
+ 7 text     model 865 - 904 final 863 - 906 dy0 -2 lines 0 fit 1
+ 8 list     model 903 - 1001 final 768 - 988 dy0 -135 lines 8 fit 1
+ 9 text     model 978 - 1059 final 972 - 1050 dy0 -6 lines 2 fit 1
+10 text     model 1067 - 1121 final 1065 - 1123 dy0 -2 lines 0 fit 1
+11 text     model 1097 - 1131 final 1035 - 1082 dy0 -62 lines 1 fit 1
+12 text     model 1121 - 1172 final 1073 - 1150 dy0 -48 lines 2 fit 1
+13 text     model 1157 - 1178 final 1142 - 1178 dy0 -15 lines 1 fit 1

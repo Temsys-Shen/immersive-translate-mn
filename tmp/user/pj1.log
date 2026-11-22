@@ -1,0 +1,17 @@
+PageAligner:29
+var splitIndent=${model.splitIndent.toString()};
+                                    ^
+
+TypeError: Cannot read properties of undefined (reading 'toString')
+    at Object.script (PageAligner:29:37)
+    at Object.buildHtml (PageComposer:79:47)
+    at Object.<anonymous> (/Users/shenshichao/Projects/immersive-translate/tmp/user/compose.cjs:46:35)
+    at Module._compile (node:internal/modules/cjs/loader:1934:14)
+    at Object..js (node:internal/modules/cjs/loader:2074:10)
+    at Module.load (node:internal/modules/cjs/loader:1656:32)
+    at Module._load (node:internal/modules/cjs/loader:1448:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.7.0

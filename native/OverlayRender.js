@@ -25,7 +25,50 @@
         : null;
       if (!media) return null;
       var rows = dc.document.textContentsForPageNo(pageNo);
+      try {
+        if (String(NSUserDefaults.standardUserDefaults().stringForKey("top.museday.imtrans.textDump") || "") === "1") {
+          MNITTextLayerDump.dump(dc, pageNo, String(Application.sharedInstance().documentPath) + "/.plugin/top.museday.imtrans/textlayer-" + pageNo + ".json");
+        }
+      } catch (error) { /* dump */ }
       var list = MNITTextBlocks.build(rows, media);
+      try {
+        var probe = {
+          pageNo: pageNo,
+          rowGroups: (rows || []).length,
+          firstRowChars: (rows && rows[0] && rows[0].length) || 0,
+          firstRowSample: (rows && rows[0] ? rows[0].slice(0, 3).map(function (item) {
+            return { char: item.char, rect: MNITGeometry.nativeRect(item.rect) };
+          }) : []),
+          blocks: list.length,
+          sample: list.slice(0, 3).map(function (item) {
+            return { text: String(item.text).slice(0, 40), rect: item.rect, height: item.height, lines: item.lines };
+          }),
+          media: media,
+        };
+        var base = String(Application.sharedInstance().documentPath) + "/.plugin/top.museday.imtrans/textlayer.log";
+        var dir = base.slice(0, base.lastIndexOf("/"));
+        try { NSFileManager.defaultManager().createDirectoryAtPathWithIntermediateDirectoriesAttributes(dir, true, null); } catch (error) { /* exists */ }
+        var previous = "";
+        try { previous = String(NSString.stringWithContentsOfFileEncoding(base, 4) || ""); } catch (error) { previous = ""; }
+        var data = NSData.dataWithStringEncoding(previous + JSON.stringify(probe) + "\n", 4);
+        if (data) data.writeToFileAtomically(base, true);
+      } catch (error) { /* probe */ }
+      try {
+        var probe = {
+          pageNo: pageNo,
+          rowGroups: (rows || []).length,
+          firstRowChars: (rows && rows[0] && rows[0].length) || 0,
+          firstRowSample: (rows && rows[0] ? rows[0].slice(0, 3).map(function (item) {
+            return { char: item.char, rect: MNITGeometry.nativeRect(item.rect) };
+          }) : []),
+          blocks: list.length,
+          sample: list.slice(0, 3).map(function (item) {
+            return { text: String(item.text).slice(0, 40), rect: item.rect, height: item.height, lines: item.lines };
+          }),
+          media: media,
+        };
+        NSUserDefaults.standardUserDefaults().setObjectForKey(JSON.stringify(probe).slice(0, 900), "top.museday.imtrans.textProbe");
+      } catch (error) { /* probe */ }
       blocksCache[key] = list;
       blocksOrder.push(key);
       while (blocksOrder.length > 8) delete blocksCache[blocksOrder.shift()];

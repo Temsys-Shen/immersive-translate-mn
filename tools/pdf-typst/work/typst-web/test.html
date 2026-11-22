@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Typst 渲染页自检</title>
+<style>body{margin:0;background:#ccc}img{display:block;margin:0 auto;box-shadow:0 0 12px rgba(0,0,0,.3)}</style></head>
+<body>
+<script>window.__MNIT_TYPST_BASE__ = "/typst/";</script>
+<script src="/typst/typst-render.js"></script>
+<img id="out" alt="渲染结果">
+<script>
+  window.__STATE__ = "loading";
+  fetch("/typst/test-job.json").then(function (r) { return r.json(); }).then(function (job) {
+    window.__STATE__ = "running";
+    var start = performance.now();
+    return window.MNITTypstRender(job).then(function (url) {
+      window.__MS__ = Math.round(performance.now() - start);
+      document.getElementById("out").src = url;
+      window.__STATE__ = "done";
+    });
+  }).catch(function (error) {
+    window.__STATE__ = "error";
+    window.__ERROR__ = String((error && error.message) || error);
+  });
+</script>
+</body>
+</html>

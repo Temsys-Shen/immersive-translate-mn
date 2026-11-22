@@ -1,0 +1,92 @@
+{
+  "page": {
+    "width": 893,
+    "height": 1170
+  },
+  "blocks": [
+    {
+      "bbox": {
+        "x": 0.1165,
+        "y": 0.035,
+        "width": 0.7817,
+        "height": 0.2444
+      },
+      "type": "table",
+      "level": 0,
+      "latex": "",
+      "translation": ""
+    },
+    {
+      "bbox": {
+        "x": 0.139,
+        "y": 0.2932,
+        "width": 0.726,
+        "height": 0.0171
+      },
+      "type": "caption",
+      "level": 7,
+      "latex": "",
+      "translation": "表 1 | 各规则作为在其所作用的纤维 $n$ 上执行的写入，其中 $\\mathrm{step}^{t}$ 表示该规则在 $n$ 处的应用。"
+    },
+    {
+      "bbox": {
+        "x": 0.083,
+        "y": 0.3274,
+        "width": 0.833,
+        "height": 0.0308
+      },
+      "type": "text",
+      "level": 0,
+      "latex": "",
+      "translation": "**引理 54.** 将表 1 与定义 48 结合解读：对于每个步骤 $t$，以及在 $\\gamma^{t}$ 处存在的所有纤维 $m,n$："
+    },
+    {
+      "bbox": {
+        "x": 0.111,
+        "y": 0.3615,
+        "width": 0.818,
+        "height": 0.15
+      },
+      "type": "list",
+      "level": 0,
+      "latex": "",
+      "translation": "1. 仅在 $\\mathrm{step}^{t}$ 作用于 $m$ 的位置，才有 $\\sigma_m^{t+1} \\ne \\sigma_m^{t}$，且该次写入位于 $\\Psi^{t}$ 内；\n2. $\\omega_n$ 仅在 $\\mathrm{step}^{t} = \\mathrm{L-Begin}(n)$ 处开始存在，并且仅在 $\\mathrm{step}^{t} = \\mathrm{L-Unload}(n)$ 处停止存在；因此，在 $n$ 的一个过程段中，$\\omega_n^{t}$ 对所有 $t$ 均保持恒定；\n3. $\\Psi^{t} = g_n^{t}$ 仅在 $\\mathrm{step}^{t} = \\mathrm{L-Unload}(n)$ 处成立，并且没有其他步骤将 $g_n$ 应用于状态；\n4. $\\neg\\mathrm{installed}_n^{t} \\land \\mathrm{installed}_n^{t+1} \\to \\mathrm{step}^{t} = \\mathrm{L-Begin}(n)$，且 $\\mathrm{installed}_n^{t} \\land \\neg\\mathrm{installed}_n^{t+1} \\to \\mathrm{step}^{t} = \\mathrm{L-Unload}(n)$；\n5. $\\pi_n, d_n, p_{n'}, e_n$ 随 $n$ 的进入而开始存在，且此后不再被写入；$\\tau_n$ 是单调的，仅在 $\\top$ 处被写入，并且只能由 $\\mathrm{O-Retire}$ 写入。"
+    },
+    {
+      "bbox": {
+        "x": 0.083,
+        "y": 0.5205,
+        "width": 0.8495,
+        "height": 0.1744
+      },
+      "type": "text",
+      "level": 0,
+      "latex": "",
+      "translation": "*证明。* 设步骤 $\\mathrm{step}$ 在 $n$ 处应用规则 $r$。根据定义 53，它可分解为 $\\mathrm{edit}^{t} \\circ \\Psi^{t}$，其中 $\\mathrm{edit}^{t}$ 只写入表 1 第五列所列的字段，不写入其他任何内容；而 $\\Psi^{t}$ 是 $\\mathrm{id}_{\\Gamma}$、$n$ 的某次迭代的应用，或是累加器 $g_n^{t}$，后者由这些迭代产生的逆映射复合而成。根据定义 48，这三者均只作用于 $n$，因此 $\\Psi^{t}$ 不会写入在 $\\gamma^{t}$ 处存在但 $\\ne n$ 的纤维的任何字段，也不会写入注册所添加的条目及其逆映射所写入的 $\\tau$。因此，这两个部分划分了所有写入，而每一条款都是针对一个字段对该划分所作的解读。第二列和第三列的同一种解读在两处被使用：$\\mathrm{Inactive}$ 是唯一不携带已提交视图的生命周期状态，$\\mathrm{L-Begin}$ 是唯一从该状态导出的规则，$\\mathrm{L-Unload}$ 是唯一导入该状态的规则；其余每一行都将其前提中的 $\\omega$ 原封不动地带入结论。"
+    },
+    {
+      "bbox": {
+        "x": 0.083,
+        "y": 0.7009,
+        "width": 0.8495,
+        "height": 0.2359
+      },
+      "type": "list",
+      "level": 0,
+      "latex": "",
+      "translation": "1. $\\mathrm{edit}^{t}$ 不写入任何表项（第五列也未列出任何表项），并且 $\\Psi^{t}$ 不会为当前存在的任何 $m \\ne n$ 写入 $\\sigma_m$。因此，只有在 $m=n$ 时，$\\sigma_m$ 才可能发生变化，而且这种变化只发生在 $\\Psi^{t}$ 内。\n2. $\\omega_n$ 是 $\\theta_n^{t}$ 的组成部分；$\\theta_n^{t}$ 仅由 $\\mathrm{edit}^{t}$ 写入，并且只在该步骤所作用的纤维处被写入。因此，根据上述解读，$\\omega_n$ 在对 $n$ 执行 $\\mathrm{L-Begin}$ 时开始存在，并在对 $n$ 执行 $\\mathrm{L-Unload}$ 时停止存在。$n$ 的一个过程段是 $\\mathrm{installed}_n$ 成立的区间，也就是 $\\omega_n$ 在整个区间内都有定义的区间，因此这两条规则均不会落在其内部。\n3. 对第四列的解读是：累加器仅出现在 $\\mathrm{L-Unload}$ 处；其他规则采用前向映射 $\\mathrm{pr}_1 \\circ i$ 或 $\\mathrm{id}_{\\Gamma}$，而任何 $\\mathrm{edit}^{t}$ 都不会将映射应用于状态。\n4. $\\mathrm{installed}_n = \\theta_n \\ne \\mathrm{Inactive}(-)$，并且根据上述解读，$\\mathrm{L-Begin}$ 与 $\\mathrm{L-Unload}$ 是仅有的两条规则，其前提与结论的差别在于 $\\theta_n$ 是否为 $\\mathrm{Inactive}$。作用于某个 $m \\ne n$ 的步骤不会写入任何 $\\theta_{n'}$，且注册所添加的条目对应的名称在 $\\gamma^{t}$ 处并不存在。"
+    },
+    {
+      "bbox": {
+        "x": 0.495,
+        "y": 0.9795,
+        "width": 0.0258,
+        "height": 0.0162
+      },
+      "type": "text",
+      "level": 7,
+      "latex": "",
+      "translation": "40"
+    }
+  ]
+}

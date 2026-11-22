@@ -48,6 +48,31 @@ describe("MarkdownText 译文轻量 Markdown", () => {
     expect(md.render("## 小节标题")).not.toContain("#");
   });
 
+  it("编号列表保留序号并成组输出", () => {
+    const md = load();
+    const html = md.render("1. 第一项\n2. 第二项\n3. 第三项");
+    expect(html).toContain("md-list-ol");
+    expect(html).toContain("1. 第一项");
+    expect(html).toContain("2. 第二项");
+    expect(html).toContain("3. 第三项");
+    expect(html).not.toContain("• 第一项");
+  });
+
+  it("嵌套列表按缩进分层", () => {
+    const md = load();
+    const html = md.render("- 第一层\n  - 第二层");
+    expect(html).toContain("md-lv1");
+    expect(html).toContain("• 第二层");
+  });
+
+  it("列表项内的公式与粗体仍然渲染", () => {
+    const md = load();
+    const html = md.render("1. 设 **$E=mc^2$** 成立");
+    expect(html).toContain("md-ol");
+    expect(html).toContain("<b>");
+    expect(html).toContain('class="math"');
+  });
+
   it("行内代码与链接文本", () => {
     const md = load();
     expect(md.render("用 `code` 与 [链接](https://example.com)")).toContain('class="md-code"');

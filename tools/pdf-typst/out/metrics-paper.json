@@ -1,0 +1,93 @@
+[
+ {
+  "sourcePage": 4,
+  "targetPage": 1,
+  "sourceBlocks": 11,
+  "targetBlocks": 12,
+  "positioned": 11,
+  "positionRate": 1,
+  "sourceChars": 2530,
+  "targetChars": 856,
+  "residualSourceChars": 0,
+  "residualRate": 0,
+  "overflowRate": 0.36363636363636365,
+  "overflowing": 4,
+  "overflowDetails": [
+   {
+    "ratio": 1.17,
+    "text": "1.Introduction"
+   },
+   {
+    "ratio": 1.2,
+    "text": "1.1.DimensionsofComposability"
+   },
+   {
+    "ratio": 1.2,
+    "text": "1.2.MotivatingExamples"
+   },
+   {
+    "ratio": 1.2,
+    "text": "1.2.1.PluginSystems"
+   }
+  ],
+  "crowdingRate": 0,
+  "crowdingSamples": [],
+  "fidelityChangedRatio": 0.09469507503964507
+ },
+ {
+  "sourcePage": 5,
+  "targetPage": 2,
+  "sourceBlocks": 10,
+  "targetBlocks": 10,
+  "positioned": 10,
+  "positionRate": 1,
+  "sourceChars": 3023,
+  "targetChars": 1219,
+  "residualSourceChars": 0,
+  "residualRate": 0,
+  "overflowRate": 0.2,
+  "overflowing": 2,
+  "overflowDetails": [
+   {
+    "ratio": 1.2,
+    "text": "1.2.2.Self-EvolvingAgentHarnes"
+   },
+   {
+    "ratio": 1.2,
+    "text": "1.2.3.TheCoarse-GrainedWorkaro"
+   }
+  ],
+  "crowdingRate": 0,
+  "crowdingSamples": [],
+  "fidelityChangedRatio": 0.11030300719330867
+ },
+ {
+  "sourcePage": 29,
+  "targetPage": 3,
+  "sourceBlocks": 13,
+  "targetBlocks": 20,
+  "positioned": 13,
+  "positionRate": 1,
+  "sourceChars": 2425,
+  "targetChars": 927,
+  "residualSourceChars": 0,
+  "residualRate": 0,
+  "overflowRate": 0.07692307692307693,
+  "overflowing": 1,
+  "overflowDetails": [
+   {
+    "ratio": 1.25,
+    "text": "L-Reload"
+   }
+  ],
+  "crowdingRate": 0.05,
+  "crowdingSamples": [
+   {
+    "a": "𝖨𝗇𝖺𝖼𝗍𝗂𝗏𝖾𝖠𝖼𝗍",
+    "b": "L-Reload",
+    "overlap": 90
+   }
+  ],
+  "fidelityChangedRatio": 0.07961536994959974
+ }
+]

@@ -13,7 +13,13 @@
     var root = MNITTranslationFiles.cacheRoot(config) + "/pages";
     ensureDir(root);
 
+    // 合成页图按 JPEG 存盘：整页 PNG 编码在主线程上要花数百毫秒，
+    // JPEG 编码快一个量级、体积约为三分之一，读取端两种格式都能解析。
     function pathOf(key) {
+      return root + "/" + key + ".jpg";
+    }
+
+    function legacyPathOf(key) {
       return root + "/" + key + ".png";
     }
 
@@ -33,7 +39,8 @@
       if (!image) return false;
       try {
         ensureDir(root);
-        var data = image.pngData ? image.pngData() : image.jpegData(0.9);
+        var data = image.jpegData ? image.jpegData(0.92) : null;
+        if (!data && image.pngData) data = image.pngData();
         if (!data) return false;
         data.writeToFileAtomically(pathOf(name), true);
         return true;
@@ -42,13 +49,16 @@
       }
     }
 
+    function readFile(file) {
+      if (!NSFileManager.defaultManager().fileExistsAtPath(file)) return null;
+      var data = NSData.dataWithContentsOfFile(file);
+      if (!data) return null;
+      return UIImage.imageWithData(data) || null;
+    }
+
     function read(name) {
       try {
-        var file = pathOf(name);
-        if (!NSFileManager.defaultManager().fileExistsAtPath(file)) return null;
-        var data = NSData.dataWithContentsOfFile(file);
-        if (!data) return null;
-        return UIImage.imageWithData(data) || null;
+        return readFile(pathOf(name)) || readFile(legacyPathOf(name));
       } catch (error) {
         return null;
       }

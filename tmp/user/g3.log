@@ -1,0 +1,5 @@
+group 106 - 444 parts 15 hits 4 cuts 1 [{"seam":128,"best":4,"cost":0.2054,"bx":174},{"seam":225,"best":6,"cost":0.204,"bx":191},{"seam":366,"best":6,"cost":0.2545,"bx":174}]
+group 471 - 618 parts 7 hits 2 cuts 1 [{"seam":577,"best":5,"cost":0.2728,"bx":174}]
+group 701 - 759 parts 3 hits 2 cuts 1 [{"seam":741,"best":2,"cost":0.2696,"bx":174}]
+group 785 - 961 parts 8 hits 3 cuts 1 [{"seam":861,"best":3,"cost":0.2101,"bx":174},{"seam":903,"best":4,"cost":0.269,"bx":191}]
+group 1084 - 1126 parts 2 hits 2 cuts 1 [{"seam":1109,"best":1,"cost":0.2661,"bx":174}]

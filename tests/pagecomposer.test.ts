@@ -21,7 +21,7 @@ type Harness = {
     buildHtml(base: string, width: number, height: number, blocks: unknown[]): string;
     fontFor(text: string, width: number, height: number): number;
     snapshotHtml(html: string, width: number, height: number, env: unknown): Promise<unknown>;
-    compose(baseImage: unknown, blocks: unknown[], width: number, height: number, env: unknown): Promise<unknown>;
+    compose(baseImage: unknown, blocks: unknown[], width: number, height: number, env: unknown, cachedUrl?: string): Promise<unknown>;
   };
   repeating: Array<() => void>;
   oneShot: Array<() => void>;
@@ -147,6 +147,20 @@ describe("PageComposer 版面合成", () => {
     expect(studyView.added).toEqual([webviews[0]]);
     expect(webviews[0].attempts).toBe(3);
     expect(webviews[0].removed).toBe(true);
+  });
+
+  it("已有编码好的底图地址时跳过重复编码", async () => {
+    const harness = setup();
+    const result = harness.composer.compose(
+      { jpegData: () => { throw new Error("不应再次编码"); } },
+      [],
+      100,
+      200,
+      { parentView: { window: null }, getWindow: () => ({}) },
+      "data:image/jpeg;base64,AA",
+    );
+    await drive(harness, 12);
+    await expect(result).resolves.toEqual({ snapshot: true });
   });
 
   it("底图无法编码时抛出实际错误文本", async () => {

@@ -50,6 +50,13 @@
     parts.push('.blk s,.blk del{text-decoration:line-through}');
     parts.push('.md-code{font-family:"Menlo","Courier New",monospace;font-size:0.94em}');
     parts.push('.math sup,.math sub{font-size:0.72em;line-height:0}');
+    // 列表：条目之间收紧行距，标记做悬挂缩进，续行与正文左边界对齐。
+    parts.push('.md-list{display:block}');
+    parts.push('.md-li{display:block;position:relative;padding-left:1.6em;text-indent:-1.6em;line-height:1.42}');
+    parts.push('.md-li+.md-li{margin-top:0.22em}');
+    parts.push('.md-li.md-lv1{padding-left:3.2em;text-indent:-1.6em;margin-left:1.6em}');
+    parts.push('.md-li.md-lv2{padding-left:4.8em;text-indent:-1.6em;margin-left:3.2em}');
+    parts.push('.md-li.md-lv3{padding-left:6.4em;text-indent:-1.6em;margin-left:4.8em}');
     parts.push('</style></head><body>');
     parts.push('<script>window.__mnAligned=false;</script>');
     parts.push('<img class="page" src="' + baseDataUrl + '">');
@@ -105,8 +112,45 @@
   }
 
   // 把任意 HTML 渲染成 UIImage（离屏 UIWebView + takeSnapshotWithWidth）。
-  // 与 import-everything 的 captureHtmlAsPdf 同路：显式 NSURL、异步查图片、失败重试。
+  //
+  // 合成任务串行执行：一次只保留一个离屏网页。多个网页同时解码整页底图，
+  // 在 iPad 上会同时压满主线程与内存，表现就是「HTML 加载超时」。
+  var snapshotPending = [];
+  var snapshotBusy = false;
+
   function snapshotHtml(html, width, height, env) {
+    return new Promise(function (resolve, reject) {
+      snapshotPending.push({ html: html, width: width, height: height, env: env, resolve: resolve, reject: reject });
+      drainSnapshots();
+    });
+  }
+
+  // 首个任务同步启动，其余排队等待，保证同一时刻只有一个离屏网页。
+  function drainSnapshots() {
+    if (snapshotBusy || !snapshotPending.length) return;
+    snapshotBusy = true;
+    var job = snapshotPending.shift();
+    snapshotAttempt(job.html, job.width, job.height, job.env, 0).then(function (image) {
+      snapshotBusy = false;
+      job.resolve(image);
+      drainSnapshots();
+    }, function (error) {
+      snapshotBusy = false;
+      job.reject(error);
+      drainSnapshots();
+    });
+  }
+
+  // 加载超时说明离屏网页本身没有起来，换一个新的网页重试一次。
+  function snapshotAttempt(html, width, height, env, retries) {
+    return renderHtml(html, width, height, env).catch(function (error) {
+      var message = String((error && error.message) || error);
+      if (retries >= 1 || message.indexOf("加载超时") < 0) throw error;
+      return snapshotAttempt(html, width, height, env, retries + 1);
+    });
+  }
+
+  function renderHtml(html, width, height, env) {
     return new Promise(function (resolve, reject) {
       var parent = parentView(env);
       if (!parent) {
@@ -130,16 +174,25 @@
         return;
       }
       var done = false;
-      var ticks = 0;
       var waiting = false;
       var imageTries = 0;
       var snapshotTries = 0;
+      var phase = "load";
+      var phaseTicks = 0;
+      var totalTicks = 0;
+      // 每个阶段单独计时，避免加载阶段的等待吃掉后面的配额。
+      var PHASE_LIMIT = { load: 100, image: 160, snapshot: 60 };
       function finish(error, image) {
         if (done) return;
         done = true;
         try { webview.removeFromSuperview(); } catch (ignore) { /* ignore */ }
         if (error) reject(error);
         else resolve(image);
+      }
+      function setPhase(next) {
+        if (phase === next) return;
+        phase = next;
+        phaseTicks = 0;
       }
       function snapshot() {
         if (done) return;
@@ -172,28 +225,51 @@
       }
       NSTimer.scheduledTimerWithTimeInterval(0.15, true, function (timer) {
         if (done) { timer.invalidate(); return; }
-        ticks += 1;
-        if (ticks > 200) {
+        totalTicks += 1;
+        phaseTicks += 1;
+        if (totalTicks > 700) {
           timer.invalidate();
-          finish(new Error("页面截图失败：HTML 加载超时（" + size + "）"));
+          finish(new Error("页面截图失败：渲染总超时（" + size + "）"));
+          return;
+        }
+        if (phaseTicks > (PHASE_LIMIT[phase] || 160)) {
+          timer.invalidate();
+          finish(new Error("页面截图失败：" +
+            (phase === "load" ? "离屏网页加载超时" : phase === "image" ? "页面底图与版面脚本超时" : "截图超时") +
+            "（" + size + "）"));
           return;
         }
         if (waiting) return;
         var loading;
         try { loading = Boolean(webview.loading); } catch (error) { loading = false; }
-        if (loading) { imageTries = 0; return; }
+        if (loading) return;
+        setPhase("image");
         waiting = true;
         imagesReady(function (ready) {
           if (done) return;
           if (!ready) {
             waiting = false;
             imageTries += 1;
-            if (imageTries > 200) {
-              finish(new Error("页面截图失败：页面底图加载超时（" + size + "）"));
-            }
             return;
           }
+          setPhase("snapshot");
           try { webview.evaluateJavaScript("window.scrollTo(0,0)", function () {}); } catch (error) { /* ignore */ }
+          // 读回对齐诊断数据并记日志，便于核对模型框与最终落位的偏差。
+          try {
+            webview.evaluateJavaScript(
+              "(function(){var d=document.getElementById('mn-diag');return d?d.textContent:'';})()",
+              function (raw) {
+                var text = String(raw || "");
+                if (!text) return;
+                try {
+                  var data = JSON.parse(text);
+                  MNITTrace.write("align", "placement", data);
+                } catch (error) {
+                  MNITTrace.write("align", "placement.raw", { text: text.slice(0, 400) });
+                }
+              },
+            );
+          } catch (error) { /* ignore */ }
           NSTimer.scheduledTimerWithTimeInterval(0.1, false, function () {
             if (done) return;
             waiting = false;
@@ -204,12 +280,18 @@
     });
   }
 
-  function compose(baseImage, blocks, width, height, env) {
-    var dataUrl;
-    try {
-      dataUrl = "data:image/jpeg;base64," + baseImage.jpegData(0.92).base64Encoding();
-    } catch (error) {
-      return Promise.reject(new Error("版面合成失败：底图编码失败（" + detailOf(error) + "）"));
+  // cachedUrl 是视觉识别时已经编码过的同一张底图，传入即可省掉一次整页 JPEG 编码。
+  function compose(baseImage, blocks, width, height, env, cachedUrl) {
+    var trace = typeof MNITTrace !== "undefined" && MNITTrace.begin
+      ? MNITTrace.begin("compose", "encode", { width: Math.round(width), height: Math.round(height) })
+      : null;
+    var dataUrl = cachedUrl || "";
+    if (!dataUrl) {
+      try {
+        dataUrl = "data:image/jpeg;base64," + baseImage.jpegData(0.92).base64Encoding();
+      } catch (error) {
+        return Promise.reject(new Error("版面合成失败：底图编码失败（" + detailOf(error) + "）"));
+      }
     }
     var html;
     try {
@@ -217,7 +299,14 @@
     } catch (error) {
       return Promise.reject(new Error("版面合成失败：生成 HTML 失败（" + detailOf(error) + "）"));
     }
-    return snapshotHtml(html, width, height, env);
+    if (trace) trace.mark("html.ready", { bytes: html.length });
+    return snapshotHtml(html, width, height, env).then(function (image) {
+      if (trace) trace.mark("snapshot.done");
+      return image;
+    }, function (error) {
+      if (trace) trace.mark("snapshot.failed", { error: detailOf(error) });
+      throw error;
+    });
   }
 
   return {

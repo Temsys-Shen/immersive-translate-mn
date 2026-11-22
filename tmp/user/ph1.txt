@@ -1,0 +1,15 @@
+groups 18 pageMed 24
+ 0 text     model 178 - 279 final 173 - 223 dy -5 lines 2
+ 1 text     model 235 - 329 final 225 - 305 dy -10 lines 2
+ 2 list     model 315 - 435 final 307 - 421 dy -8 lines 4
+ 3 text     model 431 - 573 final 423 - 572 dy -8 lines 5
+ 4 text     model 582 - 791 final 574 - 775 dy -8 lines 6
+ 5 heading  model 784 - 837 final 777 - 832 dy -7 lines 2
+ 6 text     model 842 - 931 final 834 - 966 dy -8 lines 4
+ 7 text     model 1000 - 1051 final 968 - 1027 dy -32 lines 1
+ 8 list     model 1052 - 1167 final 1029 - 1157 dy -23 lines 3
+ 9 text     model 1109 - 1189 final 1212 - 1267 dy 103 lines 2
+10 text     model 1220 - 1286 final 1269 - 1296 dy 49 lines 1
+11 text     model 1276 - 1324 final 1298 - 1397 dy 22 lines 3
+12 text     model 1306 - 1377 final 1399 - 1616 dy 93 lines 2
+13 text     model 1669 - 1726 final 1618 - 1719 dy -51 lines 1

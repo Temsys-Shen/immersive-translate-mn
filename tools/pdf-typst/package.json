@@ -1,0 +1,18 @@
+{
+  "name": "pdf-typst-pipeline",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "PDF 块级翻译与 Typst 原位覆盖渲染管线",
+  "scripts": {
+    "extract": "node src/extract.mjs",
+    "translate": "node src/translate.mjs",
+    "compose": "node src/compose.mjs",
+    "compile": "node src/compile.mjs"
+  },
+  "dependencies": {
+    "mupdf": "^1.28.6",
+    "@myriaddreamin/typst.ts": "^0.7.0",
+    "@myriaddreamin/typst-ts-web-compiler": "^0.7.0"
+  }
+}

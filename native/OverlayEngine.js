@@ -19,6 +19,12 @@
       getWindow: config.getWindow,
       mainPath: config.mainPath,
       notify: scheduleRefresh,
+      typst: config.typst,
+      service: config.service,
+      currentDoc: function () {
+        var study = Application.sharedInstance().studyController(config.getWindow());
+        return study && study.readerController ? study.readerController.currentDocumentController : null;
+      },
     });
     var peek = { place: function () {}, hide: function () {}, detach: function () {} };
     var pageKey = "";
@@ -148,6 +154,11 @@
         status.lastError = "";
       }
       var windowBounds = viewport;
+      try {
+        if (String(NSUserDefaults.standardUserDefaults().stringForKey("top.museday.imtrans.textDump") || "") === "1") {
+          MNITTextLayerDump.dump(dc, currentPageNo, String(Application.sharedInstance().documentPath) + "/.plugin/top.museday.imtrans/textlayer-" + currentPageNo + ".json");
+        }
+      } catch (error) { /* dump */ }
       var candidates = render.scan(pages, windowBounds);
       if (!candidates.length) {
         pool.release({});

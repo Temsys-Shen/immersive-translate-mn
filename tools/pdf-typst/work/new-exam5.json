@@ -1,0 +1,1825 @@
+{
+ "pdf": "/Users/shenshichao/Downloads/（final）考研英语真题翻译练习本2000-2009.pdf",
+ "pages": [
+  {
+   "page": 5,
+   "width": 595.2999877929688,
+   "height": 841.9000244140625,
+   "bodySize": 12,
+   "images": [
+    {
+     "bbox": {
+      "x": 201.72000122070312,
+      "y": 175.0800323486328,
+      "w": 0.1199951171875,
+      "h": 1.0800018310546875
+     }
+    }
+   ],
+   "figureRegions": [
+    {
+     "x": 201.72000122070312,
+     "y": 175.0800323486328,
+     "w": 0.1199951171875,
+     "h": 1.0800018310546875
+    }
+   ],
+   "tableRegions": [],
+   "blocks": [
+    {
+     "bbox": {
+      "x": 84.7199935913086,
+      "y": 45.47602844238281,
+      "w": 452.9969253540039,
+      "h": 12.26700210571289
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "考研英语真题翻译练习本 2000-2009",
+       "bbox": {
+        "x": 84.7199935913086,
+        "y": 45.47602844238281,
+        "w": 452.9969253540039,
+        "h": 12.26700210571289
+       },
+       "size": 9,
+       "runs": [
+        {
+         "category": "text",
+         "text": "考研英语真题翻译练习本 2000-2009",
+         "bbox": {
+          "x": 84.7199935913086,
+          "y": 45.47602844238281,
+          "w": 452.9969253540039,
+          "h": 12.26700210571289
+         },
+         "size": 9,
+         "spans": [
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "考研英语真题翻译练习本 ",
+           "bbox": {
+            "x": 84.7199935913086,
+            "y": 47.10503005981445,
+            "w": 98.99999237060547,
+            "h": 10.63800048828125
+           }
+          },
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "2000-2009",
+           "bbox": {
+            "x": 498.7200012207031,
+            "y": 45.47602844238281,
+            "w": 38.996917724609375,
+            "h": 11.808002471923828
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "考研英语真题翻译练习本 2000-2009",
+     "size": 9,
+     "lineCount": 1,
+     "charCount": 20,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p5b1"
+    },
+    {
+     "bbox": {
+      "x": 294.1199951171875,
+      "y": 70.90898132324219,
+      "w": 32.279998779296875,
+      "h": 15.972000122070312
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Text 2",
+       "bbox": {
+        "x": 294.1199951171875,
+        "y": 70.90898132324219,
+        "w": 32.279998779296875,
+        "h": 15.972000122070312
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Text 2",
+         "bbox": {
+          "x": 294.1199951171875,
+          "y": 70.90898132324219,
+          "w": 32.279998779296875,
+          "h": 15.972000122070312
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Text 2",
+           "bbox": {
+            "x": 294.1199951171875,
+            "y": 70.90898132324219,
+            "w": 32.279998779296875,
+            "h": 15.972000122070312
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Text 2",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 5,
+     "boldChars": 5,
+     "boldRatio": 1,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p5b2"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 97.18998718261719,
+      "w": 76.31999969482422,
+      "h": 16.583999633789062
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 1：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 97.18998718261719,
+        "w": 76.31999969482422,
+        "h": 16.583999633789062
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 1：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 97.18998718261719,
+          "w": 76.31999969482422,
+          "h": 16.583999633789062
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 1",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 97.18998718261719,
+            "w": 64.31999969482422,
+            "h": 15.972000122070312
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 99.5899887084961,
+            "w": 12,
+            "h": 14.183998107910156
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 1：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p5b3"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 124.4179916381836,
+      "w": 196.91999053955078,
+      "h": 15.743995666503906
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Being a man has always been dangerous.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 124.4179916381836,
+        "w": 196.91999053955078,
+        "h": 15.743995666503906
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Being a man has always been dangerous.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 124.4179916381836,
+          "w": 196.91999053955078,
+          "h": 15.743995666503906
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Being a man has always been dangerous.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 124.4179916381836,
+            "w": 196.91999053955078,
+            "h": 15.743995666503906
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Being a man has always been dangerous.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 32,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b4"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 150.2179718017578,
+      "w": 443.7697525024414,
+      "h": 29.543991088867188
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "There are about 105 males born for every 100 females, but this ratio drops to near balance atthe age of maturity, and among 70-year-olds there are twice as many women as men.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 150.2179718017578,
+        "w": 443.7697525024414,
+        "h": 29.543991088867188
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "There are about 105 males born for every 100 females, but this ratio drops to near balance at",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 150.2179718017578,
+          "w": 443.7697525024414,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "There are about 105 males born for every 100 females, but this ratio drops to near balance at",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 150.2179718017578,
+            "w": 443.7697525024414,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "the age of maturity, and among 70-year-olds there are twice as many women as men.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 164.01795959472656,
+          "w": 407.8789749145508,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "the age of maturity, and among 70-year-olds there are twice as many women as men.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 164.01795959472656,
+            "w": 407.8789749145508,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "There are about 105 males born for every 100 females, but this ratio drops to near balance atthe age of maturity, and among 70-year-olds there are twice as many women as men.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 143,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b5"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 189.81800842285156,
+      "w": 281.8789749145508,
+      "h": 15.744003295898438
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "But the great universal of male mortality is being changed.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 189.81800842285156,
+        "w": 281.8789749145508,
+        "h": 15.744003295898438
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "But the great universal of male mortality is being changed.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 189.81800842285156,
+          "w": 281.8789749145508,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "But the great universal of male mortality is being changed.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 189.81800842285156,
+            "w": 281.8789749145508,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "But the great universal of male mortality is being changed.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 50,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b6"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 215.6179962158203,
+      "w": 246.23999786376953,
+      "h": 15.744003295898438
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Now, boy babies survive almost as well as girls do.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 215.6179962158203,
+        "w": 246.23999786376953,
+        "h": 15.744003295898438
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Now, boy babies survive almost as well as girls do.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 215.6179962158203,
+          "w": 246.23999786376953,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Now, boy babies survive almost as well as girls do.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 215.6179962158203,
+            "w": 246.23999786376953,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Now, boy babies survive almost as well as girls do.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 42,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b7"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 241.41798400878906,
+      "w": 447.1913833618164,
+      "h": 29.544052124023438
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "This means that, for the first time, there will be an excess of boys in those crucial years whenthey are searching for a mate.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 241.41798400878906,
+        "w": 447.1913833618164,
+        "h": 29.544052124023438
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "This means that, for the first time, there will be an excess of boys in those crucial years when",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 241.41798400878906,
+          "w": 447.1913833618164,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "This means that, for the first time, there will be an excess of boys in those crucial years when",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 241.41798400878906,
+            "w": 447.1913833618164,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "they are searching for a mate.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 255.21803283691406,
+          "w": 141.84000396728516,
+          "h": 15.744003295898438
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "they are searching for a mate.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 255.21803283691406,
+            "w": 141.84000396728516,
+            "h": 15.744003295898438
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "This means that, for the first time, there will be an excess of boys in those crucial years whenthey are searching for a mate.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 103,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b8"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 281.0179748535156,
+      "w": 345.4789810180664,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "More important, another chance for natural selection has been removed.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 281.0179748535156,
+        "w": 345.4789810180664,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "More important, another chance for natural selection has been removed.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 281.0179748535156,
+          "w": 345.4789810180664,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "More important, another chance for natural selection has been removed.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 281.0179748535156,
+            "w": 345.4789810180664,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "More important, another chance for natural selection has been removed.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 61,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b9"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 306.8180236816406,
+      "w": 425.09522247314453,
+      "h": 29.543975830078125
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Fifty years ago, the chance of a baby (particularly a boy baby) surviving depended on itsweight.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 306.8180236816406,
+        "w": 425.09522247314453,
+        "h": 29.543975830078125
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Fifty years ago, the chance of a baby (particularly a boy baby) surviving depended on its",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 306.8180236816406,
+          "w": 425.09522247314453,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Fifty years ago, the chance of a baby (particularly a boy baby) surviving depended on its",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 306.8180236816406,
+            "w": 425.09522247314453,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "weight.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 320.6180114746094,
+          "w": 35.639991760253906,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "weight.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 320.6180114746094,
+            "w": 35.639991760253906,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Fifty years ago, the chance of a baby (particularly a boy baby) surviving depended on itsweight.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 81,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b10"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 346.4179992675781,
+      "w": 296.1600112915039,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "A kilogram too light or too heavy meant almost certain death.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 346.4179992675781,
+        "w": 296.1600112915039,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "A kilogram too light or too heavy meant almost certain death.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 346.4179992675781,
+          "w": 296.1600112915039,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "A kilogram too light or too heavy meant almost certain death.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 346.4179992675781,
+            "w": 296.1600112915039,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "A kilogram too light or too heavy meant almost certain death.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 51,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b11"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 372.218017578125,
+      "w": 178.56000518798828,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Today it makes almost no difference.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 372.218017578125,
+        "w": 178.56000518798828,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Today it makes almost no difference.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 372.218017578125,
+          "w": 178.56000518798828,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Today it makes almost no difference.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 372.218017578125,
+            "w": 178.56000518798828,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Today it makes almost no difference.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 31,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b12"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 398.01800537109375,
+      "w": 396.12000274658203,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Since much of the variation is due to genes, one more agent of evolution has gone.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 398.01800537109375,
+        "w": 396.12000274658203,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Since much of the variation is due to genes, one more agent of evolution has gone.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 398.01800537109375,
+          "w": 396.12000274658203,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Since much of the variation is due to genes, one more agent of evolution has gone.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 398.01800537109375,
+            "w": 396.12000274658203,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Since much of the variation is due to genes, one more agent of evolution has gone.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 67,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b13"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 424.19000244140625,
+      "w": 76.31999969482422,
+      "h": 16.583984375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Paragraph 2：",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 424.19000244140625,
+        "w": 76.31999969482422,
+        "h": 16.583984375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Paragraph 2：",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 424.19000244140625,
+          "w": 76.31999969482422,
+          "h": 16.583984375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "TUTFAU+TimesNewRomanPS-BoldMT",
+           "size": 12,
+           "bold": true,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Paragraph 2",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 424.19000244140625,
+            "w": 64.31999969482422,
+            "h": 15.97198486328125
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "：",
+           "bbox": {
+            "x": 148.8000030517578,
+            "y": 426.5899963378906,
+            "w": 12,
+            "h": 14.183990478515625
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Paragraph 2：",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 11,
+     "boldChars": 10,
+     "boldRatio": 0.9090909090909091,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "heading",
+     "translatable": true,
+     "id": "p5b14"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 451.4179992675781,
+      "w": 428.1600112915039,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "There is another way to commit evolutionary suicide: stay alive, but have fewer children.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 451.4179992675781,
+        "w": 428.1600112915039,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "There is another way to commit evolutionary suicide: stay alive, but have fewer children.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 451.4179992675781,
+          "w": 428.1600112915039,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "There is another way to commit evolutionary suicide: stay alive, but have fewer children.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 451.4179992675781,
+            "w": 428.1600112915039,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "There is another way to commit evolutionary suicide: stay alive, but have fewer children.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 76,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b15"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 477.218017578125,
+      "w": 186.23999786376953,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Few people are as fertile as in the past.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 477.218017578125,
+        "w": 186.23999786376953,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Few people are as fertile as in the past.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 477.218017578125,
+          "w": 186.23999786376953,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Few people are as fertile as in the past.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 477.218017578125,
+            "w": 186.23999786376953,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Few people are as fertile as in the past.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 33,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b16"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 503.0180358886719,
+      "w": 356.5199966430664,
+      "h": 15.743988037109375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Except in some religious communities, very few women have 15 children.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 503.0180358886719,
+        "w": 356.5199966430664,
+        "h": 15.743988037109375
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Except in some religious communities, very few women have 15 children.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 503.0180358886719,
+          "w": 356.5199966430664,
+          "h": 15.743988037109375
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Except in some religious communities, very few women have 15 children.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 503.0180358886719,
+            "w": 356.5199966430664,
+            "h": 15.743988037109375
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Except in some religious communities, very few women have 15 children.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 60,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b17"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 528.8179931640625,
+      "w": 360.12000274658203,
+      "h": 15.7440185546875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Nowadays the number of births, like the age of death, has become average.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 528.8179931640625,
+        "w": 360.12000274658203,
+        "h": 15.7440185546875
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Nowadays the number of births, like the age of death, has become average.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 528.8179931640625,
+          "w": 360.12000274658203,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Nowadays the number of births, like the age of death, has become average.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 528.8179931640625,
+            "w": 360.12000274658203,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Nowadays the number of births, like the age of death, has become average.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 61,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b18"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 554.6179809570312,
+      "w": 265.19998931884766,
+      "h": 15.7440185546875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Most of us have roughly the same number of offspring.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 554.6179809570312,
+        "w": 265.19998931884766,
+        "h": 15.7440185546875
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Most of us have roughly the same number of offspring.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 554.6179809570312,
+          "w": 265.19998931884766,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Most of us have roughly the same number of offspring.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 554.6179809570312,
+            "w": 265.19998931884766,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Most of us have roughly the same number of offspring.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 44,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b19"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 580.4180297851562,
+      "w": 449.4269790649414,
+      "h": 29.54400634765625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "Again, differences between people and the opportunity for natural selection to take advantageof it have diminished.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 580.4180297851562,
+        "w": 449.4269790649414,
+        "h": 29.54400634765625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "Again, differences between people and the opportunity for natural selection to take advantage",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 580.4180297851562,
+          "w": 449.4269790649414,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "Again, differences between people and the opportunity for natural selection to take advantage",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 580.4180297851562,
+            "w": 449.4269790649414,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "of it have diminished.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 594.218017578125,
+          "w": 104.5199966430664,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "of it have diminished.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 594.218017578125,
+            "w": 104.5199966430664,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "Again, differences between people and the opportunity for natural selection to take advantageof it have diminished.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 100,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b20"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 620.0180053710938,
+      "w": 150.9599838256836,
+      "h": 15.7440185546875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "India shows what is happening.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 620.0180053710938,
+        "w": 150.9599838256836,
+        "h": 15.7440185546875
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "India shows what is happening.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 620.0180053710938,
+          "w": 150.9599838256836,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "India shows what is happening.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 620.0180053710938,
+            "w": 150.9599838256836,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "India shows what is happening.",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 26,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b21"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 645.8179931640625,
+      "w": 430.4330825805664,
+      "h": 29.54400634765625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "The country offers wealth for a few in the great cities and poverty for the remaining tribalpeoples.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 645.8179931640625,
+        "w": 430.4330825805664,
+        "h": 29.54400634765625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "The country offers wealth for a few in the great cities and poverty for the remaining tribal",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 645.8179931640625,
+          "w": 430.4330825805664,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "The country offers wealth for a few in the great cities and poverty for the remaining tribal",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 645.8179931640625,
+            "w": 430.4330825805664,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "peoples.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 659.6179809570312,
+          "w": 39.599998474121094,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "peoples.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 659.6179809570312,
+            "w": 39.599998474121094,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "The country offers wealth for a few in the great cities and poverty for the remaining tribalpeoples.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 84,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b22"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 685.4180297851562,
+      "w": 449.4704360961914,
+      "h": 15.7440185546875
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "The grand mediocrity of today - everyone being the same in survival and number of offspring",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 685.4180297851562,
+        "w": 449.4704360961914,
+        "h": 15.7440185546875
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "The grand mediocrity of today - everyone being the same in survival and number of offspring",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 685.4180297851562,
+          "w": 449.4704360961914,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "The grand mediocrity of today - everyone being the same in survival and number of offspring",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 685.4180297851562,
+            "w": 449.4704360961914,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "The grand mediocrity of today - everyone being the same in survival and number of offspring",
+     "size": 12,
+     "lineCount": 1,
+     "charCount": 76,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "body",
+     "translatable": true,
+     "id": "p5b23"
+    },
+    {
+     "bbox": {
+      "x": 84.4800033569336,
+      "y": 699.218017578125,
+      "w": 450.5070571899414,
+      "h": 29.54400634765625
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "- means that natural selection has lost 80% of its power in upper-middle-class India comparedto the tribes.",
+       "bbox": {
+        "x": 84.4800033569336,
+        "y": 699.218017578125,
+        "w": 450.5070571899414,
+        "h": 29.54400634765625
+       },
+       "size": 12,
+       "runs": [
+        {
+         "category": "text",
+         "text": "- means that natural selection has lost 80% of its power in upper-middle-class India compared",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 699.218017578125,
+          "w": 450.5070571899414,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "- means that natural selection has lost 80% of its power in upper-middle-class India compared",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 699.218017578125,
+            "w": 450.5070571899414,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        },
+        {
+         "category": "text",
+         "text": "to the tribes.",
+         "bbox": {
+          "x": 84.4800033569336,
+          "y": 713.0180053710938,
+          "w": 59.64000701904297,
+          "h": 15.7440185546875
+         },
+         "size": 12,
+         "spans": [
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 12,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "to the tribes.",
+           "bbox": {
+            "x": 84.4800033569336,
+            "y": 713.0180053710938,
+            "w": 59.64000701904297,
+            "h": 15.7440185546875
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "- means that natural selection has lost 80% of its power in upper-middle-class India comparedto the tribes.",
+     "size": 12,
+     "lineCount": 2,
+     "charCount": 91,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "list",
+     "translatable": true,
+     "id": "p5b24"
+    },
+    {
+     "bbox": {
+      "x": 85.68000030517578,
+      "y": 779.635986328125,
+      "w": 455.99999237060547,
+      "h": 12.26702880859375
+     },
+     "pieces": [
+      {
+       "category": "text",
+       "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+       "bbox": {
+        "x": 85.68000030517578,
+        "y": 779.635986328125,
+        "w": 455.99999237060547,
+        "h": 12.26702880859375
+       },
+       "size": 9,
+       "runs": [
+        {
+         "category": "text",
+         "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+         "bbox": {
+          "x": 85.68000030517578,
+          "y": 779.635986328125,
+          "w": 455.99999237060547,
+          "h": 12.26702880859375
+         },
+         "size": 9,
+         "spans": [
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 ",
+           "bbox": {
+            "x": 85.68000030517578,
+            "y": 781.2650146484375,
+            "w": 224.99999237060547,
+            "h": 10.63800048828125
+           }
+          },
+          {
+           "font": "YPULQV+TimesNewRomanPSMT",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "MarginNote",
+           "bbox": {
+            "x": 434.6400146484375,
+            "y": 779.635986328125,
+            "w": 43.97998046875,
+            "h": 11.80804443359375
+           }
+          },
+          {
+           "font": "NERFFC+HYShuSongErKW",
+           "size": 9,
+           "bold": false,
+           "italic": false,
+           "mono": false,
+           "math": false,
+           "text": "考研英语工具包",
+           "bbox": {
+            "x": 478.67999267578125,
+            "y": 781.2650146484375,
+            "w": 63,
+            "h": 10.63800048828125
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": "更多翻译练习本持续更新中，点击蓝色链接直达下载中心 MarginNote考研英语工具包",
+     "size": 9,
+     "lineCount": 1,
+     "charCount": 42,
+     "boldChars": 0,
+     "boldRatio": 0,
+     "mathRatio": 0,
+     "taintRatio": 0,
+     "kind": "margin",
+     "translatable": false,
+     "id": "p5b25"
+    }
+   ]
+  }
+ ]
+}

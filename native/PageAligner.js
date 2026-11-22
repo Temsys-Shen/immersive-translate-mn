@@ -26,8 +26,10 @@ var groupRuns=${model.groupRuns.toString()};
 var boxOf=${model.boxOf.toString()};
 var mismatch=${model.mismatch.toString()};
 var alignGroups=${model.alignGroups.toString()};
+var splitIndent=${model.splitIndent.toString()};
 var subtractRect=${model.subtractRect.toString()};
 function finish(){window.__mnAligned=true;}
+var __t0=Date.now();
 function run(){try{
 var img=document.querySelector('img.page');
 if(!img||!img.complete||!img.naturalWidth){finish();return;}
@@ -77,16 +79,44 @@ if(maxX<=minX)return;var line={y0:run[0],y1:run[1],x0:minX,x1:maxX,xh:bt<0?0:bb-
 colLines.push(lines);
 });
 var pageMed=median(allLines.map(function(l){return l.y1-l.y0+1;}))||Math.round(H*0.014);
-// 视觉模型给出的 bbox 纵向常被系统压缩：按实测墨迹范围把各块纵向位置线性映射一次，
-// 再参与匹配，避免整页译文被吸到上一段的墨迹上。
-var contentTop=H,contentBottom=0;
-allLines.forEach(function(l){if(l.x1-l.x0<W*0.12)return;var cy=(l.y0+l.y1)/2;if(cy<H*0.03||cy>H*0.97)return;contentTop=Math.min(contentTop,l.y0);contentBottom=Math.max(contentBottom,l.y1);});
-var modelTop=H,modelBottom=0;
-BLOCKS.forEach(function(b){if(b.y>H*0.9)return;modelTop=Math.min(modelTop,b.y);modelBottom=Math.max(modelBottom,b.y+b.height);});
-if(contentBottom-contentTop>H*0.1&&modelBottom-modelTop>H*0.1){
-var k=(contentBottom-contentTop)/(modelBottom-modelTop);
-BLOCKS.forEach(function(b){if(b.y>H*0.9)return;var ny=contentTop+(b.y-modelTop)*k,nh=Math.max(4,b.height*k);if(ny<0)ny=0;if(ny>H-4)ny=H-4;if(ny+nh>H)nh=H-ny;b.y=ny;b.height=nh;});
+// 纵向校准：把模型给出的块位置对齐到实测墨迹。
+//
+// 旧实现用「墨迹首尾跨度 ÷ 模型首尾跨度」这一个全局比例整体缩放，
+// 只要模型少报一个块（表格、图表、公式），跨度就会对不上，整页译文被拉偏数百像素。
+// 现在改为逐块对齐：每个块各自匹配到最近的一段墨迹，只做小幅的平移与缩放，
+// 单个块的缺失不会再牵连整页。
+function calibrate(){
+var inkGroups=[];
+colLines.forEach(function(lines){
+lines.forEach(function(l){if(l.x1-l.x0<W*0.08)return;var cy=(l.y0+l.y1)/2;if(cy<H*0.02||cy>H*0.98)return;inkGroups.push(l);});
+});
+if(!inkGroups.length)return;
+// 逐块对齐：模型框的上沿贴到最近墨迹行的上沿，块高保持不变。
+// 必须对齐首行而不是对齐中心：一个段落有五六行时，把整块中心吸到某一行中心
+// 会把整段向上提两行，全页累积起来就是「整体上移」。
+var used={};
+var ordered=BLOCKS.map(function(b,index){return {b:b,index:index};}).sort(function(p,q){return p.b.y-q.b.y;});
+ordered.forEach(function(item){
+var b=item.b;
+if(b.y>H*0.9)return;
+var best=null,bestScore=1e18;
+inkGroups.forEach(function(l,li){
+if(used[li])return;
+var overlap=Math.min(l.x1,b.x+b.width)-Math.max(l.x0,b.x);
+if(overlap<=0)return;
+var score=Math.abs(l.y0-b.y);
+if(score<bestScore){bestScore=score;best=li;}
+});
+if(best==null)return;
+if(bestScore>H*0.06)return;
+used[best]=true;
+var ny=inkGroups[best].y0;
+if(ny<0)ny=0;
+if(ny+b.height>H)b.height=Math.max(4,H-ny);
+b.y=ny;
+});
 }
+calibrate();
 var splits=[];
 for(i=1;i<BLOCKS.length;i+=1){if(/heading|title/.test(BLOCKS[i].type)){var prev=BLOCKS[i-1];splits.push((prev.y+prev.height+BLOCKS[i].y)/2);}}
 var protTaken={};
@@ -120,26 +150,31 @@ var groups=[];
 colLines.forEach(function(lines){
 var kept=lines.filter(function(l){return !protectedLine(l);});
 var raw=groupRuns(kept,H*0.010,splits);
-raw.forEach(function(part){groups.push(makeBox(part));});
+raw.forEach(function(part){splitIndent(part,W).forEach(function(seg){groups.push(makeBox(seg));});});
 });
 var items=BLOCKS.filter(function(b){return b.translatable;});
+var splitTrace=[];
 // 行距很小的时候相邻段落会聚成同一段墨迹，这里按模型块的接缝把共用墨迹段切开。
 function splitGroup(g){
 var hits=items.filter(function(b){return b.y<g.y1-H*0.01&&b.y+b.height>g.y0+H*0.01;});
-if(hits.length<2||!g.parts||g.parts.length<2)return [g];
+if(hits.length<2||!g.parts||g.parts.length<2){splitTrace.push({y0:Math.round(g.y0),y1:Math.round(g.y1),parts:g.parts?g.parts.length:0,hits:hits.length,cuts:0});return [g];}
 var cuts=[0];
 for(var hi=1;hi<hits.length;hi+=1){
 var A=hits[hi-1],B=hits[hi];
 var seam=B.y>=A.y+A.height?(A.y+A.height+B.y)/2:(Math.max(A.y,B.y)+Math.min(A.y+A.height,B.y+B.height))/2;
 var best=-1,bestCost=1e9;
-for(var li=cuts[cuts.length-1]+1;li<g.parts.length;li+=1){var ln=g.parts[li];var cost=Math.abs(ln.y0-seam)/H+2*Math.abs(ln.x0-B.x)/W;if(cost<bestCost){bestCost=cost;best=li;}}
-if(best>0&&bestCost<0.06)cuts.push(best);
+// 接缝只看纵向：模型框的横坐标常与墨迹左边界差出一段距离，
+// 横向项一旦参与主导，所有接缝都会被判成不合格，整段墨迹就不会被切开。
+for(var li=cuts[cuts.length-1]+1;li<g.parts.length;li+=1){var ln=g.parts[li];var cost=Math.abs(ln.y0-seam)/Math.max(8,pageMed);if(cost<bestCost){bestCost=cost;best=li;}}
+if(best>0&&bestCost<1.6)cuts.push(best);
 }
-if(cuts.length<2)return [g];
+if(cuts.length>1)splitTrace.push({y0:Math.round(g.y0),y1:Math.round(g.y1),parts:g.parts.length,hits:hits.length,cuts:cuts.length});
+if(cuts.length<2){splitTrace.push({y0:Math.round(g.y0),y1:Math.round(g.y1),parts:g.parts.length,hits:hits.length,cuts:cuts.length});return [g];}
 var out=[];
 for(var ci=0;ci<cuts.length;ci+=1){var from=cuts[ci],to=(ci+1<cuts.length?cuts[ci+1]:g.parts.length);var part=g.parts.slice(from,to);if(part.length)out.push(makeBox(part));}
 return out;
 }
+var rawGroupCount=groups.length;
 var splitNow=[];groups.forEach(function(g){splitGroup(g).forEach(function(p){splitNow.push(p);});});groups=splitNow;
 function mathLike(g){return Boolean(g)&&g.hMed>=pageMed*1.25;}
 // 正文块不得吞并公式行：这类墨迹段留给保护逻辑，避免公式被译文框覆盖掉。
@@ -210,17 +245,52 @@ function blankBelow(rec){var r=rec.textRect;var limit=Math.min(H*0.97,r.y1+(r.y1
 recs.forEach(function(o){if(o===rec||!o.textRect)return;if(o.textRect.y0>=r.y1-1&&o.textRect.x0<r.x1&&o.textRect.x1>r.x0)limit=Math.min(limit,o.textRect.y0-2);});
 allLines.forEach(function(l){var cy=(l.y0+l.y1)/2;if(cy<=r.y1+1||l.x1<r.x0||l.x0>r.x1)return;limit=Math.min(limit,l.y0-2);});
 return Math.max(r.y1,limit);}
-recs.forEach(function(rec){if(!rec.textRect||!rec.el)return;rec.textRect.y1=blankBelow(rec);rec.h=rec.textRect.y1-rec.textRect.y0;rec.el.style.height=rec.h+'px';});
+// 译文框先按墨迹高度落位，排不下时才向下扩展，避免中文偏短留下大片空白。
+recs.forEach(function(rec){
+if(!rec.textRect||!rec.el)return;
+var baseH=rec.textRect.y1-rec.textRect.y0,need=0;
+rec.el.style.height=baseH+'px';
+try{need=rec.el.scrollHeight||0;}catch(error){need=0;}
+var want=Math.max(baseH,Math.min(blankBelow(rec)-rec.textRect.y0,need+2));
+rec.textRect.y1=rec.textRect.y0+want;rec.h=want;rec.el.style.height=want+'px';
+});
+// 相邻译文框按阅读顺序收敛到不重叠：下沿最多延伸到后一块的上沿。
+// 段落之间的空白用来容纳更长的译文，但不能压到下一段的首行。
+var orderedRects=recs.filter(function(r){return r.textRect;}).sort(function(p,q){return p.textRect.y0-q.textRect.y0;});
+for(var oi=1;oi<orderedRects.length;oi+=1){
+var prevRect=orderedRects[oi-1].textRect,curRect=orderedRects[oi].textRect;
+if(curRect.y0<prevRect.y1-0.5)prevRect.y1=Math.max(prevRect.y0+4,curRect.y0-2);
+}
+recs.forEach(function(rec){if(!rec.textRect||!rec.el)return;rec.h=rec.textRect.y1-rec.textRect.y0;rec.el.style.height=rec.h+'px';});
 // 标题行高按框高收紧，避免「字号对了但行框放不下」被后面的拟合步骤缩回去。
 recs.forEach(function(rec){if(rec.head&&rec.base>0&&rec.h>0)rec.lh=Math.min(rec.lh,Math.max(1.0,rec.h/rec.base));});
 function over(rec){return rec.el.scrollHeight>rec.h+1||rec.el.scrollWidth>rec.w+1;}
 function setSize(rec,s){rec.el.style.fontSize=(rec.base*s).toFixed(2)+'px';rec.el.style.lineHeight=rec.lh.toFixed(2);}
 // 每块各求最小可容纳缩放，整页取最保守值但不低于 0.85，保证同页字号统一；个别长译文再单独缩。
 var fits=recs.map(function(rec){if(!rec.el)return 1;setSize(rec,1);if(!over(rec))return 1;var lo=0.2,hi=1;for(var it=0;it<12;it+=1){var mid=(lo+hi)/2;setSize(rec,mid);if(over(rec))hi=mid;else lo=mid;}return lo;});
+recs.forEach(function(rec,idx){rec.fitMin=fits[idx];});
 var bodyFits=[];fits.forEach(function(f,idx){if(recs[idx].el&&!recs[idx].head)bodyFits.push(f);});
-var page=Math.max(0.85,Math.min(1,Math.min.apply(null,bodyFits.concat([1]))));
+// 全页统一缩放取正文可容纳比例的中位数：单个长段落放不下时只缩它自己，
+// 不用一个块把整页字号都压小。
+var page=Math.max(0.85,Math.min(1,bodyFits.length?median(bodyFits):1));
 recs.forEach(function(rec,idx){if(!rec.el)return;var s=Math.min(page,fits[idx]);while(s>0.3){setSize(rec,s);if(!over(rec))break;s-=0.02;}setSize(rec,s);});
-recs.forEach(function(rec){if(!rec.el||!rec.el.firstChild)return;var sh=rec.el.firstChild.getBoundingClientRect().height;var pad=Math.max(0,(rec.h-sh)/2);if(pad>0.5)rec.el.style.paddingTop=pad.toFixed(1)+'px';});
+// 译文顶对齐：向外扩出来的空白只用来容纳更长的译文，不把首行推离原来的基线。
+recs.forEach(function(rec){if(!rec.el)return;rec.el.style.paddingTop='';});
+// 落位记录：模型框与最终落位的偏差用于核对版面是否原位替换。
+// 这段脚本运行在离屏网页里，诊断数据写进 DOM，由 native 侧读回并记日志。
+var rows=[];
+recs.forEach(function(rec){
+var item=rec.item;if(!item)return;
+var g=rec.g;
+rows.push({index:item.index,type:item.type,modelY0:Math.round(item.y),modelY1:Math.round(item.y+item.height),finalY0:Math.round(rec.rect.y0),finalY1:Math.round(rec.rect.y1),lines:g?g.lines:0,base:rec.base?Number(rec.base.toFixed(2)):0,fit:Number((rec.fitMin||1).toFixed(3)),scale:rec.el?Number((parseFloat(rec.el.style.fontSize)/Math.max(0.01,rec.base)).toFixed(3)):0});
+});
+try{
+var diag=document.createElement('script');
+diag.id='mn-diag';
+diag.type='application/json';
+diag.textContent=JSON.stringify({page:{width:W,height:H},pageMed:pageMed,bodyBase:Number(bodyBase.toFixed(2)),groups:groups.length,rawGroups:rawGroupCount,splitTrace:splitTrace,groupList:groups.map(function(g){return {y0:Math.round(g.y0),y1:Math.round(g.y1),lines:g.lines};}),alignMs:Date.now()-__t0,blocks:rows});
+document.body.appendChild(diag);
+}catch(diagError){}
 finish();
 }catch(e){finish();}}
 var image=document.querySelector('img.page');if(image&&image.complete&&image.naturalWidth)run();else if(image){image.addEventListener('load',run);image.addEventListener('error',finish);}else finish();

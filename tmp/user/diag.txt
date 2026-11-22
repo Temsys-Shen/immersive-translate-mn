@@ -1,0 +1,14 @@
+pageMed 18 bodyBase 16.15 groups 15
+ 1 caption  model 302 - 337 final 283 - 347 dy0 -19 lines 2 base 14.25 scale 0.85
+ 2 text     model 321 - 393 final 334 - 386 dy0 13 lines 1 base 15.2 scale 0.85
+ 3 list     model 379 - 414 final 373 - 434 dy0 -6 lines 2 base 16.15 scale 0.85
+ 4 list     model 414 - 468 final 426 - 457 dy0 12 lines 1 base 17.1 scale 0.833
+ 5 list     model 447 - 481 final 449 - 501 dy0 2 lines 2 base 17.1 scale 0.85
+ 6 list     model 479 - 537 final 493 - 523 dy0 14 lines 1 base 17.1 scale 0.85
+ 7 list     model 524 - 581 final 515 - 616 dy0 -9 lines 4 base 16.15 scale 0.85
+ 8 text     model 587 - 756 final 608 - 754 dy0 21 lines 6 base 16.15 scale 0.85
+ 9 text     model 757 - 811 final 746 - 827 dy0 -11 lines 3 base 16.15 scale 0.85
+10 text     model 819 - 904 final 818 - 911 dy0 -1 lines 3 base 17.42 scale 0.85
+11 text     model 891 - 945 final 903 - 985 dy0 12 lines 3 base 16.15 scale 0.85
+12 text     model 956 - 1035 final 973 - 1164 dy0 17 lines 5 base 13.8 scale 0.85
+13 text     model 1165 - 1196 final 1184 - 1200 dy0 19 lines 1 base 10.45 scale 0.643

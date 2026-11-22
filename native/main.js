@@ -1,7 +1,16 @@
+JSB.require("TextPolyfill");
+JSB.require("Trace");
+JSB.require("VisionPrompt");
 JSB.require("Geometry");
 JSB.require("TextFilters");
 JSB.require("TextColumns");
 JSB.require("TextBlocks");
+JSB.require("TextLayerDump");
+JSB.require("TextLayer");
+JSB.require("TextParagraphs");
+JSB.require("LayerCompose");
+JSB.require("LayerTranslate");
+JSB.require("LayerPage");
 JSB.require("Layout");
 JSB.require("ProviderRegistry");
 JSB.require("Providers");
@@ -44,7 +53,12 @@ JSB.require("PageRaster");
 JSB.require("PageImageCache");
 JSB.require("CacheControl");
 JSB.require("PageImageView");
-JSB.require("PageTranslate");
+try { JSB.require("TypstCompiler"); } catch (error) { /* 编译模块缺失时退回内置合成 */ }
+JSB.require("ComposeQueue");
+JSB.require("ComposeHost");
+JSB.require("ComposeCommands");
+JSB.require("TypstRender");
+JSB.require("TypstDebug");
 JSB.require("PreciseOverlay");
 JSB.require("OverlayRender");
 JSB.require("OverlayEngine");
@@ -223,6 +237,8 @@ var MNITAddon = (function () {
       if (addon.overlay) addon.overlay.invalidate();
       return saved;
     }
+    var composeResult = MNITComposeCommands.handle(addon, name, payload);
+    if (composeResult) return composeResult;
     return { error: "未知命令：" + name };
   }
 
@@ -233,6 +249,7 @@ var MNITAddon = (function () {
         sceneWillConnect: function () {
           var addon = self;
           addon.mainPath = mainPath;
+
           addon.settings = MNITSettings.load();
           addon.visionTest = { status: "idle", ok: false, error: "" }; addon.visionModels = { status: "idle", models: [], error: "" };
           addon.service = MNITTranslationService.create({
@@ -243,8 +260,16 @@ var MNITAddon = (function () {
             },
             getSettings: function () { return addon.settings; },
           });
+          // 渲染任务队列：耗时计算交给面板网页，原生侧只做提交与解码。
+          addon.typst = MNITTypstRender.create({
+            mainPath: mainPath,
+            queue: MNITComposeCommands.setup(addon, function (name, payload) {
+              return handle(addon, name, payload);
+            }),
+          });
           addon.overlay = MNITOverlay.create({
             getWindow: function () { return addon.window; },
+            typst: addon.typst,
             getSettings: function () { return addon.settings; },
             service: addon.service,
             peekTarget: addon,
@@ -252,6 +277,7 @@ var MNITAddon = (function () {
             setPeekAnchor: function (index) { setPeekAnchor(addon, index); },
             hud: function (message) { hud(addon, message); },
           });
+
           addon.panelBridge = MNITPanelBridge.create({
             getWindow: function () { return addon.window; },
             getMode: function () { return addon.settings.panelMode; },
@@ -262,6 +288,7 @@ var MNITAddon = (function () {
 
         sceneDidDisconnect: function () {
           if (self.overlay) self.overlay.cleanup();
+          if (self.typst) self.typst.dispose();
           if (self.service) self.service.save();
           if (self.panelBridge) self.panelBridge.close();
         },
@@ -292,6 +319,7 @@ var MNITAddon = (function () {
         documentWillClose: function () { if (self.overlay) self.overlay.suspend(); },
 
         queryAddonCommandStatus: function () {
+          MNITTypstDebug.run(self, self.mainPath);
           return {
             image: "icon.png",
             object: self,
@@ -326,5 +354,6 @@ var MNITAddon = (function () {
 })();
 
 JSB.newAddon = function (mainPath) {
+
   return MNITAddon.entry(mainPath);
 };
