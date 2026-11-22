@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { buildTypstDocument, buildRestoreSvg, fontSizeFor } from "../typst/document";
 
 describe("Typst 文档生成", () => {
-  it("转义特殊字符并保留标题粗体", () => {
+  it("普通译文以纯文本输出并转义特殊字符", () => {
     const source = buildTypstDocument({
       width: 600,
       height: 800,
@@ -12,19 +12,19 @@ describe("Typst 文档生成", () => {
         { kind: "body", rect: { x: 10, y: 40, width: 500, height: 60 }, translation: "价格 $5 与 50% 的 **重点**" },
       ],
     });
-    expect(source).toContain("*1. 引言 \\#1*");
+    expect(source).toContain("1. 引言 \\#1");
     expect(source).toContain("\\$5");
-    expect(source).toContain("*重点*");
+    expect(source).toContain("\\*\\*重点\\*\\*");
   });
 
-  it("列表按条目输出", () => {
+  it("普通模式保留文本内容但不生成列表样式", () => {
     const source = buildTypstDocument({
       width: 600,
       height: 800,
       blocks: [{ kind: "list", rect: { x: 10, y: 10, width: 400, height: 50 }, translation: "• 第一项\n• 第二项" }],
     });
-    expect(source).toContain("- 第一项");
-    expect(source).toContain("- 第二项");
+    expect(source).toContain("• 第一项\\ • 第二项");
+    expect(source).not.toContain("#list(");
   });
 
   it("字号随可用高度收缩", () => {
@@ -32,6 +32,18 @@ describe("Typst 文档生成", () => {
     const narrow = fontSizeFor("很长的一段中文内容".repeat(8), 100, 20, 16);
     expect(wide).toBeGreaterThan(narrow);
     expect(narrow).toBeGreaterThanOrEqual(5.5);
+  });
+
+  it("精准译文保留 Typst 标记并使用默认字体", () => {
+    const source = buildTypstDocument({
+      width: 600,
+      height: 800,
+      blocks: [{ kind: "rich", rect: { x: 10, y: 10, width: 300, height: 60 }, typst: "*标题*\\n#raw(\"for i in range(n):\")" }],
+    });
+    expect(source).toContain("*标题*");
+    expect(source).toContain('#raw("for i in range(n):")');
+    expect(source).toContain('#set text(size: 11pt, lang: "zh", fallback: true)');
+    expect(source).not.toContain("font: (");
   });
 
   it("擦除块铺白底，译文块按原坐标绘制", () => {

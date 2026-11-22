@@ -11,6 +11,7 @@
     var timer = null;
     var pool = MNITOverlayPages.create({
       service: config.service,
+      translateTypst: config.translateTypst,
       getSettings: config.getSettings,
       hud: config.hud,
     });
@@ -21,10 +22,12 @@
       notify: scheduleRefresh,
       typst: config.typst,
       service: config.service,
+      translateTypst: config.translateTypst,
       currentDoc: function () {
         var study = Application.sharedInstance().studyController(config.getWindow());
         return study && study.readerController ? study.readerController.currentDocumentController : null;
       },
+      getPageBlocks: config.getPageBlocks,
     });
     var peek = { place: function () {}, hide: function () {}, detach: function () {} };
     var pageKey = "";
@@ -203,18 +206,26 @@
       reset();
     }
 
-    var lastProvider = config.getSettings().provider;
-    var lastMode = config.getSettings().mode;
+    function translationSignature(settings) {
+      return [
+        settings.mode,
+        settings.provider,
+        settings.visionApi,
+        settings.visionBaseUrl,
+        settings.visionModel,
+        String(settings.visionApiKey || "").slice(-6),
+        settings.sourceLang,
+        settings.targetLang,
+        settings.imageMaxEdge,
+      ].join("|");
+    }
+    var lastTranslationSignature = translationSignature(config.getSettings());
 
     function setSettings() {
       var settings = config.getSettings();
-      if (settings.provider !== lastProvider) {
-        lastProvider = settings.provider;
-        requests.reset();
-        status.lastError = "";
-      }
-      if (settings.mode !== lastMode) {
-        lastMode = settings.mode;
+      var nextSignature = translationSignature(settings);
+      if (nextSignature !== lastTranslationSignature) {
+        lastTranslationSignature = nextSignature;
         requests.reset();
         pool.clear();
         precise.clear();

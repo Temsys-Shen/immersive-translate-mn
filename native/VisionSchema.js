@@ -220,6 +220,39 @@
     throw new Error("视觉模型返回的 JSON 无法解析（末尾：" + tail + "）");
   }
 
+  function safeTypstBody(value) {
+    var body = String(value || "").trim();
+    if (!body || body.length > 24000) return "";
+    if (/#(?!strong\[|emph\[|raw\s*\(|linebreak\s*\()/i.test(body)) return "";
+    return body;
+  }
+
+  function parseTypstTranslations(text, expectedIds) {
+    var source = String(text || "").trim();
+    var fence = source.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fence) source = fence[1].trim();
+    var start = source.indexOf("{");
+    var end = source.lastIndexOf("}");
+    if (start < 0 || end <= start) throw new Error("视觉模型未返回有效的 Typst JSON");
+    var value;
+    try {
+      value = JSON.parse(source.slice(start, end + 1));
+    } catch (error) {
+      throw new Error("视觉模型返回的 Typst JSON 无法解析", { cause: error });
+    }
+    if (!value || !Array.isArray(value.blocks)) throw new Error("Typst 结果缺少 blocks");
+    var allowed = {};
+    (expectedIds || []).forEach(function (id) { allowed[String(id)] = true; });
+    var result = {};
+    value.blocks.forEach(function (block) {
+      var id = String(block && block.id || "");
+      var typst = safeTypstBody(block && block.typst);
+      if (!id || !allowed[id] || !typst || result[id]) return;
+      result[id] = typst;
+    });
+    return result;
+  }
+
   return {
     TRANSLATABLE: TRANSLATABLE,
     PROTECTED: PROTECTED,
@@ -228,6 +261,8 @@
     toMediaRect: toMediaRect,
     normalizeBlocks: normalizeBlocks,
     parseBlocks: parseBlocks,
+    safeTypstBody: safeTypstBody,
+    parseTypstTranslations: parseTypstTranslations,
     pageDims: pageDims,
   };
 });

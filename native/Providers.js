@@ -95,9 +95,35 @@
   function request(url, options) {
     var settings = options || {};
     return new Promise(function (resolve) {
+      var settled = false;
+      var watchdog = null;
+      function finish(result) {
+        if (settled) return;
+        settled = true;
+        try {
+          if (watchdog && typeof watchdog.invalidate === "function") watchdog.invalidate();
+        } catch (ignored) {
+          // Timer cleanup must not block the network result.
+        }
+        resolve(result);
+      }
+      var timeout = Number(settings.timeout) > 0 ? Number(settings.timeout) : 12;
+      try {
+        if (typeof NSTimer !== "undefined" && NSTimer.scheduledTimerWithTimeInterval) {
+          watchdog = NSTimer.scheduledTimerWithTimeInterval(timeout + 5, false, function () {
+            if (settled) return;
+            try {
+              console.log("[MNIT][network] request.timeout", { method: settings.method || "GET", timeout: timeout });
+            } catch (ignored) { /* Logging must not affect the request. */ }
+            finish({ error: "网络请求等待超时（" + timeout + " 秒）" });
+          });
+        }
+      } catch (ignored) {
+        watchdog = null;
+      }
       var req = NSMutableURLRequest.requestWithURL(NSURL.URLWithString(url));
       req.setHTTPMethod(settings.method || "GET");
-      req.setTimeoutInterval(settings.timeout || 12);
+      req.setTimeoutInterval(timeout);
       var headers = settings.headers || {};
       Object.keys(headers).forEach(function (key) {
         req.setValueForHTTPHeaderField(headers[key], key);
@@ -116,7 +142,7 @@
             message = "";
           }
           if (message) {
-            resolve({ error: message });
+            finish({ error: message });
             return;
           }
           var status;
@@ -127,14 +153,14 @@
           }
           var text = dataToString(data);
           if (status >= 400) {
-            resolve({
+            finish({
               error: "HTTP " + status + (text ? " " + text.slice(0, 160) : ""),
               status: status,
               text: text,
             });
             return;
           }
-          resolve({ status: status, text: text });
+          finish({ status: status, text: text });
         },
       );
     });

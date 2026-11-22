@@ -21,6 +21,7 @@
     }
 
     function request(dc, pageNo, blocks) {
+      blocks = blocks || [];
       if (!blocks.length) return true;
       var docMd5 = String(dc.docMd5);
       var key = docMd5 + ":" + pageNo;

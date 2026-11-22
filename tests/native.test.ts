@@ -29,6 +29,7 @@ type Providers = {
 type PageFinder = {
   isMoving(page: unknown): boolean;
   anyMoving(pages: Array<{ view: unknown }>): boolean;
+  layers(page: { subviews: unknown[] }, bounds: Box): unknown[];
 };
 type Renderer = {
   create(config: {
@@ -152,8 +153,8 @@ beforeAll(() => {
       colorWithHexString: () => ({}),
     },
     UIFont: {
-      fontWithNameSize: () => ({}),
-      systemFontOfSize: () => ({}),
+      fontWithNameSize: (_name: string, size: number) => ({ size }),
+      systemFontOfSize: (size: number) => ({ size }),
     },
     NSData: undefined,
   });
@@ -446,7 +447,7 @@ describe("TextBlocks", () => {
     ]);
   });
 
-  it("公式行参与翻译，不与相邻正文合并", () => {
+  it("快速模式跳过公式行，并保留相邻正文", () => {
     const rows: Row[] = [
       makeRow("E = mc^2 + 3.5", 50, 700, 200),
       makeRow("Body paragraph starts here", 50, 660, 400),
@@ -454,10 +455,29 @@ describe("TextBlocks", () => {
     ];
     const result = blocks.build(rows, { x: 0, y: 0, width: 500, height: 720 });
 
-    expect(result.map((block) => block.text)).toEqual([
-      "E = mc^2 + 3.5",
+    expect(result.filter((block) => !block.hasMath && !block.pureMath).map((block) => block.text)).toEqual([
       "Body paragraph starts here and continues on this line.",
     ]);
+  });
+
+  it("公式字形不扩大正文行的矩形和字号估算高度", () => {
+    const text = "Text Γ";
+    const row = Array.from(text).map((character, index) => ({
+      char: character.charCodeAt(0),
+      rect: {
+        x: 50 + index * 5,
+        y: 600,
+        width: character === "Γ" ? 38 : 5,
+        height: character === "Γ" ? 51 : 18,
+      },
+    }));
+    const result = blocks.build([row], { x: 0, y: 0, width: 500, height: 720 });
+
+    expect(result).toHaveLength(1);
+    expect(result[0].rect.height).toBe(18);
+    expect(result[0].rect.width).toBe(25);
+    expect(result[0].height).toBe(18);
+    expect(result[0].hasMath).toBe(true);
   });
 });
 
@@ -520,6 +540,56 @@ describe("Renderer", () => {
     expect(page.subviews[2]).not.toBe(lastLayer);
     expect(page.subviews[2].backgroundColor).not.toBeNull();
     expect((page.subviews[3] as unknown as { text: string }).text).toBe("译文");
+  });
+
+  it("相同原文字高的单行块与多行块使用相同字号", () => {
+    const page = new MockUIView({ x: 0, y: 0, width: 600, height: 800 });
+    const runtime = renderer.create({
+      service: { get: (_docMd5: string, _pageNo: number, text: string) => `译:${text}` },
+      getSettings: () => ({ minScale: 0.55 }),
+    });
+    runtime.attach(page, page.bounds, [], "page");
+    runtime.render(
+      [
+        { id: "single", text: "one line", rect: { x: 20, y: 600, width: 300, height: 60 }, height: 16, lines: 1 },
+        { id: "multi", text: "multiple lines", rect: { x: 20, y: 500, width: 300, height: 100 }, height: 16, lines: 3 },
+      ],
+      "doc",
+      1,
+      page.bounds,
+      page.bounds,
+    );
+
+    const labelFonts = page.subviews
+      .filter((view) => view instanceof MockUIView && (view as unknown as { text?: string }).text)
+      .map((view) => (view as unknown as { font: { size: number } }).font.size);
+    expect(labelFonts).toEqual([19, 19]);
+  });
+
+  it("绘制含公式块的译文", () => {
+    const page = new MockUIView({ x: 0, y: 0, width: 600, height: 800 });
+    const runtime = renderer.create({
+      service: { get: () => "错误的公式译文" },
+      getSettings: () => ({ minScale: 0.55 }),
+    });
+    runtime.attach(page, page.bounds, [], "page");
+    const result = runtime.render(
+      [{
+        id: "formula",
+        text: "E = mc^2",
+        rect: { x: 20, y: 600, width: 300, height: 30 },
+        height: 12,
+        hasMath: true,
+      }],
+      "doc",
+      1,
+      page.bounds,
+      page.bounds,
+    );
+
+    expect(result.translated).toBe(1);
+    expect(page.subviews).toHaveLength(2);
+    expect((page.subviews[1] as unknown as { text: string }).text).toBe("错误的公式译文");
   });
 
   it("重复刷新复用同一批视图，也不重复插入", () => {
@@ -676,5 +746,24 @@ describe("PageFinder", () => {
 
     expect(pageFinder.isMoving(page)).toBe(false);
     expect(readKeys).toEqual([]);
+  });
+
+  it("捕获原始页面图片时跳过插件的整页译文层", () => {
+    const bounds = { x: 0, y: 0, width: 600, height: 800 };
+    const original = {
+      description: () => "<UIImageView: 0x1>",
+      frame: bounds,
+      hidden: false,
+      alpha: 1,
+    };
+    const translated = {
+      description: () => "<UIImageView: 0x2>",
+      frame: bounds,
+      hidden: false,
+      alpha: 1,
+      accessibilityIdentifier: "top.museday.imtrans.page-overlay",
+    };
+
+    expect(pageFinder.layers({ subviews: [original, translated] }, bounds)).toEqual([original]);
   });
 });

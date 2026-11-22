@@ -71,6 +71,33 @@ export function App() {
   const [glossaryBusy, setGlossaryBusy] = useState(false);
   const glossaryScope = useRef("");
   const [glossaryLoaded, setGlossaryLoaded] = useState(false);
+  const pageBlockRequests = useRef(new Map<string, { pending: boolean; retryAt: number }>());
+
+  const fetchPageBlocks = (next: AddonState) => {
+    const pageContext = next["document"];
+    if (!pageContext?.docMd5 || pageContext.pageNo < 1) return;
+    const key = `${pageContext.docMd5}:${pageContext.pageNo}`;
+    const attempt = pageBlockRequests.current.get(key) || { pending: false, retryAt: 0 };
+    if (attempt.pending || Date.now() < attempt.retryAt) return;
+    attempt.pending = true;
+    pageBlockRequests.current.set(key, attempt);
+
+    const unavailable = () => bridge.setPageBlocks({
+      docMd5: pageContext.docMd5,
+      pageNo: pageContext.pageNo,
+      status: "unavailable",
+      blocks: [],
+    });
+
+    bridge.loadPageBlocks(pageContext.docMd5, pageContext.pageNo)
+      .then((payload) => bridge.setPageBlocks(payload).then(() => true))
+      .catch(() => unavailable().then(() => false))
+      .catch(() => false)
+      .then((loaded) => {
+        attempt.pending = false;
+        attempt.retryAt = loaded ? Number.POSITIVE_INFINITY : Date.now() + 10000;
+      });
+  };
 
   const applyMode = (next: PanelMode) => {
     modeRef.current = next;
@@ -117,6 +144,7 @@ export function App() {
         .getState()
         .then((next) => {
           if (!active) return;
+          fetchPageBlocks(next);
           failures.current = 0;
           if (pollError.current) {
             pollError.current = false;

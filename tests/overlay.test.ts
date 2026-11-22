@@ -8,7 +8,7 @@ type Overlay = {
   start(): void;
   refresh(): boolean;
   stop(): void;
-  snapshot(): { enabled: boolean; page: number };
+  snapshot(): { enabled: boolean; page: number; totalBlocks: number };
 };
 
 type Settings = { enabled: boolean; provider: string; mode: string };
@@ -25,6 +25,7 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
   const busyCalls: BusyCall[] = [];
   let precisePending = options?.precisePending ?? 0;
   let preciseNotify: (() => void) | null = null;
+  let preciseTranslate: unknown;
   type FakeTimer = { interval: number; repeats: boolean; fn: () => void; live: boolean };
   const timers: FakeTimer[] = [];
   const view = { hidden: false, bounds: { x: 0, y: 0, width: 600, height: 800 } };
@@ -91,6 +92,14 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
         ? [{ id: "b0", text: "Hello", rect: { x: 10, y: 700, width: 100, height: 12 }, height: 12 }]
         : []),
     },
+    MNITPageBlocks: {
+      toFastBlocks: (blocks: Array<{ index: number; text: string; rect: Box }>) => blocks.map((block) => ({
+        id: `mn-${block.index}`,
+        text: block.text,
+        rect: block.rect,
+        height: block.rect.height,
+      })),
+    },
     MNITPageRequests: {
       create: () => ({
         request() {},
@@ -101,8 +110,9 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
       }),
     },
     MNITPreciseOverlay: {
-      create: (config: { notify?: () => void }) => {
+      create: (config: { notify?: () => void; translateTypst?: unknown }) => {
         preciseNotify = config.notify ?? null;
+        preciseTranslate = config.translateTypst;
         return {
           update: () => ({
             translated: 0,
@@ -164,10 +174,15 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
   const overlay = scope.MNITOverlay.create({
     getWindow: () => null,
     getSettings: () => settings,
+    getPageBlocks: () => options?.withPage ? {
+      status: "ready",
+      blocks: [{ index: 0, text: "Hello", rect: { x: 10, y: 700, width: 100, height: 12 } }],
+    } : null,
     service: {
       get: () => "",
       cachePages: () => 0,
     },
+    translateTypst: () => Promise.resolve({ translations: {} }),
     peekTarget: {},
     hud: () => {},
   });
@@ -176,6 +191,7 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
     settings,
     busyCalls,
     setPrecisePending: (value: number) => { precisePending = value; },
+    preciseTranslate: () => preciseTranslate,
     notifyPrecise: () => { preciseNotify?.(); },
     fireOnce: () => {
       const timer = timers.filter((item) => !item.repeats && item.live).pop();
@@ -190,6 +206,11 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
 }
 
 describe("TranslationOverlay 生命周期", () => {
+  it("将视觉翻译回调传递到页面引擎", () => {
+    const { preciseTranslate } = harness();
+    expect(typeof preciseTranslate()).toBe("function");
+  });
+
   it("启动与刷新不因渲染器池变量遮蔽而抛错", () => {
     const { overlay, advance } = harness({ withPage: true });
 
@@ -197,6 +218,7 @@ describe("TranslationOverlay 生命周期", () => {
     advance(1000);
     expect(() => overlay.refresh()).not.toThrow();
     expect(overlay.snapshot().page).toBe(1);
+    expect(overlay.snapshot().totalBlocks).toBe(1);
     expect(overlay.snapshot().enabled).toBe(true);
   });
 
@@ -240,7 +262,7 @@ describe("TranslationOverlay 生命周期", () => {
     expect(busyCalls[busyCalls.length - 1]).toBe(true);
   });
 
-  it("翻译中切换回快速模式后眼睛停止往复变化", () => {
+  it("普通模式使用 MarginNote 识别块渲染并停止忙碌动画", () => {
     const { overlay, settings, advance, busyCalls } = harness({
       withPage: true,
       settings: { mode: "precise" },

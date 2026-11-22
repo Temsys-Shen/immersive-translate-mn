@@ -11,11 +11,10 @@ export type PageBlock = {
   kind?: string;
   text?: string;
   translation?: string;
+  typst?: string;
   rect: { x: number; y: number; width: number; height: number };
   size?: number;
 };
-
-const FONT_STACK = '("Libertinus Serif", "Noto Serif CJK SC", "STIX Two Math")';
 
 function escapeTypst(text: string): string {
   return String(text || "")
@@ -31,20 +30,6 @@ function escapeTypst(text: string): string {
     .replace(/\[/g, "\\[")
     .replace(/\]/g, "\\]")
     .replace(/`/g, "\\`");
-}
-
-// 粗体与斜体转成 Typst 标记，代码片段按原文输出。
-function inline(text: string): string {
-  const parts = String(text || "").split(/(\*\*[^*]+\*\*|__[^_]+__|`[^`]+`)/g);
-  return parts
-    .map((part) => {
-      if (!part) return "";
-      if (part.startsWith("**") && part.endsWith("**")) return "*" + escapeTypst(part.slice(2, -2)) + "*";
-      if (part.startsWith("__") && part.endsWith("__")) return "_" + escapeTypst(part.slice(2, -2)) + "_";
-      if (part.startsWith("`") && part.endsWith("`")) return "#raw(\"" + part.slice(1, -1).replace(/"/g, '\\"') + "\")";
-      return escapeTypst(part);
-    })
-    .join("");
 }
 
 // 中文按一字宽、西文按半字宽估算。
@@ -88,18 +73,29 @@ function sanitizeMath(source: string): string {
 }
 
 function blockBody(block: PageBlock): string {
+  if (block.kind === "rich") return String(block.typst || "").trim();
   const raw = sanitizeMath(String(block.translation || "").trim());
   const lines = raw.split(/\n+/).map((line) => line.trim()).filter(Boolean);
   if (!lines.length) return "";
-  if (block.kind === "heading") {
-    return "*" + inline(lines.join(" ").replace(/^[-*+•●▪◦]\s*/, "")) + "*";
-  }
-  const first = lines[0] ?? "";
-  if (/^(\s*)([-*+•●▪◦]|\d{1,3}[.)])\s+/.test(first)
-    || lines.every((line) => /^[-*+•●▪◦]\s+/.test(line))) {
-    return lines.map((line) => "- " + inline(line.replace(/^[-*+•●▪◦]\s+/, ""))).join("\n");
-  }
-  return lines.map(inline).join("\n");
+  return lines.map(escapeTypst).join("\\ ");
+}
+
+function richTextEstimate(source: string): string {
+  return String(source || "")
+    .replace(/#raw\s*\(\s*"((?:\\.|[^"\\])*)"\s*\)/g, (_match, value: string) => value.replace(/\\"/g, '"'))
+    .replace(/#(?:strong|emph|linebreak)\s*|[*_`$]/g, "")
+    .replace(/[\u005B\u005D]/g, "")
+    .replace(/\\([A-Za-z]+)/g, "$1")
+    .replace(/\\([\\{}])/g, "$1");
+}
+
+function richFontSizeFor(source: string, width: number, height: number, base: number): number {
+  const lines = richTextEstimate(source).split(/\n+/);
+  const lineWidths = lines.map(textWidth);
+  const requiredLines = lineWidths.reduce((count, lineWidth) =>
+    count + Math.max(1, Math.ceil(lineWidth / Math.max(1, width / Math.max(5.5, base || 12)))), 0);
+  const bounded = Math.min(base || 12, height, width / Math.max(1, ...lineWidths) * Math.max(5.5, base || 12));
+  return Math.max(5.5, Math.min(bounded, height / Math.max(1, requiredLines) / 1.32));
 }
 
 // 合成顺序：擦除块铺白底，译文块按原坐标绘制，公式块从原图取回像素。
@@ -113,7 +109,7 @@ export function buildTypstDocument(job: {
   const height = Math.max(1, Math.round(job.height));
   const parts: string[] = [];
   parts.push("#set page(width: " + width + "pt, height: " + height + "pt, margin: 0pt, fill: none)");
-  parts.push("#set text(font: " + FONT_STACK + ", size: 11pt, lang: \"zh\", fallback: true)");
+  parts.push('#set text(size: 11pt, lang: "zh", fallback: true)');
   parts.push("#set list(indent: 0pt, body-indent: 0.55em)");
   for (const block of job.blocks || []) {
     if (!block) continue;
@@ -132,7 +128,9 @@ export function buildTypstDocument(job: {
     const body = blockBody(block);
     if (!body) continue;
     const base = block.size || rect.height;
-    const size = fontSizeFor(String(block.translation || ""), rect.width, rect.height, base);
+    const size = block.kind === "rich"
+      ? richFontSizeFor(body, rect.width, rect.height, base)
+      : fontSizeFor(String(block.translation || ""), rect.width, rect.height, base);
     parts.push(
       "#place(top + left, dx: " + rect.x.toFixed(2) + "pt, dy: " + rect.y.toFixed(2) + "pt, " +
         "block(width: " + rect.width.toFixed(2) + "pt, height: " + rect.height.toFixed(2) + "pt, clip: true)[" +

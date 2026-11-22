@@ -61,7 +61,7 @@
 
     paragraphs.forEach(function (paragraph) {
       var translated = translations && translations[paragraph.id];
-      if (!translated) return;
+      if (!translated || (!translated.translation && !translated.typst)) return;
       var area = paragraph.textRect || paragraph.rect;
       if (!area) return;
       // 先擦整段文字区，覆盖字缝里的公式残片；再逐行擦除，覆盖行框外的字符边角。
@@ -93,10 +93,11 @@
         });
       }
       textBlocks.push({
-        kind: paragraph.heading ? "heading" : paragraph.bullet ? "list" : "body",
+        kind: translated.kind || (paragraph.heading ? "heading" : paragraph.bullet ? "list" : "body"),
         rect: area,
         text: paragraph.text,
-        translation: translated,
+        translation: translated.translation || "",
+        typst: translated.typst || "",
         size: paragraph.size,
       });
     });

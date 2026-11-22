@@ -67,6 +67,9 @@
         return {
           id: paragraph.id,
           text: paragraph.text,
+          recognitionLabel: paragraph.recognitionLabel || "",
+          recognitionText: paragraph.recognitionText || "",
+          recognitionIndex: paragraph.recognitionIndex,
           rect: toPixels(paragraph.rect, media, scale),
           band: toPixels(paragraph.band, media, scale),
           textRect: toPixels(paragraph.textRect, media, scale),
@@ -78,6 +81,7 @@
               text: row.text,
               rect: toPixels(row.rect, media, scale),
               band: toPixels(row.band, media, scale),
+              indent: row.rect && paragraph.rect ? Math.max(0, row.rect.x - paragraph.rect.x) * scale : 0,
               symbols: (row.symbols || []).map(function (rect) {
                 return toPixels(rect, media, scale);
               }).filter(Boolean),
@@ -101,6 +105,7 @@
     // 需要翻译的段落：公式段落、图区短标签与过短段落整段保留原始像素。
     function isTranslatable(paragraph) {
       if (!paragraph || paragraph.letters < 3) return false;
+      if (MNITPageBlocks.isAlgorithmLabel(paragraph.recognitionLabel)) return true;
       if (paragraph.mathRects && paragraph.mathRects.length && paragraph.letters < 12) return false;
       if (paragraph.sparse) return false;
       var compact = String(paragraph.text || "").replace(/\s+/g, " ").trim();
@@ -111,7 +116,11 @@
       return true;
     }
 
-    function run(page, key, name) {
+    function currentState(pageNo, key) {
+      return states[pageNo] && states[pageNo].key === key;
+    }
+
+    function run(page, key, name, pageBlocks) {
       var dc = config.currentDoc();
       if (!dc || !dc.document) throw new Error("未找到当前文档");
       var captured = MNITPageRaster.capture(page.pageView, page.bounds);
@@ -129,6 +138,16 @@
         var paragraphs = paragraphsOf(dc, page.pageNo, page.pageView);
         if (!paragraphs || !paragraphs.length) throw new Error("文本层没有可用段落");
         var scaled = toPixelParagraphs(paragraphs, media, raster.width);
+        var cleanBlocks = pageBlocks.status === "ready"
+          ? MNITPageBlocks.sanitize(pageBlocks.blocks)
+          : [];
+        if (cleanBlocks.length) {
+          var scale = media.width ? raster.width / media.width : 1;
+          scaled = MNITPageBlocks.fitParagraphs(scaled, cleanBlocks, function (rect) {
+            return toPixels(rect, media, scale);
+          });
+        }
+        scaled = MNITPageBlocks.sanitizeParagraphs(scaled);
         var targets = scaled.filter(isTranslatable);
         log("page.paragraphs", {
           page: page.pageNo,
@@ -140,26 +159,20 @@
         var items = targets.map(function (paragraph) {
           return { id: paragraph.id, text: paragraph.text };
         });
-        return config.service.translateBlocks(items, {
-          docMd5: page.docMd5,
-          pageNo: page.pageNo,
-          provider: settings.provider,
-        }).then(function (result) {
-          if (result && result.error) throw new Error(result.error);
-          var translations = {};
-          items.forEach(function (item) {
-            var value = config.service.get(page.docMd5, page.pageNo, item.text);
-            if (value) translations[item.id] = MNITLayerTranslate.cleanTofu(value);
-          });
+        function render(translations) {
+          if (!currentState(page.pageNo, key)) return Promise.resolve(null);
+          if (settings.mode === "precise") {
+            translations = MNITPageBlocks.fittingTranslations(scaled, translations);
+          }
           var blocks = MNITLayerCompose.composeBlocks(scaled, translations);
           var translated = Object.keys(translations).length;
-          log("page.translated", { page: page.pageNo, translated: translated, blocks: blocks.length });
           if (!translated) throw new Error("段落翻译结果为空");
           if (!config.typst) throw new Error("Typst 渲染通道未初始化");
           var env = { parentView: page.pageView, getWindow: config.getWindow };
           return config.typst.compose(raster.image, blocks, raster.width, raster.height, env)
             .then(function (image) {
               if (!image) throw new Error("版面合成失败：渲染返回空");
+              if (!currentState(page.pageNo, key)) return null;
               config.imageCache.write(name, image);
               config.imageView.show(page.pageNo, image, key);
               states[page.pageNo] = {
@@ -167,15 +180,73 @@
                 translated: translated, total: translated, retryAt: 0,
               };
               if (config.notify) config.notify();
-              return { status: "done", translated: translated, total: translated };
+              return image;
             });
+        }
+        var translationRequest;
+        if (settings.mode === "precise") {
+          if (!config.translateTypst) throw new Error("视觉模型翻译通道未初始化");
+          var visionItems = targets.map(function (paragraph) {
+            return {
+              id: paragraph.id,
+              label: paragraph.recognitionLabel,
+              text: paragraph.text,
+              rows: MNITPageBlocks.isAlgorithmLabel(paragraph.recognitionLabel)
+                ? (paragraph.rows || []).map(function (row) { return { indent: Math.round(row.indent || 0) }; })
+                : [],
+            };
+          });
+          log("translation.started", { page: page.pageNo, mode: "precise", targets: visionItems.length });
+          translationRequest = config.translateTypst(raster, visionItems, settings).then(function (result) {
+            if (currentState(page.pageNo, key)) states[page.pageNo].finalPending = true;
+            log("translation.received", {
+              page: page.pageNo,
+              translated: Object.keys(result && result.translations ? result.translations : {}).length,
+            });
+            return { typst: result && result.translations ? result.translations : {}, error: "" };
+          });
+        } else {
+          translationRequest = config.service.translateBlocks(items, {
+            docMd5: page.docMd5,
+            pageNo: page.pageNo,
+            provider: settings.provider,
+          }).then(function (result) {
+            if (result && result.error) throw new Error(result.error);
+            var plain = {};
+            items.forEach(function (item) {
+              var value = config.service.get(page.docMd5, page.pageNo, item.text);
+              if (value) plain[item.id] = MNITLayerTranslate.cleanTofu(value);
+            });
+            return { plain: plain };
+          });
+        }
+        return translationRequest.then(function (result) {
+          var translations = {};
+          if (result.plain) {
+            Object.keys(result.plain).forEach(function (id) {
+              translations[id] = { translation: result.plain[id], kind: "body" };
+            });
+          }
+          if (result.typst) {
+            Object.keys(result.typst).forEach(function (id) {
+              translations[id] = { typst: result.typst[id], kind: "rich" };
+            });
+          }
+          return render(translations);
+        }).then(function (image) {
+          if (!image) return { status: "stale", translated: 0, total: 0 };
+          var translated = states[page.pageNo].translated;
+          log("page.translated", { page: page.pageNo, translated: translated });
+          return { status: "done", translated: translated, total: translated };
         });
       }).catch(function (error) {
+        if (!currentState(page.pageNo, key)) return { status: "stale", translated: 0, total: 0 };
         states[page.pageNo] = {
           key: key, status: "error",
           error: String((error && error.message) || error).slice(0, 300),
           retryAt: Date.now() + 15000,
         };
+        config.imageView.hide(page.pageNo);
         log("page.failed", { page: page.pageNo, error: String((error && error.message) || error).slice(0, 200) });
         if (config.notify) config.notify();
         return { status: "error", translated: 0, total: 0, error: states[page.pageNo].error };
@@ -183,8 +254,21 @@
     }
 
     function request(page) {
-      // 版本号并入缓存键：版面算法变化后旧图不能复用。
-      var key = String(page.docMd5) + ":" + page.pageNo + ":v11";
+      var pageBlocks = config.getPageBlocks(page.docMd5, page.pageNo);
+      if (!pageBlocks) return { status: "pending", translated: 0, total: 0 };
+      var settings = config.getSettings();
+      var modeSettings = settings.mode === "precise"
+        ? [settings.visionApi, settings.visionBaseUrl, settings.visionModel,
+          MNITTranslationKeys.hash(settings.visionApiKey || ""), MNITVisionPrompt.TYPST_VERSION]
+        : [settings.provider];
+      var key = String(page.docMd5) + ":" + page.pageNo + ":v14:" + [
+        pageBlocks.version,
+        settings.mode,
+        settings.sourceLang,
+        settings.targetLang,
+        settings.imageMaxEdge,
+        modeSettings.join("|"),
+      ].join(":");
       var state = states[page.pageNo];
       if (state && state.key === key) {
         if (state.status === "done" && state.image) {
@@ -196,10 +280,11 @@
           return { status: "error", translated: 0, total: 0, error: state.error };
         }
       }
+      if (state && state.key !== key) config.imageView.hide(page.pageNo);
       var name = config.imageCache.key(page.docMd5, page.pageNo, key);
       states[page.pageNo] = { key: key, status: "pending", retryAt: 0 };
       if (config.notify) config.notify();
-      run(page, key, name);
+      run(page, key, name, pageBlocks);
       return { status: "pending", translated: 0, total: 0 };
     }
 

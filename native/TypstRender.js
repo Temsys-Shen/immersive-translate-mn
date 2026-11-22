@@ -101,15 +101,15 @@
           });
           return;
         }
-        if (!block.translation || block.translatable === false) return;
+        if ((!block.translation && !block.typst) || block.translatable === false) return;
         var text = String(block.translation).trim();
-        if (/^\d{1,4}$/.test(text) || /^第?\s*\d+\s*页$/.test(text)) return;
-        if (/\\begin\{|\\frac|\\sum|\\int|\\mathrel/.test(text)) return;
-        if (text.indexOf("$") >= 0 || text.indexOf("\\") >= 0) return;
+        if (!block.typst && (/^\d{1,4}$/.test(text) || /^第?\s*\d+\s*页$/.test(text))) return;
+        if (!block.typst && (/\\begin\{|\\frac|\\sum|\\int|\\mathrel/.test(text) || text.indexOf("$") >= 0 || text.indexOf("\\") >= 0)) return;
         out.push({
           kind: block.kind || (block.type === "title" ? "heading" : block.type === "list" ? "list" : "body"),
           rect: { x: sourceRect.x, y: sourceRect.y, width: sourceRect.width, height: sourceRect.height },
           translation: block.translation,
+          typst: block.typst,
           size: block.size,
         });
       });

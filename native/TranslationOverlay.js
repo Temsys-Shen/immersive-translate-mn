@@ -12,6 +12,8 @@
       mainPath: config.mainPath,
       hud: config.hud,
       typst: config.typst,
+      getPageBlocks: config.getPageBlocks,
+      translateTypst: config.translateTypst,
     });
     var peekControl = MNITPeekControl.create({
       peekTarget: config.peekTarget,

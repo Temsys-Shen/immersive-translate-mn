@@ -205,7 +205,7 @@
       blocks.forEach(function (block) {
         var value = config.service.get(docMd5, pageNo, block.text);
         texts[block.id] = value;
-        parts.push(block.id, block.text, value, block.rect.x, block.rect.y,
+        parts.push(block.id, block.text, value, Boolean(block.hasMath || block.pureMath), block.rect.x, block.rect.y,
           block.rect.width, block.rect.height);
       });
       var nextKey = parts.join("|");
@@ -232,9 +232,8 @@
         }
         var rect = MNITGeometry.toView(block.rect, media, bounds);
         if (!rect || rect.width < 6 || rect.height < 4) return;
-        var start = block.lines === 1
-          ? Math.min(26, Math.max(7, rect.height / 1.35))
-          : MNITLayout.estimateSize(block.height * scaleY);
+        // Single-line and multi-line blocks use the same source glyph-height scale.
+        var start = MNITLayout.estimateSize(block.height * scaleY);
         var measured = cachedFit(text, rect.width, rect.height, start);
         var pair = viewFor(block);
         var offsetX = rect.x - bounds.x;

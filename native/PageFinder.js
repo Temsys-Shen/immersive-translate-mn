@@ -137,6 +137,7 @@
     return (page.subviews || []).filter(function (view) {
       var name = className(view);
       if (name !== "UIImageView" && name !== "CGPdfTiledView") return false;
+      if (view.accessibilityIdentifier === "top.museday.imtrans.page-overlay") return false;
       if (view.hidden || view.alpha === 0) return false;
       return ["x", "y", "width", "height"].every(function (key) {
         return Math.abs(Number(view.frame[key]) - bounds[key]) <= 0.01;

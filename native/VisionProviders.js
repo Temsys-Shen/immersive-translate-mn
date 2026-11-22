@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- provider request formats share response parsing and translation behavior. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -27,6 +28,9 @@
   // 提示词单独维护在 VisionPrompt 模块，这里只做取用，避免两处文本不一致。
   function prompt(settings, meta) {
     if (typeof MNITVisionPrompt === "undefined" || !MNITVisionPrompt) return "";
+    if (meta && meta.operation === "typst" && typeof MNITVisionPrompt.typstPrompt === "function") {
+      return MNITVisionPrompt.typstPrompt(settings || {}, meta.blocks || []);
+    }
     return MNITVisionPrompt.prompt(settings || {}, meta);
   }
 
@@ -66,7 +70,7 @@
             { text: text },
             { inline_data: { mime_type: raster.mediaType, data: raster.base64 } },
           ] }],
-          generationConfig: { temperature: 0 },
+          generationConfig: { temperature: 0, maxOutputTokens: 4096 },
         }),
       };
     }
@@ -76,6 +80,7 @@
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + settings.visionApiKey },
         body: JSON.stringify({
           model: model,
+          max_output_tokens: 4096,
           input: [{ role: "user", content: [
             { type: "input_text", text: text },
             { type: "input_image", image_url: raster.dataUrl },
@@ -90,6 +95,7 @@
       body: JSON.stringify({
         model: model,
         temperature: 0,
+        max_tokens: 4096,
         messages: [{ role: "user", content: [
           { type: "text", text: text },
           { type: "image_url", image_url: { url: raster.dataUrl } },
@@ -222,34 +228,49 @@
       return Promise.reject(error);
     }
     var meta = options && options.meta;
-    var trace = MNITTrace.begin("vision", "request.start", {
+    var requestStarted = Date.now();
+    var requestInfo = {
       api: api, model: String(settings.visionModel || ""),
       band: meta && meta.band ? meta.band + "/" + meta.bands : "1/1",
       image: (raster && raster.width) + "x" + (raster && raster.height),
       promptChars: prompt(settings, meta).length,
-    });
+    };
+    MNITTrace.write("vision", "request.start", requestInfo);
     return MNITProviders.request(spec.url, {
       method: "POST",
       headers: spec.headers,
       body: spec.body,
       timeout: 90,
     }).then(function (result) {
+      MNITTrace.write("vision", "request.response", {
+        ms: Date.now() - requestStarted,
+        status: result.status || 0,
+        error: result.error ? String(result.error).slice(0, 160) : "",
+        responseChars: String(result.text || "").length,
+      });
       if (result.error) {
-        trace.mark("request.failed", { error: String(result.error).slice(0, 160) });
         throw new Error("视觉服务请求失败：" + String(result.error).slice(0, 120));
       }
       var json;
       try {
         json = JSON.parse(result.text);
       } catch (error) {
-        trace.mark("request.unparsable", { bytes: String(result.text || "").length });
         throw new Error("视觉服务返回了无法解析的内容", { cause: error });
       }
       var text = extractText(api, json);
       if (!text) throw new Error("视觉服务返回了空结果");
-      trace.mark("request.done", { chars: text.length });
+      MNITTrace.write("vision", "request.parsed", {
+        ms: Date.now() - requestStarted,
+        chars: text.length,
+      });
       // 原始返回完整落盘，便于核对模型的块划分与提示词约束是否生效。
       MNITTrace.write("vision", "raw.output", { text: text });
+      if (meta && meta.operation === "typst") {
+        var expectedIds = (meta.blocks || []).map(function (block) { return String(block.id || ""); });
+        var translations = MNITVisionSchema.parseTypstTranslations(text, expectedIds);
+        MNITTrace.write("vision", "request.typst", { blocks: Object.keys(translations).length });
+        return { translations: translations };
+      }
       var parsed = MNITVisionSchema.parseBlocks(text);
       MNITTrace.write("vision", "parsed.blocks", {
         blocks: parsed.blocks.length,
@@ -257,6 +278,12 @@
         types: parsed.blocks.map(function (block) { return block.type; }).join(","),
       });
       return parsed;
+    }).catch(function (error) {
+      MNITTrace.write("vision", "request.failed", {
+        ms: Date.now() - requestStarted,
+        error: String((error && error.message) || error).slice(0, 200),
+      });
+      throw error;
     });
   }
 
@@ -307,9 +334,8 @@
   }
 
   return {
-    APIS: APIS, BASE_HINTS: BASE_HINTS, prompt: prompt, buildRequest: bodyFor,
-    extractText: extractText, parseModels: parseModels, modelsRequest: modelsRequest,
-    listModels: listModels, startModels: startModels, pingRequest: pingRequest,
-    translate: translate, test: test,
+    APIS: APIS, BASE_HINTS: BASE_HINTS, prompt: prompt, buildRequest: bodyFor, extractText: extractText,
+    parseModels: parseModels, modelsRequest: modelsRequest, listModels: listModels,
+    startModels: startModels, pingRequest: pingRequest, translate: translate, test: test,
   };
 });

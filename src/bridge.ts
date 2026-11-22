@@ -44,6 +44,7 @@ export interface AddonState {
   settings: Settings;
   status: Status | null;
   immersive: boolean;
+  document?: { docMd5: string; pageNo: number } | null;
   glossaryScopeKey?: string;
   visionTest?: VisionTestState;
   visionModels?: VisionModelsState;
@@ -98,6 +99,7 @@ export interface GlossarySaveInput {
 
 export interface Bridge {
   getState(): Promise<AddonState>;
+  loadPageBlocks(docMd5: string, pageNo: number): Promise<PageBlocksInput>;
   setEnabled(enabled: boolean): Promise<AddonState>;
   setPanelMode(mode: PanelMode): Promise<AddonState>;
   updateSettings(patch: Partial<Settings>): Promise<AddonState>;
@@ -106,6 +108,19 @@ export interface Bridge {
   listVisionModels(query: VisionModelQuery): Promise<AddonState>;
   getGlossary(): Promise<GlossaryState>;
   saveGlossary(input: GlossarySaveInput): Promise<GlossaryState>;
+  setPageBlocks(input: PageBlocksInput): Promise<void>;
+}
+
+export interface PageBlocksInput {
+  docMd5: string;
+  pageNo: number;
+  status: "ready" | "unavailable";
+  blocks: Array<{
+    index: number;
+    text: string;
+    label: string;
+    rect: { x: number; y: number; width: number; height: number };
+  }>;
 }
 
 const PROVIDERS: Provider[] = ["auto", "bing", "google"];
@@ -142,6 +157,10 @@ export function isAddonState(value: unknown): value is AddonState {
   if (!isRecord(value)) return false;
   if (!isSettings(value.settings)) return false;
   if (value.status !== null && !isRecord(value.status)) return false;
+  if (value["document"] !== undefined && value["document"] !== null) {
+    if (!isRecord(value["document"])) return false;
+    if (typeof value["document"]["docMd5"] !== "string" || typeof value["document"]["pageNo"] !== "number") return false;
+  }
   if (value.glossaryScopeKey !== undefined && typeof value.glossaryScopeKey !== "string") {
     return false;
   }
@@ -220,6 +239,25 @@ export function createBridge(): Bridge {
     getState() {
       return request("getState");
     },
+    loadPageBlocks(docMd5, pageNo) {
+      return mn.api<{ pages?: Array<{ page?: number; blocks?: Array<{ index?: number; text?: string; label?: string; rect?: { x?: number; y?: number; width?: number; height?: number } }> }> }>(
+        `/documents/${encodeURIComponent(docMd5)}/pages?start=${pageNo}&end=${pageNo}&blocks=1`,
+      ).then((response) => {
+        if (response.error) throw new Error(response.error.message || "无法读取页面识别块");
+        const page = response.pages?.find((item) => item.page === pageNo);
+        const blocks = (page?.blocks || []).flatMap((block, order) => {
+          const rect = block.rect;
+          if (!rect || ![rect.x, rect.y, rect.width, rect.height].every((value) => typeof value === "number" && Number.isFinite(value))) return [];
+          return [{
+            index: typeof block.index === "number" ? block.index : order,
+            text: typeof block.text === "string" ? block.text : "",
+            label: typeof block.label === "string" ? block.label : "",
+            rect: { x: rect.x!, y: rect.y!, width: rect.width!, height: rect.height! },
+          }];
+        });
+        return { docMd5, pageNo, status: "ready", blocks };
+      });
+    },
     setEnabled(enabled) {
       return request("setEnabled", { enabled });
     },
@@ -243,6 +281,9 @@ export function createBridge(): Bridge {
     },
     saveGlossary(input) {
       return glossary("saveGlossary", input);
+    },
+    setPageBlocks(input) {
+      return mn.call<void>("setPageBlocks", input);
     },
   };
 }

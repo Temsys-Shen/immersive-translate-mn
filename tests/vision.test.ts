@@ -20,6 +20,7 @@ type VisionSchema = {
   toMediaRect(bbox: Box, media: Box): Box;
   normalizeBlocks(raw: unknown): Block[];
   parseBlocks(text: string): { blocks: Block[]; page: Box | null; truncated: boolean };
+  parseTypstTranslations(text: string, expectedIds: string[]): Record<string, string>;
 };
 type LayoutCorrect = {
   LEVELS: Record<string, { px: number; py: number; bottom: number }>;
@@ -77,6 +78,16 @@ beforeAll(() => {
 });
 
 describe("VisionSchema", () => {
+  it("按输入块标识解析 Typst 结果并拒绝未授权标记", () => {
+    const result = schema.parseTypstTranslations(JSON.stringify({ blocks: [
+      { id: "p1", typst: "*标题*" },
+      { id: "p2", typst: "#set page(width: 1000pt)" },
+      { id: "foreign", typst: "不应接收" },
+    ] }), ["p1", "p2"]);
+
+    expect(result).toEqual({ p1: "*标题*" });
+  });
+
   it("解析带 ```json 围栏的模型输出，跳过空块", () => {
     const text = [
       "这里是说明文字",

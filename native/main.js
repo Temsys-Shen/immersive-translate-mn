@@ -51,6 +51,8 @@ JSB.require("PageComposer");
 JSB.require("PageBands");
 JSB.require("PageRaster");
 JSB.require("PageImageCache");
+JSB.require("PageBlocks");
+JSB.require("PageBlockStore");
 JSB.require("CacheControl");
 JSB.require("PageImageView");
 try { JSB.require("TypstCompiler"); } catch (error) { /* 编译模块缺失时退回内置合成 */ }
@@ -64,6 +66,7 @@ JSB.require("OverlayRender");
 JSB.require("OverlayEngine");
 JSB.require("TranslationOverlay");
 JSB.require("PanelBridge");
+JSB.require("AddonContext");
 var MNITAddon = (function () {
   function hud(addon, message) {
     try {
@@ -82,77 +85,15 @@ var MNITAddon = (function () {
     }
   }
 
-  // 术语表作用域：优先使用学习集，缺少学习集时回退到当前文档。
-  function resolveScope(addon) {
-    var studyId;
-    var docMd5 = "";
-    try {
-      var study = Application.sharedInstance().studyController(addon.window);
-      studyId = studySetId(study);
-      var document = study && study.readerController
-        ? study.readerController.currentDocumentController
-        : null;
-      if (document && document.docMd5) docMd5 = String(document.docMd5);
-    } catch (error) {
-      studyId = "";
-      docMd5 = "";
-    }
-    if (studyId) {
-      return {
-        scope: "studySet",
-        key: "studySet:" + studyId,
-      };
-    }
-    if (docMd5) {
-      return {
-        scope: "document",
-        key: "document:" + docMd5,
-      };
-    }
-    return { scope: "none", key: "" };
-  }
-
-  // 学习集标识：宿主在不同版本上暴露的属性名不一致，逐个尝试。
-  function studySetId(study) {
-    if (!study) return "";
-    var candidates = [study.topicid, study.topicId, study.notebookId];
-    var controller = study.notebookController;
-    if (controller) {
-      candidates.push(controller.topicid);
-      candidates.push(controller.notebookId);
-      candidates.push(controller.identifier);
-    }
-    for (var index = 0; index < candidates.length; index++) {
-      var value = candidates[index];
-      if (value === undefined || value === null) continue;
-      var text = String(value);
-      if (text) return text;
-    }
-    return "";
-  }
-
   function snapshot(addon) {
     return {
       settings: addon.settings || MNITSettings.load(),
       status: addon.overlay ? addon.overlay.snapshot() : null,
       immersive: immersiveMode(addon),
+      document: addon.pageBlockStore.document(addon.window),
       glossaryScopeKey: addon.service ? addon.service.glossaryScopeKey() : "",
       visionTest: addon.visionTest || { status: "idle", ok: false, error: "" }, visionModels: addon.visionModels || { status: "idle", models: [], error: "" },
     };
-  }
-  function glossaryPath(addon) {
-    try {
-      var root = MNITTranslationFiles.cacheRoot({ mainPath: addon.mainPath });
-      return root ? root + "/glossary.json" : "";
-    } catch (error) {
-      return "";
-    }
-  }
-  // 当前作用域与当前术语集合并官方条目后的生效术语。
-  function userGlossaryEntries(addon) {
-    var target = resolveScope(addon);
-    if (!target || !target.key) return [];
-    return MNITGlossaryState.activeEntries(function () { return target; }, glossaryPath(addon));
   }
   function setEnabled(addon, value) {
     addon.settings.enabled = Boolean(value);
@@ -189,6 +130,10 @@ var MNITAddon = (function () {
   function handle(addon, name, payload) {
     addon.settings = MNITSettings.normalize(addon.settings || MNITSettings.load());
     if (name === "getState") return snapshot(addon);
+    if (name === "setPageBlocks") {
+      addon.pageBlockStore.set(payload || {});
+      return null;
+    }
     if (name === "setEnabled") {
       setEnabled(addon, payload && payload.enabled);
       return snapshot(addon);
@@ -251,12 +196,15 @@ var MNITAddon = (function () {
           addon.mainPath = mainPath;
 
           addon.settings = MNITSettings.load();
+          addon.pageBlockStore = MNITPageBlockStore.create(function () {
+            if (addon.overlay) addon.overlay.refresh();
+          });
           addon.visionTest = { status: "idle", ok: false, error: "" }; addon.visionModels = { status: "idle", models: [], error: "" };
           addon.service = MNITTranslationService.create({
             mainPath: mainPath,
-            scopeResolver: function () { return resolveScope(addon); },
+            scopeResolver: function () { return MNITAddonContext.resolveScope(addon); },
             glossaryProvider: function () {
-              return userGlossaryEntries(addon);
+              return MNITAddonContext.userGlossaryEntries(addon);
             },
             getSettings: function () { return addon.settings; },
           });
@@ -272,6 +220,15 @@ var MNITAddon = (function () {
             typst: addon.typst,
             getSettings: function () { return addon.settings; },
             service: addon.service,
+            translateTypst: function (raster, items, settings) {
+              return MNITVision.translate(raster, {
+                settings: settings || {},
+                meta: { operation: "typst", blocks: items || [] },
+              });
+            },
+            getPageBlocks: function (docMd5, pageNo) {
+              return addon.pageBlockStore.get(docMd5, pageNo);
+            },
             peekTarget: addon,
             mainPath: mainPath,
             setPeekAnchor: function (index) { setPeekAnchor(addon, index); },
@@ -319,7 +276,6 @@ var MNITAddon = (function () {
         documentWillClose: function () { if (self.overlay) self.overlay.suspend(); },
 
         queryAddonCommandStatus: function () {
-          MNITTypstDebug.run(self, self.mainPath);
           return {
             image: "icon.png",
             object: self,

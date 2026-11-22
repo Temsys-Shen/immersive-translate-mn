@@ -143,7 +143,11 @@
           : null;
         if (!bounds || !media) return;
         if (Number(MNITPageFinder.read(candidate.view, "rotation")) !== 0) return;
-        var pageBlocks = load(dc, pageNo, candidate.view);
+        var recognized = config.getPageBlocks
+          ? config.getPageBlocks(docMd5, pageNo)
+          : null;
+        if (!recognized || recognized.status !== "ready") return;
+        var pageBlocks = MNITPageBlocks.toFastBlocks(recognized.blocks);
         if (!pageBlocks.length) return;
         active[String(pageNo)] = true;
         var renderer = pool.rendererFor(pageNo);
@@ -185,7 +189,6 @@
         if (!config.service.get(docMd5, currentPageNo, block.text)) pending++;
       });
       status.pending = pending;
-      if (!pending && requests) requests.prefetch(dc, currentPageNo + 1);
       return true;
     }
 

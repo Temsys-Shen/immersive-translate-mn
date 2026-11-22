@@ -15,6 +15,7 @@
       var view = new UIImageView({ x: 0, y: 0, width: 10, height: 10 });
       view.userInteractionEnabled = false;
       view.opaque = true;
+      view.accessibilityIdentifier = "top.museday.imtrans.page-overlay";
       pageView.addSubview(view);
       entry = { view: view, page: pageView, bounds: null, key: "" };
       pages[pageNo] = entry;

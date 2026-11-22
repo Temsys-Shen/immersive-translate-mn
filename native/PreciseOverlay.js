@@ -15,7 +15,9 @@
       notify: config.notify,
       typst: config.typst,
       service: config.service,
+      translateTypst: config.translateTypst,
       currentDoc: config.currentDoc,
+      getPageBlocks: config.getPageBlocks,
     });
 
     function update(candidates, currentPageNo, docMd5) {
@@ -26,7 +28,7 @@
       var current = null;
       (candidates || []).forEach(function (candidate) {
         var pageNo = candidate.pageNo;
-        if (!isFinite(pageNo) || pageNo < 1) return;
+        if (!isFinite(pageNo) || pageNo < 1 || pageNo !== currentPageNo) return;
         var bounds = MNITGeometry.rect(candidate.view.bounds);
         if (!bounds) return;
         if (Number(MNITPageFinder.read(candidate.view, "rotation")) !== 0) return;

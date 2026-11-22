@@ -129,17 +129,16 @@ describe("PreciseOverlay 原文对照", () => {
     expect(overlay.hidden).toBe(false);
   });
 
-  it("长按期间新到位的页图保持隐藏", () => {
+  it("精准模式只为当前页生成页图，避免预取相邻页", () => {
     const { precise, pageView, candidates } = setup();
     precise.update(candidates, 1, "doc");
     precise.peek(1);
 
     precise.update([...candidates, { pageNo: 2, view: pageView }], 1, "doc");
-    expect(pageView.subviews).toHaveLength(2);
-    expect(pageView.subviews[1].hidden).toBe(true);
+    expect(pageView.subviews).toHaveLength(1);
 
     precise.peek(3);
-    expect(pageView.subviews[1].hidden).toBe(false);
+    expect(pageView.subviews[0].hidden).toBe(false);
   });
 
   it("手势取消后保持隐藏，松开后恢复", () => {

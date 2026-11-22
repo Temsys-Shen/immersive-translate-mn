@@ -36,10 +36,17 @@
 
   function parseRows(rows) {
     var G = geometry();
+    var pageHeights = (rows || []).map(function (row) {
+      return G.median((row || []).map(function (item) {
+        var box = item && G.nativeRect(item.rect);
+        return box ? box.height : 0;
+      }).filter(function (height) { return height > 0; }));
+    }).filter(function (height) { return height > 0; });
+    var typicalHeight = G.median(pageHeights);
     var parsed = [];
     (rows || []).forEach(function (row) {
       if (!row || !row.length) return;
-      var chars = [];
+      var items = [];
       row.forEach(function (item) {
         if (!item) return;
         var code = null;
@@ -53,13 +60,45 @@
           ch = fromCodePoint(code);
         }
         if (!ch) return;
-        var box = G.nativeRect(item.rect);
-        if (!box && !/\s/.test(ch)) return;
-        chars.push({ code: code, ch: ch, rect: box });
+        items.push({ code: code, ch: ch, rect: G.nativeRect(item.rect) });
+      });
+      var text = items.map(function (item) { return item.ch; }).join("");
+      var M = math();
+      var spans = M && typeof M.spans === "function" ? M.spans(text) : [];
+      var positions = [];
+      var offset = 0;
+      items.forEach(function (item) {
+        positions.push({ start: offset, end: offset + item.ch.length });
+        offset += item.ch.length;
+      });
+      var advances = [];
+      for (var index = 1; index < items.length; index++) {
+        var previous = items[index - 1].rect;
+        var current = items[index].rect;
+        if (!previous || !current) continue;
+        var advance = current.x - previous.x;
+        if (advance > 0 && advance < (typicalHeight || 20) * 2) advances.push(advance);
+      }
+      var typicalAdvance = G.median(advances);
+      var chars = [];
+      items.forEach(function (item, index) {
+        var position = positions[index];
+        var isMath = spans.some(function (span) {
+          return span.start < position.end && span.end > position.start;
+        });
+        var box = item.rect;
+        if (box && typicalHeight > 0 && box.height > typicalHeight * 1.6) box = null;
+        if (box && box.width > (typicalHeight || 20) * 1.8) {
+          var next = items[index + 1] && items[index + 1].rect;
+          var width = next ? next.x - box.x : typicalAdvance;
+          if (!isFinite(width) || width <= 0 || width > (typicalHeight || 20) * 2) width = typicalAdvance;
+          if (width > 0) box = { x: box.x, y: box.y, width: width, height: box.height };
+        }
+        if (!isMath && !box && !/\s/.test(item.ch)) return;
+        chars.push({ code: item.code, ch: item.ch, rect: isMath ? null : box });
       });
       var visible = chars.filter(function (item) { return item.rect; });
       if (!visible.length) return;
-      var text = chars.map(function (item) { return item.ch; }).join("");
       if (!text.trim()) return;
       var line = {
         chars: chars,
@@ -141,6 +180,7 @@
       height: G.median(rows.map(function (row) { return row.height; })),
       lines: rows.length,
       pureMath: pure,
+      hasMath: Boolean(formula || (M && typeof M.spans === "function" && M.spans(text).length)),
     };
   }
 
