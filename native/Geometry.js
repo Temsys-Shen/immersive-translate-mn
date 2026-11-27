@@ -55,22 +55,6 @@
     return { x: x, y: y, width: far - x, height: top - y };
   }
 
-  function toView(box, media, bounds) {
-    box = rect(box);
-    media = rect(media);
-    bounds = rect(bounds);
-    if (!box || !media || !bounds) return null;
-    var sx = bounds.width / media.width;
-    var sy = bounds.height / media.height;
-    if (Math.abs(sx / sy - 1) > 0.01) return null;
-    return {
-      x: bounds.x + (box.x - media.x) * sx,
-      y: bounds.y + (media.y + media.height - box.y - box.height) * sy,
-      width: box.width * sx,
-      height: box.height * sy,
-    };
-  }
-
   function median(values) {
     var list = (values || []).filter(function (value) {
       return isFinite(value);
@@ -84,5 +68,5 @@
     return Math.max(min, Math.min(max, value));
   }
 
-  return { rect: rect, nativeRect: nativeRect, union: union, intersect: intersect, toView: toView, median: median, clamp: clamp };
+  return { rect: rect, nativeRect: nativeRect, union: union, intersect: intersect, median: median, clamp: clamp };
 });

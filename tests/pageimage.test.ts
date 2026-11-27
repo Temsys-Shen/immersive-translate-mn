@@ -10,7 +10,9 @@ type Cache = {
   root: string;
   key(docMd5: string, pageNo: number, hash: string): string;
   write(name: string, image: unknown): boolean;
+  writePng(name: string, image: unknown): boolean;
   read(name: string): unknown;
+  readPng(name: string): unknown;
   clearPage(docMd5: string, pageNo: number): number;
   clearDocument(docMd5: string): number;
   clear(): number;
@@ -75,12 +77,28 @@ function setup(): Harness {
           return true;
         },
       }),
+      pngData: () => ({
+        writeToFileAtomically: (target: string) => {
+          files.set(target, "PNG");
+          return true;
+        },
+      }),
     }),
     names,
   };
 }
 
 describe("PageImageCache 页图缓存", () => {
+  it("精准译文使用 PNG 保留透明背景", () => {
+    const harness = setup();
+    const cache = harness.create();
+    const name = cache.key("doc", 1, "alpha");
+    cache.writePng(name, harness.image());
+
+    expect([...harness.files.keys()]).toEqual(["/cache/pages/doc_1_alpha.png"]);
+    expect(cache.readPng(name)).toEqual({ image: true });
+  });
+
   it("按页清除只影响同一文档同一页", () => {
     const harness = setup();
     const cache = harness.create();

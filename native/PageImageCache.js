@@ -19,6 +19,10 @@
       return root + "/" + key + ".jpg";
     }
 
+    function pngPathOf(key) {
+      return root + "/" + key + ".png";
+    }
+
     function legacyPathOf(key) {
       return root + "/" + key + ".png";
     }
@@ -49,6 +53,21 @@
       }
     }
 
+    // 精准译文必须保留透明背景；转成 JPEG 会把空白区域压成白色，
+    // 相邻区域交叠时会盖住另一段译文。
+    function writePng(name, image) {
+      if (!image || typeof image.pngData !== "function") return false;
+      try {
+        ensureDir(root);
+        var data = image.pngData();
+        if (!data) return false;
+        data.writeToFileAtomically(pngPathOf(name), true);
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
     function readFile(file) {
       if (!NSFileManager.defaultManager().fileExistsAtPath(file)) return null;
       var data = NSData.dataWithContentsOfFile(file);
@@ -59,6 +78,14 @@
     function read(name) {
       try {
         return readFile(pathOf(name)) || readFile(legacyPathOf(name));
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function readPng(name) {
+      try {
+        return readFile(pngPathOf(name));
       } catch (error) {
         return null;
       }
@@ -109,7 +136,8 @@
     }
 
     return {
-      root: root, pathOf: pathOf, key: key, write: write, read: read,
+      root: root, pathOf: pathOf, pngPathOf: pngPathOf, key: key,
+      write: write, writePng: writePng, read: read, readPng: readPng,
       clearPage: clearPage, clearDocument: clearDocument, clear: clear,
     };
   }

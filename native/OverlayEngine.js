@@ -9,12 +9,6 @@
   function create(config) {
     var enabled = false;
     var timer = null;
-    var pool = MNITOverlayPages.create({
-      service: config.service,
-      translateTypst: config.translateTypst,
-      getSettings: config.getSettings,
-      hud: config.hud,
-    });
     var precise = MNITPreciseOverlay.create({
       getSettings: config.getSettings,
       getWindow: config.getWindow,
@@ -22,7 +16,7 @@
       notify: scheduleRefresh,
       typst: config.typst,
       service: config.service,
-      translateTypst: config.translateTypst,
+      preciseService: config.preciseService,
       currentDoc: function () {
         var study = Application.sharedInstance().studyController(config.getWindow());
         return study && study.readerController ? study.readerController.currentDocumentController : null;
@@ -31,7 +25,6 @@
     });
     var peek = { place: function () {}, hide: function () {}, detach: function () {} };
     var pageKey = "";
-    var lastErrorKey = "";
     var settleTimer = null;
     var lastGeometry = null;
     var stableSince = 0;
@@ -45,35 +38,16 @@
     };
     var render = MNITOverlayRender.create({
       config: config,
-      pool: pool,
       precise: precise,
-      requests: null,
       status: status,
       getPeek: function () { return peek; },
     });
-    var requests = MNITPageRequests.create({
-      service: config.service,
-      getSettings: config.getSettings,
-      loadBlocks: function (dc, pageNo) {
-        var view = MNITPageFinder.findPage(dc.view, pageNo);
-        return view ? render.load(dc, pageNo, view) : null;
-      },
-      onError: function (message, key) {
-        status.lastError = message;
-        if (!message) return;
-        if (lastErrorKey === key) return;
-        lastErrorKey = key;
-        config.hud("翻译失败：" + message.slice(0, 60));
-      },
-    });
-    render.setRequests(requests);
 
     function attachPeek(control) {
       if (control) peek = control;
     }
 
     function applyPeek(hidden) {
-      pool.each("peek", hidden ? 1 : 3);
       precise.peek(hidden ? 1 : 3);
     }
 
@@ -105,10 +79,9 @@
       cancelSettle();
       lastGeometry = null;
       stableSince = 0;
-      pool.clear();
       precise.clear();
-      render.resetCache();
-      peek.detach();
+      // 页面状态刷新期间只隐藏按钮，保留已挂载的视图，下一轮即可恢复显示。
+      peek.hide();
       pageKey = "";
       status.page = 0;
       status.totalBlocks = 0;
@@ -128,7 +101,7 @@
         return false;
       }
       if (dc.isSelectionText) {
-        pool.each("hide");
+        precise.detach();
         peek.hide();
         return false;
       }
@@ -151,8 +124,6 @@
       var docMd5 = String(dc.docMd5);
       var key = docMd5 + ":" + currentPageNo;
       if (key !== pageKey) {
-        requests.cancelPage(pageKey);
-        requests.cancelPrefetch();
         pageKey = key;
         status.lastError = "";
       }
@@ -164,15 +135,12 @@
       } catch (error) { /* dump */ }
       var candidates = render.scan(pages, windowBounds);
       if (!candidates.length) {
-        pool.release({});
+        precise.clear();
         peek.hide();
         status.page = 0;
         return false;
       }
-      if (config.getSettings().mode === "precise") {
-        return render.renderPrecise(candidates, currentPageNo, docMd5, windowBounds);
-      }
-      return render.renderFast(candidates, dc, currentPageNo, docMd5, windowBounds);
+      return render.renderPages(candidates, currentPageNo, docMd5, windowBounds);
     }
 
     function start() {
@@ -185,8 +153,6 @@
       cancelSettle();
       if (timer) timer.invalidate();
       timer = null;
-      requests.cancelPage(pageKey);
-      pool.each("detach");
       precise.detach();
       peek.detach();
       lastGeometry = null;
@@ -201,7 +167,6 @@
     function stop() {
       cancelSettle();
       enabled = false;
-      requests.cancelPage(pageKey);
       suspend();
       reset();
     }
@@ -213,10 +178,12 @@
         settings.visionApi,
         settings.visionBaseUrl,
         settings.visionModel,
-        String(settings.visionApiKey || "").slice(-6),
+        MNITTranslationKeys.hash(settings.visionApiKey || ""),
+        settings.reasoningPolicy,
         settings.sourceLang,
         settings.targetLang,
         settings.imageMaxEdge,
+        settings.precisionScope,
       ].join("|");
     }
     var lastTranslationSignature = translationSignature(config.getSettings());
@@ -226,8 +193,6 @@
       var nextSignature = translationSignature(settings);
       if (nextSignature !== lastTranslationSignature) {
         lastTranslationSignature = nextSignature;
-        requests.reset();
-        pool.clear();
         precise.clear();
         status.lastError = "";
         status.pending = 0;
@@ -236,12 +201,8 @@
     }
 
     function invalidate() {
-      requests.reset();
       status.lastError = "";
-      lastErrorKey = "";
-      pool.clear();
       precise.clear();
-      render.resetCache();
       pageKey = "";
       refresh();
     }
@@ -270,6 +231,7 @@
       refresh: refresh,
       setSettings: setSettings,
       invalidate: invalidate,
+      retry: function () { if (precise.retry) precise.retry(); refresh(); },
       snapshot: snapshot,
       isEnabled: function () { return enabled; },
     };

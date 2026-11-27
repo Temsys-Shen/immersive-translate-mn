@@ -1,3 +1,4 @@
+/* eslint max-lines: ["error", 380] */
 (function (root, factory) {
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -212,12 +213,39 @@
         }
       }
       function imagesReady(callback) {
-        var script = "(function(){if(window.__mnAligned!==true)return 'false';" +
-          "var i=document.images;if(!i.length)return 'true';" +
-          "for(var n=0;n<i.length;n++){if(!i[n].complete)return 'false';}return 'true';})()";
+        // UIWebView 的 JavaScript 返回值在不同系统版本上表现不一致。统一返回
+        // JSON 状态，保留旧版测试与宿主可能返回的 true 字符串兼容性。
+        var script = "(function(){" +
+          "var i=document.images&&document.images[0];" +
+          "var result={readyState:document.readyState||''," +
+          "aligned:window.__mnAligned===true," +
+          "stage:window.__mnAlignStage||''," +
+          "error:window.__mnAlignError||''," +
+          "complete:i?i.complete:true," +
+          "naturalWidth:i?i.naturalWidth:0," +
+          "naturalHeight:i?i.naturalHeight:0};" +
+          "return JSON.stringify(result);})()";
         try {
           webview.evaluateJavaScript(script, function (raw) {
-            callback(String(raw) === "true");
+            var text = String(raw || "");
+            if (text === "true") { callback(true); return; }
+            var status;
+            try { status = JSON.parse(text); } catch (error) { /* keep status empty */ }
+            if (status && typeof MNITTrace !== "undefined" && MNITTrace.write) {
+              MNITTrace.write("compose", "align.status", {
+                stage: status.stage,
+                error: status.error,
+                readyState: status.readyState,
+                aligned: status.aligned,
+                complete: status.complete,
+                naturalWidth: status.naturalWidth,
+                naturalHeight: status.naturalHeight,
+                phase: phase,
+                phaseTicks: phaseTicks,
+                totalTicks: totalTicks,
+              });
+            }
+            callback(Boolean(status && status.aligned && status.complete));
           });
         } catch (error) {
           callback(false);
@@ -267,7 +295,7 @@
                 } catch (error) {
                   MNITTrace.write("align", "placement.raw", { text: text.slice(0, 400) });
                 }
-              },
+              }
             );
           } catch (error) { /* ignore */ }
           NSTimer.scheduledTimerWithTimeInterval(0.1, false, function () {

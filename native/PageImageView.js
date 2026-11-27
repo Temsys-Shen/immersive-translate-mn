@@ -14,10 +14,10 @@
       if (entry) detach(pageNo);
       var view = new UIImageView({ x: 0, y: 0, width: 10, height: 10 });
       view.userInteractionEnabled = false;
-      view.opaque = true;
+      view.opaque = false;
       view.accessibilityIdentifier = "top.museday.imtrans.page-overlay";
       pageView.addSubview(view);
-      entry = { view: view, page: pageView, bounds: null, key: "" };
+      entry = { view: view, page: pageView, bounds: null, key: "", regions: {} };
       pages[pageNo] = entry;
       return entry;
     }
@@ -28,7 +28,8 @@
       var off;
       try { off = Boolean(entry.view.hidden); } catch (error) { off = false; }
       entry.view.frame = { x: 0, y: 0, width: bounds.width, height: bounds.height };
-      if (off && entry.view.image) entry.view.hidden = peekHidden;
+      Object.keys(entry.regions).forEach(function (id) { layoutRegion(entry, entry.regions[id]); });
+      if (off && (entry.view.image || Object.keys(entry.regions).length)) entry.view.hidden = peekHidden;
       return entry;
     }
 
@@ -51,9 +52,56 @@
       return true;
     }
 
+    function layoutRegion(entry, region) {
+      if (!entry.bounds) return;
+      var r = region.rect, sx = entry.bounds.width / region.media.width, sy = entry.bounds.height / region.media.height;
+      var frame = { x: r.x * sx, y: r.y * sy, width: r.width * sx, height: r.height * sy };
+      if (region.mask) region.mask.frame = frame;
+      region.view.frame = frame;
+    }
+    function raiseRegions(entry) {
+      Object.keys(entry.regions).forEach(function (id) {
+        try { entry.view.bringSubviewToFront(entry.regions[id].view); } catch (error) { /* z-order */ }
+      });
+    }
+    function showRegion(pageNo, id, image, rect, media, key) {
+      var entry = pages[pageNo];
+      if (!entry || !image) return false;
+      var region = entry.regions[id];
+      if (!region) {
+        // 白底和后合成的透明译文分开存放。相邻段落允许轻微信封交叠，
+        // 所有白底保持在译文下方后，交叠不会再裁掉上一段文字。
+        var mask = new UIView({ x: 0, y: 0, width: 1, height: 1 });
+        mask.userInteractionEnabled = false;
+        mask.opaque = true;
+        mask.backgroundColor = UIColor.whiteColor();
+        entry.view.addSubview(mask);
+        var view = new UIImageView({ x: 0, y: 0, width: 1, height: 1 });
+        view.userInteractionEnabled = false;
+        view.opaque = false;
+        entry.view.addSubview(view);
+        region = { view: view, mask: mask };
+        entry.regions[id] = region;
+      }
+      region.rect = rect; region.media = media;
+      if (region.key !== key) { region.view.image = image; region.key = key; }
+      layoutRegion(entry, region);
+      entry.view.hidden = peekHidden;
+      // 后到达的白底不能盖住已有译文。
+      raiseRegions(entry);
+      return true;
+    }
+
     function hide(pageNo) {
       var entry = pages[pageNo];
-      if (entry) entry.view.hidden = true;
+      if (entry) {
+        entry.view.hidden = true;
+        Object.keys(entry.regions).forEach(function (id) {
+          try { entry.regions[id].view.removeFromSuperview(); } catch (error) { /* detached */ }
+          try { entry.regions[id].mask.removeFromSuperview(); } catch (error) { /* detached */ }
+        });
+        entry.regions = {};
+      }
     }
 
     function detach(pageNo) {
@@ -73,7 +121,7 @@
       peekHidden = state === 1 || state === 2;
       Object.keys(pages).forEach(function (pageNo) {
         var entry = pages[pageNo];
-        if (entry) entry.view.hidden = peekHidden || !entry.view.image;
+        if (entry) entry.view.hidden = peekHidden || (!entry.view.image && !Object.keys(entry.regions).length);
       });
     }
 
@@ -90,7 +138,7 @@
 
     return {
       attach: attach,
-      show: show,
+      show: show, showRegion: showRegion,
       hide: hide,
       detach: detach,
       release: release,

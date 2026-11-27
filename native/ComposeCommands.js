@@ -21,13 +21,14 @@
       var previous = "";
       try { previous = String(NSString.stringWithContentsOfFileEncoding(path, 4) || ""); } catch (error) { previous = ""; }
       var line = new Date().toISOString() + " [web] " + String(message).slice(0, 400) + "\n";
-      var data = NSData.dataWithStringEncoding(String(previous + line), 4);
+      var data = NSData.dataWithStringEncoding(String(previous.slice(-64000) + line), 4);
       if (data) data.writeToFileAtomically(path, true);
     } catch (error) { /* 日志失败不影响渲染 */ }
   }
 
   function handle(addon, name, payload) {
-    if (name !== "composeTake" && name !== "composeDone" && name !== "composeFail" && name !== "composeLog") {
+    if (name === "composeRole") return { renderOnly: false };
+    if (name !== "composeHeartbeat" && name !== "composeTake" && name !== "composeDone" && name !== "composeFail" && name !== "composeLog") {
       return null;
     }
     if (!addon.composeQueue) {
@@ -42,8 +43,13 @@
       }
       return { ok: true };
     }
+    if (name === "composeHeartbeat") return { ok: addon.composeQueue.heartbeat(payload.id, payload.owner) };
     if (name === "composeTake") {
-      var taken = addon.composeQueue.take();
+      if (payload && payload.worker === false && !payload.renderOnly) {
+        if (addon.composeHost) addon.composeHost.ensure();
+        return {};
+      }
+      var taken = addon.composeQueue.take(payload && payload.owner);
       return taken || {};
     }
     var id = payload && payload.id;
@@ -51,16 +57,16 @@
       return { error: { code: "BAD_JOB", message: "缺少任务标识" } };
     }
     if (name === "composeDone") {
-      addon.composeQueue.done(String(id), payload && payload.base64);
-      return { ok: true };
+      return { ok: addon.composeQueue.done(String(id), payload && payload.skipped ? { skipped: true, reason: String(payload.reason || "该区域保留原文") } : payload && payload.base64, payload && payload.owner) };
     }
-    addon.composeQueue.fail(String(id), payload && payload.message);
+    addon.composeQueue.fail(String(id), payload && payload.message, payload && payload.owner);
     return { ok: true };
   }
 
   // 装配渲染队列与隐藏宿主。提交任务时若面板长时间未轮询，拉起隐藏宿主。
   function setup(addon, dispatch) {
     var queue = MNITComposeQueue.create({
+      onTimeout: function () { if (addon.composeHost) addon.composeHost.teardown(); },
       notify: function () {
         if (addon.panelBridge) addon.panelBridge.refresh();
       },

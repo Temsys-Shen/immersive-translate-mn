@@ -23,14 +23,18 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
     ...options?.settings,
   };
   const busyCalls: BusyCall[] = [];
+  const peekPlaceCalls: boolean[] = [];
+  const peekDetachCalls: (() => void)[] = [];
+  const renderedPages: number[] = [];
   let precisePending = options?.precisePending ?? 0;
   let preciseNotify: (() => void) | null = null;
-  let preciseTranslate: unknown;
+  let preciseService: unknown;
   type FakeTimer = { interval: number; repeats: boolean; fn: () => void; live: boolean };
   const timers: FakeTimer[] = [];
   const view = { hidden: false, bounds: { x: 0, y: 0, width: 600, height: 800 } };
   const media = { x: 0, y: 0, width: 600, height: 800 };
-  const pageView: unknown = options?.withPage ? view : null;
+  let pageView: unknown = options?.withPage ? view : null;
+  let hasDocument = true;
   let now = 0;
   const context = vm.createContext({
     JSON,
@@ -46,15 +50,16 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
     Date: { now: () => now },
     Application: {
       sharedInstance: () => ({
+        documentPath: "/documents",
         studyController: () => ({
           readerController: {
-            currentDocumentController: {
+            currentDocumentController: hasDocument ? {
               docMd5: "doc",
               currPageNo: 1,
               isSelectionText: false,
               document: { textContentsForPageNo: () => [] },
               view: { subviews: options?.withPage ? [view] : [] },
-            },
+            } : null,
           },
         }),
       }),
@@ -67,6 +72,12 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
           invalidate() { timer.live = false; },
         };
       },
+    },
+    NSUserDefaults: {
+      standardUserDefaults: () => ({
+        stringForKey: () => "",
+        setObjectForKey: () => undefined,
+      }),
     },
     MNITPageFinder: {
       listPages: () => (options?.withPage ? [{ pageNo: 1, view }] : []),
@@ -87,60 +98,27 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
       union: () => (options?.withPage ? media : null),
       intersect: () => (options?.withPage ? media : null),
     },
-    MNITTextBlocks: {
-      build: () => (options?.withPage
-        ? [{ id: "b0", text: "Hello", rect: { x: 10, y: 700, width: 100, height: 12 }, height: 12 }]
-        : []),
-    },
-    MNITPageBlocks: {
-      toFastBlocks: (blocks: Array<{ index: number; text: string; rect: Box }>) => blocks.map((block) => ({
-        id: `mn-${block.index}`,
-        text: block.text,
-        rect: block.rect,
-        height: block.rect.height,
-      })),
-    },
-    MNITPageRequests: {
-      create: () => ({
-        request() {},
-        prefetch() {},
-        cancelPage() {},
-        cancelPrefetch() {},
-        reset() {},
-      }),
-    },
     MNITPreciseOverlay: {
-      create: (config: { notify?: () => void; translateTypst?: unknown }) => {
+      create: (config: { notify?: () => void; preciseService?: unknown }) => {
         preciseNotify = config.notify ?? null;
-        preciseTranslate = config.translateTypst;
+        preciseService = config.preciseService;
         return {
-          update: () => ({
-            translated: 0,
-            pending: precisePending,
-            error: "",
-            current: { translated: 1, total: 1 },
-          }),
+          update: (_candidates: unknown[], pageNo: number) => {
+            renderedPages.push(pageNo);
+            return {
+              translated: 0,
+              pending: precisePending,
+              error: "",
+              status: precisePending > 0 ? "pending" : "done",
+              current: { translated: 1, total: 1 },
+            };
+          },
           peek: () => false,
           detach: () => {},
           clear: () => {},
-          reset: () => {},
-          forget: () => {},
+          retry: () => {},
         };
       },
-    },
-    MNITOverlayPages: {
-      create: () => ({
-        rendererFor: () => ({
-          attach() {},
-          render: () => ({ translated: 0, clipped: 0 }),
-          detach() {},
-          hide() {},
-          peek() {},
-        }),
-        release() {},
-        each() {},
-        clear() {},
-      }),
     },
     MNITOverlayBounds: {
       windowRect: () => (options?.withPage ? media : null),
@@ -148,13 +126,15 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
     },
     MNITPeekControl: {
       create: () => ({
-        place() {},
+        place(_window: unknown, _region: unknown, visible: boolean) {
+          peekPlaceCalls.push(visible);
+        },
         hide() {},
         setPressed() {},
         setBusy(value: boolean) { busyCalls.push(value); },
         handleGesture() {},
         handlePanGesture() {},
-        detach() {},
+        detach() { peekDetachCalls.push(() => {}); },
         isVisible: () => false,
         getAnchor: () => 4,
       }),
@@ -162,9 +142,9 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
     MNITOverlayRegion: {
       compute: () => (options?.withPage ? { x: 0, y: 0, width: 600, height: 800, blocks: [] } : null),
     },
-    MNITRenderer: { create: () => ({}) },
+    MNITTextLayerDump: { dump: () => undefined },
   });
-  for (const name of ["OverlayRender", "OverlayEngine", "TranslationOverlay"]) {
+  for (const name of ["TranslationKeys", "OverlayRender", "OverlayEngine", "TranslationOverlay"]) {
     const path = fileURLToPath(new URL(`../native/${name}.js`, import.meta.url));
     vm.runInContext(readFileSync(path, "utf8"), context);
   }
@@ -182,7 +162,7 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
       get: () => "",
       cachePages: () => 0,
     },
-    translateTypst: () => Promise.resolve({ translations: {} }),
+    preciseService: { translate: () => Promise.resolve() },
     peekTarget: {},
     hud: () => {},
   });
@@ -190,8 +170,11 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
     overlay,
     settings,
     busyCalls,
+    peekPlaceCalls,
+    peekDetachCalls,
+    renderedPages,
     setPrecisePending: (value: number) => { precisePending = value; },
-    preciseTranslate: () => preciseTranslate,
+    preciseService: () => preciseService,
     notifyPrecise: () => { preciseNotify?.(); },
     fireOnce: () => {
       const timer = timers.filter((item) => !item.repeats && item.live).pop();
@@ -202,16 +185,17 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
     },
     advance: (ms: number) => { now += ms; },
     setPage: (value: unknown) => { pageView = value; },
+    setDocument: (value: boolean) => { hasDocument = value; },
   };
 }
 
 describe("TranslationOverlay 生命周期", () => {
   it("将视觉翻译回调传递到页面引擎", () => {
-    const { preciseTranslate } = harness();
-    expect(typeof preciseTranslate()).toBe("function");
+    const { preciseService } = harness();
+    expect(preciseService()).toHaveProperty("translate");
   });
 
-  it("启动与刷新不因渲染器池变量遮蔽而抛错", () => {
+  it("启动与刷新不因渲染分支合并而抛错", () => {
     const { overlay, advance } = harness({ withPage: true });
 
     expect(() => overlay.start()).not.toThrow();
@@ -220,6 +204,20 @@ describe("TranslationOverlay 生命周期", () => {
     expect(overlay.snapshot().page).toBe(1);
     expect(overlay.snapshot().totalBlocks).toBe(1);
     expect(overlay.snapshot().enabled).toBe(true);
+  });
+
+  it("快速模式与精准模式共用区域渲染", () => {
+    const fast = harness({ withPage: true, settings: { mode: "fast" } });
+    fast.overlay.start();
+    fast.advance(1000);
+    expect(fast.overlay.refresh()).toBe(true);
+    expect(fast.renderedPages).toEqual([1]);
+
+    const precise = harness({ withPage: true, settings: { mode: "precise" } });
+    precise.overlay.start();
+    precise.advance(1000);
+    expect(precise.overlay.refresh()).toBe(true);
+    expect(precise.renderedPages).toEqual([1]);
   });
 
   it("精准模式正在翻译时眼睛进入呼吸状态，翻译结束退出", () => {
@@ -262,8 +260,8 @@ describe("TranslationOverlay 生命周期", () => {
     expect(busyCalls[busyCalls.length - 1]).toBe(true);
   });
 
-  it("普通模式使用 MarginNote 识别块渲染并停止忙碌动画", () => {
-    const { overlay, settings, advance, busyCalls } = harness({
+  it("精准翻译请求期间尚未产生译文时仍显示眼睛按钮", () => {
+    const { overlay, advance, peekPlaceCalls } = harness({
       withPage: true,
       settings: { mode: "precise" },
       precisePending: 1,
@@ -272,12 +270,36 @@ describe("TranslationOverlay 生命周期", () => {
     overlay.start();
     advance(1000);
     expect(overlay.refresh()).toBe(true);
-    expect(busyCalls[busyCalls.length - 1]).toBe(true);
+    expect(peekPlaceCalls[peekPlaceCalls.length - 1]).toBe(true);
+  });
 
-    settings.mode = "fast";
-    advance(600);
+  it("刷新精准模式页面状态时不会卸载眼睛按钮", () => {
+    const { overlay, advance, peekDetachCalls, setDocument } = harness({
+      withPage: true,
+      settings: { mode: "precise" },
+      precisePending: 1,
+    });
+
+    overlay.start();
+    advance(1000);
     expect(overlay.refresh()).toBe(true);
-    expect(busyCalls[busyCalls.length - 1]).toBe(false);
+    const detachCount = peekDetachCalls.length;
+    setDocument(false);
+    expect(overlay.refresh()).toBe(false);
+    expect(peekDetachCalls).toHaveLength(detachCount);
+  });
+
+  it("快速模式的忙碌动画同样由区域翻译状态决定", () => {
+    const { overlay, advance, busyCalls } = harness({
+      withPage: true,
+      settings: { mode: "fast" },
+      precisePending: 1,
+    });
+
+    overlay.start();
+    advance(1000);
+    expect(overlay.refresh()).toBe(true);
+    expect(busyCalls[busyCalls.length - 1]).toBe(true);
   });
 
   it("停止后再次启动保持可用", () => {
@@ -287,5 +309,4 @@ describe("TranslationOverlay 生命周期", () => {
     overlay.stop();
     expect(() => overlay.start()).not.toThrow();
   });
-
 });

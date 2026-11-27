@@ -188,6 +188,27 @@
     return lines;
   }
 
+  // 全页正文字号：文本层里出现次数最多的字符高度。
+  // 段落矩形高度往往覆盖多行，不能当作字高；这里按字符高度取众数。
+  function bodyHeight(rows) {
+    var counts = {};
+    var best = 0;
+    var bestCount = 0;
+    (rows || []).forEach(function (row) {
+      (row || []).forEach(function (item) {
+        var height = item && item.rect ? Number(item.rect.height) : 0;
+        if (!isFinite(height) || height <= 0) return;
+        var key = Math.round(height * 4) / 4;
+        counts[key] = (counts[key] || 0) + 1;
+        if (counts[key] > bestCount) {
+          bestCount = counts[key];
+          best = key;
+        }
+      });
+    });
+    return best;
+  }
+
   // 媒体坐标转像素坐标：媒体原点在左下，栅格原点在左上。
   function toPixels(lines, media, width) {
     var G = geometry();
@@ -221,5 +242,5 @@
     return out;
   }
 
-  return { build: build, toPixels: toPixels, median: median };
+  return { build: build, toPixels: toPixels, median: median, bodyHeight: bodyHeight };
 });

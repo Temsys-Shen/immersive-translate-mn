@@ -6,11 +6,12 @@
   var KEY = "top.museday.imtrans.settings";
   var MODES = ["fast", "precise"];
   var VISION_APIS = ["openai", "openai-responses", "anthropic", "gemini", "system-one"];
-  var PRECISION_LEVELS = ["standard", "corrected", "accurate"];
+  // 精准模式的精度档：仅公式把纯文本交给系统翻译，全部交给视觉模型。
+  var PRECISION_SCOPES = ["formula", "all"];
   var DEFAULTS = {
     enabled: false,
     provider: "auto",
-    minScale: 0.55,
+    fontScale: 0.8,
     panelMode: "workspace",
     peekAnchor: 4,
     mode: "fast",
@@ -19,7 +20,8 @@
     visionApiKey: "",
     visionModel: "",
     imageMaxEdge: 1600,
-    precisionLevel: "standard",
+    precisionScope: "formula",
+    reasoningPolicy: "auto",
     sourceLang: "auto",
     targetLang: "zh",
   };
@@ -47,8 +49,9 @@
     Object.keys(DEFAULTS).forEach(function (key) { settings[key] = DEFAULTS[key]; });
     settings.enabled = Boolean(source.enabled);
     settings.provider = knownProvider(source.provider) ? source.provider : "auto";
-    var scale = Number(source.minScale);
-    settings.minScale = isFinite(scale) ? Math.max(0.5, Math.min(0.8, scale)) : DEFAULTS.minScale;
+    // 旧版本记录的是最小字号比例，读取时按同值迁移到字号上限比例。
+    var scale = Number(source.fontScale !== undefined ? source.fontScale : source.minScale);
+    settings.fontScale = isFinite(scale) ? Math.max(0.3, Math.min(1, scale)) : DEFAULTS.fontScale;
     settings.panelMode = source.panelMode === "mini" ? "mini" : "workspace";
     var anchor = Math.round(Number(source.peekAnchor));
     settings.peekAnchor = isFinite(anchor) && anchor >= 0 && anchor <= 7 ? anchor : DEFAULTS.peekAnchor;
@@ -59,7 +62,8 @@
     settings.visionModel = text(source.visionModel, 200).trim();
     var edge = Math.round(Number(source.imageMaxEdge));
     settings.imageMaxEdge = isFinite(edge) ? Math.max(800, Math.min(3000, edge)) : DEFAULTS.imageMaxEdge;
-    settings.precisionLevel = pickEnum(source.precisionLevel, PRECISION_LEVELS, DEFAULTS.precisionLevel);
+    settings.precisionScope = pickEnum(source.precisionScope, PRECISION_SCOPES, DEFAULTS.precisionScope);
+    settings.reasoningPolicy = pickEnum(source.reasoningPolicy, ["auto", "off", "low"], "auto");
     settings.sourceLang = text(source.sourceLang, 20).trim() || DEFAULTS.sourceLang;
     settings.targetLang = text(source.targetLang, 20).trim() || DEFAULTS.targetLang;
     return settings;
@@ -93,7 +97,7 @@
     DEFAULTS: DEFAULTS,
     MODES: MODES,
     VISION_APIS: VISION_APIS,
-    PRECISION_LEVELS: PRECISION_LEVELS,
+    PRECISION_SCOPES: PRECISION_SCOPES,
     normalize: normalize,
     load: load,
     save: save,

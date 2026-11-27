@@ -137,34 +137,6 @@ export function TextField({
   );
 }
 
-export function ScaleSlider({
-  value,
-  disabled,
-  onChange,
-}: {
-  value: number;
-  disabled?: boolean;
-  onChange: (next: number) => void;
-}) {
-  const percent = Math.round(value * 100);
-  return (
-    <div className="scale">
-      <input
-        className="slider"
-        type="range"
-        min={50}
-        max={80}
-        step={5}
-        value={percent}
-        aria-label="最小字号比例"
-        disabled={disabled}
-        onChange={(event) => onChange(Number(event.target.value) / 100)}
-      />
-      <span className="scale-value num">{percent}%</span>
-    </div>
-  );
-}
-
 export function IconBroom() {
   // 图形取自 Phosphor Icons 的 Broom，MIT 许可，来源见 README。
   return (

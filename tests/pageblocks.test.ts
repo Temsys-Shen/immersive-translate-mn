@@ -7,7 +7,6 @@ import { describe, expect, it } from "vitest";
 type Rect = { x: number; y: number; width: number; height: number };
 type PageBlocks = {
   sanitize(blocks: Array<{ index?: number; text?: string; rect: Rect }>): Array<{ index: number; text: string; rect: Rect }>;
-  toFastBlocks(blocks: Array<{ index?: number; text?: string; label?: string; rect: Rect }>): Array<{ id: string; index: number; text: string; label: string; rect: Rect; height: number; hasMath: boolean; pureMath: boolean }>;
   fitParagraphs(paragraphs: Array<{ rect: Rect; textRect: Rect; rows: Array<{ rect: Rect; band: Rect }> }>, blocks: Array<{ rect: Rect }>, scaleRect: (rect: Rect) => Rect | null): Array<{ rect: Rect; textRect: Rect; rows: Array<{ rect: Rect | null; band: Rect | null }> }>;
   sanitizeParagraphs(paragraphs: Array<{ rect: Rect; textRect: Rect; rows: Array<{ rect: Rect | null; band: Rect | null } | null> }>): Array<{ rect: Rect; textRect: Rect; rows: Array<{ rect: Rect | null; band: Rect | null }> }>;
   isAlgorithmLabel(value: string): boolean;
@@ -35,22 +34,6 @@ describe("PageBlocks", () => {
 
     expect(result).toHaveLength(1);
     expect(result[0].text).toBe("outer");
-  });
-
-  it("快速模式保留全部识别块及原始矩形", () => {
-    const blocks = Array.from({ length: 16 }, (_item, index) => ({
-      index,
-      text: `Paragraph ${index}`,
-      label: "text",
-      rect: { x: 20 + index, y: 30 + index * 20, width: 180, height: 16 },
-    }));
-    blocks[1].rect = { x: 24, y: 38, width: 40, height: 8 };
-    const result = pageBlocks.toFastBlocks(blocks);
-
-    expect(result).toHaveLength(16);
-    expect(result[0].rect).toEqual(blocks[0].rect);
-    expect(result[1].rect).toEqual(blocks[1].rect);
-    expect(result[1].id).toBe("mn-1");
   });
 
   it("扣除交叠区域并保留面积最大的剩余矩形", () => {

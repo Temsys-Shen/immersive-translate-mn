@@ -35,27 +35,15 @@
     return value.length < 100 && /^([A-Z]\.|\d+(?:\.\d+)*\.?)\s+\S/.test(value);
   }
 
-  function dropNoise(rows, media) {
-    var G = geometry();
-    if (!rows.length) return rows;
-    var medianHeight = G.median(rows.map(function (row) { return row.height; }));
-    var heights = rows.map(function (row) { return row.height; }).sort(function (a, b) { return a - b; });
-    var typicalHeight = heights[Math.floor((heights.length - 1) * 0.75)] || medianHeight;
-    var topZone = media ? media.y + media.height * 0.91 : Infinity;
-    var bottomZone = media ? media.y + media.height * 0.22 : -Infinity;
+  // 噪声行过滤：页码行、纯符号行与期刊版权行。
+  function dropNoise(rows) {
     return rows.filter(function (row) {
       var compact = row.text.replace(/\s+/g, "");
       var trimmed = row.text.trim();
-      var inTopZone = row.rect.y + row.rect.height > topZone;
       if (/^[\dIVXLCDMivxlcdm.,\-–—()]+$/.test(compact)) return false;
       if (/^(ACM Trans\.|©|Copyright|All rights reserved|Permission to make digital|https?:\/\/doi\.org\/)/i.test(trimmed)) {
         return false;
       }
-      if (row.height < typicalHeight * 0.95 && inTopZone) return false;
-      if (row.height < typicalHeight * 0.95 && row.rect.y < (media ? media.y + media.height * 0.09 : -Infinity)) {
-        return false;
-      }
-      if (row.height < medianHeight * 0.6 && row.rect.y < bottomZone) return false;
       return true;
     });
   }

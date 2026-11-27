@@ -5,6 +5,8 @@ import { loadFonts } from "@myriaddreamin/typst.ts/dist/esm/options.init.mjs";
 import { createTypstRenderer } from "@myriaddreamin/typst.ts/renderer";
 import { initWasm as initResvg, Resvg } from "@resvg/resvg-wasm";
 
+import { regionDocument, OVERFLOW_MARKER, type Region } from "./region";
+import { UnsupportedMarkdown } from "./markdown";
 import { buildTypstDocument, type PageBlock , buildRestoreSvg} from "./document";
 
 type CompileJob = {
@@ -12,6 +14,7 @@ type CompileJob = {
   height: number;
   blocks: PageBlock[];
   base64Image: string;
+  region?: Region;
   compilerWasm: Uint8Array;
   rendererWasm: Uint8Array;
   resvgWasm: Uint8Array;
@@ -133,20 +136,28 @@ function engine(job: CompileJob) {
   return enginePromise;
 }
 
-export async function compile(job: CompileJob): Promise<string> {
+export type CompileResult = string | { skipped: true; reason: string };
+export async function compile(job: CompileJob): Promise<CompileResult> {
   const started = Date.now();
   try { console.log("[Typst][compiler]", "compile.start", { width: job.width, height: job.height, blocks: job.blocks.length, compilerWasm: job.compilerWasm.length, rendererWasm: job.rendererWasm.length, resvgWasm: job.resvgWasm.length, fonts: job.fonts.map((font) => font.length) }); } catch { /* ignore */ }
   const { compiler, renderer } = await engine(job);
-  const source = buildTypstDocument({ width: job.width, height: job.height, blocks: job.blocks });
+  await ensureResvg(job);
+  let source: string;
+  try {
+    source = job.region ? regionDocument(job.width, job.height, job.region) : buildTypstDocument({ width: job.width, height: job.height, blocks: job.blocks });
+  } catch (error) {
+    if (error instanceof UnsupportedMarkdown) return { skipped: true, reason: error.message };
+    throw error;
+  }
   (globalThis as { __typstSourcePreview?: string }).__typstSourcePreview = source.slice(0, 700);
   compiler.addSource("/main.typ", source);
   const result = await compiler.compile({
-    mainFilePath: "/main.typ",
-    root: "/",
-    format: CompileFormatEnum.vector,
-    diagnostics: "full",
+    mainFilePath: "/main.typ", root: "/", format: CompileFormatEnum.vector, diagnostics: "full",
   });
   (globalThis as { __typstDiagnostics?: unknown }).__typstDiagnostics = result.diagnostics;
+  if (job.region && result.hasError && JSON.stringify(result.diagnostics).includes(OVERFLOW_MARKER)) {
+    return { skipped: true, reason: "译文无法在可读字号范围内放入该区域" };
+  }
   if (result.hasError || !result.result) {
     try { console.log("[Typst][compiler]", "compile.failed", result.diagnostics); } catch { /* ignore */ }
     throw new Error("Typst 编译失败：" + JSON.stringify(result.diagnostics || []).slice(0, 300));
@@ -179,16 +190,21 @@ export async function compile(job: CompileJob): Promise<string> {
     base64Image: job.base64Image,
     blocks: job.blocks,
   });
-  const composed = openTag +
+  const composed = job.region ? rawSvg : openTag +
     '<image href="data:image/' + (job.base64Image.indexOf("iVBOR") === 0 ? "png" : "jpeg") + ';base64,' + job.base64Image +
     '" x="0" y="0" width="' + job.width + '" height="' + job.height + '"/>' +
     inner + restore + '</svg>';
   try { console.log("[Typst][compiler]", "svg.composed", { length: composed.length, elapsedMs: Date.now() - started }); } catch { /* ignore */ }
   await ensureResvg(job);
   const resvg = new Resvg(composed, { font: { fontBuffers: job.fonts, loadSystemFonts: false } });
-  const png = resvg.render().asPng();
-  try { console.log("[Typst][compiler]", "png.done", { bytes: png.length, elapsedMs: Date.now() - started }); } catch { /* ignore */ }
-  return bytesToBase64(png);
+  try {
+    const rendered = resvg.render();
+    try {
+      const png = rendered.asPng();
+      try { console.log("[Typst][compiler]", "png.done", { bytes: png.length, elapsedMs: Date.now() - started }); } catch { /* ignore */ }
+      return bytesToBase64(png);
+    } finally { rendered.free(); }
+  } finally { resvg.free(); }
 }
 
 (globalThis as unknown as Record<string, unknown>).MNITTypstCompiler = { compile, buildTypstDocument };

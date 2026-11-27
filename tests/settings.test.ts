@@ -5,8 +5,15 @@ import vm from "node:vm";
 import { beforeAll, describe, expect, it } from "vitest";
 
 type Settings = {
-  DEFAULTS: { provider: string; minScale: number; panelMode: string; peekAnchor: number };
-  normalize(value: unknown): { enabled: boolean; provider: string; minScale: number; panelMode: string; peekAnchor: number };
+  DEFAULTS: { provider: string; fontScale: number; panelMode: string; peekAnchor: number; precisionScope: string };
+  normalize(value: unknown): {
+    enabled: boolean;
+    provider: string;
+    fontScale: number;
+    panelMode: string;
+    peekAnchor: number;
+    precisionScope: string;
+  };
 };
 
 type Keys = {
@@ -56,9 +63,20 @@ describe("设置规范化", () => {
     expect(settings.normalize({ peekAnchor: 2 }).peekAnchor).toBe(2);
   });
 
-  it("把最小字号限制在 0.5 到 0.8", () => {
-    expect(settings.normalize({ minScale: 0.2 }).minScale).toBe(0.5);
-    expect(settings.normalize({ minScale: 0.95 }).minScale).toBe(0.8);
+  it("把字号上限限制在 0.3 到 1", () => {
+    expect(settings.normalize({ fontScale: 0.2 }).fontScale).toBe(0.3);
+    expect(settings.normalize({ fontScale: 1.4 }).fontScale).toBe(1);
+    expect(settings.normalize({ fontScale: 0.9 }).fontScale).toBe(0.9);
+  });
+
+  it("旧版最小字号按同值迁移为字号上限", () => {
+    expect(settings.normalize({ minScale: 0.55 }).fontScale).toBe(0.55);
+  });
+
+  it("精度档只接受仅公式与全部", () => {
+    expect(settings.normalize({}).precisionScope).toBe("formula");
+    expect(settings.normalize({ precisionScope: "all" }).precisionScope).toBe("all");
+    expect(settings.normalize({ precisionScope: "other" }).precisionScope).toBe("formula");
   });
 });
 

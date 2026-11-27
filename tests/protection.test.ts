@@ -56,7 +56,7 @@ describe("TextProtection 数学与术语保护", () => {
     expect(result.tokens).toHaveLength(1);
     expect(result.tokens[0].kind).toBe("math");
 
-    const restored = protection.restore("译:term @%0#$ has type", result.tokens);
+    const restored = protection.restore("译:term @%0%@ has type", result.tokens);
     expect(restored).toEqual({ ok: true, text: "译:term 𝑡 has type" });
   });
 
@@ -67,9 +67,9 @@ describe("TextProtection 数学与术语保护", () => {
     ]);
 
     expect(result.tokens.map((token) => token.kind)).toEqual(["glossary", "math", "glossary"]);
-    expect(result.text).toBe("@%0#$ @%1#$ @%2#$");
+    expect(result.text).toBe("@%0%@ @%1%@ @%2%@");
 
-    const restored = protection.restore("@%0#$ @%1#$ @%2#$", result.tokens);
+    const restored = protection.restore("@%0%@ @%1%@ @%2%@", result.tokens);
     expect(restored.ok).toBe(true);
     expect(restored.text).toBe("模型 𝑇 数据集");
   });
@@ -94,7 +94,7 @@ describe("TextProtection 数学与术语保护", () => {
   });
 
   it("全部候选标记冲突时跳过保护", () => {
-    const result = protection.protect("@% #$ @ @ # # \uE000 \uE001 model", [
+    const result = protection.protect("@% %@ @ @ # # \uE000 \uE001 model", [
       { source: "model", target: "模型" },
     ]);
 
@@ -126,7 +126,7 @@ describe("TextProtection 数学与术语保护", () => {
     const result = protection.protect("model", [
       { source: "model", target: "模型" },
     ]);
-    const restored = protection.restoreDetailed("@%0#$ 和 @%0#$", result.tokens);
+    const restored = protection.restoreDetailed("@%0%@ 和 @%0%@", result.tokens);
 
     expect(restored.ok).toBe(false);
     expect(restored.duplicated).toHaveLength(1);

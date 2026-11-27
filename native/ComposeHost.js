@@ -51,6 +51,7 @@
         created.panelWidth = 60;
         created.maxContentHeight = 60;
         created.onMessage = function (name, payload) {
+          if (name === "composeRole") return { renderOnly: true };
           return config.onMessage(name, payload);
         };
       } catch (error) {

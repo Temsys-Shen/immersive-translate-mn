@@ -21,9 +21,14 @@
       var pageNo = Number(payload && payload.pageNo);
       if (!docMd5 || !isFinite(pageNo) || pageNo < 1) return;
       var key = docMd5 + ":" + pageNo;
+      var normalized = payload.status === "ready" && Array.isArray(payload.blocks) ? payload.blocks : [];
+      var serialized = JSON.stringify([payload.status, normalized]);
+      var digest = MNITTranslationKeys.hash(serialized) + ":" + serialized.length;
+      if (pages[key] && pages[key].digest === digest) return;
       pages[key] = {
+        digest: digest,
         status: payload.status === "ready" ? "ready" : "unavailable",
-        blocks: payload.status === "ready" && Array.isArray(payload.blocks) ? payload.blocks : [],
+        blocks: normalized,
         version: (pages[key] ? pages[key].version : 0) + 1,
       };
       order = order.filter(function (item) { return item !== key; });

@@ -11,7 +11,7 @@ const STATE = {
   settings: {
     enabled: true,
     provider: "auto",
-    minScale: 0.55,
+    fontScale: 0.8,
     panelMode: "workspace",
     mode: "fast",
     visionApi: "openai",
@@ -19,7 +19,7 @@ const STATE = {
     visionApiKey: "",
     visionModel: "",
     imageMaxEdge: 1600,
-    precisionLevel: "standard",
+    precisionScope: "formula",
     renderEngine: "typst",
     sourceLang: "auto",
     targetLang: "zh",
@@ -50,7 +50,8 @@ describe("AddonState", () => {
 
   it("拒绝字段不合法的 settings", () => {
     expect(isAddonState({ ...STATE, settings: { ...STATE.settings, provider: "other" } })).toBe(false);
-    expect(isAddonState({ ...STATE, settings: { ...STATE.settings, minScale: "0.55" } })).toBe(false);
+    expect(isAddonState({ ...STATE, settings: { ...STATE.settings, fontScale: "0.8" } })).toBe(false);
+    expect(isAddonState({ ...STATE, settings: { ...STATE.settings, precisionScope: "other" } })).toBe(false);
     expect(isAddonState({ ...STATE, settings: { ...STATE.settings, panelMode: "full" } })).toBe(false);
   });
 

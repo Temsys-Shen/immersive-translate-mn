@@ -6,6 +6,7 @@
   function create(config) {
     var engine = MNITOverlayEngine.create({
       service: config.service,
+      preciseService: config.preciseService,
       getSettings: config.getSettings,
       getWindow: config.getWindow,
       setPeekAnchor: config.setPeekAnchor,
@@ -13,7 +14,6 @@
       hud: config.hud,
       typst: config.typst,
       getPageBlocks: config.getPageBlocks,
-      translateTypst: config.translateTypst,
     });
     var peekControl = MNITPeekControl.create({
       peekTarget: config.peekTarget,
@@ -58,6 +58,7 @@
       invalidate: function () {
         engine.invalidate();
       },
+      retry: function () { engine.retry(); },
       snapshot: function () {
         return engine.snapshot();
       },

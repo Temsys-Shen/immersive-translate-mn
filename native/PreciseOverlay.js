@@ -3,11 +3,12 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MNITPreciseOverlay = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  // 精准翻译的页面级编排与显示：逐页取位图、跑视觉模型、合成整页图并贴回页面。
+  // 精准翻译按区域规划、翻译与显示；受保护区域始终保留原文。
   function create(config) {
     var imageCache = MNITPageImageCache.create({ mainPath: config.mainPath });
     var imageView = MNITPageImageView.create();
-    var engine = MNITLayerPage.create({
+    var engine = MNITPrecisePage.create({
+      preciseService: config.preciseService,
       getSettings: config.getSettings,
       getWindow: config.getWindow,
       imageCache: imageCache,
@@ -15,7 +16,6 @@
       notify: config.notify,
       typst: config.typst,
       service: config.service,
-      translateTypst: config.translateTypst,
       currentDoc: config.currentDoc,
       getPageBlocks: config.getPageBlocks,
     });
@@ -25,31 +25,32 @@
       var translated = 0;
       var pending = 0;
       var error = "";
+      var status = "";
       var current = null;
       (candidates || []).forEach(function (candidate) {
         var pageNo = candidate.pageNo;
-        if (!isFinite(pageNo) || pageNo < 1 || pageNo !== currentPageNo) return;
+        if (!isFinite(pageNo) || pageNo < 1) return;
         var bounds = MNITGeometry.rect(candidate.view.bounds);
         if (!bounds) return;
         if (Number(MNITPageFinder.read(candidate.view, "rotation")) !== 0) return;
         active[String(pageNo)] = true;
         imageView.attach(pageNo, candidate.view, bounds);
+        // 非当前页的可见页：重放已经渲染好的区域图片，翻页时上一页不再消失。
+        if (pageNo !== currentPageNo) {
+          engine.replay({ docMd5: docMd5, pageNo: pageNo, pageView: candidate.view, bounds: bounds });
+          return;
+        }
         var result = engine.request({
           docMd5: docMd5, pageNo: pageNo, pageView: candidate.view, bounds: bounds,
         });
-        if (result.status === "done") {
-          translated += 1;
-          if (pageNo === currentPageNo) current = { translated: 1, total: 1 };
-        } else if (result.status === "pending") {
-          pending += 1;
-        } else if (result.status === "empty" && pageNo === currentPageNo) {
-          current = { translated: 0, total: 0 };
-        } else if (result.status === "error" && !error) {
-          error = result.error || "";
-        }
+        status = result.status || "";
+        translated += result.translated > 0 ? 1 : 0;
+        current = { translated: result.translated || 0, total: result.total || 0 };
+        if (result.status === "pending") pending += 1;
+        if (result.error && !error) error = result.error;
       });
       imageView.release(active);
-      return { translated: translated, pending: pending, error: error, current: current };
+      return { status: status, translated: translated, pending: pending, error: error, current: current };
     }
 
     // 临时隐藏译文：显隐状态交给图片层记录，刷新、换页与页图到达都按同一状态落地。
@@ -58,19 +59,20 @@
     }
 
     function detach() {
+      engine.reset();
       imageView.each(function (entry) { entry.view.hidden = true; });
     }
 
     function clear() {
       imageView.clear();
-      engine.reset();
+      engine.clear();
     }
 
     return {
       update: update,
       peek: peek,
       detach: detach,
-      clear: clear,
+      clear: clear, retry: function () { if (engine.retry) engine.retry(); },
     };
   }
 

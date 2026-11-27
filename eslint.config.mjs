@@ -121,7 +121,7 @@ const NATIVE_GLOBALS = [
   "MNITTextLayerDump",
   "MNITTextLayer",
   "MNITTextParagraphs",
-  "MNITLayerPage",
+  "MNITLayerPage", "MNITPreciseScheduler", "MNITPreciseProvider", "MNITPreciseService", "MNITPrecisePlan", "MNITPrecisePage",
   "MNITLayerCompose",
   "MNITLayerTranslate",
 ];

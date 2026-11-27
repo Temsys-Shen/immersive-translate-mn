@@ -11,7 +11,11 @@ JSB.require("TextParagraphs");
 JSB.require("LayerCompose");
 JSB.require("LayerTranslate");
 JSB.require("LayerPage");
-JSB.require("Layout");
+JSB.require("PreciseScheduler");
+JSB.require("PreciseProvider");
+JSB.require("PreciseService");
+JSB.require("PrecisePlan");
+JSB.require("PrecisePage");
 JSB.require("ProviderRegistry");
 JSB.require("Providers");
 JSB.require("OfficialGlossary");
@@ -28,7 +32,6 @@ JSB.require("TranslationBlocks");
 JSB.require("TranslationFiles");
 JSB.require("TranslationCache");
 JSB.require("TranslationService");
-JSB.require("PageRequests");
 JSB.require("Settings");
 JSB.require("PageFinder");
 JSB.require("OverlayBounds");
@@ -38,8 +41,6 @@ JSB.require("PeekAnchors");
 JSB.require("PeekIcon");
 JSB.require("PeekBreath");
 JSB.require("PeekControl");
-JSB.require("Renderer");
-JSB.require("OverlayPages");
 JSB.require("VisionSchema");
 JSB.require("LayoutCorrect");
 JSB.require("VisionProviders");
@@ -55,7 +56,7 @@ JSB.require("PageBlocks");
 JSB.require("PageBlockStore");
 JSB.require("CacheControl");
 JSB.require("PageImageView");
-try { JSB.require("TypstCompiler"); } catch (error) { /* 编译模块缺失时退回内置合成 */ }
+
 JSB.require("ComposeQueue");
 JSB.require("ComposeHost");
 JSB.require("ComposeCommands");
@@ -146,18 +147,20 @@ var MNITAddon = (function () {
       setPanelMode(addon, payload && payload.mode);
       return snapshot(addon);
     }
+    if (name === "retryPrecise") { if (addon.overlay) addon.overlay.retry(); return snapshot(addon); }
     if (name === "clearCache") {
       MNITCacheControl.clear(addon, payload && payload.scope);
       return snapshot(addon);
     }
     if (name === "testVision") {
       addon.visionTest = { status: "pending", error: "" };
-      MNITVision.test(addon.settings).then(function (result) {
+      MNITPreciseProvider.send(addon.settings, "Translate hello to Chinese. Reply only with the translation.", null, { budget: 256 }).then(function (result) {
         addon.visionTest = {
           status: "done",
           ok: true,
           latencyMs: result.latencyMs,
           blockCount: result.blockCount,
+          reasoningSupport: result.reasoningSupport, reasoningTokens: result.reasoningTokens,
           error: "",
         };
       }).catch(function (error) {
@@ -208,6 +211,12 @@ var MNITAddon = (function () {
             },
             getSettings: function () { return addon.settings; },
           });
+          addon.preciseService = MNITPreciseService.create({
+            mainPath: mainPath,
+            // 仅公式档的纯文本区域走系统翻译，与快速模式共用翻译缓存。
+            system: addon.service,
+            glossaryProvider: function () { return MNITAddonContext.userGlossaryEntries(addon); },
+          });
           // 渲染任务队列：耗时计算交给面板网页，原生侧只做提交与解码。
           addon.typst = MNITTypstRender.create({
             mainPath: mainPath,
@@ -218,14 +227,9 @@ var MNITAddon = (function () {
           addon.overlay = MNITOverlay.create({
             getWindow: function () { return addon.window; },
             typst: addon.typst,
+            preciseService: addon.preciseService,
             getSettings: function () { return addon.settings; },
             service: addon.service,
-            translateTypst: function (raster, items, settings) {
-              return MNITVision.translate(raster, {
-                settings: settings || {},
-                meta: { operation: "typst", blocks: items || [] },
-              });
-            },
             getPageBlocks: function (docMd5, pageNo) {
               return addon.pageBlockStore.get(docMd5, pageNo);
             },
@@ -246,6 +250,9 @@ var MNITAddon = (function () {
         sceneDidDisconnect: function () {
           if (self.overlay) self.overlay.cleanup();
           if (self.typst) self.typst.dispose();
+          if (self.composeQueue) self.composeQueue.dispose();
+          if (self.composeHost) self.composeHost.teardown();
+          if (self.preciseService) self.preciseService.dispose();
           if (self.service) self.service.save();
           if (self.panelBridge) self.panelBridge.close();
         },

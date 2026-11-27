@@ -89,11 +89,13 @@
       while (order.length > MAX_ENTRIES) {
         var oldest = order.shift();
         delete store[oldest];
+        Object.keys(pages).forEach(function (token) { pages[token] = pages[token].filter(function (key) { return key !== oldest; }); if (!pages[token].length) delete pages[token]; });
       }
     }
 
     function remember(key, value) {
       store[key] = value;
+      order = order.filter(function (entry) { return entry !== key; });
       order.push(key);
       trim();
     }

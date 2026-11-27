@@ -3,13 +3,15 @@
 // 面板网页属于独立的内容进程，长任务不占用 MarginNote 主程序。
 // 编译逻辑复用 `typst/compiler-entry.ts` 打出的 TypstCompiler.js，与原生侧同一份代码。
 
-type TakeResponse = { id?: string; job?: ComposeJob };
+type TakeResponse = { id?: string; job?: ComposeJob; deadline?: number };
 type ComposeJob = {
   id?: string;
   width: number;
   height: number;
   blocks: unknown[];
   base64Image: string;
+  region?: unknown;
+  sourceKey?: string;
 };
 type ComposeAssets = {
   compilerWasm: Uint8Array;
@@ -18,7 +20,8 @@ type ComposeAssets = {
   fonts: Uint8Array[];
 };
 
-declare const MNITTypstCompiler: { compile(job: unknown): Promise<string> };
+type ComposeResult = string | { skipped: true; reason: string };
+declare const MNITTypstCompiler: { compile(job: unknown): Promise<ComposeResult> };
 
 const POLL_INTERVAL_MS = 200;
 const FONT_FILES = [
@@ -51,22 +54,71 @@ function loadAssets(): Promise<ComposeAssets> {
       ]);
       const fonts = await Promise.all(FONT_FILES.map((name) => bytesOf("typst/fonts/" + name)));
       return { compilerWasm, rendererWasm, resvgWasm, fonts };
-    })();
+    })().catch((error) => { assetsPromise = null; throw error; });
   }
   return assetsPromise;
 }
 
-async function composeJob(job: ComposeJob): Promise<string> {
-  const assets = await loadAssets();
-  return MNITTypstCompiler.compile({
-    width: job.width,
-    height: job.height,
-    blocks: job.blocks,
-    base64Image: job.base64Image,
-    compilerWasm: assets.compilerWasm,
-    rendererWasm: assets.rendererWasm,
-    resvgWasm: assets.resvgWasm,
-    fonts: assets.fonts,
+let worker: Worker | null = null;
+let workerReady: Promise<Worker> | null = null;
+let workerEpoch = 0;
+let rejectWorkerJob: ((error: Error) => void) | null = null;
+function resetWorker(): void {
+  workerEpoch++;
+  worker?.terminate();
+  worker = null;
+  workerReady = null;
+  const reject = rejectWorkerJob;
+  rejectWorkerJob = null;
+  reject?.(new Error("渲染任务已取消"));
+}
+function prepareWorker(): Promise<Worker> {
+  if (!workerReady) {
+    const epoch = workerEpoch;
+    workerReady = loadAssets().then((assets) => {
+    if (epoch !== workerEpoch) throw new Error("渲染任务已取消");
+    const assetRoot = new URL("../", import.meta.url);
+    const created = new Worker(new URL("TypstWorker.js", assetRoot));
+    worker = created;
+    created.postMessage({ assets });
+    return created;
+  }).catch((error) => { if (epoch === workerEpoch) resetWorker(); throw error; });
+  }
+  return workerReady;
+}
+let compilerScript: Promise<void> | null = null;
+function loadFallbackCompiler(): Promise<void> {
+  // 固定的插件资源路径，不接收模型结果或用户输入。
+  // eslint-disable-next-line no-unsanitized/method
+  if (!compilerScript) compilerScript = import(/* @vite-ignore */ new URL("TypstCompiler.js", new URL("../", import.meta.url)).href)
+    .then(() => undefined).catch((error) => { compilerScript = null; throw error; });
+  return compilerScript;
+}
+async function composeJob(id: string, job: ComposeJob, deadline: number, renderOnly: boolean): Promise<ComposeResult> {
+  if (typeof Worker === "undefined") {
+    if (!renderOnly) throw new Error("WORKER_UNAVAILABLE");
+    await loadFallbackCompiler();
+    return MNITTypstCompiler.compile({ ...job, ...await loadAssets() });
+  }
+  // 资源加载也计入期限；超时后终止实际工作线程。
+  return new Promise((resolve, reject) => {
+    function finish(error?: Error, value?: ComposeResult): void {
+      clearTimeout(timeout);
+      rejectWorkerJob = null;
+      if (error) reject(error); else resolve(value || "");
+    }
+    const timeout = setTimeout(() => { finish(new Error("区域渲染超时")); resetWorker(); }, Math.max(1, deadline - Date.now()));
+    rejectWorkerJob = (error) => finish(error);
+    void prepareWorker().then((created) => {
+      if (Date.now() >= deadline) return;
+      created.onmessage = (event: MessageEvent<{id: string; base64?: string; skipped?: boolean; reason?: string; error?: string}>) => {
+        if (event.data.id !== id) return;
+        if (event.data.error) finish(new Error(event.data.error));
+        else finish(undefined, event.data.skipped ? { skipped: true, reason: event.data.reason || "该区域保留原文" } : event.data.base64);
+      };
+      created.onerror = () => { finish(new Error("渲染工作线程加载失败")); resetWorker(); };
+      created.postMessage({ id, job });
+    }).catch((error: Error) => { finish(error); });
   });
 }
 
@@ -82,7 +134,8 @@ function report(message: string): void {
   void mn.call("composeLog", { message: message.slice(0, 300) }).catch(() => undefined);
 }
 
-export function startComposeRunner(): () => void {
+export function startComposeRunner(renderOnly = false): () => void {
+  const owner = "web-" + Date.now() + "-" + Math.random().toString(36).slice(2);
   let busy = false;
   let stopped = false;
   report("runner.start href=" + String(globalThis.location ? globalThis.location.href : ""));
@@ -97,26 +150,29 @@ export function startComposeRunner(): () => void {
       return;
     }
     busy = true;
+    let completedJob = false;
     try {
-      const taken = await mn.call<TakeResponse>("composeTake", {});
+      const taken = await mn.call<TakeResponse>("composeTake", { owner, worker: typeof Worker !== "undefined", renderOnly });
       const id = taken && taken.id;
       if (!id || !taken.job) {
         return;
       }
+      const heartbeat = setInterval(() => { void mn.call<{ok: boolean}>("composeHeartbeat", { id, owner }).then((result) => { if (!result.ok) resetWorker(); }).catch(() => undefined); }, 1000);
       try {
         const started = Date.now();
-        const base64 = await composeJob(taken.job);
-        report("job.done id=" + id + " bytes=" + base64.length + " ms=" + (Date.now() - started));
-        await mn.call("composeDone", { id, base64 });
+        const result = await composeJob(id, taken.job, taken.deadline || Date.now() + 30000, renderOnly);
+        report("job.done id=" + id + " bytes=" + (typeof result === "string" ? result.length : 0) + " ms=" + (Date.now() - started));
+        await mn.call("composeDone", { id, base64: typeof result === "string" ? result : "", skipped: typeof result !== "string", reason: typeof result !== "string" ? result.reason : "", owner });
       } catch (error) {
         const message = String((error as Error).message || error).slice(0, 300);
         report("job.failed id=" + id + " " + message);
-        await mn.call("composeFail", { id, message });
-      }
+        await mn.call("composeFail", { id, message, owner });
+      } finally { clearInterval(heartbeat); completedJob = true; }
     } catch (error) {
       report("tick.failed " + String((error as Error).message || error));
     } finally {
       busy = false;
+      if (completedJob && !stopped) void tick();
     }
   }
 
@@ -126,5 +182,6 @@ export function startComposeRunner(): () => void {
   return () => {
     stopped = true;
     clearInterval(timer);
+    resetWorker();
   };
 }

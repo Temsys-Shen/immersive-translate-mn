@@ -83,8 +83,24 @@
     });
   }
 
+  function cropRect(raster, rect, media, env) {
+    var scale = raster.width / media.width;
+    var x = Math.max(0, Math.floor(rect.x * scale));
+    var y = Math.max(0, Math.floor(rect.y * scale));
+    var width = Math.max(1, Math.min(raster.width - x, Math.ceil(rect.width * scale)));
+    var height = Math.max(1, Math.min(raster.height - y, Math.ceil(rect.height * scale)));
+    if (x === 0 && y === 0 && width === raster.width && height === raster.height) return Promise.resolve(raster);
+    var html = '<html><body style="margin:0;width:' + width + 'px;height:' + height + 'px;overflow:hidden"><img src="' + raster.dataUrl +
+      '" style="position:absolute;left:-' + x + 'px;top:-' + y + 'px;width:' + raster.width + 'px;height:' + raster.height + 'px"></body></html>';
+    return MNITPageComposer.snapshotHtml(html, width, height, env).then(function (image) {
+      if (!image) throw new Error("局部文字识别截图失败");
+      var url = jpegDataUrl(image);
+      return { width: width, height: height, dataUrl: url, base64: url.split(",")[1], mediaType: "image/jpeg", image: image };
+    });
+  }
+
   return {
-    capture: capture,
+    capture: capture, cropRect: cropRect,
     toRaster: toRaster,
     cropToBand: cropToBand,
   };

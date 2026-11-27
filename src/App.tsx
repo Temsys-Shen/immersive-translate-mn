@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
   createBridge,
@@ -57,7 +57,6 @@ export function App() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [mode, setMode] = useState<PanelMode>(() => mn.currentMode === "mini" ? "mini" : "workspace");
-  const scaleTimer = useRef<number | null>(null);
   const lastKey = useRef("");
   const failures = useRef(0);
   const pollError = useRef(false);
@@ -73,31 +72,41 @@ export function App() {
   const [glossaryLoaded, setGlossaryLoaded] = useState(false);
   const pageBlockRequests = useRef(new Map<string, { pending: boolean; retryAt: number }>());
 
-  const fetchPageBlocks = (next: AddonState) => {
-    const pageContext = next["document"];
-    if (!pageContext?.docMd5 || pageContext.pageNo < 1) return;
-    const key = `${pageContext.docMd5}:${pageContext.pageNo}`;
+  // 当前页与相邻页一并取回版面块，原生侧预取相邻页时直接可用。
+  const requestBlockRange = useCallback((docMd5: string, pageNo: number) => {
+    const key = `${docMd5}:${pageNo}`;
     const attempt = pageBlockRequests.current.get(key) || { pending: false, retryAt: 0 };
     if (attempt.pending || Date.now() < attempt.retryAt) return;
     attempt.pending = true;
     pageBlockRequests.current.set(key, attempt);
+    if (pageBlockRequests.current.size > 48) {
+      for (const [oldKey, old] of pageBlockRequests.current) {
+        if (oldKey !== key && !old.pending) { pageBlockRequests.current.delete(oldKey); break; }
+      }
+    }
 
     const unavailable = () => bridge.setPageBlocks({
-      docMd5: pageContext.docMd5,
-      pageNo: pageContext.pageNo,
+      docMd5,
+      pageNo,
       status: "unavailable",
       blocks: [],
     });
 
-    bridge.loadPageBlocks(pageContext.docMd5, pageContext.pageNo)
-      .then((payload) => bridge.setPageBlocks(payload).then(() => true))
+    bridge.loadPageBlockRange(docMd5, pageNo - 1, pageNo + 1)
+      .then((list) => Promise.all(list.map((payload) => bridge.setPageBlocks(payload))).then(() => true))
       .catch(() => unavailable().then(() => false))
       .catch(() => false)
       .then((loaded) => {
         attempt.pending = false;
         attempt.retryAt = loaded ? Number.POSITIVE_INFINITY : Date.now() + 10000;
       });
-  };
+  }, []);
+
+  const fetchPageBlocks = useCallback((next: AddonState) => {
+    const pageContext = next["document"];
+    if (!pageContext?.docMd5 || pageContext.pageNo < 1) return;
+    requestBlockRange(pageContext.docMd5, pageContext.pageNo);
+  }, [requestBlockRange]);
 
   const applyMode = (next: PanelMode) => {
     modeRef.current = next;
@@ -173,9 +182,8 @@ export function App() {
     return () => {
       active = false;
       clearInterval(timer);
-      if (scaleTimer.current !== null) clearTimeout(scaleTimer.current);
     };
-  }, []);
+  }, [fetchPageBlocks]);
 
   const applyState = (next: AddonState) => {
     failures.current = 0;
@@ -205,20 +213,6 @@ export function App() {
 
   const update = (patch: Partial<Settings>) => {
     run(bridge.updateSettings(patch));
-  };
-
-  const changeScale = (value: number) => {
-    setState((previous) => {
-      if (!previous) return previous;
-      const next = { ...previous, settings: { ...previous.settings, minScale: value } };
-      lastKey.current = stateKey(next);
-      return next;
-    });
-    if (scaleTimer.current !== null) clearTimeout(scaleTimer.current);
-    scaleTimer.current = setTimeout(() => {
-      scaleTimer.current = null;
-      update({ minScale: value });
-    }, 260);
   };
 
   const switchMode = (next: PanelMode) => {
@@ -322,7 +316,6 @@ export function App() {
     onToggle: () => act(bridge.setEnabled(!state.settings.enabled)),
     onClear: (scope: "page" | "document") => act(bridge.clearCache(scope)),
     onUpdate: update,
-    onScale: changeScale,
   };
 
   const fetchModels = (query: VisionModelQuery) => {
@@ -368,6 +361,7 @@ export function App() {
       rootRef={setWorkspaceEl}
       onCollapse={() => switchMode("mini")}
       onOpenGlossary={openGlossary}
+      onRetry={() => act(bridge.retryPrecise())}
       onTestVision={testVision}
       onFetchModels={fetchModels}
     />

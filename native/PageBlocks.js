@@ -90,30 +90,6 @@
     return result;
   }
 
-  function toFastBlocks(blocks) {
-    var M = typeof globalThis !== "undefined" ? globalThis.MNITMathText : null;
-    return (blocks || []).map(function (block, order) {
-      var rect = valid(block && block.rect);
-      var text = String(block && block.text || "").trim();
-      if (!rect || !text) return null;
-      var pureMath = Boolean(M && M.isPureMathRow(text));
-      var hasMath = Boolean(pureMath || (M && (
-        M.isFormulaText(text) || (typeof M.spans === "function" && M.spans(text).length)
-      )));
-      return {
-        id: "mn-" + (block.index === undefined ? order : block.index),
-        index: block.index === undefined ? order : block.index,
-        text: text,
-        label: String(block.label || ""),
-        rect: rect,
-        height: rect.height,
-        lines: 1,
-        hasMath: hasMath,
-        pureMath: pureMath,
-      };
-    }).filter(Boolean);
-  }
-
   function fitParagraphs(paragraphs, blocks, scaleRect) {
     var pairs = [];
     var scaledBlocks = (blocks || []).map(function (block) {
@@ -240,7 +216,6 @@
 
   return {
     sanitize: sanitize,
-    toFastBlocks: toFastBlocks,
     largestRemainder: largestRemainder,
     fitParagraphs: fitParagraphs,
     sanitizeParagraphs: sanitizeParagraphs,

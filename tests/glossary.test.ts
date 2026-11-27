@@ -59,7 +59,7 @@ describe("Glossary", () => {
       { source: "model", target: "模型" },
     ]);
 
-    expect(result.text).toBe("@%0#$ and @%1#$");
+    expect(result.text).toBe("@%0%@ and @%1%@");
     expect(glossary.restore(result.text, result.tokens)).toEqual({
       ok: true,
       text: "语言模型 and 模型",
@@ -71,7 +71,7 @@ describe("Glossary", () => {
       { source: "transformer", target: "变压器" },
     ]);
 
-    expect(result.text).toBe("@%0#$");
+    expect(result.text).toBe("@%0%@");
     expect(glossary.restore(result.text, result.tokens).text).toBe("变压器");
   });
 
@@ -91,7 +91,7 @@ describe("Glossary", () => {
   });
 
   it("占位符与原文冲突时切换候选标记", () => {
-    const result = glossary.protect("@% #$ model", [
+    const result = glossary.protect("@% %@ model", [
       { source: "model", target: "模型" },
     ]);
 
@@ -101,7 +101,7 @@ describe("Glossary", () => {
   });
 
   it("全部候选标记冲突时跳过保护", () => {
-    const result = glossary.protect("@% #$ @ @ # # \uE000 \uE001", [
+    const result = glossary.protect("@% %@ @ @ # # \uE000 \uE001", [
       { source: "model", target: "模型" },
     ]);
 
@@ -111,7 +111,7 @@ describe("Glossary", () => {
 
   it("占位符丢失时返回还原失败", () => {
     const result = glossary.restore("译:缺少标记", [
-      { token: "@%0#$", target: "模型" },
+      { token: "@%0%@", target: "模型" },
     ]);
 
     expect(result.ok).toBe(false);

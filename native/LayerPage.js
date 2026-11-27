@@ -183,53 +183,24 @@
               return image;
             });
         }
-        var translationRequest;
-        if (settings.mode === "precise") {
-          if (!config.translateTypst) throw new Error("视觉模型翻译通道未初始化");
-          var visionItems = targets.map(function (paragraph) {
-            return {
-              id: paragraph.id,
-              label: paragraph.recognitionLabel,
-              text: paragraph.text,
-              rows: MNITPageBlocks.isAlgorithmLabel(paragraph.recognitionLabel)
-                ? (paragraph.rows || []).map(function (row) { return { indent: Math.round(row.indent || 0) }; })
-                : [],
-            };
+        var translationRequest = config.service.translateBlocks(items, {
+          docMd5: page.docMd5,
+          pageNo: page.pageNo,
+          provider: settings.provider,
+        }).then(function (result) {
+          if (result && result.error) throw new Error(result.error);
+          var plain = {};
+          items.forEach(function (item) {
+            var value = config.service.get(page.docMd5, page.pageNo, item.text);
+            if (value) plain[item.id] = MNITLayerTranslate.cleanTofu(value);
           });
-          log("translation.started", { page: page.pageNo, mode: "precise", targets: visionItems.length });
-          translationRequest = config.translateTypst(raster, visionItems, settings).then(function (result) {
-            if (currentState(page.pageNo, key)) states[page.pageNo].finalPending = true;
-            log("translation.received", {
-              page: page.pageNo,
-              translated: Object.keys(result && result.translations ? result.translations : {}).length,
-            });
-            return { typst: result && result.translations ? result.translations : {}, error: "" };
-          });
-        } else {
-          translationRequest = config.service.translateBlocks(items, {
-            docMd5: page.docMd5,
-            pageNo: page.pageNo,
-            provider: settings.provider,
-          }).then(function (result) {
-            if (result && result.error) throw new Error(result.error);
-            var plain = {};
-            items.forEach(function (item) {
-              var value = config.service.get(page.docMd5, page.pageNo, item.text);
-              if (value) plain[item.id] = MNITLayerTranslate.cleanTofu(value);
-            });
-            return { plain: plain };
-          });
-        }
+          return { plain: plain };
+        });
         return translationRequest.then(function (result) {
           var translations = {};
           if (result.plain) {
             Object.keys(result.plain).forEach(function (id) {
               translations[id] = { translation: result.plain[id], kind: "body" };
-            });
-          }
-          if (result.typst) {
-            Object.keys(result.typst).forEach(function (id) {
-              translations[id] = { typst: result.typst[id], kind: "rich" };
             });
           }
           return render(translations);
@@ -257,10 +228,7 @@
       var pageBlocks = config.getPageBlocks(page.docMd5, page.pageNo);
       if (!pageBlocks) return { status: "pending", translated: 0, total: 0 };
       var settings = config.getSettings();
-      var modeSettings = settings.mode === "precise"
-        ? [settings.visionApi, settings.visionBaseUrl, settings.visionModel,
-          MNITTranslationKeys.hash(settings.visionApiKey || ""), MNITVisionPrompt.TYPST_VERSION]
-        : [settings.provider];
+      var modeSettings = [settings.provider];
       var key = String(page.docMd5) + ":" + page.pageNo + ":v14:" + [
         pageBlocks.version,
         settings.mode,

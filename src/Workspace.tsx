@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 import type {
   AddonState,
-  PrecisionLevel,
+  PrecisionScope,
   Provider,
   Settings,
   TranslateMode,
@@ -14,7 +14,6 @@ import {
   Band,
   IconCollapse,
   PowerSwitch,
-  ScaleSlider,
   Segmented,
   TextField,
 } from "./controls";
@@ -28,6 +27,11 @@ const PROVIDERS: { value: Provider; label: string }[] = [
 const MODES: { value: TranslateMode; label: string }[] = [
   { value: "fast", label: "快速" },
   { value: "precise", label: "精准" },
+];
+
+const PRECISION_SCOPES: { value: PrecisionScope; label: string }[] = [
+  { value: "formula", label: "仅公式" },
+  { value: "all", label: "全部" },
 ];
 
 const VISION_APIS: { value: VisionApi; label: string }[] = [
@@ -46,10 +50,8 @@ const BASE_HINTS: Record<VisionApi, string> = {
   "system-one": "https://...",
 };
 
-const PRECISIONS: { value: PrecisionLevel; label: string }[] = [
-  { value: "standard", label: "标准" },
-  { value: "corrected", label: "校正" },
-  { value: "accurate", label: "精确" },
+const REASONING: { value: "auto" | "off" | "low"; label: string }[] = [
+  { value: "auto", label: "自动" }, { value: "off", label: "关闭" }, { value: "low", label: "低" },
 ];
 
 interface WorkspaceProps {
@@ -60,10 +62,10 @@ interface WorkspaceProps {
   onToggle: () => void;
   onClear: (scope: "page" | "document") => void;
   onUpdate: (patch: Partial<Settings>) => void;
-  onScale: (value: number) => void;
   onCollapse: () => void;
   onOpenGlossary: () => void;
   onTestVision: () => void;
+  onRetry: () => void;
   onFetchModels: (query: VisionModelQuery) => void;
 }
 
@@ -75,10 +77,10 @@ export function Workspace({
   onToggle,
   onClear,
   onUpdate,
-  onScale,
   onCollapse,
   onOpenGlossary,
   onTestVision,
+  onRetry,
   onFetchModels,
 }: WorkspaceProps) {
   const { settings, status, immersive, visionTest, visionModels } = state;
@@ -104,7 +106,7 @@ export function Workspace({
     if (!precise || visionModels?.status !== "done" || visionModels.models.length === 0) return;
     const current = settings.visionModel;
     const first = visionModels.models[0];
-    if (first && (!current || !visionModels.models.includes(current))) {
+    if (first && !current) {
       onUpdate({ visionModel: first });
     }
   }, [precise, visionModels, settings.visionModel, onUpdate]);
@@ -156,6 +158,26 @@ export function Workspace({
           />
           {precise ? (
             <>
+              <span className="spec-key">精度</span>
+              <Segmented
+                label="翻译精度"
+                value={settings.precisionScope}
+                options={PRECISION_SCOPES}
+                disabled={busy}
+                onChange={(value) => onUpdate({ precisionScope: value })}
+              />
+              {settings.precisionScope === "formula" ? (
+                <>
+                  <span className="spec-key">服务</span>
+                  <Segmented
+                    label="系统翻译服务"
+                    value={settings.provider}
+                    options={PROVIDERS}
+                    disabled={busy}
+                    onChange={(value) => onUpdate({ provider: value })}
+                  />
+                </>
+              ) : null}
               <span className="spec-key">模型</span>
               <button
                 type="button"
@@ -191,8 +213,6 @@ export function Workspace({
                 disabled={busy}
                 onChange={(value) => onUpdate({ provider: value })}
               />
-              <span className="spec-key">字号</span>
-              <ScaleSlider value={settings.minScale} disabled={busy} onChange={onScale} />
             </>
           )}
         </div>
@@ -248,14 +268,9 @@ export function Workspace({
               disabled={busy}
               onCommit={(value) => onUpdate({ visionApiKey: value })}
             />
-            <span className="spec-key">精度</span>
-            <Segmented
-              label="识别精度"
-              value={settings.precisionLevel}
-              options={PRECISIONS}
-              disabled={busy}
-              onChange={(value) => onUpdate({ precisionLevel: value })}
-            />
+            <span className="spec-key">推理</span>
+            <Segmented label="推理策略" value={settings.reasoningPolicy ?? "auto"} options={REASONING}
+              disabled={busy} onChange={(value) => onUpdate({ reasoningPolicy: value })} />
             <span className="spec-key">连接</span>
             <div className="spec-action">
               <button
@@ -280,6 +295,9 @@ export function Workspace({
               ) : null}
             </div>
           </div>
+          {visionTest?.status === "done" && visionTest.ok ? (
+            <p className="notice">推理控制：{visionTest.reasoningSupport === "effective" ? "已生效" : visionTest.reasoningSupport === "unsupported" ? "接口不支持" : "未知"}；实际推理用量：{visionTest.reasoningTokens ?? "未知"}</p>
+          ) : null}
           {testError ? <p className="notice notice-error vision-test-error">{testError}</p> : null}
         </Band>
       ) : null}
@@ -287,6 +305,7 @@ export function Workspace({
       {note ? (
         <Band>
           <p className={noteError ? "notice notice-error" : "notice"}>{note}</p>
+          {precise && status?.lastError ? <button className="button" type="button" onClick={onRetry} disabled={busy || Boolean(status.pending)}>重试失败区域</button> : null}
         </Band>
       ) : null}
     </main>

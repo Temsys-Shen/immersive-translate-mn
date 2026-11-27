@@ -47,13 +47,20 @@
     });
     return groups.map(function (group) {
       var rect = unionRect(group.items.map(function (item) { return item.rect; }));
-      var text = group.items.map(function (item) { return item.text; }).join("");
+      var rawText = group.items.map(function (item) { return item.text; }).join("");
+      var chars = group.items.reduce(function (list, item) {
+        (item.chars || []).forEach(function (char) {
+          list.push({ text: String(char.text || ""), rect: char.rect });
+        });
+        return list;
+      }, []);
+      var leading = rawText.length - rawText.replace(/^\s+/, "").length;
+      var text = rawText.trim();
       if (group.math) {
-        return { math: true, rect: rect, text: text.replace(/\?/g, "") };
+        return { math: true, rect: rect, text: text.replace(/\?/g, ""), rawText: rawText, textOffset: leading, chars: chars };
       }
-      var value = text.replace(/\s+/g, " ").trim();
-      if (!value) return null;
-      return { math: false, rect: rect, text: value };
+      if (!text) return null;
+      return { math: false, rect: rect, text: text, rawText: rawText, textOffset: leading, chars: chars };
     }).filter(Boolean);
   }
 

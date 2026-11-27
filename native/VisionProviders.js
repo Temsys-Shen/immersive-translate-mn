@@ -28,9 +28,6 @@
   // 提示词单独维护在 VisionPrompt 模块，这里只做取用，避免两处文本不一致。
   function prompt(settings, meta) {
     if (typeof MNITVisionPrompt === "undefined" || !MNITVisionPrompt) return "";
-    if (meta && meta.operation === "typst" && typeof MNITVisionPrompt.typstPrompt === "function") {
-      return MNITVisionPrompt.typstPrompt(settings || {}, meta.blocks || []);
-    }
     return MNITVisionPrompt.prompt(settings || {}, meta);
   }
 
@@ -265,12 +262,6 @@
       });
       // 原始返回完整落盘，便于核对模型的块划分与提示词约束是否生效。
       MNITTrace.write("vision", "raw.output", { text: text });
-      if (meta && meta.operation === "typst") {
-        var expectedIds = (meta.blocks || []).map(function (block) { return String(block.id || ""); });
-        var translations = MNITVisionSchema.parseTypstTranslations(text, expectedIds);
-        MNITTrace.write("vision", "request.typst", { blocks: Object.keys(translations).length });
-        return { translations: translations };
-      }
       var parsed = MNITVisionSchema.parseBlocks(text);
       MNITTrace.write("vision", "parsed.blocks", {
         blocks: parsed.blocks.length,

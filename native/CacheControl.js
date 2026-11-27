@@ -31,6 +31,13 @@
   // scope = "page" | "document"；同时清文本缓存与精准翻译页图缓存。
   function clear(addon, scope) {
     var target = current(addon);
+    if (scope === "all") {
+      if (addon.preciseService) addon.preciseService.clear("all");
+      if (addon.service) addon.service.clear();
+      MNITPageImageCache.create({ mainPath: addon.mainPath }).clear();
+      if (addon.overlay) addon.overlay.invalidate();
+      return { scope: "all", docMd5: "", pageNo: 0 };
+    }
     if (!target.docMd5) {
       hud(addon, "当前没有打开的文档");
       return { scope: "none", docMd5: "", pageNo: 0 };
@@ -40,6 +47,7 @@
       hud(addon, "当前没有打开的文档");
       return { scope: "none", docMd5: target.docMd5, pageNo: 0 };
     }
+    if (addon.preciseService) addon.preciseService.clear(documentScope ? "document" : "page", target.docMd5, target.pageNo);
     if (addon.service) {
       try {
         if (documentScope) addon.service.clearDocument(target.docMd5);

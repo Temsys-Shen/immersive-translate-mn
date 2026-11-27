@@ -255,7 +255,7 @@
   }
 
   function build(rows, media) {
-    var parsed = filters().dropNoise(parseRows(rows), media);
+    var parsed = filters().dropNoise(parseRows(rows));
     if (!parsed.length) return [];
     var blocks = [];
     MNITTextColumns.split(parsed, media).forEach(function (column) {

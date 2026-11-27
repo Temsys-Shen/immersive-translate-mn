@@ -4,8 +4,9 @@
   else root.MNITTextProtection = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   // 候选占位符标记，按顺序尝试，每组由起止标记与编号构成。
+  // 标记字符不得与排版语法重叠：$ 是公式定界符，含 $ 的占位符会被当成公式吞掉。
   var TOKEN_SETS = [
-    { open: "@%", close: "#$" },
+    { open: "@%", close: "%@" },
     { open: "@ @", close: "# #" },
     { open: "\uE000", close: "\uE001" },
   ];

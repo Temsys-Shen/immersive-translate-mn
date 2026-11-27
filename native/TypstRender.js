@@ -16,11 +16,7 @@
         var base = Application.sharedInstance().documentPath;
         if (base) return String(base) + "/.plugin/top.museday.imtrans/typst.log";
       } catch (error) { /* try fallback */ }
-      try {
-        return String(config.mainPath) + "/typst-run.log";
-      } catch (error) {
-        return "";
-      }
+      return "";
     }
 
     function appendLog(line) {
@@ -35,7 +31,7 @@
         }
         var previous = "";
         try { previous = String(NSString.stringWithContentsOfFileEncoding(path, 4) || ""); } catch (error) { previous = ""; }
-        var payload = String(previous + line + "\n");
+        var payload = String(previous.slice(-64000) + line + "\n");
         var data = NSData.dataWithStringEncoding(payload, 4);
         if (data) data.writeToFileAtomically(path, true);
       } catch (error) { /* 日志失败不影响渲染 */ }
@@ -172,6 +168,21 @@
       });
     }
 
+    function composeRegion(options) {
+      if (!enabled) return Promise.reject(new Error("渲染通道已关闭"));
+      var r = options.region, scale = 2;
+      var job = { width: Math.ceil(r.rect.width * scale), height: Math.ceil(r.rect.height * scale), blocks: [], base64Image: "",
+        sourceKey: options.sourceKey,
+        region: { markdown: options.value.markdown,
+          literals: options.value.literals || [],
+          plain: Boolean(options.value.plain),
+          size: Math.max(1, r.size * scale),
+          topInset: (r.topInset || 0) * scale, lang: options.targetLang || "zh" } };
+      return config.queue.submit(job, { generation: options.generation }).then(function (result) {
+        return result && result.skipped ? result : decodePng(result);
+      });
+    }
+
     function selfTest() {
       return Promise.reject(new Error("自检已迁移到面板网页"));
     }
@@ -184,7 +195,7 @@
       enabled = false;
     }
 
-    return { compose: compose, selfTest: selfTest, setEnabled: setEnabled, dispose: dispose };
+    return { composeRegion: composeRegion, cancel: function (generation) { if (config.queue.cancel) config.queue.cancel(generation); }, compose: compose, selfTest: selfTest, setEnabled: setEnabled, dispose: dispose };
   }
 
   return { create: create };

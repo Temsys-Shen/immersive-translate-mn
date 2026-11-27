@@ -10,15 +10,26 @@ type Store = {
 };
 
 const context = vm.createContext({ Math, Number, String, Object, Array, isFinite });
-vm.runInContext(
-  readFileSync(fileURLToPath(new URL("../native/PageBlockStore.js", import.meta.url)), "utf8"),
-  context,
+for (const name of ["TranslationKeys", "PageBlockStore"]) vm.runInContext(
+  readFileSync(fileURLToPath(new URL(`../native/${name}.js`, import.meta.url)), "utf8"), context,
 );
 const module = (context as unknown as {
   MNITPageBlockStore: { create(onChange?: () => void): Store };
 }).MNITPageBlockStore;
 
 describe("PageBlockStore", () => {
+  it("相同内容重复上报时保持版本并避免重新翻译", () => {
+    let refreshes = 0;
+    const store = module.create(() => { refreshes++; });
+    const payload = { docMd5: "doc", pageNo: 1, status: "ready", blocks: [{ text: "same" }] };
+    store.set(payload);
+    store.set(JSON.parse(JSON.stringify(payload)));
+    expect(store.get("doc", 1)?.version).toBe(1);
+    expect(refreshes).toBe(1);
+    store.set({ ...payload, blocks: [{ text: "changed" }] });
+    expect(store.get("doc", 1)?.version).toBe(2);
+    expect(refreshes).toBe(2);
+  });
   it("按文档页保存识别块并通知精准渲染刷新", () => {
     let refreshes = 0;
     const store = module.create(() => { refreshes += 1; });

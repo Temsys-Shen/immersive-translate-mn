@@ -13,7 +13,7 @@
   // 4. 提示词使用中文，字段名保持英文，避免模型把字段名当成自然语言。
 
   var SCHEMA = 'Schema: {"page":{"width":<px>,"height":<px>},"blocks":[{"bbox":{"x":0-1,"y":0-1,"width":0-1,"height":0-1},"type":"text|heading|title|caption|list|formula|figure|table","level":0-7,"latex":"...","translation":"..."}]}';
-  var TYPST_VERSION = "typst-block-v2";
+  var MARKDOWN_VERSION = "markdown-block-v2";
 
   function prompt(settings, meta) {
     var source = settings.sourceLang || "auto";
@@ -41,20 +41,19 @@
     return lines.join("\n");
   }
 
-  function typstPrompt(settings, items) {
+  function markdownPrompt(settings, items) {
     var source = settings.sourceLang || "auto";
     var target = settings.targetLang || "zh";
     return [
-      "把页面中列出的文本块翻译成 " + target + "，并根据附图恢复语义排版。原文语言：" + source + "。",
-      '只返回严格 JSON：{"blocks":[{"id":"输入块标识","typst":"Typst 标记内容"}]}。不输出说明或代码围栏。',
-      "每个输入 id 恰好返回一次；缺少把握的块不要输出。Typst 字段只允许块内标记内容，不得设置页面、坐标、字体大小或调用外部资源。",
-      "支持 Typst 标记语法：标题、段落、列表、粗体、斜体、行内代码、代码块、数学公式与换行。根据附图保留标题层级、粗体、斜体、列表层级和公式形式。",
-      "伪代码与程序块保留行号、缩进、变量名、关键字、运算符和公式；只翻译注释及自然语言说明。保留原有每行次序。",
-      "代码块使用 Typst 原始文本语法。数学公式使用 $...$。不得翻译程序结构标识符，不得将代码行改写为自然段。",
-      "输入块按阅读顺序排列，每块包含 id、识别标签、当前段源文本；算法块另含对应行的缩进数值：",
+      "将输入段落准确翻译成 " + target + "。原文语言：" + source + "。术语、逻辑关系、否定、数字与引用必须忠实于原文。",
+      '只返回严格 JSON：{"blocks":[{"id":"输入标识","markdown":"Markdown 译文"}]}。无法安全表达的区域返回 {"id":"输入标识","skipped":true,"reason":"简短原因"}。',
+      "每个输入 id 恰好返回一次。只翻译 items，context 仅供理解上下文。逐句完整翻译输入内容，首句、末句、并列成分和引文都要保留；禁止补写、概括、删减、省略或添加说明。",
+      "Markdown 只允许普通段落、换行、粗体、斜体、行内代码、有序列表和无序列表。保持原有段落与列表语义。禁止标题、表格、图片、链接、HTML、代码围栏和 Typst 源码。",
+      "数学内容按原字符原样写回：公式与数学符号保持不变，只翻译公式周围的正文，不翻译符号本身，不使用 LaTeX 命令，也不用 $ 包裹。遇到独立图表、代码、算法或无法用允许的 Markdown 准确表达的内容，明确返回 skipped，不尝试重建或强行翻译。",
+      "每个术语占位符（例如 @%0%@）必须原样保留且恰好出现一次。原文按段落提供；跨段上下文仅用于消除歧义。",
       JSON.stringify(items || []),
     ].join("\n");
   }
 
-  return { prompt: prompt, typstPrompt: typstPrompt, TYPST_VERSION: TYPST_VERSION, SCHEMA: SCHEMA };
+  return { prompt: prompt, markdownPrompt: markdownPrompt, MARKDOWN_VERSION: MARKDOWN_VERSION, SCHEMA: SCHEMA };
 });

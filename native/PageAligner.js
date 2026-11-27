@@ -1,3 +1,4 @@
+/* eslint max-lines: ["error", 360] */
 (function (root, factory) {
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -21,20 +22,28 @@
       };
     });
     return `(function(){
-var W=${Math.round(width)},H=${Math.round(height)},BLOCKS=${JSON.stringify(meta)};
+var W0=${Math.round(width)},H0=${Math.round(height)};
+var SCAN_MAX=720,SCAN_SCALE=Math.min(1,SCAN_MAX/Math.max(W0,H0));
+var W=Math.max(1,Math.round(W0*SCAN_SCALE)),H=Math.max(1,Math.round(H0*SCAN_SCALE));
+var CSS_SCALE_X=W0/W,CSS_SCALE_Y=H0/H,FONT_SCALE=(CSS_SCALE_X+CSS_SCALE_Y)/2;
+var BLOCKS=${JSON.stringify(meta)}.map(function(b){return {index:b.index,type:b.type,level:b.level,translatable:b.translatable,x:b.x*W/W0,y:b.y*H/H0,width:b.width*W/W0,height:b.height*H/H0};});
 var groupRuns=${model.groupRuns.toString()};
 var boxOf=${model.boxOf.toString()};
 var mismatch=${model.mismatch.toString()};
 var alignGroups=${model.alignGroups.toString()};
 var splitIndent=${model.splitIndent.toString()};
 var subtractRect=${model.subtractRect.toString()};
-function finish(){window.__mnAligned=true;}
+window.__mnAlignStage=window.__mnAlignStage||"";
+window.__mnAlignError=window.__mnAlignError||"";
+function stage(name){window.__mnAlignStage=name;window.__mnAlignStageAt=Date.now();}
+function finish(){if(!window.__mnAlignError)stage("align.finish");window.__mnAligned=true;}
+function fail(error){window.__mnAlignError=String(error&&(error.stack||error.message)||error);stage("align.error");finish();}
 var __t0=Date.now();
-function run(){try{
+function run(){try{stage("align.start");
 var img=document.querySelector('img.page');
-if(!img||!img.complete||!img.naturalWidth){finish();return;}
+if(!img||!img.complete||!img.naturalWidth){fail("page image unavailable");return;}stage("image.ready");
 var canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;var ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,W,H);
-var data;try{data=ctx.getImageData(0,0,W,H).data;}catch(e){finish();return;}
+stage("canvas.draw.done");var data;try{data=ctx.getImageData(0,0,W,H).data;}catch(e){fail(e);return;}stage("imageData.done");
 function grayAt(x,y){var i=(y*W+x)*4;return (data[i]*299+data[i+1]*587+data[i+2]*114)/1000;}
 var counts=new Uint32Array(W),y0=Math.floor(H*0.08),y1=Math.floor(H*0.92),x,y;
 for(y=y0;y<y1;y+=2){for(x=0;x<W;x+=1){if(grayAt(x,y)<165)counts[x]+=1;}}
@@ -45,6 +54,7 @@ var columns=[];
 spans.forEach(function(s){if(!columns.length){columns.push([s[0],s[1]]);return;}var p=columns[columns.length-1];if(s[0]-p[1]<W*0.025){p[1]=s[1];}else{columns.push([s[0],s[1]]);}});
 columns=columns.filter(function(c){return c[1]-c[0]>W*0.05;});
 if(!columns.length)columns=[[0,W-1]];
+stage("columns.done");
 // 未翻译块都算保护区域：模型把公式标成 text 或 other 时同样不能被覆写。
 var prot=BLOCKS.filter(function(b){return !b.translatable;});
 function median(list){if(!list.length)return 0;var a=list.slice().sort(function(p,q){return p-q;});return a[Math.floor(a.length/2)];}
@@ -78,6 +88,7 @@ if(maxX<=minX)return;var line={y0:run[0],y1:run[1],x0:minX,x1:maxX,xh:bt<0?0:bb-
 });
 colLines.push(lines);
 });
+stage("groups.done");
 var pageMed=median(allLines.map(function(l){return l.y1-l.y0+1;}))||Math.round(H*0.014);
 // 纵向校准：把模型给出的块位置对齐到实测墨迹。
 //
@@ -117,6 +128,7 @@ b.y=ny;
 });
 }
 calibrate();
+stage("calibrate.done");
 var splits=[];
 for(i=1;i<BLOCKS.length;i+=1){if(/heading|title/.test(BLOCKS[i].type)){var prev=BLOCKS[i-1];splits.push((prev.y+prev.height+BLOCKS[i].y)/2);}}
 var protTaken={};
@@ -180,6 +192,7 @@ function mathLike(g){return Boolean(g)&&g.hMed>=pageMed*1.25;}
 // 正文块不得吞并公式行：这类墨迹段留给保护逻辑，避免公式被译文框覆盖掉。
 function gateBlock(block,list,first,last){if(!block)return true;if(/caption|footnote/.test(block.type)){var sb=boxOf(list,first,last);return sb.x1-sb.x0<=Math.max(block.width*1.6,W*0.5);}if(/heading|title/.test(block.type))return true;for(var q=first;q<=last;q+=1){if(mathLike(list[q]))return false;}return true;}
 var placed=alignGroups(groups,items,W,H,gateBlock);
+stage("alignGroups.done");
 function sample(box){
 var sr=0,sg=0,sb=0,n=0;function take(x,y){if(x<0||y<0||x>=W||y>=H)return;var p=(y*W+x)*4;var r=data[p],g=data[p+1],b=data[p+2];if(r>180&&g>180&&b>180){sr+=r;sg+=g;sb+=b;n+=1;}}
 for(var x=Math.max(0,Math.round(box.x0));x<=Math.min(W-1,Math.round(box.x1));x+=4){take(x,Math.round(box.y0)-3);take(x,Math.round(box.y1)+3);}
@@ -205,7 +218,7 @@ var used={};recs.forEach(function(rec){if(!rec.seg)return;for(var q=rec.seg.firs
 for(var gi3=0;gi3<groups.length;gi3+=1){if(used[gi3])continue;var mg=groups[gi3];if(!mathLike(mg))continue;var mp=Math.max(2,Math.round(W*0.002));protRects.push({x0:Math.max(0,mg.x0-mp),x1:Math.min(W,mg.x1+mp),y0:Math.max(0,mg.y0-mp),y1:Math.min(H,mg.y1+mp)});}
 for(var gi=0;gi<groups.length;gi+=1){if(used[gi])continue;var ug=groups[gi];if(mathLike(ug))continue;var best=-1,bd=1e9;for(var ri=0;ri<recs.length;ri+=1){var rec=recs[ri];if(!rec.g)continue;var cy=(ug.y0+ug.y1)/2;var d=cy<rec.rect.y0?rec.rect.y0-cy:(cy>rec.rect.y1?cy-rec.rect.y1:0);if(d<bd){bd=d;best=ri;}}if(best>=0&&bd<H*0.12){var rr=recs[best].rect;rr.x0=Math.min(rr.x0,ug.x0-2);rr.x1=Math.max(rr.x1,ug.x1+2);rr.y0=Math.min(rr.y0,ug.y0-2);rr.y1=Math.max(rr.y1,ug.y1+2);}}
 // 覆写内容带内所有非保护墨迹行：只靠译文矩形做 cover 会漏掉未分配的行，留下英文残影。
-function paintRect(box,color){var rest=[box];protRects.forEach(function(cut){var out=[];for(var q=0;q<rest.length;q+=1){var parts=subtractRect(rest[q],cut);for(var pi=0;pi<parts.length;pi+=1)out.push(parts[pi]);}rest=out;});rest.forEach(function(r){if(r.x1-r.x0<2||r.y1-r.y0<2)return;var d=document.createElement('div');d.className='cover';d.style.left=(r.x0)+'px';d.style.top=(r.y0)+'px';d.style.width=(r.x1-r.x0)+'px';d.style.height=(r.y1-r.y0)+'px';d.style.background=color;document.body.appendChild(d);});}
+function paintRect(box,color){var rest=[box];protRects.forEach(function(cut){var out=[];for(var q=0;q<rest.length;q+=1){var parts=subtractRect(rest[q],cut);for(var pi=0;pi<parts.length;pi+=1)out.push(parts[pi]);}rest=out;});rest.forEach(function(r){if(r.x1-r.x0<2||r.y1-r.y0<2)return;var d=document.createElement('div');d.className='cover';d.style.left=(r.x0*CSS_SCALE_X)+'px';d.style.top=(r.y0*CSS_SCALE_Y)+'px';d.style.width=((r.x1-r.x0)*CSS_SCALE_X)+'px';d.style.height=((r.y1-r.y0)*CSS_SCALE_Y)+'px';d.style.background=color;document.body.appendChild(d);});}
 // 内容带按整页正文墨迹算，而不是按译文矩形算：模型漏掉的整行也要擦掉，否则底部会残留英文。
 var bandTop=H,bandBottom=0;
 colLines.forEach(function(lines){lines.forEach(function(line){if(protectedLine(line))return;if(line.x1-line.x0<W*0.12)return;var cy=(line.y0+line.y1)/2;if(cy<H*0.03||cy>H*0.97)return;bandTop=Math.min(bandTop,line.y0);bandBottom=Math.max(bandBottom,line.y1);});});
@@ -213,17 +226,17 @@ if(bandBottom>bandTop){colLines.forEach(function(lines){lines.forEach(function(l
 recs.forEach(function(rec){
 var rects=[rec.rect];coverProt.forEach(function(cut){var out=[];for(var q=0;q<rects.length;q+=1){var parts=subtractRect(rects[q],cut);for(var pi=0;pi<parts.length;pi+=1)out.push(parts[pi]);}rects=out;});
 var best=null,bestArea=0;rects.forEach(function(r){var a=(r.x1-r.x0)*(r.y1-r.y0);if(a>bestArea){bestArea=a;best=r;}});rec.textRect=best;
-rects.forEach(function(r){if(r.x1-r.x0<2||r.y1-r.y0<2)return;var d=document.createElement('div');d.className='cover';d.style.left=(r.x0)+'px';d.style.top=(r.y0)+'px';d.style.width=(r.x1-r.x0)+'px';d.style.height=(r.y1-r.y0)+'px';d.style.background=sample(r);document.body.appendChild(d);});
+rects.forEach(function(r){if(r.x1-r.x0<2||r.y1-r.y0<2)return;var d=document.createElement('div');d.className='cover';d.style.left=(r.x0*CSS_SCALE_X)+'px';d.style.top=(r.y0*CSS_SCALE_Y)+'px';d.style.width=((r.x1-r.x0)*CSS_SCALE_X)+'px';d.style.height=((r.y1-r.y0)*CSS_SCALE_Y)+'px';d.style.background=sample(r);document.body.appendChild(d);});
 });
 recs.forEach(function(rec){
 var el=rec.el;if(!el)return;var r=rec.textRect;if(!r){el.style.display='none';return;}
-var pw=r.x1-r.x0,ph=r.y1-r.y0;el.style.left=r.x0+'px';el.style.top=r.y0+'px';el.style.width=pw+'px';el.style.height=ph+'px';el.style.background='transparent';var g=rec.g;var ink=(g&&g.hMed)||pageMed,adv=(g&&g.adv)||ink*1.3;
+var pw=r.x1-r.x0,ph=r.y1-r.y0,cssPw=pw*CSS_SCALE_X,cssPh=ph*CSS_SCALE_Y;el.style.left=(r.x0*CSS_SCALE_X)+'px';el.style.top=(r.y0*CSS_SCALE_Y)+'px';el.style.width=cssPw+'px';el.style.height=cssPh+'px';el.style.background='transparent';var g=rec.g;var ink=(g&&g.hMed)||pageMed,adv=(g&&g.adv)||ink*1.3;
 // 墨迹只用来估层级与基准；字号最终由「正文基准 x 层级比例」统一给，单行标题不会被自身行高带小。
-rec.inkBase=Math.max(5,Math.min(H*0.06,Math.min(ink*0.95,adv*0.80)));
-var type=String(rec.item.type||'');var lvl=Number(rec.item.level)||0;rec.lvl=lvl;rec.w=pw;rec.h=ph;
+rec.inkBase=Math.max(5*FONT_SCALE,Math.min(H0*0.06,Math.min(ink*0.95*FONT_SCALE,adv*0.80*FONT_SCALE)));
+var type=String(rec.item.type||'');var lvl=Number(rec.item.level)||0;rec.lvl=lvl;rec.w=cssPw;rec.h=cssPh;
 rec.head=/heading|title|subtitle|section/.test(type)||(lvl>=1&&lvl<=6);rec.xh=(g&&g.xh)||0;
 });
-var bodyBases=[];recs.forEach(function(rec){if(rec.el&&!rec.head)bodyBases.push(rec.inkBase);});var bodyBase=median(bodyBases)||pageMed*0.80;
+var bodyBases=[];recs.forEach(function(rec){if(rec.el&&!rec.head)bodyBases.push(rec.inkBase);});var bodyBase=median(bodyBases)||pageMed*0.80*FONT_SCALE;
 var xhBody=[];recs.forEach(function(rec){if(rec.el&&!rec.head&&rec.xh>0)xhBody.push(rec.xh);});var bodyXh=median(xhBody);
 // 标题字号取实测 x 高度与正文的比值，缺测量时退回层级下限；下限保证标题不会缩到与正文同级。
 var HEAD_MIN={1:1.25,2:1.06,3:1.00,4:0.95,5:0.90,6:0.88};
@@ -234,11 +247,11 @@ if(!rec.lvl||rec.lvl>6)rec.lvl=(bodyXh>0&&rec.xh>bodyXh*1.12)||rec.inkBase>bodyB
 var rel=bodyXh>0&&rec.xh>0?rec.xh/bodyXh:HEAD_MIN[rec.lvl];rel=Math.max(HEAD_MIN[rec.lvl],Math.min(2.2,rel));
 base=bodyXh>0?bodyBase*rel:Math.max(rec.inkBase,bodyBase*HEAD_MIN[rec.lvl]);el.style.fontWeight='700';
 }else{base=rec.inkBase;el.style.fontWeight='';}
-base=Math.max(5,Math.min(H*0.06,base));
+base=Math.max(5,Math.min(H0*0.06,base));
 // 正文块字号不超过全页正文基准：个别块被公式墨迹拉高行高时也不会突然放大。
 if(!rec.head)base=Math.min(base,bodyBase*1.15);
 rec.base=base;
-rec.lh=g&&g.lines>1?Math.max(1.12,Math.min(1.55,(g.adv||base*1.3)/Math.max(5,base))):(rec.head?1.25:1.3);
+rec.lh=g&&g.lines>1?Math.max(1.12,Math.min(1.55,((g.adv||base*1.3)*FONT_SCALE)/Math.max(5,base))):(rec.head?1.25:1.3);
 });
 // 段落下方若是空白就把译文框往下吃满：留白页不该把整页字号压小。
 function blankBelow(rec){var r=rec.textRect;var limit=Math.min(H*0.97,r.y1+(r.y1-r.y0)*2.4);
@@ -249,10 +262,10 @@ return Math.max(r.y1,limit);}
 recs.forEach(function(rec){
 if(!rec.textRect||!rec.el)return;
 var baseH=rec.textRect.y1-rec.textRect.y0,need=0;
-rec.el.style.height=baseH+'px';
+rec.el.style.height=(baseH*CSS_SCALE_Y)+'px';
 try{need=rec.el.scrollHeight||0;}catch(error){need=0;}
-var want=Math.max(baseH,Math.min(blankBelow(rec)-rec.textRect.y0,need+2));
-rec.textRect.y1=rec.textRect.y0+want;rec.h=want;rec.el.style.height=want+'px';
+var want=Math.max(baseH,Math.min(blankBelow(rec)-rec.textRect.y0,need/CSS_SCALE_Y+2/CSS_SCALE_Y));
+rec.textRect.y1=rec.textRect.y0+want;rec.h=want*CSS_SCALE_Y;rec.el.style.height=rec.h+'px';
 });
 // 相邻译文框按阅读顺序收敛到不重叠：下沿最多延伸到后一块的上沿。
 // 段落之间的空白用来容纳更长的译文，但不能压到下一段的首行。
@@ -261,7 +274,7 @@ for(var oi=1;oi<orderedRects.length;oi+=1){
 var prevRect=orderedRects[oi-1].textRect,curRect=orderedRects[oi].textRect;
 if(curRect.y0<prevRect.y1-0.5)prevRect.y1=Math.max(prevRect.y0+4,curRect.y0-2);
 }
-recs.forEach(function(rec){if(!rec.textRect||!rec.el)return;rec.h=rec.textRect.y1-rec.textRect.y0;rec.el.style.height=rec.h+'px';});
+recs.forEach(function(rec){if(!rec.textRect||!rec.el)return;rec.h=(rec.textRect.y1-rec.textRect.y0)*CSS_SCALE_Y;rec.el.style.height=rec.h+'px';});
 // 标题行高按框高收紧，避免「字号对了但行框放不下」被后面的拟合步骤缩回去。
 recs.forEach(function(rec){if(rec.head&&rec.base>0&&rec.h>0)rec.lh=Math.min(rec.lh,Math.max(1.0,rec.h/rec.base));});
 function over(rec){return rec.el.scrollHeight>rec.h+1||rec.el.scrollWidth>rec.w+1;}
@@ -288,12 +301,12 @@ try{
 var diag=document.createElement('script');
 diag.id='mn-diag';
 diag.type='application/json';
-diag.textContent=JSON.stringify({page:{width:W,height:H},pageMed:pageMed,bodyBase:Number(bodyBase.toFixed(2)),groups:groups.length,rawGroups:rawGroupCount,splitTrace:splitTrace,groupList:groups.map(function(g){return {y0:Math.round(g.y0),y1:Math.round(g.y1),lines:g.lines};}),alignMs:Date.now()-__t0,blocks:rows});
+diag.textContent=JSON.stringify({page:{width:W0,height:H0,scanWidth:W,scanHeight:H,scanScale:SCAN_SCALE},pageMed:pageMed,bodyBase:Number(bodyBase.toFixed(2)),groups:groups.length,rawGroups:rawGroupCount,splitTrace:splitTrace,groupList:groups.map(function(g){return {y0:Math.round(g.y0),y1:Math.round(g.y1),lines:g.lines};}),alignMs:Date.now()-__t0,blocks:rows});
 document.body.appendChild(diag);
 }catch(diagError){}
 finish();
-}catch(e){finish();}}
-var image=document.querySelector('img.page');if(image&&image.complete&&image.naturalWidth)run();else if(image){image.addEventListener('load',run);image.addEventListener('error',finish);}else finish();
+}catch(e){fail(e);}}
+var image=document.querySelector('img.page');if(image&&image.complete&&image.naturalWidth)run();else if(image){image.addEventListener('load',run);image.addEventListener('error',function(){fail("page image load error");});}else fail("page image missing");
 })();`;
   }
 

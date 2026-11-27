@@ -10,17 +10,6 @@ type TextBlocks = {
   build(rows: Row[], media: Box): Array<{ text: string; rect: Box; lines: number }>;
   joinText(rows: Array<{ text: string }>): string;
 };
-type Layout = {
-  fit(
-    text: string,
-    width: number,
-    height: number,
-    startSize: number,
-    minScale: number,
-    measure: (text: string, width: number, size: number) => number,
-  ): { size: number; height: number; clipped: boolean };
-  estimateSize(charHeight: number): number;
-};
 type Providers = {
   parseBing(value: unknown): string[];
   parseGoogle(value: unknown): string;
@@ -31,27 +20,9 @@ type PageFinder = {
   anyMoving(pages: Array<{ view: unknown }>): boolean;
   layers(page: { subviews: unknown[] }, bounds: Box): unknown[];
 };
-type Renderer = {
-  create(config: {
-    service: { get(docMd5: string, pageNo: number, text: string): string };
-    getSettings(): { minScale: number };
-  }): {
-    attach(page: unknown, bounds: Box, layers: unknown[], signature: string): void;
-    render(
-      blocks: Array<{ id: string; text: string; rect: Box; height: number }>,
-      docMd5: string,
-      pageNo: number,
-      media: Box,
-      bounds: Box,
-    ): { translated: number };
-  };
-};
-
 let blocks: TextBlocks;
-let layout: Layout;
 let providers: Providers;
 let pageFinder: PageFinder;
-let renderer: Renderer;
 let readKeys: string[] = [];
 let MockUIView: new (frame: Box) => {
   frame: Box;
@@ -164,28 +135,22 @@ beforeAll(() => {
     "TextFilters",
     "TextColumns",
     "TextBlocks",
-    "Layout",
     "ProviderRegistry",
     "Providers",
     "PageFinder",
     "OverlayBounds",
-    "Renderer",
   ]) {
     const path = fileURLToPath(new URL(`../native/${name}.js`, import.meta.url));
     vm.runInContext(readFileSync(path, "utf8"), context);
   }
   const scope = context as unknown as {
     MNITTextBlocks: TextBlocks;
-    MNITLayout: Layout;
     MNITProviders: Providers;
     MNITPageFinder: PageFinder;
-    MNITRenderer: Renderer;
   };
   blocks = scope.MNITTextBlocks;
-  layout = scope.MNITLayout;
   providers = scope.MNITProviders;
   pageFinder = scope.MNITPageFinder;
-  renderer = scope.MNITRenderer;
 });
 
 describe("TextBlocks", () => {
@@ -271,7 +236,7 @@ describe("TextBlocks", () => {
     expect(result[0].text).toBe("Body text here");
   });
 
-  it("丢弃页眉、页脚与期刊页脚", () => {
+  it("页脚与页眉按内容过滤，不按页面上下区域丢弃", () => {
     const rows: Row[] = [
       makeRow("Impact of Tokenization on Language Models", 45, 654, 188, 12),
       makeRow("Body text starts here", 45, 628, 400, 14),
@@ -280,19 +245,10 @@ describe("TextBlocks", () => {
       makeRow("ACM Trans. Asian Low-Resour. Lang. Inf. Process., Vol. 22.", 91, 42, 356, 12),
     ];
     const result = blocks.build(rows, { x: 0, y: 0, width: 500, height: 720 });
-    expect(result).toHaveLength(1);
-    expect(result[0].text).toBe("Body text starts here and continues on this line.");
-  });
-
-  it("丢弃居中且字号接近正文的期刊页眉", () => {
-    const rows: Row[] = [
-      makeRow("Journal of Advances in Information Technology Vol. 8", 140, 795, 300, 12),
-      makeRow("Body text starts here", 50, 700, 400, 14),
-      makeRow("and continues on this line.", 50, 688, 240, 14),
-    ];
-    const result = blocks.build(rows, { x: 0, y: 0, width: 600, height: 842 });
     expect(result.map((block) => block.text)).toEqual([
+      "Impact of Tokenization on Language Models",
       "Body text starts here and continues on this line.",
+      "1We publish our pretrained models online.",
     ]);
   });
 
@@ -481,200 +437,6 @@ describe("TextBlocks", () => {
   });
 });
 
-describe("Layout", () => {
-  it("把初始字号限制在 7 到 26 点", () => {
-    expect(layout.estimateSize(2)).toBe(7);
-    expect(layout.estimateSize(10)).toBe(12);
-    expect(layout.estimateSize(40)).toBe(26);
-  });
-
-  it("空间足够时保留初始字号", () => {
-    const result = layout.fit("hello", 100, 40, 12, 0.55, (_text, _width, size) => size);
-    expect(result).toEqual({ size: 12, height: 12, clipped: false });
-  });
-
-  it("空间不足时向下二分查找可用字号", () => {
-    const result = layout.fit("hello", 100, 8, 12, 0.55, (_text, _width, size) => size);
-    expect(result.clipped).toBe(false);
-    expect(result.size).toBeLessThan(12);
-    expect(result.size).toBeGreaterThanOrEqual(6.5);
-    expect(result.height).toBeLessThanOrEqual(8.5);
-  });
-
-  it("缩到下限仍放不下时标记截断", () => {
-    const result = layout.fit("hello", 100, 2, 12, 0.55, (_text, _width, size) => size);
-    expect(result.clipped).toBe(true);
-    expect(result.size).toBe(6.5);
-  });
-});
-
-describe("Renderer", () => {
-  it("为每个段落添加底色与译文视图，并置于页面绘制层之后", () => {
-    const page = new MockUIView({ x: 0, y: 0, width: 600, height: 800 });
-    const firstLayer = new MockUIView(page.bounds);
-    const lastLayer = new MockUIView(page.bounds);
-    page.addSubview(firstLayer);
-    page.addSubview(lastLayer);
-
-    const runtime = renderer.create({
-      service: { get: () => "译文" },
-      getSettings: () => ({ minScale: 0.55 }),
-    });
-    runtime.attach(page, page.bounds, [firstLayer, lastLayer], "page");
-    const result = runtime.render(
-      [{
-        id: "b0",
-        text: "Original text",
-        rect: { x: 20, y: 600, width: 300, height: 30 },
-        height: 12,
-      }],
-      "doc",
-      1,
-      page.bounds,
-      page.bounds,
-    );
-
-    expect(result.translated).toBe(1);
-    expect(page.subviews).toHaveLength(4);
-    expect(page.subviews[2]).not.toBe(firstLayer);
-    expect(page.subviews[2]).not.toBe(lastLayer);
-    expect(page.subviews[2].backgroundColor).not.toBeNull();
-    expect((page.subviews[3] as unknown as { text: string }).text).toBe("译文");
-  });
-
-  it("相同原文字高的单行块与多行块使用相同字号", () => {
-    const page = new MockUIView({ x: 0, y: 0, width: 600, height: 800 });
-    const runtime = renderer.create({
-      service: { get: (_docMd5: string, _pageNo: number, text: string) => `译:${text}` },
-      getSettings: () => ({ minScale: 0.55 }),
-    });
-    runtime.attach(page, page.bounds, [], "page");
-    runtime.render(
-      [
-        { id: "single", text: "one line", rect: { x: 20, y: 600, width: 300, height: 60 }, height: 16, lines: 1 },
-        { id: "multi", text: "multiple lines", rect: { x: 20, y: 500, width: 300, height: 100 }, height: 16, lines: 3 },
-      ],
-      "doc",
-      1,
-      page.bounds,
-      page.bounds,
-    );
-
-    const labelFonts = page.subviews
-      .filter((view) => view instanceof MockUIView && (view as unknown as { text?: string }).text)
-      .map((view) => (view as unknown as { font: { size: number } }).font.size);
-    expect(labelFonts).toEqual([19, 19]);
-  });
-
-  it("绘制含公式块的译文", () => {
-    const page = new MockUIView({ x: 0, y: 0, width: 600, height: 800 });
-    const runtime = renderer.create({
-      service: { get: () => "错误的公式译文" },
-      getSettings: () => ({ minScale: 0.55 }),
-    });
-    runtime.attach(page, page.bounds, [], "page");
-    const result = runtime.render(
-      [{
-        id: "formula",
-        text: "E = mc^2",
-        rect: { x: 20, y: 600, width: 300, height: 30 },
-        height: 12,
-        hasMath: true,
-      }],
-      "doc",
-      1,
-      page.bounds,
-      page.bounds,
-    );
-
-    expect(result.translated).toBe(1);
-    expect(page.subviews).toHaveLength(2);
-    expect((page.subviews[1] as unknown as { text: string }).text).toBe("错误的公式译文");
-  });
-
-  it("重复刷新复用同一批视图，也不重复插入", () => {
-    const page = new MockUIView({ x: 0, y: 0, width: 600, height: 800 });
-    const layer = new MockUIView(page.bounds);
-    page.addSubview(layer);
-    const runtime = renderer.create({
-      service: { get: () => "译文" },
-      getSettings: () => ({ minScale: 0.55 }),
-    });
-    const block = {
-      id: "b0",
-      text: "Original text",
-      rect: { x: 20, y: 600, width: 300, height: 30 },
-      height: 12,
-    };
-    runtime.attach(page, page.bounds, [layer], "page");
-    runtime.render([block], "doc", 1, page.bounds, page.bounds);
-    const patch = page.subviews[1];
-    const label = page.subviews[2];
-    for (let index = 0; index < 5; index += 1) {
-      runtime.attach(page, page.bounds, [layer], "page");
-      runtime.render([block], "doc", 1, page.bounds, page.bounds);
-    }
-    expect(page.subviews).toHaveLength(3);
-    expect(page.subviews[1]).toBe(patch);
-    expect(page.subviews[2]).toBe(label);
-  });
-
-  it("译文铺满段落矩形，不在页面顶部预留空白", () => {
-    const page = new MockUIView({ x: 0, y: 0, width: 600, height: 800 });
-    const runtime = renderer.create({
-      service: { get: () => "译文" },
-      getSettings: () => ({ minScale: 0.55 }),
-    });
-    runtime.attach(page, page.bounds, [], "page");
-    runtime.render(
-      [{
-        id: "b0",
-        text: "Original text",
-        rect: { x: 20, y: 770, width: 300, height: 30 },
-        height: 12,
-      }],
-      "doc",
-      1,
-      page.bounds,
-      page.bounds,
-    );
-    const patch = page.subviews[0];
-    expect(patch.frame.y).toBe(-2);
-    expect(patch.frame.height).toBe(34);
-  });
-
-  it("媒体框变化时重新计算译文位置", () => {
-    const page = new MockUIView({ x: 0, y: 0, width: 600, height: 800 });
-    const runtime = renderer.create({
-      service: { get: () => "译文" },
-      getSettings: () => ({ minScale: 0.55 }),
-    });
-    const block = {
-      id: "b0",
-      text: "Original text",
-      rect: { x: 20, y: 600, width: 300, height: 30 },
-      height: 12,
-    };
-    runtime.attach(page, page.bounds, "page");
-    runtime.render(
-      [block],
-      "doc",
-      1,
-      { x: 0, y: 0, width: 600, height: 800 },
-      page.bounds,
-    );
-    const patch = page.subviews[0];
-    const firstY = patch.frame.y;
-    runtime.render(
-      [block],
-      "doc",
-      1,
-      { x: 0, y: 100, width: 600, height: 800 },
-      page.bounds,
-    );
-    expect(patch.frame.y).not.toBe(firstY);
-  });
-});
 
 describe("Providers", () => {
   it("解析 Bing 批量结果", () => {

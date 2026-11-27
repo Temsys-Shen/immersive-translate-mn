@@ -142,6 +142,11 @@ describe("PageAligner 墨迹对齐", () => {
     expect(source).toContain("splitGroup");
     expect(source).toContain("coverProt");
     expect(source).toContain("HEAD_MIN");
+    expect(source).toContain("SCAN_MAX");
+    expect(source).toContain("SCAN_SCALE");
+    expect(source).toContain("scanWidth");
+    expect(source).toContain("align.start");
+    expect(source).toContain("align.error");
     expect(() => new Function(source)).not.toThrow();
   });
 });

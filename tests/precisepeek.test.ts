@@ -13,6 +13,7 @@ type MockView = {
   superview: MockView | null;
   hidden: boolean;
   image: unknown;
+  backgroundColor: unknown;
   userInteractionEnabled: boolean;
   opaque: boolean;
   addSubview(child: MockView): void;
@@ -38,6 +39,7 @@ class UIView {
   superview: MockView | null = null;
   hidden = false;
   image: unknown = null;
+  backgroundColor: unknown = null;
   userInteractionEnabled = true;
   opaque = false;
 
@@ -59,8 +61,11 @@ class UIView {
     this.superview = null;
   }
 
-  bringSubviewToFront(): void {
-    // 层级顺序不影响本用例断言。
+  bringSubviewToFront(child: MockView): void {
+    const index = this.subviews.indexOf(child);
+    if (index < 0) return;
+    this.subviews.splice(index, 1);
+    this.subviews.push(child);
   }
 }
 
@@ -75,17 +80,20 @@ function scope() {
     isFinite,
     UIView,
     UIImageView: UIView,
+    UIColor: { whiteColor: () => ({ white: true }) },
     MNITPageImageCache: {
       create: () => ({ write: () => true, read: () => null, key: () => "key" }),
     },
     // 视觉模型每次刷新都会重新贴回页图，与真实实现一致。
-    MNITLayerPage: {
+    MNITPrecisePage: {
       create: (config: { imageView: { show(pageNo: number, image: unknown, key: string): void } }) => ({
         request(page: { pageNo: number }) {
           config.imageView.show(page.pageNo, { page: page.pageNo }, "key-" + page.pageNo);
           return { status: "done", translated: 1, total: 1 };
         },
+        replay() { return 0; },
         reset() {},
+        clear() {},
       }),
     },
     MNITGeometry: { rect: (bounds: Box) => bounds },
@@ -95,7 +103,14 @@ function scope() {
   for (const name of ["PageImageView", "PreciseOverlay"]) {
     vm.runInContext(readFileSync(dir + name + ".js", "utf8"), context);
   }
-  return context as unknown as { MNITPreciseOverlay: { create(config: unknown): Precise } };
+  return context as unknown as {
+    MNITPreciseOverlay: { create(config: unknown): Precise };
+    MNITPageImageView: { create(): {
+      attach(pageNo: number, view: MockView, bounds: Box): unknown;
+      showRegion(pageNo: number, id: string, image: unknown, rect: Box, media: Box, key: string): boolean;
+      hide(pageNo: number): void;
+    } };
+  };
 }
 
 function setup() {
@@ -110,6 +125,19 @@ function setup() {
 }
 
 describe("PreciseOverlay 原文对照", () => {
+  it("区域白底在译文下方，隐藏页面时一同移除", () => {
+    const imageView = scope().MNITPageImageView.create();
+    const pageView = new UIView({ x: 0, y: 0, width: 600, height: 800 }) as unknown as MockView;
+    imageView.attach(1, pageView, { x: 0, y: 0, width: 600, height: 800 });
+    const overlay = pageView.subviews[0];
+    imageView.showRegion(1, "p1", { text: "translation" }, { x: 20, y: 30, width: 200, height: 40 }, { x: 0, y: 0, width: 600, height: 800 }, "key");
+    expect(overlay.subviews).toHaveLength(2);
+    expect(overlay.subviews[0].frame).toEqual({ x: 20, y: 30, width: 200, height: 40 });
+    expect(overlay.subviews[0].backgroundColor).toEqual({ white: true });
+    expect(overlay.subviews[1].image).toEqual({ text: "translation" });
+    imageView.hide(1);
+    expect(overlay.subviews).toHaveLength(0);
+  });
   it("长按期间刷新页图不会恢复译文", () => {
     const { precise, pageView, candidates } = setup();
     precise.update(candidates, 1, "doc");
@@ -129,13 +157,16 @@ describe("PreciseOverlay 原文对照", () => {
     expect(overlay.hidden).toBe(false);
   });
 
-  it("精准模式只为当前页生成页图，避免预取相邻页", () => {
+  it("相邻页也挂载译文图层，当前页渲染，相邻页重放缓存", () => {
     const { precise, pageView, candidates } = setup();
+    const secondView = new UIView({ x: 0, y: 0, width: 600, height: 800 }) as unknown as MockView;
     precise.update(candidates, 1, "doc");
     precise.peek(1);
 
-    precise.update([...candidates, { pageNo: 2, view: pageView }], 1, "doc");
+    precise.update([...candidates, { pageNo: 2, view: secondView }], 1, "doc");
+    // 每个可见页各有一个译文图层，相邻页还没有区域图片时图层为空。
     expect(pageView.subviews).toHaveLength(1);
+    expect(secondView.subviews).toHaveLength(1);
 
     precise.peek(3);
     expect(pageView.subviews[0].hidden).toBe(false);
