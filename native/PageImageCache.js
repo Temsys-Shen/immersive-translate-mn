@@ -13,17 +13,7 @@
     var root = MNITTranslationFiles.cacheRoot(config) + "/pages";
     ensureDir(root);
 
-    // 合成页图按 JPEG 存盘：整页 PNG 编码在主线程上要花数百毫秒，
-    // JPEG 编码快一个量级、体积约为三分之一，读取端两种格式都能解析。
-    function pathOf(key) {
-      return root + "/" + key + ".jpg";
-    }
-
     function pngPathOf(key) {
-      return root + "/" + key + ".png";
-    }
-
-    function legacyPathOf(key) {
       return root + "/" + key + ".png";
     }
 
@@ -39,22 +29,7 @@
       return pagePrefix(docMd5, pageNo) + String(hash || "0");
     }
 
-    function write(name, image) {
-      if (!image) return false;
-      try {
-        ensureDir(root);
-        var data = image.jpegData ? image.jpegData(0.92) : null;
-        if (!data && image.pngData) data = image.pngData();
-        if (!data) return false;
-        data.writeToFileAtomically(pathOf(name), true);
-        return true;
-      } catch (error) {
-        return false;
-      }
-    }
-
-    // 精准译文必须保留透明背景；转成 JPEG 会把空白区域压成白色，
-    // 相邻区域交叠时会盖住另一段译文。
+    // 区域译文必须保留透明背景：空白压成白色会盖住相邻译文。
     function writePng(name, image) {
       if (!image || typeof image.pngData !== "function") return false;
       try {
@@ -73,14 +48,6 @@
       var data = NSData.dataWithContentsOfFile(file);
       if (!data) return null;
       return UIImage.imageWithData(data) || null;
-    }
-
-    function read(name) {
-      try {
-        return readFile(pathOf(name)) || readFile(legacyPathOf(name));
-      } catch (error) {
-        return null;
-      }
     }
 
     function readPng(name) {
@@ -136,8 +103,8 @@
     }
 
     return {
-      root: root, pathOf: pathOf, pngPathOf: pngPathOf, key: key,
-      write: write, writePng: writePng, read: read, readPng: readPng,
+      root: root, pngPathOf: pngPathOf, key: key,
+      writePng: writePng, readPng: readPng,
       clearPage: clearPage, clearDocument: clearDocument, clear: clear,
     };
   }

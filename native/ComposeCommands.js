@@ -65,11 +65,18 @@
 
   // 装配渲染队列与隐藏宿主。提交任务时若面板长时间未轮询，拉起隐藏宿主。
   function setup(addon, dispatch) {
+    // 面板每秒刷新一次即可：区域渲染任务整页几十个，逐次重排面板会拖慢主线程。
+    var notifyTimer = null;
+    function notifyPanel() {
+      if (notifyTimer) return;
+      notifyTimer = NSTimer.scheduledTimerWithTimeInterval(1, false, function () {
+        notifyTimer = null;
+        if (addon.panelBridge) addon.panelBridge.refresh();
+      });
+    }
     var queue = MNITComposeQueue.create({
       onTimeout: function () { if (addon.composeHost) addon.composeHost.teardown(); },
-      notify: function () {
-        if (addon.panelBridge) addon.panelBridge.refresh();
-      },
+      notify: notifyPanel,
     });
     var host = MNITComposeHost.create({
       getWindow: function () { return addon.window; },

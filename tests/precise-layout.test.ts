@@ -109,7 +109,7 @@ function pageEngine(options: {
     getSettings: () => ({ precisionScope: "formula", provider: "auto", imageMaxEdge: 1600, mode: "precise" }),
     getPageBlocks: () => ({ status: "ready", digest: "digest", blocks: [] }),
     imageView: options.imageView || { showRegion: vi.fn(), hide: vi.fn() },
-    imageCache: options.imageCache || { key: () => "key", read: () => null, write: vi.fn() },
+    imageCache: options.imageCache || { key: () => "key", readPng: () => null, writePng: vi.fn() },
     typst: { composeRegion: options.composeRegion, cancel: vi.fn() },
     preciseService: {
       signature: () => "v3",
@@ -209,7 +209,7 @@ describe("progressive precise page rendering", () => {
   it("预取相邻页时渲染图片并写入缓存，但不上屏", async () => {
     const showRegion = vi.fn();
     const composeRegion = vi.fn().mockResolvedValue({ image: "region" });
-    const imageCache = { key: () => "cache-key", read: () => null, write: vi.fn() };
+    const imageCache = { key: () => "cache-key", readPng: () => null, writePng: vi.fn() };
     const engine = pageEngine({
       blocks: { regions: [{ id: "a", text: "Source", rect: { x: 1, y: 2, width: 30, height: 20 }, size: 10 }], media },
       imageView: { showRegion, hide: vi.fn() },
@@ -224,7 +224,7 @@ describe("progressive precise page rendering", () => {
     await flush();
     // 当前页 1 张图，相邻两页各 1 张，合计 3 次渲染。
     expect(composeRegion).toHaveBeenCalledTimes(3);
-    expect(imageCache.write).toHaveBeenCalledTimes(3);
+    expect(imageCache.writePng).toHaveBeenCalledTimes(3);
     // 只有当前页上屏。
     expect(showRegion).toHaveBeenCalledTimes(1);
   });

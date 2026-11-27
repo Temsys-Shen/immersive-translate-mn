@@ -67,7 +67,7 @@
       s.rendering[region.id] = true; s.pending++;
       var key = config.imageCache.key(s.page.docMd5, s.page.pageNo, MNITTranslationKeys.contentKey(JSON.stringify([
         "block-region-1", s.key, region, value])));
-      var cached = config.imageCache.readPng ? config.imageCache.readPng(key) : config.imageCache.read(key);
+      var cached = config.imageCache.readPng(key);
       var skippedReason = "";
       function compose() {
         if (!valid(s)) return Promise.resolve(null);
@@ -77,10 +77,7 @@
       return (cached ? Promise.resolve(cached) : compose()).then(function (image) {
         if (!image || !valid(s)) return;
         if (image.skipped) { skippedReason = image.reason; return; }
-        if (!cached) {
-          if (config.imageCache.writePng) config.imageCache.writePng(key, image);
-          else config.imageCache.write(key, image);
-        }
+        if (!cached) config.imageCache.writePng(key, image);
         show(s, region, image, key);
       }).catch(function (error) {
         if (valid(s)) { s.failed[region.id] = region; s.error = String(error.message || error).slice(0, 200); }
@@ -175,8 +172,8 @@
       var identity = [page.docMd5, page.pageNo, settings.mode, config.preciseService.signature(settings),
         settings.imageMaxEdge, settings.precisionScope, settings.provider, blocks.digest].join(":");
       if (state && state.identity === identity) {
+        // 图层内容由页缓存负责重放，这里只更新页面引用与预取。
         state.page = page;
-        Object.keys(state.images).forEach(function (id) { var entry = state.images[id]; show(state, entry.region, entry.image, entry.key); });
         prefetch(state); return result(state);
       }
       reset();

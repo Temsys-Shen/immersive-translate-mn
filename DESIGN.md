@@ -345,3 +345,12 @@ MarginNote 的 OCR 文本层把数学字母识别为问号，插件无法从宿�
 6. 页缓存保留最近四页的区域图片，超出后按进入顺序淘汰；切换文档、清缓存或模板设置变化时整批清空。
 7. 删除「预译」开关与 `prefetchNextPage` 设置项：预取始终开启，面板不再提供该行。
 
+### 清理与性能（同批）
+
+1. 删除随合并失效的模块：整页合成链路（`LayerPage`、`LayerCompose`、`LayerPlan`、`LayerTranslate`、`PageRaster`、`PageComposer`、`PageAligner`、`PageAlignModel`、`PageBands`）、文本层重建链路（`TextLayer`、`TextBlocks`、`TextColumns`、`TextFilters`、`TextParagraphs`）、调试通道 `TypstDebug` 与 `PageBlocks`。`native/` 目录剩 54 个模块，与 `main.js` 的加载清单一一对应。
+2. 删除无人调用的辅助函数：`Geometry.median`、`Geometry.clamp`、`OverlayBounds.same`、`PageFinder.layers`、`PageFinder.signature`。
+3. 白底与译文分两层容器，新建区域直接追加到自己的层，取消每次显示都遍历全部区域调整层级的做法。
+4. 区域图片缓存只保留 PNG 通道：JPEG 通道与读取兜底随整页图一并删除。
+5. 面板刷新按 1 秒节流：一页几十个渲染任务不再逐次触发面板重排。
+6. 翻页保留页缓存，只有换文档、清缓存或停止翻译时才清空；页面全部不可见时只隐藏图层。
+

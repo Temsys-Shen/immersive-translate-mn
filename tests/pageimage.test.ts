@@ -9,9 +9,7 @@ type FakeFiles = Map<string, string>;
 type Cache = {
   root: string;
   key(docMd5: string, pageNo: number, hash: string): string;
-  write(name: string, image: unknown): boolean;
   writePng(name: string, image: unknown): boolean;
-  read(name: string): unknown;
   readPng(name: string): unknown;
   clearPage(docMd5: string, pageNo: number): number;
   clearDocument(docMd5: string): number;
@@ -102,10 +100,10 @@ describe("PageImageCache 页图缓存", () => {
   it("按页清除只影响同一文档同一页", () => {
     const harness = setup();
     const cache = harness.create();
-    cache.write(cache.key("doc", 1, "a"), harness.image());
-    cache.write(cache.key("doc", 1, "b"), harness.image());
-    cache.write(cache.key("doc", 2, "a"), harness.image());
-    cache.write(cache.key("other", 1, "a"), harness.image());
+    cache.writePng(cache.key("doc", 1, "a"), harness.image());
+    cache.writePng(cache.key("doc", 1, "b"), harness.image());
+    cache.writePng(cache.key("doc", 2, "a"), harness.image());
+    cache.writePng(cache.key("other", 1, "a"), harness.image());
 
     expect(cache.clearPage("doc", 1)).toBe(2);
     expect(harness.names()).toEqual(["doc_2_a", "other_1_a"]);
@@ -114,9 +112,9 @@ describe("PageImageCache 页图缓存", () => {
   it("按文档清除覆盖该文档所有页，其他文档保留", () => {
     const harness = setup();
     const cache = harness.create();
-    cache.write(cache.key("doc", 1, "a"), harness.image());
-    cache.write(cache.key("doc", 2, "a"), harness.image());
-    cache.write(cache.key("other", 1, "a"), harness.image());
+    cache.writePng(cache.key("doc", 1, "a"), harness.image());
+    cache.writePng(cache.key("doc", 2, "a"), harness.image());
+    cache.writePng(cache.key("other", 1, "a"), harness.image());
 
     expect(cache.clearDocument("doc")).toBe(2);
     expect(harness.names()).toEqual(["other_1_a"]);
@@ -125,18 +123,18 @@ describe("PageImageCache 页图缓存", () => {
   it("清除后用空数据覆写，读取视为未命中", () => {
     const harness = setup();
     const cache = harness.create();
-    cache.write(cache.key("doc", 1, "a"), harness.image());
-    expect(cache.read(cache.key("doc", 1, "a"))).toEqual({ image: true });
+    cache.writePng(cache.key("doc", 1, "a"), harness.image());
+    expect(cache.readPng(cache.key("doc", 1, "a"))).toEqual({ image: true });
 
     cache.clearPage("doc", 1);
 
-    expect(cache.read(cache.key("doc", 1, "a"))).toBeNull();
+    expect(cache.readPng(cache.key("doc", 1, "a"))).toBeNull();
   });
 
   it("缺少文档标识时不清理任何页", () => {
     const harness = setup();
     const cache = harness.create();
-    cache.write(cache.key("doc", 1, "a"), harness.image());
+    cache.writePng(cache.key("doc", 1, "a"), harness.image());
 
     expect(cache.clearPage("", 1)).toBe(0);
     expect(cache.clearDocument("")).toBe(0);

@@ -55,14 +55,7 @@
     return viewRect(target.bounds);
   }
 
-  function same(left, right) {
-    if (!left || !right) return false;
-    return Math.abs(left.x - right.x) < 0.01 && Math.abs(left.y - right.y) < 0.01 &&
-      Math.abs(left.width - right.width) < 0.01 && Math.abs(left.height - right.height) < 0.01;
-  }
-
   return {
-    same: same,
     windowRect: windowRect,
     windowBounds: windowBounds,
   };

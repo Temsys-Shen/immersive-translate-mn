@@ -25,6 +25,7 @@
     });
     var peek = { place: function () {}, hide: function () {}, detach: function () {} };
     var pageKey = "";
+    var lastDocMd5 = "";
     var settleTimer = null;
     var lastGeometry = null;
     var stableSince = 0;
@@ -123,6 +124,11 @@
       var currentPageNo = Number(dc.currPageNo);
       var docMd5 = String(dc.docMd5);
       var key = docMd5 + ":" + currentPageNo;
+      if (docMd5 !== lastDocMd5) {
+        // 换文档才清空页缓存与图层；翻页保留缓存，上一页图片还能重放。
+        lastDocMd5 = docMd5;
+        precise.clear();
+      }
       if (key !== pageKey) {
         pageKey = key;
         status.lastError = "";
@@ -135,7 +141,8 @@
       } catch (error) { /* dump */ }
       var candidates = render.scan(pages, windowBounds);
       if (!candidates.length) {
-        precise.clear();
+        // 页面全部不可见时只隐藏图层，页缓存留到下次可见。
+        precise.detach();
         peek.hide();
         status.page = 0;
         return false;

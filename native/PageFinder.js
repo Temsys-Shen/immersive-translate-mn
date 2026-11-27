@@ -133,30 +133,6 @@
     return pages;
   }
 
-  function layers(page, bounds) {
-    return (page.subviews || []).filter(function (view) {
-      var name = className(view);
-      if (name !== "UIImageView" && name !== "CGPdfTiledView") return false;
-      if (view.accessibilityIdentifier === "top.museday.imtrans.page-overlay") return false;
-      if (view.hidden || view.alpha === 0) return false;
-      return ["x", "y", "width", "height"].every(function (key) {
-        return Math.abs(Number(view.frame[key]) - bounds[key]) <= 0.01;
-      });
-    });
-  }
-
-  function signature(page, docMd5, pageNo, list) {
-    var geometry = [];
-    var view = page;
-    for (var index = 0; view && index < 9; index++, view = view.superview) {
-      geometry.push([view.frame, view.bounds, view.transform]);
-    }
-    return String(docMd5) + ":" + pageNo + ":" + JSON.stringify(geometry) + ":" +
-      JSON.stringify((list || []).map(function (layer) {
-        return [className(layer), layer.frame, layer.bounds, layer.alpha];
-      }));
-  }
-
   return {
     className: className,
     read: read,
@@ -166,7 +142,5 @@
     geometryKey: geometryKey,
     findPage: findPage,
     listPages: listPages,
-    layers: layers,
-    signature: signature,
   };
 });

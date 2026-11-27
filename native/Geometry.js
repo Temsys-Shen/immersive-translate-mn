@@ -55,18 +55,5 @@
     return { x: x, y: y, width: far - x, height: top - y };
   }
 
-  function median(values) {
-    var list = (values || []).filter(function (value) {
-      return isFinite(value);
-    }).sort(function (a, b) { return a - b; });
-    if (!list.length) return 0;
-    var middle = Math.floor(list.length / 2);
-    return list.length % 2 ? list[middle] : (list[middle - 1] + list[middle]) / 2;
-  }
-
-  function clamp(value, min, max) {
-    return Math.max(min, Math.min(max, value));
-  }
-
-  return { rect: rect, nativeRect: nativeRect, union: union, intersect: intersect, median: median, clamp: clamp };
+  return { rect: rect, nativeRect: nativeRect, union: union, intersect: intersect };
 });

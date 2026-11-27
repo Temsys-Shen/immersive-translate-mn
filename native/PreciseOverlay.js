@@ -34,12 +34,14 @@
         if (!bounds) return;
         if (Number(MNITPageFinder.read(candidate.view, "rotation")) !== 0) return;
         active[String(pageNo)] = true;
-        imageView.attach(pageNo, candidate.view, bounds);
+        var created = imageView.attach(pageNo, candidate.view, bounds);
         // 非当前页的可见页：重放已经渲染好的区域图片，翻页时上一页不再消失。
         if (pageNo !== currentPageNo) {
           engine.replay({ docMd5: docMd5, pageNo: pageNo, pageView: candidate.view, bounds: bounds });
           return;
         }
+        // 当前页的图层新建时先贴一次缓存，页面视图被宿主回收后不必等渲染。
+        if (created) engine.replay({ docMd5: docMd5, pageNo: pageNo, pageView: candidate.view, bounds: bounds });
         var result = engine.request({
           docMd5: docMd5, pageNo: pageNo, pageView: candidate.view, bounds: bounds,
         });

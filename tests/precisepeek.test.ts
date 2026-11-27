@@ -86,9 +86,10 @@ function scope() {
     },
     // 视觉模型每次刷新都会重新贴回页图，与真实实现一致。
     MNITPrecisePage: {
-      create: (config: { imageView: { show(pageNo: number, image: unknown, key: string): void } }) => ({
+      create: (config: { imageView: { showRegion(pageNo: number, id: string, image: unknown, rect: Box, media: Box, key: string): boolean } }) => ({
         request(page: { pageNo: number }) {
-          config.imageView.show(page.pageNo, { page: page.pageNo }, "key-" + page.pageNo);
+          config.imageView.showRegion(page.pageNo, "p" + page.pageNo, { page: page.pageNo },
+            { x: 0, y: 0, width: 10, height: 10 }, { x: 0, y: 0, width: 100, height: 100 }, "key-" + page.pageNo);
           return { status: "done", translated: 1, total: 1 };
         },
         replay() { return 0; },
@@ -131,12 +132,16 @@ describe("PreciseOverlay 原文对照", () => {
     imageView.attach(1, pageView, { x: 0, y: 0, width: 600, height: 800 });
     const overlay = pageView.subviews[0];
     imageView.showRegion(1, "p1", { text: "translation" }, { x: 20, y: 30, width: 200, height: 40 }, { x: 0, y: 0, width: 600, height: 800 }, "key");
-    expect(overlay.subviews).toHaveLength(2);
-    expect(overlay.subviews[0].frame).toEqual({ x: 20, y: 30, width: 200, height: 40 });
-    expect(overlay.subviews[0].backgroundColor).toEqual({ white: true });
-    expect(overlay.subviews[1].image).toEqual({ text: "translation" });
+    const maskLayer = overlay.subviews[0];
+    const textLayer = overlay.subviews[1];
+    expect(maskLayer.subviews).toHaveLength(1);
+    expect(textLayer.subviews).toHaveLength(1);
+    expect(maskLayer.subviews[0].frame).toEqual({ x: 20, y: 30, width: 200, height: 40 });
+    expect(maskLayer.subviews[0].backgroundColor).toEqual({ white: true });
+    expect(textLayer.subviews[0].image).toEqual({ text: "translation" });
     imageView.hide(1);
-    expect(overlay.subviews).toHaveLength(0);
+    expect(maskLayer.subviews).toHaveLength(0);
+    expect(textLayer.subviews).toHaveLength(0);
   });
   it("长按期间刷新页图不会恢复译文", () => {
     const { precise, pageView, candidates } = setup();
