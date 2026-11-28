@@ -10,7 +10,7 @@
   var PRECISION_SCOPES = ["formula", "all"];
   var DEFAULTS = {
     enabled: false,
-    provider: "auto",
+    provider: "bing",
     fontScale: 0.8,
     panelMode: "workspace",
     peekAnchor: 4,
@@ -22,15 +22,15 @@
     imageMaxEdge: 1600,
     precisionScope: "formula",
     reasoningPolicy: "auto",
-    sourceLang: "auto",
-    targetLang: "zh",
+    sourceLang: "en",
+    targetLang: "zh-Hans",
   };
 
   function knownProvider(value) {
     var scope = typeof globalThis !== "undefined" ? globalThis : this;
     var providers = scope.MNITProviders;
     if (providers && typeof providers.isProvider === "function") return providers.isProvider(value);
-    return ["auto", "bing", "google"].indexOf(value) >= 0;
+    return ["device", "bing", "google"].indexOf(value) >= 0;
   }
 
   function pickEnum(value, allowed, fallback) {
@@ -48,7 +48,7 @@
     var settings = {};
     Object.keys(DEFAULTS).forEach(function (key) { settings[key] = DEFAULTS[key]; });
     settings.enabled = Boolean(source.enabled);
-    settings.provider = knownProvider(source.provider) ? source.provider : "auto";
+    settings.provider = knownProvider(source.provider) ? source.provider : DEFAULTS.provider;
     // 旧版本记录的是最小字号比例，读取时按同值迁移到字号上限比例。
     var scale = Number(source.fontScale !== undefined ? source.fontScale : source.minScale);
     settings.fontScale = isFinite(scale) ? Math.max(0.3, Math.min(1, scale)) : DEFAULTS.fontScale;
@@ -64,8 +64,15 @@
     settings.imageMaxEdge = isFinite(edge) ? Math.max(800, Math.min(3000, edge)) : DEFAULTS.imageMaxEdge;
     settings.precisionScope = pickEnum(source.precisionScope, PRECISION_SCOPES, DEFAULTS.precisionScope);
     settings.reasoningPolicy = pickEnum(source.reasoningPolicy, ["auto", "off", "low"], "auto");
-    settings.sourceLang = text(source.sourceLang, 20).trim() || DEFAULTS.sourceLang;
-    settings.targetLang = text(source.targetLang, 20).trim() || DEFAULTS.targetLang;
+    // 语言代码统一归一为 BCP47；旧版本保存的 zh、zh-TW 等写法在这里迁移。
+    var languages = typeof globalThis !== "undefined" ? globalThis.MNITLanguages : null;
+    if (languages) {
+      settings.sourceLang = languages.source(source.sourceLang, DEFAULTS.sourceLang);
+      settings.targetLang = languages.target(source.targetLang, DEFAULTS.targetLang);
+    } else {
+      settings.sourceLang = text(source.sourceLang, 20).trim() || DEFAULTS.sourceLang;
+      settings.targetLang = text(source.targetLang, 20).trim() || DEFAULTS.targetLang;
+    }
     return settings;
   }
 

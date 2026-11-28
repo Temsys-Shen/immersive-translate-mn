@@ -93,8 +93,19 @@
       userGlossaryHash = glossary ? glossary.fingerprint(userGlossaryEntries) : "";
     }
 
+    // 目标语言参与缓存键：换语言后旧译文不再命中。
+    function sourceVariant() {
+      var settings = config && typeof config.getSettings === "function" ? config.getSettings() : null;
+      return settings ? settings.sourceLang : "";
+    }
+
+    function targetVariant() {
+      var settings = config && typeof config.getSettings === "function" ? config.getSettings() : null;
+      return settings && settings.targetLang ? String(settings.targetLang) : "";
+    }
+
     function keyOf(docMd5, text) {
-      return keys().keyFor(docMd5, glossaryHash, text);
+      return keys().keyFor(docMd5, glossaryHash, text, targetVariant());
     }
 
     function get(docMd5, pageNo, text) {
@@ -148,12 +159,14 @@
       if (!pending.length) return Promise.resolve({ map: {}, error: "" });
       var map = {};
       var firstError = "";
+      var firstCode = "";
       var worker = MNITTranslationBlocks.create({
         cache: cache,
         map: map,
         docMd5: docMd5,
         pageNo: pageNo,
         provider: provider,
+        options: { sourceLang: sourceVariant(), targetLang: targetVariant() },
       });
 
       function run() {
@@ -162,12 +175,16 @@
             !(legacyAllowed(item.originalText) &&
               cache.has(keys().legacyKeyFor(docMd5, pageNo, item.originalText)));
         });
-        if (!live.length) return { map: map, error: "" };
+        if (!live.length) return { map: map, error: "", code: "" };
         var batches = MNITTranslationBatches.create({
           provider: provider,
           limits: keys().providerLimits(provider, { maxBatch: MAX_BATCH, maxChars: MAX_CHARS }),
           translate: function (texts) {
-            return MNITProviders.translate(texts, provider);
+            var settings = config && typeof config.getSettings === "function" ? config.getSettings() : null;
+            return MNITProviders.translate(texts, provider, {
+              sourceLang: settings && settings.sourceLang,
+              targetLang: settings && settings.targetLang,
+            });
           },
         });
         return batches.run(live).then(function (result) {
@@ -176,13 +193,15 @@
           }
           result.failures.forEach(function (entry) {
             if (!firstError) firstError = keys().messageOf(entry.error);
+            if (!firstCode) firstCode = keys().codeOf(entry.error);
           });
           return worker.apply(result).catch(function (error) {
             if (!firstError) firstError = keys().messageOf(error);
+            if (!firstCode) firstCode = keys().codeOf(error);
           });
         }).then(function () {
           if (Object.keys(map).length) cache.scheduleSave();
-          return { map: map, error: firstError };
+          return { map: map, error: firstError, code: firstCode };
         });
       }
 

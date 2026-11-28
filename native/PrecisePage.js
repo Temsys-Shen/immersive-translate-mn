@@ -18,7 +18,8 @@
     function valid(s) { return Boolean(s) && s.generation === generation && (s === state || Boolean(s.silent)); }
     function result(s) {
       return { status: s.pending ? "pending" : s.error ? "error" : s.total ? "done" : "empty",
-        translated: Object.keys(s.images).length, total: s.total, error: s.error || "" };
+        translated: Object.keys(s.images).length, total: s.total, error: s.error || "",
+        errorCode: s.errorCode || "" };
     }
     // 每页的区域图片记在页缓存里：当前页、预取页与翻过去的页都能重放。
     function remember(s, region, image, key) {
@@ -65,14 +66,20 @@
     function render(s, region, value) {
       if (!valid(s) || s.rendering[region.id]) return Promise.resolve();
       s.rendering[region.id] = true; s.pending++;
+      // 缓存键带上补字字体的可用状态：缺字体时渲染出的方框不能一直留在缓存里。
+      var glyphs = typeof MNITFontStore !== "undefined" && MNITFontStore.usable() ? "glyphs-1" : "plain-1";
       var key = config.imageCache.key(s.page.docMd5, s.page.pageNo, MNITTranslationKeys.contentKey(JSON.stringify([
-        "block-region-1", s.key, region, value])));
+        "block-region", glyphs, s.key, region, value])));
       var cached = config.imageCache.readPng(key);
       var skippedReason = "";
       function compose() {
         if (!valid(s)) return Promise.resolve(null);
+        // Typst 的 lang 只认主语言标签，区域变体交给字体回退处理。
+        var lang = typeof MNITLanguages !== "undefined"
+          ? MNITLanguages.typstLang(s.settings.targetLang)
+          : s.settings.targetLang;
         return config.typst.composeRegion({ region: region, value: value, media: s.plan.media,
-          targetLang: s.settings.targetLang, generation: s.generation, sourceKey: s.key });
+          targetLang: lang, generation: s.generation, sourceKey: s.key });
       }
       return (cached ? Promise.resolve(cached) : compose()).then(function (image) {
         if (!image || !valid(s)) return;
@@ -101,7 +108,12 @@
         valid: function () { return valid(s); },
         onResult: function (region, value) { s.values[region.id] = value; renders.push(render(s, region, value)); },
         onSkip: function (region, reason) { if (valid(s)) { s.skipped[region.id] = reason; delete s.failed[region.id]; } },
-        onError: function (region, message) { if (valid(s)) { s.failed[region.id] = region; s.error = message; } },
+        onError: function (region, message, code) {
+          if (!valid(s)) return;
+          s.failed[region.id] = region;
+          s.error = message;
+          s.errorCode = code || "";
+        },
       }).then(function () { return Promise.all(renders); }).then(function () {
         s.pending--; changed(s); prefetch(s);
       }, function (error) { s.pending--; if (valid(s)) s.error = String(error.message || error); changed(s); });
@@ -199,7 +211,7 @@
     function retry() {
       var s = state;
       if (!s || s.pending) return;
-      s.error = ""; s.fallback = {}; s.skipped = {};
+      s.error = ""; s.errorCode = ""; s.fallback = {}; s.skipped = {};
       var failed = Object.keys(s.failed).map(function (id) { return s.failed[id]; });
       var text = failed.filter(function (region) { return !s.values[region.id]; });
       failed.filter(function (region) { return s.values[region.id]; }).forEach(function (region) { render(s, region, s.values[region.id]); });

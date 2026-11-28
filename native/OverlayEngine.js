@@ -36,6 +36,7 @@
       clippedBlocks: 0,
       pending: 0,
       lastError: "",
+      lastErrorCode: "",
     };
     var render = MNITOverlayRender.create({
       config: config,
@@ -89,6 +90,8 @@
       status.translatedBlocks = 0;
       status.clippedBlocks = 0;
       status.pending = 0;
+      status.lastError = "";
+      status.lastErrorCode = "";
     }
 
     function refresh() {
@@ -202,6 +205,7 @@
         lastTranslationSignature = nextSignature;
         precise.clear();
         status.lastError = "";
+        status.lastErrorCode = "";
         status.pending = 0;
         refresh();
       }
@@ -209,6 +213,7 @@
 
     function invalidate() {
       status.lastError = "";
+      status.lastErrorCode = "";
       precise.clear();
       pageKey = "";
       refresh();
@@ -224,6 +229,7 @@
         pending: status.pending,
         provider: config.getSettings().provider,
         lastError: status.lastError,
+        lastErrorCode: status.lastErrorCode || "",
         cachePages: config.service.cachePages(),
       };
     }

@@ -59,8 +59,10 @@ function setup() {
     },
     NSString: { stringWithContentsOfData: (value: string) => value },
   });
-  const path = fileURLToPath(new URL("../native/Providers.js", import.meta.url));
-  vm.runInContext(readFileSync(path, "utf8"), context);
+  for (const name of ["TextCodec", "HttpTransport", "Languages", "ProviderRegistry", "Providers"]) {
+    const path = fileURLToPath(new URL(`../native/${name}.js`, import.meta.url));
+    vm.runInContext(readFileSync(path, "utf8"), context);
+  }
   const providers = (context as unknown as { MNITProviders: Providers }).MNITProviders;
   return {
     providers,

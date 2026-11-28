@@ -62,7 +62,7 @@ beforeAll(() => {
     isFinite,
     encodeURIComponent,
   });
-  for (const name of ["VisionPrompt", "VisionSchema", "LayoutCorrect", "VisionProviders"]) {
+  for (const name of ["Languages", "VisionPrompt", "VisionSchema", "LayoutCorrect", "VisionProviders"]) {
     const path = fileURLToPath(new URL(`../native/${name}.js`, import.meta.url));
     vm.runInContext(readFileSync(path, "utf8"), context);
   }
@@ -160,9 +160,10 @@ describe("VisionSchema", () => {
 
 describe("VisionProviders", () => {
   it("提示词不再要求回显原文，条带请求带条带说明", () => {
-    const base = providers.prompt({ sourceLang: "auto", targetLang: "zh" });
+    const base = providers.prompt({ sourceLang: "en", targetLang: "zh-Hans" });
     expect(base).not.toContain('"original"');
-    const band = providers.prompt({ sourceLang: "auto", targetLang: "zh" }, { band: 2, bands: 3 });
+    expect(base).toContain("简体中文");
+    const band = providers.prompt({ sourceLang: "en", targetLang: "zh-Hans" }, { band: 2, bands: 3 });
     expect(band).toContain("第 2 条");
     expect(band).toContain("共 3 条");
   });

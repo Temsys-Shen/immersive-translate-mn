@@ -55,10 +55,10 @@
     });
   }
 
+  // 不做自动回退：只按给定标识解析，解析不到即拒绝。
   function translate(texts, id, options) {
     if (!texts.length) return Promise.resolve([]);
     var chain = resolve(id);
-    if (!chain.length) chain = resolve("auto");
     if (!chain.length) return Promise.reject(new Error("没有可用的翻译服务"));
     var cursor = 0;
 

@@ -87,6 +87,31 @@
       return true;
     }
 
+    // 隐藏宿主同样可以接收推送，设备翻译的任务在面板关闭时走这条路径。
+    function post(event, payload) {
+      if (!host) return false;
+      try {
+        host.post(String(event), payload || {});
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    // 同一个面板实例只放一次，轮询时不再重复搬运十几 MB。
+    function putMedia(key, data, type) {
+      if (!host) return false;
+      var name = String(key);
+      if (host.mediaKey === name) return true;
+      try {
+        host.putMedia(name, data, String(type || "application/octet-stream"));
+        host.mediaKey = name;
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
     function teardown() {
       if (!host) return;
       try { host.teardown(); } catch (error) { /* ignore */ }
@@ -94,7 +119,7 @@
       shown = false;
     }
 
-    return { ensure: ensure, alive: alive, hide: hide, teardown: teardown };
+    return { ensure: ensure, alive: alive, hide: hide, post: post, putMedia: putMedia, teardown: teardown };
   }
 
   return { create: create };

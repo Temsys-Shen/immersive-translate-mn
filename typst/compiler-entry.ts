@@ -87,8 +87,10 @@ let engineKey = "";
 let resvgReady: Promise<void> | null = null;
 let resvgKey = "";
 
+// 字体在引擎初始化时装一次，字体集合变化必须重建引擎，否则新字体不会生效。
 function engineKeyOf(job: CompileJob): string {
-  return String(job.compilerWasm.length) + ":" + String(job.rendererWasm.length);
+  const fonts = job.fonts.map((font) => String(font.length)).join(",");
+  return String(job.compilerWasm.length) + ":" + String(job.rendererWasm.length) + ":" + fonts;
 }
 
 function ensureResvg(job: CompileJob): Promise<void> {

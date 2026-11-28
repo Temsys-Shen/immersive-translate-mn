@@ -25,6 +25,7 @@
       var translated = 0;
       var pending = 0;
       var error = "";
+      var errorCode = "";
       var status = "";
       var current = null;
       (candidates || []).forEach(function (candidate) {
@@ -49,10 +50,11 @@
         translated += result.translated > 0 ? 1 : 0;
         current = { translated: result.translated || 0, total: result.total || 0 };
         if (result.status === "pending") pending += 1;
-        if (result.error && !error) error = result.error;
+        if (result.error && !error) { error = result.error; errorCode = result.errorCode || ""; }
       });
       imageView.release(active);
-      return { status: status, translated: translated, pending: pending, error: error, current: current };
+      return { status: status, translated: translated, pending: pending, error: error,
+        errorCode: errorCode, current: current };
     }
 
     // 临时隐藏译文：显隐状态交给图片层记录，刷新、换页与页图到达都按同一状态落地。

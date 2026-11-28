@@ -882,3 +882,29 @@ input:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 语言行：源语言与目标语言各占一半，中间一个方向箭头。 */
+.lang-row {
+  display: grid;
+  grid-template-columns: 1fr 12px 1fr;
+  align-items: center;
+  gap: 6px;
+}
+
+.select-compact {
+  height: 24px;
+  font-size: 11px;
+  padding: 0 20px 0 8px;
+  background-position: calc(100% - 11px) 10px, calc(100% - 6px) 10px;
+}
+
+.lang-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+}
+
+.lang-arrow .icon {
+  width: 11px;
+  height: 11px;
+}

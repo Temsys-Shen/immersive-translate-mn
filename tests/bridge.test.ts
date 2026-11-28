@@ -10,7 +10,7 @@ import {
 const STATE = {
   settings: {
     enabled: true,
-    provider: "auto",
+    provider: "bing",
     fontScale: 0.8,
     panelMode: "workspace",
     mode: "fast",

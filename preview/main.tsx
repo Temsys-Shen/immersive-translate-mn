@@ -19,11 +19,27 @@ const VISION_TEST =
               "视觉服务请求失败：HTTP 400 {\"error\":{\"code\":null,\"message\":\"WorkBuddy: Please start a new conversation, replace the image, and try again.\"}}",
           }
         : undefined;
+// 与 native/Languages.js 的清单保持一致。
+const LANGUAGES = [
+  { code: "en", label: "英语" },
+  { code: "zh-Hans", label: "简体中文" },
+  { code: "zh-Hant", label: "繁体中文" },
+  { code: "ja", label: "日语" },
+  { code: "ko", label: "韩语" },
+  { code: "fr", label: "法语" },
+  { code: "de", label: "德语" },
+  { code: "es", label: "西班牙语" },
+  { code: "ru", label: "俄语" },
+  { code: "pt", label: "葡萄牙语" },
+  { code: "it", label: "意大利语" },
+  { code: "ar", label: "阿拉伯语" },
+];
+const TIMEOUT = params.get("timeout") === "1";
 const SAMPLE_STATE = {
   settings: {
     enabled: true,
-    provider: "auto",
-    minScale: 0.55,
+    provider: params.get("provider") ?? "bing",
+    fontScale: 0.8,
     panelMode: "workspace",
     mode: params.get("translation") === "precise" ? "precise" : "fast",
     visionApi: "openai",
@@ -31,9 +47,10 @@ const SAMPLE_STATE = {
     visionApiKey: params.get("key") ?? "",
     visionModel: params.get("model") ?? "",
     imageMaxEdge: 1600,
-    precisionLevel: "standard",
-    sourceLang: "auto",
-    targetLang: "zh",
+    precisionScope: "formula",
+    reasoningPolicy: "auto",
+    sourceLang: "en",
+    targetLang: "zh-Hans",
   },
   status: {
     enabled: true,
@@ -41,12 +58,15 @@ const SAMPLE_STATE = {
     totalBlocks: 18,
     translatedBlocks: 15,
     clippedBlocks: 1,
-    pending: 3,
-    provider: "auto",
-    lastError: "",
+    pending: 0,
+    provider: "bing",
+    lastError: TIMEOUT ? "设备翻译超时" : "",
+    lastErrorCode: TIMEOUT ? "DEVICE_TIMEOUT" : "",
     cachePages: 7,
   },
   immersive: true,
+  languages: LANGUAGES,
+  deviceSupport: { status: "done" as const, supported: params.get("device") !== "off" },
 };
 
 function installMock() {

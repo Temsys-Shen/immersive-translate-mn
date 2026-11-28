@@ -78,6 +78,32 @@ var MNITPanelBridge = (function () {
       return true;
     }
 
+    // 大块二进制交给 /media/<键>：字体等资源不走 JSON 与 post()。
+    // 同一个面板实例只放一次，面板轮询时不再重复搬运十几 MB。
+    function putMedia(key, data, type) {
+      if (!panel) return false;
+      var name = String(key);
+      if (panel.mediaKey === name) return true;
+      try {
+        panel.putMedia(name, data, String(type || "application/octet-stream"));
+        panel.mediaKey = name;
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    // 宿主 → 网页推送：页面加载完成前的事件由宿主缓存，加载完成后补发。
+    function post(event, payload) {
+      if (!panel) return false;
+      try {
+        panel.post(String(event), payload || {});
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
     function close() {
       if (!panel) return;
       try {
@@ -99,6 +125,8 @@ var MNITPanelBridge = (function () {
 
     return {
       open: open,
+      post: post,
+      putMedia: putMedia,
       close: close,
       toggle: toggle,
       refresh: refresh,

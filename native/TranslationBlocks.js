@@ -41,6 +41,7 @@
     var docMd5 = config.docMd5;
     var pageNo = config.pageNo;
     var provider = config.provider;
+    var options = config.options || {};
 
     function remember(item, value) {
       cache.remember(item.key, value);
@@ -54,7 +55,7 @@
       items.forEach(function (item) {
         chain = chain.then(function () {
           var source = item.originalText;
-          return scope().MNITProviders.translate([source], provider).then(function (values) {
+          return scope().MNITProviders.translate([source], provider, options).then(function (values) {
             var value = values && values[0];
             if (!value) throw new Error("翻译服务返回了空结果");
             remember(item, value);

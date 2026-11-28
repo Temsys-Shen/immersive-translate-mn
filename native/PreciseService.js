@@ -35,16 +35,9 @@
     if (current.length) out.push(current);
     return out;
   }
-  // 系统翻译只覆盖英译中；其他语言组合改走视觉模型。
-  function systemable(settings) {
-    var target = String(settings.targetLang || "zh").toLowerCase();
-    var source = String(settings.sourceLang || "auto").toLowerCase();
-    return /^zh(-|$)/.test(target) && (source === "auto" || source === "en");
-  }
-  // 英文文本才交给系统翻译；中文等纯表意文本改走视觉模型，避免按英译中处理。
-  function englishLike(text) {
-    var letters = String(text || "").match(/[A-Za-z]/g);
-    return Boolean(letters && letters.length >= 2);
+  // 语言对由通用设置给出，系统翻译按设置的语言对请求，不再限制为英译中。
+  function systemable() {
+    return true;
   }
   function create(config) {
     var scheduler = MNITPreciseScheduler.create(), inflight = {}, epoch = 0;
@@ -70,7 +63,13 @@
       var cached = read();
       if (cached) return Promise.resolve({ markdown: cached, literals: [], plain: true });
       return system.translateBlocks([{ id: region.id, text: region.text }],
-        { docMd5: docMd5, pageNo: pageNo, provider: (settings && settings.provider) || "auto" })
+        {
+          docMd5: docMd5,
+          pageNo: pageNo,
+          provider: (settings && settings.provider) || "bing",
+          sourceLang: settings && settings.sourceLang,
+          targetLang: settings && settings.targetLang,
+        })
         .then(function () {
           var text = read();
           return text ? { markdown: text, literals: [], plain: true } : null;
@@ -84,14 +83,22 @@
         if (!system.get(docMd5, pageNo, region.text)) missing.push({ id: region.id, text: region.text });
       });
       var request = missing.length
-        ? system.translateBlocks(missing, { docMd5: docMd5, pageNo: pageNo, provider: settings.provider || "auto" })
-        : Promise.resolve({ map: {}, error: "" });
+        ? system.translateBlocks(missing, {
+          docMd5: docMd5,
+          pageNo: pageNo,
+          provider: settings.provider || "bing",
+          sourceLang: settings.sourceLang,
+          targetLang: settings.targetLang,
+        })
+        : Promise.resolve({ map: {}, error: "", code: "" });
       return request.then(function (result) {
         list.forEach(function (region) {
           if (options.valid && !options.valid()) return;
           var text = system.get(docMd5, pageNo, region.text);
           if (!text) {
-            if (options.onError) options.onError(region, (result && result.error) || "系统翻译未返回结果");
+            if (options.onError) {
+              options.onError(region, (result && result.error) || "系统翻译未返回结果", (result && result.code) || "");
+            }
             return;
           }
           if (options.onResult) options.onResult(region, { markdown: text, literals: [], plain: true });
@@ -224,7 +231,7 @@
       var useSystem = Boolean(config.system) && scope === "formula" && systemable(settings);
       var ai = [], plain = [];
       (regions || []).forEach(function (region) {
-        if (region.formula || !useSystem || !englishLike(region.text)) ai.push(region);
+        if (region.formula || !useSystem) ai.push(region);
         else plain.push(region);
       });
       var jobs = [];

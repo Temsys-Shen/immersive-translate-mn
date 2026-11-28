@@ -8,8 +8,14 @@ JSB.require("PreciseProvider");
 JSB.require("PreciseService");
 JSB.require("PrecisePlan");
 JSB.require("PrecisePage");
+JSB.require("Languages");
+JSB.require("TextCodec");
+JSB.require("HttpTransport");
 JSB.require("ProviderRegistry");
+JSB.require("DeviceTranslate");
+JSB.require("DeviceProvider");
 JSB.require("Providers");
+JSB.require("DeviceCommands");
 JSB.require("OfficialGlossary");
 JSB.require("AcademicGlossary");
 JSB.require("MathText");
@@ -43,6 +49,8 @@ JSB.require("PageBlockStore");
 JSB.require("CacheControl");
 JSB.require("PageImageView");
 
+JSB.require("FontStore");
+JSB.require("FontCommands");
 JSB.require("ComposeQueue");
 JSB.require("ComposeHost");
 JSB.require("ComposeCommands");
@@ -79,6 +87,9 @@ var MNITAddon = (function () {
       document: addon.pageBlockStore.document(addon.window),
       glossaryScopeKey: addon.service ? addon.service.glossaryScopeKey() : "",
       visionTest: addon.visionTest || { status: "idle", ok: false, error: "" }, visionModels: addon.visionModels || { status: "idle", models: [], error: "" },
+      deviceSupport: addon.deviceSupport || { status: "idle", supported: true, reportedAt: 0 },
+      // 语言清单由原生侧给出，面板与请求层共用同一份映射。
+      languages: MNITLanguages.list(),
     };
   }
   function setEnabled(addon, value) {
@@ -170,6 +181,10 @@ var MNITAddon = (function () {
       if (addon.overlay) addon.overlay.invalidate();
       return saved;
     }
+    var fontResult = MNITFontCommands.handle(addon, name, payload);
+    if (fontResult) return fontResult;
+    var deviceResult = MNITDeviceCommands.handle(addon, name, payload);
+    if (deviceResult) return deviceResult;
     var composeResult = MNITComposeCommands.handle(addon, name, payload);
     if (composeResult) return composeResult;
     return { error: "未知命令：" + name };
@@ -202,6 +217,26 @@ var MNITAddon = (function () {
             system: addon.service,
             glossaryProvider: function () { return MNITAddonContext.userGlossaryEntries(addon); },
           });
+          // 设备翻译队列：HTTP 请求由面板网页发往 /translate/device，原生侧只排队与派发。
+          addon.deviceQueue = MNITDeviceTranslate.create({
+            ensureHost: function () {
+              if (addon.panelBridge && addon.panelBridge.isOpen()) return;
+              if (addon.composeHost) addon.composeHost.ensure();
+            },
+            // 页面按 250 毫秒轮询取任务，推送只是让空闲页面立即响应。
+            notify: function () {
+              if (addon.panelBridge && addon.panelBridge.isOpen()) {
+                addon.panelBridge.post("deviceWake", {});
+                return;
+              }
+              if (addon.composeHost) addon.composeHost.post("deviceWake", {});
+            },
+          });
+          MNITDeviceTranslate.use(addon.deviceQueue);
+          // 补字字体：随包字体缺繁体字形，运行时下载到文档目录缓存。
+          addon.fontStore = MNITFontStore.create({ mainPath: mainPath });
+          MNITFontStore.use(addon.fontStore);
+          addon.deviceSupport = { status: "idle", supported: true, reportedAt: 0 };
           // 渲染任务队列：耗时计算交给面板网页，原生侧只做提交与解码。
           addon.typst = MNITTypstRender.create({
             mainPath: mainPath,
@@ -233,12 +268,17 @@ var MNITAddon = (function () {
         },
 
         sceneDidDisconnect: function () {
+          if (self.deviceQueue) self.deviceQueue.dispose();
+          MNITDeviceTranslate.use(null);
+          MNITFontStore.use(null);
           if (self.overlay) self.overlay.cleanup();
           if (self.typst) self.typst.dispose();
           if (self.composeQueue) self.composeQueue.dispose();
           if (self.composeHost) self.composeHost.teardown();
           if (self.preciseService) self.preciseService.dispose();
           if (self.service) self.service.save();
+          // 埋点缓冲随场景结束落盘，便于事后核对设备翻译的请求与回执。
+          try { MNITTrace.flush(); } catch (error) { /* Ignore. */ }
           if (self.panelBridge) self.panelBridge.close();
         },
 

@@ -87,7 +87,7 @@ beforeAll(() => {
     UIView: MockUIView,
     NSData: undefined,
   });
-  for (const name of ["Geometry", "ProviderRegistry", "Providers", "PageFinder", "OverlayBounds"]) {
+  for (const name of ["Geometry", "TextCodec", "HttpTransport", "Languages", "ProviderRegistry", "Providers", "PageFinder", "OverlayBounds"]) {
     const path = fileURLToPath(new URL(`../native/${name}.js`, import.meta.url));
     vm.runInContext(readFileSync(path, "utf8"), context);
   }

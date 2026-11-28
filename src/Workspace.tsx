@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import type {
   AddonState,
+  LanguageOption,
   PrecisionScope,
   Provider,
   Settings,
@@ -12,14 +13,25 @@ import type {
 import { ClearButton } from "./ClearButton";
 import {
   Band,
+  IconArrowRight,
   IconCollapse,
   PowerSwitch,
   Segmented,
+  Select,
   TextField,
 } from "./controls";
 
+// 宿主未返回语言清单时的兜底，与 native/Languages.js 的默认项一致。
+const DEFAULT_LANGUAGES: LanguageOption[] = [
+  { code: "en", label: "英语" },
+  { code: "zh-Hans", label: "简体中文" },
+  { code: "zh-Hant", label: "繁体中文" },
+  { code: "ja", label: "日语" },
+  { code: "ko", label: "韩语" },
+];
+
 const PROVIDERS: { value: Provider; label: string }[] = [
-  { value: "auto", label: "自动" },
+  { value: "device", label: "Apple 内置" },
   { value: "bing", label: "Bing" },
   { value: "google", label: "Google" },
 ];
@@ -83,7 +95,7 @@ export function Workspace({
   onRetry,
   onFetchModels,
 }: WorkspaceProps) {
-  const { settings, status, immersive, visionTest, visionModels } = state;
+  const { settings, status, immersive, visionTest, visionModels, deviceSupport } = state;
   const enabled = settings.enabled;
   const precise = settings.mode === "precise";
   const [showVisionConfig, setShowVisionConfig] = useState(false);
@@ -91,16 +103,39 @@ export function Workspace({
   const missingModel = precise && !settings.visionModel;
 
   const needsVisionConfig = precise && (missingKey || missingModel);
+  // 设备翻译只在本机系统具备翻译框架时可用；不可用时按钮直接置灰，不留在可选状态。
+  const deviceMissing = deviceSupport?.status === "done" && !deviceSupport.supported;
+  const providerOptions = PROVIDERS.map((item) =>
+    item.value === "device" && deviceMissing
+      ? { ...item, disabled: true, title: "当前系统不提供设备翻译" }
+      : item,
+  );
+  // 设备翻译超时多半是系统正在下载语言包，此时不给错误文案，只给重试入口。
+  const timedOut = status?.lastErrorCode === "DEVICE_TIMEOUT";
+  const languages = state.languages && state.languages.length ? state.languages : DEFAULT_LANGUAGES;
+  const sourceOptions = [
+    { value: "auto", label: "自动" },
+    ...languages.map((item) => ({ value: item.code, label: item.label })),
+  ];
+  const targetOptions = languages.map((item) => ({ value: item.code, label: item.label }));
   const notes: string[] = [];
   if (error) notes.push(error);
-  else if (status?.lastError) notes.push(status.lastError);
+  else if (status?.lastError && !timedOut) notes.push(status.lastError);
   else if (!immersive) notes.push("当前不在沉浸模式，译文不会显示");
   const note = notes[0] ?? "";
-  const noteError = Boolean(error || status?.lastError);
+  const noteError = Boolean(error || (status?.lastError && !timedOut));
+  const canRetry = Boolean(status?.lastError) || timedOut;
 
   const testError =
     visionTest?.status === "done" && !visionTest.ok ? visionTest.error || "模型连接不可用" : "";
   const testPassLabel = `模型连接可用${visionTest?.latencyMs ? `（${visionTest.latencyMs}ms）` : ""}`;
+
+  // 设备翻译不可用时把选中的服务换成 Bing。原生侧同样会换，
+  // 这里再兜一次，避免面板停在点不动的选项上。
+  useEffect(() => {
+    if (!deviceMissing || settings.provider !== "device") return;
+    onUpdate({ provider: "bing" });
+  }, [deviceMissing, settings.provider, onUpdate]);
 
   useEffect(() => {
     if (!precise || visionModels?.status !== "done" || visionModels.models.length === 0) return;
@@ -166,18 +201,40 @@ export function Workspace({
                 disabled={busy}
                 onChange={(value) => onUpdate({ precisionScope: value })}
               />
-              {settings.precisionScope === "formula" ? (
-                <>
-                  <span className="spec-key">服务</span>
-                  <Segmented
-                    label="系统翻译服务"
-                    value={settings.provider}
-                    options={PROVIDERS}
-                    disabled={busy}
-                    onChange={(value) => onUpdate({ provider: value })}
-                  />
-                </>
-              ) : null}
+            </>
+          ) : null}
+          <span className="spec-key">服务</span>
+          <Segmented
+            label="翻译服务"
+            value={settings.provider}
+            options={providerOptions}
+            disabled={busy}
+            onChange={(value) => onUpdate({ provider: value })}
+          />
+          <span className="spec-key">语言</span>
+          <div className="lang-row">
+            <Select
+              label="源语言"
+              value={settings.sourceLang}
+              options={sourceOptions}
+              disabled={busy}
+              compact
+              onChange={(value) => onUpdate({ sourceLang: value })}
+            />
+            <span className="lang-arrow" aria-hidden="true">
+              <IconArrowRight />
+            </span>
+            <Select
+              label="目标语言"
+              value={settings.targetLang}
+              options={targetOptions}
+              disabled={busy}
+              compact
+              onChange={(value) => onUpdate({ targetLang: value })}
+            />
+          </div>
+          {precise ? (
+            <>
               <span className="spec-key">模型</span>
               <button
                 type="button"
@@ -203,18 +260,7 @@ export function Workspace({
                 <span className={showVisionConfig ? "vision-caret vision-caret-up" : "vision-caret"} aria-hidden="true" />
               </button>
             </>
-          ) : (
-            <>
-              <span className="spec-key">服务</span>
-              <Segmented
-                label="翻译服务"
-                value={settings.provider}
-                options={PROVIDERS}
-                disabled={busy}
-                onChange={(value) => onUpdate({ provider: value })}
-              />
-            </>
-          )}
+          ) : null}
         </div>
       </Band>
 
@@ -302,10 +348,19 @@ export function Workspace({
         </Band>
       ) : null}
 
-      {note ? (
+      {note || canRetry ? (
         <Band>
-          <p className={noteError ? "notice notice-error" : "notice"}>{note}</p>
-          {precise && status?.lastError ? <button className="button" type="button" onClick={onRetry} disabled={busy || Boolean(status.pending)}>重试失败区域</button> : null}
+          {note ? <p className={noteError ? "notice notice-error" : "notice"}>{note}</p> : null}
+          {canRetry ? (
+            <button
+              className="button"
+              type="button"
+              onClick={onRetry}
+              disabled={busy || Boolean(status?.pending)}
+            >
+              重试翻译
+            </button>
+          ) : null}
         </Band>
       ) : null}
     </main>

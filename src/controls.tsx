@@ -40,7 +40,7 @@ export function Segmented<T extends string>({
 }: {
   label: string;
   value: T;
-  options: { value: T; label: string }[];
+  options: { value: T; label: string; disabled?: boolean; title?: string }[];
   disabled?: boolean;
   onChange: (next: T) => void;
 }) {
@@ -52,7 +52,8 @@ export function Segmented<T extends string>({
           type="button"
           className={option.value === value ? "segment segment-on" : "segment"}
           aria-pressed={option.value === value}
-          disabled={disabled}
+          disabled={disabled || option.disabled}
+          title={option.title}
           onClick={() => onChange(option.value)}
         >
           {option.label}
@@ -67,17 +68,19 @@ export function Select<T extends string>({
   value,
   options,
   disabled,
+  compact,
   onChange,
 }: {
   label: string;
   value: T;
   options: { value: T; label: string }[];
   disabled?: boolean;
+  compact?: boolean;
   onChange: (next: T) => void;
 }) {
   return (
     <select
-      className="text-input select"
+      className={compact ? "text-input select select-compact" : "text-input select"}
       value={value}
       aria-label={label}
       disabled={disabled}
@@ -155,6 +158,18 @@ export function IconCollapse() {
     <svg className="icon" viewBox="0 0 256 256" aria-hidden="true">
       <path
         d="M152,96V48a8,8,0,0,1,16,0V88h40a8,8,0,0,1,0,16H160A8,8,0,0,1,152,96ZM96,152H48a8,8,0,0,0,0,16H88v40a8,8,0,0,0,16,0V160A8,8,0,0,0,96,152Zm112,0H160a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V168h40a8,8,0,0,0,0-16ZM96,40a8,8,0,0,0-8,8V88H48a8,8,0,0,0,0,16H96a8,8,0,0,0,8-8V48A8,8,0,0,0,96,40Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function IconArrowRight() {
+  // 图形取自 Phosphor Icons 的 Arrow Right，MIT 许可，来源见 README。
+  return (
+    <svg className="icon" viewBox="0 0 256 256" aria-hidden="true">
+      <path
+        d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"
         fill="currentColor"
       />
     </svg>

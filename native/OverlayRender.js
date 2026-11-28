@@ -58,6 +58,7 @@
       status.pending = pr.pending;
       // 成功重试后清掉残留的错误提示，避免面板长期挂着旧失败。
       status.lastError = pr.error || "";
+      status.lastErrorCode = pr.errorCode || "";
       var hostW = hostWindowOf(candidates);
       var region = MNITOverlayRegion.compute(candidates, windowBounds, hostW, hostW);
       var busy = pr.pending > 0;

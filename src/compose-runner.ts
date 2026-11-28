@@ -35,6 +35,9 @@ const FONT_FILES = [
 ];
 
 let assetsPromise: Promise<ComposeAssets> | null = null;
+let loadedAssets: ComposeAssets | null = null;
+// 补字字体在运行时下载，随包分发的思源宋体只有常用简体字。
+const extraFonts: Uint8Array[] = [];
 
 async function bytesOf(relative: string): Promise<Uint8Array> {
   const response = await fetch(new URL(relative, new URL("../", import.meta.url)).href);
@@ -53,7 +56,8 @@ function loadAssets(): Promise<ComposeAssets> {
         bytesOf("typst/resvg.wasm"),
       ]);
       const fonts = await Promise.all(FONT_FILES.map((name) => bytesOf("typst/fonts/" + name)));
-      return { compilerWasm, rendererWasm, resvgWasm, fonts };
+      loadedAssets = { compilerWasm, rendererWasm, resvgWasm, fonts: fonts.concat(extraFonts) };
+      return loadedAssets;
     })().catch((error) => { assetsPromise = null; throw error; });
   }
   return assetsPromise;
@@ -63,6 +67,7 @@ let worker: Worker | null = null;
 let workerReady: Promise<Worker> | null = null;
 let workerEpoch = 0;
 let rejectWorkerJob: ((error: Error) => void) | null = null;
+let resetAfterJob = false;
 function resetWorker(): void {
   workerEpoch++;
   worker?.terminate();
@@ -106,6 +111,7 @@ async function composeJob(id: string, job: ComposeJob, deadline: number, renderO
       clearTimeout(timeout);
       rejectWorkerJob = null;
       if (error) reject(error); else resolve(value || "");
+      if (resetAfterJob) { resetAfterJob = false; resetWorker(); }
     }
     const timeout = setTimeout(() => { finish(new Error("区域渲染超时")); resetWorker(); }, Math.max(1, deadline - Date.now()));
     rejectWorkerJob = (error) => finish(error);
@@ -120,6 +126,17 @@ async function composeJob(id: string, job: ComposeJob, deadline: number, renderO
       created.postMessage({ id, job });
     }).catch((error: Error) => { finish(error); });
   });
+}
+
+// 字体到位后换一个工作线程：已装载的编译引擎不会重新读字体表。
+// 正在渲染的任务照常收尾，空闲之后才重建，避免把渲染结果打断成失败。
+export function registerExtraFont(bytes: Uint8Array): void {
+  if (!bytes || !bytes.length) return;
+  extraFonts.push(bytes);
+  // 已加载的引擎资源只追加字体：重新取一遍 27 MB 的编译器没有意义。
+  if (loadedAssets) loadedAssets.fonts.push(bytes);
+  if (rejectWorkerJob) resetAfterJob = true;
+  else resetWorker();
 }
 
 // 隐藏面板可能在宿主注入桥接之前就把脚本跑起来，这里先判断桥接是否可用。

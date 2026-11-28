@@ -11,6 +11,10 @@ export type Region = {
 // The same bounded layout is measured and rendered, including the first-line inset.
 // A deterministic overflow is returned as a skipped region by the compiler.
 export const OVERFLOW_MARKER = "MNIT_REGION_OVERFLOW";
+// 字体栈只列随包分发的三款字体。运行时下载的补字字体不进字体栈：
+// Typst 在字体栈缺字形时自动到已加载的其他字体里找，补字字体只补缺，
+// 常用汉字仍按随包字体排版，字形与版面都不变。
+export const FONT_STACK = '("Noto Serif CJK SC", "Libertinus Serif", "STIX Two Math")';
 export function regionDocument(width: number, height: number, region: Region): string {
   if (![width, height, region.size].every((n) => Number.isFinite(n) && n > 0) || width > 20000 || height > 20000) {
     throw new Error("区域尺寸无效");
@@ -27,7 +31,7 @@ export function regionDocument(width: number, height: number, region: Region): s
   // 保留足够的收缩空间比固定比例更可靠；仍放不下时由编译器返回跳过。
   const minimum = Math.max(4, size * 0.35);
   return `#set page(width: ${width}pt, height: ${height}pt, margin: 0pt, fill: none)
-#set text(font: ("Noto Serif CJK SC", "Libertinus Serif", "STIX Two Math"), lang: ${JSON.stringify(region.lang || "zh")}, fallback: true, top-edge: "bounds", bottom-edge: "bounds")
+#set text(font: ${FONT_STACK}, lang: ${JSON.stringify(region.lang || "zh")}, fallback: true, top-edge: "bounds", bottom-edge: "bounds")
 #set par(leading: 0.2em, spacing: 0.3em)
 #set list(indent: 0pt, body-indent: 1em, spacing: 0.2em)
 #set enum(indent: 0pt, body-indent: 1.5em, spacing: 0.2em)

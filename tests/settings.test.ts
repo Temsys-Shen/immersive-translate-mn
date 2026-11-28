@@ -5,7 +5,7 @@ import vm from "node:vm";
 import { beforeAll, describe, expect, it } from "vitest";
 
 type Settings = {
-  DEFAULTS: { provider: string; fontScale: number; panelMode: string; peekAnchor: number; precisionScope: string };
+  DEFAULTS: { provider: string; fontScale: number; panelMode: string; peekAnchor: number; precisionScope: string; sourceLang: string; targetLang: string };
   normalize(value: unknown): {
     enabled: boolean;
     provider: string;
@@ -13,6 +13,8 @@ type Settings = {
     panelMode: string;
     peekAnchor: number;
     precisionScope: string;
+    sourceLang: string;
+    targetLang: string;
   };
 };
 
@@ -37,7 +39,7 @@ beforeAll(() => {
     Boolean,
     isFinite,
   });
-  for (const name of ["Settings", "TranslationKeys"]) {
+  for (const name of ["Languages", "Settings", "TranslationKeys"]) {
     const path = fileURLToPath(new URL(`../native/${name}.js`, import.meta.url));
     vm.runInContext(readFileSync(path, "utf8"), context);
   }
@@ -53,7 +55,7 @@ describe("设置规范化", () => {
 
   it("拒绝未知服务与非法面板模式", () => {
     const result = settings.normalize({ provider: "other", panelMode: "full" });
-    expect(result.provider).toBe("auto");
+    expect(result.provider).toBe("bing");
     expect(result.panelMode).toBe("workspace");
   });
 
@@ -71,6 +73,16 @@ describe("设置规范化", () => {
 
   it("旧版最小字号按同值迁移为字号上限", () => {
     expect(settings.normalize({ minScale: 0.55 }).fontScale).toBe(0.55);
+  });
+
+  it("语言默认英语与简体中文，旧写法自动归一", () => {
+    expect(settings.normalize({}).sourceLang).toBe("en");
+    expect(settings.normalize({}).targetLang).toBe("zh-Hans");
+    expect(settings.normalize({ sourceLang: "auto", targetLang: "zh" }).targetLang).toBe("zh-Hans");
+    expect(settings.normalize({ targetLang: "zh-TW" }).targetLang).toBe("zh-Hant");
+    expect(settings.normalize({ sourceLang: "auto" }).sourceLang).toBe("auto");
+    expect(settings.normalize({ targetLang: "auto" }).targetLang).toBe("zh-Hans");
+    expect(settings.normalize({ targetLang: "nonsense" }).targetLang).toBe("zh-Hans");
   });
 
   it("精度档只接受仅公式与全部", () => {
