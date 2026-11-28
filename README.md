@@ -132,4 +132,13 @@ defaults read  top.museday.imtrans.trace
 
 面板图标与原文对照按钮眼睛图形取自 [Phosphor Icons](https://phosphoricons.com)，采用 MIT 许可。
 
-- [Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC)，采用 SIL Open Font License 1.1。随包分发的思源宋体只收常用简体字，繁体与生僻字缺字形，渲染结果里是方框。完整字库在插件启动时下载，先走 Google Fonts 的国内镜像 `fonts.gstatic.cn`，失败时改用 jsDelivr。下载结果存放在文档目录下的 `.plugin/top.museday.imtrans/fonts`，插件包目录参与认证指纹计算，运行时不写入该目录。
+随包分发的字体覆盖拉丁、希腊、西里尔与常用简体汉字。繁体生僻字、韩文音节与阿拉伯文没有字形，渲染结果里是方框。缺失的字库按目标语言在运行时下载，只有用到的语言才下载对应的字体。
+
+| 字体 | 覆盖语言 | 许可 |
+| --- | --- | --- |
+| [Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC) | 简体中文、繁体中文 | SIL Open Font License 1.1 |
+| [Noto Serif JP](https://fonts.google.com/noto/specimen/Noto+Serif+JP) | 日语 | SIL Open Font License 1.1 |
+| [Noto Serif KR](https://fonts.google.com/noto/specimen/Noto+Serif+KR) | 韩语 | SIL Open Font License 1.1 |
+| [Noto Naskh Arabic](https://fonts.google.com/noto/specimen/Noto+Naskh+Arabic) | 阿拉伯语 | SIL Open Font License 1.1 |
+
+下载按顺序尝试四个源：Google Fonts 的国内镜像 `fonts.gstatic.cn`，jsDelivr 主域，jsDelivr 的 Fastly 边缘，以及 unpkg。境内镜像在前，境内外都能访问的 jsDelivr 作为稳定后备。下载结果存放在文档目录下的 `.plugin/top.museday.imtrans/fonts`，插件包目录参与认证指纹计算，运行时不写入该目录。

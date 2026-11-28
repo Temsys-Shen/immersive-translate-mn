@@ -7,6 +7,10 @@ export type Region = {
   size: number;
   topInset?: number;
   lang?: string;
+  // 目标语言需要随包字体之外的字体时，由宿主给出字体栈字面量。
+  fontStack?: string;
+  // 从右往左书写的语言需要显式方向，混排段落不会因首字符而漂移。
+  dir?: "ltr" | "rtl";
 };
 // The same bounded layout is measured and rendered, including the first-line inset.
 // A deterministic overflow is returned as a skipped region by the compiler.
@@ -30,8 +34,12 @@ export function regionDocument(width: number, height: number, region: Region): s
   // 收缩下限取初始字号的 35%：块由宿主的版面检测给出，译文字数未知，
   // 保留足够的收缩空间比固定比例更可靠；仍放不下时由编译器返回跳过。
   const minimum = Math.max(4, size * 0.35);
+  // 目标语言需要随包字体之外的字体时，宿主给出字体栈；缺省沿用随包字体栈。
+  const stack = region.fontStack && region.fontStack.trim() ? region.fontStack.trim() : FONT_STACK;
+  // 从右往左书写的语言显式给出方向，混排段落不会因首字符而漂移。
+  const dir = region.dir === "rtl" || region.dir === "ltr" ? ", dir: " + region.dir : "";
   return `#set page(width: ${width}pt, height: ${height}pt, margin: 0pt, fill: none)
-#set text(font: ${FONT_STACK}, lang: ${JSON.stringify(region.lang || "zh")}, fallback: true, top-edge: "bounds", bottom-edge: "bounds")
+#set text(font: ${stack}, lang: ${JSON.stringify(region.lang || "zh")}, fallback: true, top-edge: "bounds", bottom-edge: "bounds"${dir})
 #set par(leading: 0.2em, spacing: 0.3em)
 #set list(indent: 0pt, body-indent: 1em, spacing: 0.2em)
 #set enum(indent: 0pt, body-indent: 1.5em, spacing: 0.2em)

@@ -66,20 +66,28 @@
     function render(s, region, value) {
       if (!valid(s) || s.rendering[region.id]) return Promise.resolve();
       s.rendering[region.id] = true; s.pending++;
-      // 缓存键带上补字字体的可用状态：缺字体时渲染出的方框不能一直留在缓存里。
-      var glyphs = typeof MNITFontStore !== "undefined" && MNITFontStore.usable() ? "glyphs-1" : "plain-1";
+      // 缓存键带上已装载的字体集合：缺字体时渲染出的方框不能一直留在缓存里。
+      var fonts = typeof MNITFontStore !== "undefined" && typeof MNITFontStore.signature === "function"
+        ? MNITFontStore.signature() : "fonts:none";
       var key = config.imageCache.key(s.page.docMd5, s.page.pageNo, MNITTranslationKeys.contentKey(JSON.stringify([
-        "block-region", glyphs, s.key, region, value])));
+        "block-region", fonts, s.key, region, value])));
       var cached = config.imageCache.readPng(key);
       var skippedReason = "";
       function compose() {
         if (!valid(s)) return Promise.resolve(null);
         // Typst 的 lang 只认主语言标签，区域变体交给字体回退处理。
+        var target = s.settings.targetLang;
         var lang = typeof MNITLanguages !== "undefined"
-          ? MNITLanguages.typstLang(s.settings.targetLang)
-          : s.settings.targetLang;
+          ? MNITLanguages.typstLang(target)
+          : target;
+        // 语言专用字体与书写方向随目标语言变化，每次渲染重新计算。
+        var catalog = typeof MNITFontCatalog !== "undefined" ? MNITFontCatalog : null;
+        var loaded = typeof MNITFontStore !== "undefined" && typeof MNITFontStore.loadedIds === "function"
+          ? MNITFontStore.loadedIds() : [];
         return config.typst.composeRegion({ region: region, value: value, media: s.plan.media,
-          targetLang: lang, generation: s.generation, sourceKey: s.key });
+          targetLang: lang, generation: s.generation, sourceKey: s.key,
+          fontStack: catalog ? catalog.stackFor(target, loaded) : "",
+          dir: catalog ? catalog.directionFor(target) : "" });
       }
       return (cached ? Promise.resolve(cached) : compose()).then(function (image) {
         if (!image || !valid(s)) return;

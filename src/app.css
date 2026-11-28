@@ -326,6 +326,15 @@ input:focus-visible {
   color: var(--danger);
 }
 
+/* 语言行下方的字体下载状态：文字与重试按钮同一行，不额外增加一行高度。 */
+.notice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
 /* ---------- 术语页 ---------- */
 
 .workspace input {

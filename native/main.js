@@ -49,6 +49,8 @@ JSB.require("PageBlockStore");
 JSB.require("CacheControl");
 JSB.require("PageImageView");
 
+JSB.require("FontCatalog");
+JSB.require("FontFiles");
 JSB.require("FontStore");
 JSB.require("FontCommands");
 JSB.require("ComposeQueue");
@@ -95,6 +97,8 @@ var MNITAddon = (function () {
   function setEnabled(addon, value) {
     addon.settings.enabled = Boolean(value);
     MNITSettings.save(addon.settings);
+    // 打开翻译时把目标语言的字体准备好。
+    if (addon.fontStore) addon.fontStore.ensure([addon.settings.targetLang]);
     if (!addon.overlay) return;
     addon.overlay.setSettings(addon.settings);
     if (addon.settings.enabled) addon.overlay.start();
@@ -110,6 +114,8 @@ var MNITAddon = (function () {
     addon.settings = MNITSettings.normalize(merged);
     MNITSettings.save(addon.settings);
     if (addon.overlay) addon.overlay.setSettings(addon.settings);
+    // 目标语言换了，字体随之更换：已下载的字体不重复下载，新语言按需下载。
+    if (addon.fontStore) addon.fontStore.ensure([addon.settings.targetLang]);
   }
 
   function setPanelMode(addon, mode) {
@@ -233,9 +239,12 @@ var MNITAddon = (function () {
             },
           });
           MNITDeviceTranslate.use(addon.deviceQueue);
-          // 补字字体：随包字体缺繁体字形，运行时下载到文档目录缓存。
+          // 补字字体：随包字体缺韩文、日文专用字形、阿拉伯文与繁体生僻字，
+          // 按目标语言在运行时下载到文档目录，插件包目录不可写入。
           addon.fontStore = MNITFontStore.create({ mainPath: mainPath });
           MNITFontStore.use(addon.fontStore);
+          // 已启用翻译时先把当前目标语言的字体准备好，首次渲染不出现方框。
+          if (addon.settings.enabled) addon.fontStore.ensure([addon.settings.targetLang]);
           addon.deviceSupport = { status: "idle", supported: true, reportedAt: 0 };
           // 渲染任务队列：耗时计算交给面板网页，原生侧只做提交与解码。
           addon.typst = MNITTypstRender.create({

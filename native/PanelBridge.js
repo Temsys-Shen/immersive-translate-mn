@@ -79,18 +79,26 @@ var MNITPanelBridge = (function () {
     }
 
     // 大块二进制交给 /media/<键>：字体等资源不走 JSON 与 post()。
-    // 同一个面板实例只放一次，面板轮询时不再重复搬运十几 MB。
+    // 同一个面板实例对同一个键只放一次，面板轮询时不再重复搬运十几 MB。
+    // 键可以有多条：不同目标语言的字体各占一条。
     function putMedia(key, data, type) {
       if (!panel) return false;
       var name = String(key);
-      if (panel.mediaKey === name) return true;
+      if (panel.mediaKeys && panel.mediaKeys[name]) return true;
       try {
         panel.putMedia(name, data, String(type || "application/octet-stream"));
-        panel.mediaKey = name;
+        if (!panel.mediaKeys) panel.mediaKeys = {};
+        panel.mediaKeys[name] = true;
         return true;
       } catch (error) {
         return false;
       }
+    }
+
+    // 面板判定内容无效时忘掉这个键：重新下载到的字节才能再放一次。
+    function dropMedia(key) {
+      if (!panel || !panel.mediaKeys) return;
+      delete panel.mediaKeys[String(key)];
     }
 
     // 宿主 → 网页推送：页面加载完成前的事件由宿主缓存，加载完成后补发。
@@ -127,6 +135,7 @@ var MNITPanelBridge = (function () {
       open: open,
       post: post,
       putMedia: putMedia,
+      dropMedia: dropMedia,
       close: close,
       toggle: toggle,
       refresh: refresh,

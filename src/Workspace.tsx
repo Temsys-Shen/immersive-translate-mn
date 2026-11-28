@@ -11,6 +11,7 @@ import type {
   VisionModelQuery,
 } from "./bridge";
 import { ClearButton } from "./ClearButton";
+import type { FontSnapshot } from "./font-runner";
 import {
   Band,
   IconArrowRight,
@@ -79,6 +80,8 @@ interface WorkspaceProps {
   onTestVision: () => void;
   onRetry: () => void;
   onFetchModels: (query: VisionModelQuery) => void;
+  fonts?: FontSnapshot;
+  onRetryFont: () => void;
 }
 
 export function Workspace({
@@ -94,6 +97,8 @@ export function Workspace({
   onTestVision,
   onRetry,
   onFetchModels,
+  fonts,
+  onRetryFont,
 }: WorkspaceProps) {
   const { settings, status, immersive, visionTest, visionModels, deviceSupport } = state;
   const enabled = settings.enabled;
@@ -125,6 +130,14 @@ export function Workspace({
   const note = notes[0] ?? "";
   const noteError = Boolean(error || (status?.lastError && !timedOut));
   const canRetry = Boolean(status?.lastError) || timedOut;
+  // 目标语言需要补字字体时给出下载状态：字体到位之前译文可能显示为方框。
+  const fontEntry = fonts?.entries.find((item) => item.status === "pending" || item.status === "failed") ?? null;
+  const fontFailed = fontEntry?.status === "failed";
+  const fontNote = fontEntry
+    ? fontFailed
+      ? `${fontEntry.label || "当前语言"}字体下载失败，译文可能显示为方框`
+      : `正在下载${fontEntry.label || ""}字体`
+    : "";
 
   const testError =
     visionTest?.status === "done" && !visionTest.ok ? visionTest.error || "模型连接不可用" : "";
@@ -262,6 +275,16 @@ export function Workspace({
             </>
           ) : null}
         </div>
+        {fontNote ? (
+          <div className="notice-row">
+            <p className={fontFailed ? "notice notice-error" : "notice"}>{fontNote}</p>
+            {fontFailed ? (
+              <button type="button" className="button" onClick={onRetryFont} disabled={busy}>
+                重试
+              </button>
+            ) : null}
+          </div>
+        ) : null}
       </Band>
 
       {precise && showVisionConfig ? (

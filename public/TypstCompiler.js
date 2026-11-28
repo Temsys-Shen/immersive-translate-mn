@@ -15,8 +15,8 @@ var MNITTypstCompiler=(function(e){Object.defineProperty(e,Symbol.toStringTag,{v
 `;case`ordered_list_open`:return s.push(1.5),`#enum(start: `+Number(e.attrGet(`start`)||1)+`,
 `;case`bullet_list_close`:case`ordered_list_close`:return s.pop(),`)
 `;case`list_item_open`:return`[`;case`list_item_close`:return`],
-`;default:throw new bs(`Markdown 结构不受支持：`+e.type)}}).join(``)}return{content:u(xs.parse(n,{})),guards:o}}var Ts=`MNIT_REGION_OVERFLOW`,Es=`("Noto Serif CJK SC", "Libertinus Serif", "STIX Two Math")`;function Ds(e,t,n){if(![e,t,n.size].every(e=>Number.isFinite(e)&&e>0)||e>2e4||t>2e4)throw Error(`区域尺寸无效`);let{content:r,guards:i}=n.plain?Cs(n.markdown):ws(n.markdown,n.literals),a=Array.from(new Set(i.map(t=>`measure(text(size: s, [${t.content}])).width <= ${e}pt - ${t.indent} * s`))),o=Math.max(0,n.topInset||0);if(!Number.isFinite(o)||o>=t)throw new bs(`首行位置超出区域边界`);let s=n.size,c=Math.max(4,s*.35);return`#set page(width: ${e}pt, height: ${t}pt, margin: 0pt, fill: none)
-#set text(font: ${Es}, lang: ${JSON.stringify(n.lang||`zh`)}, fallback: true, top-edge: "bounds", bottom-edge: "bounds")
+`;default:throw new bs(`Markdown 结构不受支持：`+e.type)}}).join(``)}return{content:u(xs.parse(n,{})),guards:o}}var Ts=`MNIT_REGION_OVERFLOW`,Es=`("Noto Serif CJK SC", "Libertinus Serif", "STIX Two Math")`;function Ds(e,t,n){if(![e,t,n.size].every(e=>Number.isFinite(e)&&e>0)||e>2e4||t>2e4)throw Error(`区域尺寸无效`);let{content:r,guards:i}=n.plain?Cs(n.markdown):ws(n.markdown,n.literals),a=Array.from(new Set(i.map(t=>`measure(text(size: s, [${t.content}])).width <= ${e}pt - ${t.indent} * s`))),o=Math.max(0,n.topInset||0);if(!Number.isFinite(o)||o>=t)throw new bs(`首行位置超出区域边界`);let s=n.size,c=Math.max(4,s*.35),l=n.fontStack&&n.fontStack.trim()?n.fontStack.trim():Es,u=n.dir===`rtl`||n.dir===`ltr`?`, dir: `+n.dir:``;return`#set page(width: ${e}pt, height: ${t}pt, margin: 0pt, fill: none)
+#set text(font: ${l}, lang: ${JSON.stringify(n.lang||`zh`)}, fallback: true, top-edge: "bounds", bottom-edge: "bounds"${u})
 #set par(leading: 0.2em, spacing: 0.3em)
 #set list(indent: 0pt, body-indent: 1em, spacing: 0.2em)
 #set enum(indent: 0pt, body-indent: 1.5em, spacing: 0.2em)

@@ -36,8 +36,13 @@ const FONT_FILES = [
 
 let assetsPromise: Promise<ComposeAssets> | null = null;
 let loadedAssets: ComposeAssets | null = null;
-// 补字字体在运行时下载，随包分发的思源宋体只有常用简体字。
-const extraFonts: Uint8Array[] = [];
+let baseFonts: Uint8Array[] = [];
+// 补字字体在运行时按目标语言下载。键为字体标识，同一款字体重复登记不产生重复项。
+const extraFonts = new Map<string, Uint8Array>();
+
+function fontList(): Uint8Array[] {
+  return baseFonts.concat(Array.from(extraFonts.values()));
+}
 
 async function bytesOf(relative: string): Promise<Uint8Array> {
   const response = await fetch(new URL(relative, new URL("../", import.meta.url)).href);
@@ -55,8 +60,8 @@ function loadAssets(): Promise<ComposeAssets> {
         bytesOf("typst/typst_ts_renderer_bg.wasm"),
         bytesOf("typst/resvg.wasm"),
       ]);
-      const fonts = await Promise.all(FONT_FILES.map((name) => bytesOf("typst/fonts/" + name)));
-      loadedAssets = { compilerWasm, rendererWasm, resvgWasm, fonts: fonts.concat(extraFonts) };
+      baseFonts = await Promise.all(FONT_FILES.map((name) => bytesOf("typst/fonts/" + name)));
+      loadedAssets = { compilerWasm, rendererWasm, resvgWasm, fonts: fontList() };
       return loadedAssets;
     })().catch((error) => { assetsPromise = null; throw error; });
   }
@@ -130,11 +135,12 @@ async function composeJob(id: string, job: ComposeJob, deadline: number, renderO
 
 // 字体到位后换一个工作线程：已装载的编译引擎不会重新读字体表。
 // 正在渲染的任务照常收尾，空闲之后才重建，避免把渲染结果打断成失败。
-export function registerExtraFont(bytes: Uint8Array): void {
-  if (!bytes || !bytes.length) return;
-  extraFonts.push(bytes);
-  // 已加载的引擎资源只追加字体：重新取一遍 27 MB 的编译器没有意义。
-  if (loadedAssets) loadedAssets.fonts.push(bytes);
+export function registerExtraFont(id: string, bytes: Uint8Array): void {
+  if (!id || !bytes || !bytes.length) return;
+  if (extraFonts.get(id) === bytes) return;
+  extraFonts.set(id, bytes);
+  // 已加载的引擎资源只重建字体表：重新取一遍 27 MB 的编译器没有意义。
+  if (loadedAssets) loadedAssets.fonts = fontList();
   if (rejectWorkerJob) resetAfterJob = true;
   else resetWorker();
 }

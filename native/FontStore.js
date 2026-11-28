@@ -3,40 +3,19 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MNITFontStore = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  // 中文补字字体：随包分发的思源宋体只收常用简体字，繁体与生僻字缺字形，
-  // Typst 渲染出来是一排方框。这里在运行时把全字库下载到文档目录缓存，
-  // 插件包目录参与认证指纹计算，不能往里写文件。
-  var FILE = "NotoSerifSC-Regular.ttf";
-  // 完整字库约 15 MB，低于该值视为下载中断。
-  var MIN_BYTES = 8 * 1024 * 1024;
-  // 两个下载源都失败后隔一段时间再试，避免网络恢复后要重开面板。
+  // 补字字体的下载与缓存：按目标语言准备字体，字体落在插件包之外的数据目录。
+  // 路径判定与文件读写在 MNITFontFiles 中，这里只管状态与下载顺序。
+  //
+  // 下载串行执行：三款字体各占十几兆，同时下载会拖慢整个面板的请求。
   var RETRY_MS = 10 * 60 * 1000;
-  // 先走 Google Fonts 的国内镜像，再退到 jsDelivr。
-  var SOURCES = [
-    "https://fonts.gstatic.cn/s/notoserifsc/v36/H4cyBXePl9DZ0Xe7gG9cyOj7uK2-n-D2rd4FY7SCqyWv847hdQ2B.ttf",
-    "https://cdn.jsdelivr.net/npm/@expo-google-fonts/noto-serif-sc@0.4.4/400Regular/NotoSerifSC_400Regular.ttf",
-  ];
+  var MEDIA_TYPE = "font/ttf";
 
-  function dirOf(config) {
-    return MNITTranslationFiles.cacheRoot(config) + "/fonts";
+  function catalog() {
+    return typeof MNITFontCatalog !== "undefined" ? MNITFontCatalog : null;
   }
 
-  function pathOf(config) {
-    return dirOf(config) + "/" + FILE;
-  }
-
-  function ensureDir(path) {
-    try {
-      NSFileManager.defaultManager().createDirectoryAtPathWithIntermediateDirectoriesAttributes(path, true, null);
-    } catch (error) { /* 目录已存在或无需创建 */ }
-  }
-
-  function readData(path) {
-    try {
-      return NSData.dataWithContentsOfFile(path);
-    } catch (error) {
-      return null;
-    }
+  function files() {
+    return MNITFontFiles;
   }
 
   function log(event, detail) {
@@ -45,92 +24,242 @@
   }
 
   function create(config) {
-    var state = { status: "idle", bytes: 0, error: "" };
-    var started = false;
-    var cached = null;
-    var retryAt = 0;
-    // 面板真正把字体交给渲染层之后才为真：文件下载完不等于已经在用。
-    var loaded = false;
+    var slots = {};
+    var wanted = [];
+    // 最近一次请求的语言：重试与清理都按同一批语言重新计算。
+    var lastLanguages = [];
+    var queue = [];
+    var running = false;
+    // 字体集合每变化一次加一：区域图的缓存键据此区分「有没有补字字形」。
+    var generation = 0;
+    // 每个面板各自装载字体：正式面板与隐藏宿主是两个网页，字体数组不共享。
+    var owners = {};
+
+    function slotFor(entry) {
+      var slot = slots[entry.id];
+      if (slot) return slot;
+      slot = { entry: entry, status: "idle", bytes: 0, error: "", retryAt: 0, loaded: false, data: null };
+      slots[entry.id] = slot;
+      return slot;
+    }
+
+    // 面板可能先回报装载结果再询问状态：按标识从字体表补一条槽位。
+    function slotById(id) {
+      var key = String(id || "");
+      if (slots[key]) return slots[key];
+      var table = catalog();
+      var entry = table ? table.byId(key) : null;
+      return entry ? slotFor(entry) : null;
+    }
+
+    function fail(slot, reason) {
+      slot.status = "failed";
+      slot.bytes = 0;
+      slot.error = String(reason || "字体下载失败");
+      slot.retryAt = Date.now() + RETRY_MS;
+      log("failed", { id: slot.entry.id, error: slot.error });
+    }
 
     // 缓存已存在且大小合格：直接进入可用状态，不再联网。
-    function inspect() {
-      if (cached) return true;
-      var data = readData(pathOf(config));
-      var size = data && typeof MNITHttpTransport !== "undefined" ? MNITHttpTransport.byteLength(data) : 0;
-      if (size < MIN_BYTES) return false;
-      cached = data;
-      state.status = "ready";
-      state.bytes = size;
-      state.error = "";
+    function inspect(slot) {
+      if (slot.data) return true;
+      var path = files().pathOf(config, slot.entry.file);
+      if (!path) return false;
+      var data = files().read(path);
+      var size = files().byteLength(data);
+      if (size < slot.entry.minBytes) return false;
+      slot.data = data;
+      slot.status = "ready";
+      slot.bytes = size;
+      slot.error = "";
+      slot.retryAt = 0;
       return true;
     }
 
-    function download(index) {
-      if (index >= SOURCES.length) {
-        state.status = "failed";
-        state.error = state.error || "字体下载失败";
-        retryAt = Date.now() + RETRY_MS;
-        log("failed", { error: state.error });
+    function pump() {
+      if (running) return;
+      while (queue.length) {
+        var slot = slots[queue.shift()];
+        if (!slot || slot.status === "ready" || slot.status === "failed") continue;
+        running = true;
+        download(slot, 0);
         return;
       }
-      MNITHttpTransport.download(SOURCES[index], pathOf(config), { timeout: 120 }).then(function (result) {
-        if (result && !result.error && Number(result.bytes) >= MIN_BYTES && inspect()) {
-          log("ready", { bytes: state.bytes });
+    }
+
+    function next(slot, index) {
+      slot.error = slot.error || "字体下载失败";
+      log("retry", { id: slot.entry.id, error: slot.error });
+      download(slot, index + 1);
+    }
+
+    function download(slot, index) {
+      var sources = slot.entry.sources || [];
+      if (index >= sources.length) {
+        fail(slot, slot.error);
+        running = false;
+        pump();
+        return;
+      }
+      var path = files().pathOf(config, slot.entry.file);
+      if (!path) {
+        fail(slot, "字体目录不可用");
+        running = false;
+        pump();
+        return;
+      }
+      MNITHttpTransport.download(sources[index], path, { timeout: 120 }).then(function (result) {
+        if (result && !result.error && Number(result.bytes) >= slot.entry.minBytes && inspect(slot)) {
+          log("ready", { id: slot.entry.id, bytes: slot.bytes });
+          running = false;
+          pump();
           return;
         }
-        state.error = (result && result.error) || "字体文件不完整";
-        log("retry", { error: state.error });
-        download(index + 1);
+        slot.error = (result && result.error) || "字体文件不完整";
+        next(slot, index);
+      }, function (error) {
+        // 请求本身抛出异常时同样换下一个源：单个源的故障不该让字体整体不可用。
+        slot.error = String((error && error.message) || error || "字体下载失败");
+        next(slot, index);
       });
     }
 
+    function enqueue(slot) {
+      if (queue.indexOf(slot.entry.id) >= 0) return;
+      queue.push(slot.entry.id);
+    }
+
     // 幂等：面板轮询会反复调用，只有第一次真正发起下载。
-    function start() {
-      if (started && !(state.status === "failed" && Date.now() > retryAt)) return state;
-      started = true;
-      if (inspect()) {
-        log("cached", { bytes: state.bytes });
-        return state;
-      }
-      ensureDir(dirOf(config));
-      state.status = "pending";
-      download(0);
-      return state;
+    function ensure(languages) {
+      var table = catalog();
+      var entries = table ? table.forLanguages(languages || []) : [];
+      var dir = files().dirOf(config);
+      lastLanguages = (languages || []).slice();
+      wanted = entries.map(function (entry) { return entry.id; });
+      entries.forEach(function (entry) {
+        var slot = slotFor(entry);
+        if (slot.status === "ready") return;
+        if (!dir) {
+          if (slot.status !== "failed") fail(slot, "字体目录不可用");
+          return;
+        }
+        if (slot.status === "pending") return;
+        if (slot.status === "failed" && Date.now() < slot.retryAt) return;
+        if (inspect(slot)) {
+          log("cached", { id: entry.id, bytes: slot.bytes });
+          return;
+        }
+        files().ensureDir(dir);
+        slot.status = "pending";
+        slot.error = "";
+        enqueue(slot);
+      });
+      pump();
+      return entries;
     }
 
-    // 已经读过一次就留在内存里：每次询问状态都读 15 MB 文件太重。
-    // 判定无效之后不再读回同一个文件，等下一次 start 重新下载。
-    function data() {
-      if (!cached && state.status !== "failed") inspect();
-      return cached;
+    function state() {
+      var entries = wanted.map(function (id) { return slots[id]; }).filter(Boolean).map(function (slot) {
+        return {
+          id: slot.entry.id,
+          family: slot.entry.family,
+          label: slot.entry.label,
+          file: slot.entry.file,
+          status: slot.status,
+          bytes: slot.bytes,
+          error: slot.error,
+        };
+      });
+      return { generation: generation, entries: entries };
     }
 
-    function markLoaded() {
-      loaded = true;
+    // 已经读过一次就留在内存里：每次询问状态都读十几兆文件太重。
+    function data(id) {
+      var slot = slotById(id);
+      if (!slot) return null;
+      if (!slot.data && slot.status !== "failed") inspect(slot);
+      return slot.data;
+    }
+
+    // 面板真正装载字体之后才为真：文件下载完不等于已经在用。
+    function markLoaded(id, owner) {
+      var slot = slotById(id);
+      if (!slot) return false;
+      slot.loaded = true;
+      generation++;
+      var key = String(owner || "panel");
+      var set = owners[key] || (owners[key] = {});
+      if (set[slot.entry.id]) return false;
+      set[slot.entry.id] = true;
+      return true;
+    }
+
+    function loadedIds() {
+      return Object.keys(slots).filter(function (id) { return slots[id].loaded; }).sort();
+    }
+
+    function signature() {
+      var ids = loadedIds();
+      return "fonts:" + (ids.length ? ids.join("+") : "none");
     }
 
     // 面板发现下载到的内容不是字体：清掉文件，隔一段时间再试。
-    function reject(reason) {
-      cached = null;
-      state.status = "failed";
-      state.bytes = 0;
-      state.error = String(reason || "字体内容无效");
-      retryAt = Date.now() + RETRY_MS;
-      try {
-        var empty = NSData.data();
-        if (empty) empty.writeToFileAtomically(pathOf(config), true);
-      } catch (error) { /* 清不掉时下次仍会重新下载 */ }
-      log("rejected", { error: state.error });
+    function reject(id, reason) {
+      var slot = slotById(id);
+      if (!slot) return null;
+      slot.data = null;
+      slot.loaded = false;
+      slot.status = "failed";
+      slot.bytes = 0;
+      slot.error = String(reason || "字体内容无效");
+      slot.retryAt = Date.now() + RETRY_MS;
+      files().truncate(files().pathOf(config, slot.entry.file));
+      log("rejected", { id: slot.entry.id, error: slot.error });
+      return state();
     }
 
-    function status() {
-      return { status: state.status, bytes: state.bytes, error: state.error, loaded: loaded };
+    // 界面上的重试入口：清掉重试计时，立即重新开始。
+    function retry() {
+      wanted.forEach(function (id) {
+        var slot = slots[id];
+        if (!slot || slot.status !== "failed") return;
+        slot.status = "idle";
+        slot.retryAt = 0;
+      });
+      return ensure(lastLanguages);
+    }
+
+    function clear() {
+      var table = catalog();
+      var list = table ? table.FONTS : [];
+      list.forEach(function (entry) {
+        files().truncate(files().pathOf(config, entry.file));
+        delete slots[entry.id];
+      });
+      wanted = [];
+      lastLanguages = [];
+      queue = [];
+      running = false;
+      generation++;
+      owners = {};
     }
 
     return {
-      start: start, status: status, data: data, markLoaded: markLoaded, reject: reject,
-      usable: function () { return loaded; },
-      path: function () { return pathOf(config); },
+      ensure: ensure,
+      state: state,
+      data: data,
+      markLoaded: markLoaded,
+      loadedIds: loadedIds,
+      signature: signature,
+      reject: reject,
+      retry: retry,
+      clear: clear,
+      generation: function () { return generation; },
+      pathOf: function (id) {
+        var slot = slots[String(id || "")];
+        return slot ? files().pathOf(config, slot.entry.file) : "";
+      },
+      mediaType: function () { return MEDIA_TYPE; },
     };
   }
 
@@ -141,10 +270,20 @@
     active = store || null;
   }
 
-  // 只有面板真的把字体交给渲染层，新渲染才带补字字形。
-  function usable() {
-    return Boolean(active && active.usable());
+  function signature() {
+    return active ? active.signature() : "fonts:none";
   }
 
-  return { create: create, use: use, usable: usable, pathOf: pathOf, dirOf: dirOf, MIN_BYTES: MIN_BYTES, SOURCES: SOURCES };
+  function loadedIds() {
+    return active ? active.loadedIds() : [];
+  }
+
+  return {
+    create: create,
+    use: use,
+    signature: signature,
+    loadedIds: loadedIds,
+    MEDIA_TYPE: MEDIA_TYPE,
+    RETRY_MS: RETRY_MS,
+  };
 });

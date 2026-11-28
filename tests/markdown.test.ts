@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { markdownToTypst, parseMarkdown, UnsupportedMarkdown } from "../typst/markdown";
-import { regionDocument } from "../typst/region";
+import { FONT_STACK, regionDocument } from "../typst/region";
 
 describe("restricted Markdown rendering", () => {
   it("parses nested emphasis, underscores, explicit line breaks and nested lists", () => {
@@ -71,5 +71,15 @@ describe("restricted Markdown rendering", () => {
     const source = regionDocument(200, 60, { markdown: "纯文本 # * 与 $ 符号", size: 12, plain: true });
     expect(source).toContain("#text(" + JSON.stringify("纯文本 # * 与 $ 符号") + ")");
     expect(source).not.toContain("#strong[");
+  });
+  it("uses the host font stack and writing direction when given", () => {
+    const source = regionDocument(200, 60, {
+      markdown: "译文", size: 12, fontStack: '("Noto Serif JP", "Libertinus Serif")', dir: "rtl",
+    });
+    expect(source).toContain('#set text(font: ("Noto Serif JP", "Libertinus Serif")');
+    expect(source).toContain(", dir: rtl)");
+    const plain = regionDocument(200, 60, { markdown: "译文", size: 12 });
+    expect(plain).toContain(`#set text(font: ${FONT_STACK}`);
+    expect(plain).not.toContain("dir:");
   });
 });

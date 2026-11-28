@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import {
   createBridge,
@@ -8,6 +8,7 @@ import {
   type Settings,
   type VisionModelQuery,
 } from "./bridge";
+import { fontSnapshot, subscribeFonts } from "./font-runner";
 import { GlossaryPage } from "./GlossaryPage";
 import {
   type GlossaryEntryView,
@@ -71,6 +72,8 @@ export function App() {
   const glossaryScope = useRef("");
   const [glossaryLoaded, setGlossaryLoaded] = useState(false);
   const pageBlockRequests = useRef(new Map<string, { pending: boolean; retryAt: number }>());
+  // 字体下载状态由执行器提供，不额外占用宿主的轮询。
+  const fonts = useSyncExternalStore(subscribeFonts, fontSnapshot);
 
   // 当前页与相邻页一并取回版面块，原生侧预取相邻页时直接可用。
   const requestBlockRange = useCallback((docMd5: string, pageNo: number) => {
@@ -364,6 +367,8 @@ export function App() {
       onRetry={() => act(bridge.retryPrecise())}
       onTestVision={testVision}
       onFetchModels={fetchModels}
+      fonts={fonts}
+      onRetryFont={() => { void mn.call("fontRetry", {}); }}
     />
   );
 }

@@ -122,6 +122,8 @@ const NATIVE_GLOBALS = [
   "MNITComposeQueue",
   "MNITComposeHost",
   "MNITComposeCommands",
+  "MNITFontCatalog",
+  "MNITFontFiles",
   "MNITFontStore",
   "MNITFontCommands",
   "MNITTypstCompiler",

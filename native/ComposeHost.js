@@ -98,18 +98,26 @@
       }
     }
 
-    // 同一个面板实例只放一次，轮询时不再重复搬运十几 MB。
+    // 同一个面板实例对同一个键只放一次，轮询时不再重复搬运十几 MB。
+    // 键可以有多条：不同目标语言的字体各占一条。
     function putMedia(key, data, type) {
       if (!host) return false;
       var name = String(key);
-      if (host.mediaKey === name) return true;
+      if (host.mediaKeys && host.mediaKeys[name]) return true;
       try {
         host.putMedia(name, data, String(type || "application/octet-stream"));
-        host.mediaKey = name;
+        if (!host.mediaKeys) host.mediaKeys = {};
+        host.mediaKeys[name] = true;
         return true;
       } catch (error) {
         return false;
       }
+    }
+
+    // 面板判定内容无效时忘掉这个键：重新下载到的字节才能再放一次。
+    function dropMedia(key) {
+      if (!host || !host.mediaKeys) return;
+      delete host.mediaKeys[String(key)];
     }
 
     function teardown() {
@@ -119,7 +127,7 @@
       shown = false;
     }
 
-    return { ensure: ensure, alive: alive, hide: hide, post: post, putMedia: putMedia, teardown: teardown };
+    return { ensure: ensure, alive: alive, hide: hide, post: post, putMedia: putMedia, dropMedia: dropMedia, teardown: teardown };
   }
 
   return { create: create };

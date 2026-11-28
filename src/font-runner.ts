@@ -1,14 +1,46 @@
-// 补字字体的网页侧执行器：向宿主询问下载进度，就绪后从媒体路由取回字体字节。
+// 补字字体的网页侧执行器：向宿主询问目标语言需要的字体，就绪后从媒体路由取回字节。
 //
 // /media/<键> 与 /translate/device 同属面板本地路由，只有面板网页能访问。
-// 字体约 15 MB，走媒体缓存而不是 JSON 或 post()，避免序列化开销。
+// 单款字体十几兆，走媒体缓存而不是 JSON 或 post()，避免序列化开销。
 
-type FontState = { status?: string; bytes?: number; media?: boolean; error?: string };
+export type FontEntry = {
+  id: string;
+  family?: string;
+  label?: string;
+  status?: string;
+  bytes?: number;
+  error?: string;
+  media?: boolean;
+  key?: string;
+};
 
-const POLL_INTERVAL_MS = 1500;
-// 宿主判定下载失败后会隔十分钟自己再试，面板放慢节奏继续问即可。
-const RETRY_INTERVAL_MS = 60000;
-const MEDIA_URL = "/media/cjk-font";
+export type FontSnapshot = {
+  entries: FontEntry[];
+  pending: boolean;
+  failed: boolean;
+  // 状态指纹：内容不变时不通知订阅者。
+  stamp: string;
+};
+
+type FontState = { generation?: number; entries?: FontEntry[]; error?: string };
+
+const POLL_ACTIVE_MS = 2000;
+const POLL_IDLE_MS = 3000;
+const POLL_FAILED_MS = 60000;
+
+const EMPTY: FontSnapshot = { entries: [], pending: false, failed: false, stamp: "" };
+
+let current: FontSnapshot = EMPTY;
+const listeners = new Set<(snapshot: FontSnapshot) => void>();
+
+export function fontSnapshot(): FontSnapshot {
+  return current;
+}
+
+export function subscribeFonts(listener: (snapshot: FontSnapshot) => void): () => void {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
 
 function bridgeReady(): boolean {
   return typeof mn !== "undefined" && typeof mn.call === "function";
@@ -18,56 +50,74 @@ function report(message: string): void {
   if (typeof mn !== "undefined" && typeof mn.log === "function") mn.log("[font]", message);
 }
 
-// 字体只装配一次：取到字节后交给渲染层，本轮会话不再轮询。
-export function startFontRunner(onReady: (font: Uint8Array) => void): () => void {
+// 首字节是 TrueType 的 0x00010000、'true' 或 'OTTO'：拿到 HTML 错误页时不要装进引擎。
+function isFontBytes(bytes: Uint8Array): boolean {
+  if (bytes.length < 4) return false;
+  const magic = ((bytes[0]! << 24) | (bytes[1]! << 16) | (bytes[2]! << 8) | bytes[3]!) >>> 0;
+  return magic === 0x00010000 || magic === 0x4f54544f || magic === 0x74727565;
+}
+
+function snapshotOf(entries: FontEntry[]): FontSnapshot {
+  const pending = entries.some((entry) => entry.status === "pending" || entry.status === "idle");
+  const failed = entries.some((entry) => entry.status === "failed");
+  const stamp = entries.map((entry) => [entry.id, entry.status, entry.error].join(":")).join(",");
+  return { entries, pending, failed, stamp };
+}
+
+function apply(next: FontSnapshot): void {
+  if (next.stamp === current.stamp) return;
+  current = next;
+  listeners.forEach((listener) => { listener(next); });
+}
+
+export function startFontRunner(onReady: (id: string, bytes: Uint8Array) => void): () => void {
   const owner = "font-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+  const loaded = new Set<string>();
+  // 内容无效的字体本轮不再重试：宿主会清掉文件，十分钟后重新下载。
+  const rejected = new Set<string>();
   let stopped = false;
   let timer = 0;
-  let done = false;
 
-  function schedule(delay = POLL_INTERVAL_MS): void {
-    if (stopped || done) return;
+  function schedule(delay: number): void {
+    if (stopped) return;
     timer = globalThis.setTimeout(() => { void tick(); }, delay);
   }
 
-  async function load(state: FontState): Promise<void> {
-    const response = await fetch(MEDIA_URL);
+  async function load(entry: FontEntry): Promise<void> {
+    const response = await fetch("/media/" + (entry.key || "font-" + entry.id));
     if (!response.ok) throw new Error("字体读取失败：状态 " + response.status);
     const bytes = new Uint8Array(await response.arrayBuffer());
-    // 首字节是 TrueType 的 0x00010000、'true' 或 'OTTO'：拿到 HTML 错误页时不要装进引擎。
-    const magic = bytes.length > 4
-      ? ((bytes[0]! << 24) | (bytes[1]! << 16) | (bytes[2]! << 8) | bytes[3]!) >>> 0
-      : 0;
-    if (!bytes.length || (magic !== 0x00010000 && magic !== 0x4f54544f && magic !== 0x74727565)) {
-      done = true;
-      report("invalid bytes=" + bytes.length + " magic=" + magic.toString(16));
-      await mn.call("fontReject", { reason: "字体文件无效" }).catch(() => undefined);
+    if (!isFontBytes(bytes)) {
+      rejected.add(entry.id);
+      report("invalid id=" + entry.id + " bytes=" + bytes.length);
+      await mn.call("fontReject", { id: entry.id, reason: "字体文件无效" }).catch(() => undefined);
       return;
     }
-    done = true;
-    onReady(bytes);
-    report("loaded bytes=" + bytes.length + " host=" + String(state.bytes || 0));
-    await mn.call("fontLoaded", { owner }).catch(() => undefined);
+    loaded.add(entry.id);
+    onReady(entry.id, bytes);
+    report("loaded id=" + entry.id + " bytes=" + bytes.length + " host=" + String(entry.bytes || 0));
+    await mn.call("fontLoaded", { id: entry.id, owner }).catch(() => undefined);
   }
 
   async function tick(): Promise<void> {
-    if (stopped || done || !bridgeReady()) return;
+    if (stopped || !bridgeReady()) return;
+    let delay = POLL_IDLE_MS;
     try {
       const state = await mn.call<FontState>("fontState", {});
-      if (state?.status === "ready" && state.media) {
-        await load(state);
-        return;
+      const entries = Array.isArray(state?.entries) ? state.entries : [];
+      apply(snapshotOf(entries));
+      for (const entry of entries) {
+        if (entry.status !== "ready" || !entry.media) continue;
+        if (loaded.has(entry.id) || rejected.has(entry.id)) continue;
+        await load(entry);
       }
-      // 两个下载源都失败：宿主隔十分钟自己重试，面板放慢节奏继续问。
-      if (state?.status === "failed") {
-        report("failed " + String(state.error || ""));
-        schedule(RETRY_INTERVAL_MS);
-        return;
-      }
+      // 正在下载时问得勤一些，失败时放慢：宿主自己会在十分钟后重试。
+      if (entries.some((entry) => entry.status === "pending")) delay = POLL_ACTIVE_MS;
+      else if (entries.some((entry) => entry.status === "failed")) delay = POLL_FAILED_MS;
     } catch (error) {
       report("tick.failed " + String((error as Error).message || error));
     }
-    schedule();
+    schedule(delay);
   }
 
   void tick();

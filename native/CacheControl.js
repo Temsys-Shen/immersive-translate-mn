@@ -35,6 +35,8 @@
       if (addon.preciseService) addon.preciseService.clear("all");
       if (addon.service) addon.service.clear();
       MNITPageImageCache.create({ mainPath: addon.mainPath }).clear();
+      // 运行时下载的字体一并清理，下次使用按语言重新下载。
+      if (addon.fontStore) addon.fontStore.clear();
       if (addon.overlay) addon.overlay.invalidate();
       return { scope: "all", docMd5: "", pageNo: 0 };
     }
