@@ -47,12 +47,29 @@
       value.load(); return value;
     }
     var translations = cache("precise-translations");
+    // 已翻译但尚未排版成功的译文先留在内存里，排版通过之后才写入缓存。
+    // 排版失败的段落不落盘，下次打开仍然重新翻译。
+    var staged = {};
     function signature(settings, glossary) {
       return MNITTranslationKeys.contentKey(JSON.stringify(["precise-block-1", settings.visionApi, settings.visionBaseUrl,
         settings.visionModel, MNITTranslationKeys.hash(settings.visionApiKey), settings.reasoningPolicy || "auto",
         settings.sourceLang, settings.targetLang, glossary]));
     }
     function glossary() { return config.glossaryProvider ? config.glossaryProvider() : []; }
+    function stage(key, value) { if (key) staged[key] = value; }
+    // 读取顺序：内存里待确认的译文优先，其次才是已落盘的缓存。
+    function savedOf(key) { return staged[key] !== undefined ? staged[key] : translations.raw(key); }
+    // 排版成功：这次译文可以进缓存了。
+    function commit(key, value) {
+      if (!key) return false;
+      var stagedValue = staged[key];
+      delete staged[key];
+      translations.remember(key, value || stagedValue || null);
+      translations.scheduleSave();
+      return true;
+    }
+    // 排版失败：这次译文不进缓存。
+    function drop(key) { if (key) delete staged[key]; return true; }
     function keyFor(text, settings, entries) { return signature(settings, entries) + "|" + MNITTranslationKeys.contentKey(text); }
     // 机翻回退：模型给不出译文时改用系统翻译，区域不留原文。
     function machine(region, options, settings) {
@@ -107,13 +124,22 @@
     }
     function translateAi(regions, options, settings, entries) {
       var runEpoch = epoch;
+      // 文档标题供提示词使用，读取失败时为空，提示词自动省略该行。
+      var docTitle = "";
+      try {
+        docTitle = typeof MNITDocTitle !== "undefined" ? MNITDocTitle.read({ docMd5: options.docMd5 }) : "";
+      } catch (error) {
+        docTitle = "";
+      }
       var parts = [], records = {}, pending = [], fallbacks = [];
       function valid() { return epoch === runEpoch && (!options.valid || options.valid()); }
       // 模型拒绝或校验失败时先回退到机翻，机翻也不可用才保留原文。
       function skip(region, key, reason) {
         var job = machine(region, options, settings).then(function (value) {
           if (value) {
-            if (epoch === runEpoch) { translations.remember(key, value); translations.scheduleSave(); }
+            // 缓存键记在区域上：译文对象保持原样，调用方的格式不受影响。
+            region.key = key;
+            if (epoch === runEpoch) stage(key, value);
             if (valid() && options.onResult) options.onResult(region, value);
             return;
           }
@@ -125,7 +151,7 @@
         return job;
       }
       regions.forEach(function (region, index) {
-        var key = keyFor(region.text, settings, entries), saved = translations.raw(key);
+        var key = keyFor(region.text, settings, entries), saved = savedOf(key);
         translations.markPage(options.docMd5 + "|" + options.pageNo, key);
         if (saved) {
           if (saved.skipped) skip(region, key, saved.reason);
@@ -151,13 +177,16 @@
           markdown: joined,
           literals: record.tokens.map(function (token) { return { token: token.token, target: token.target }; }),
         };
-        if (epoch === runEpoch) { translations.remember(record.key, value); translations.scheduleSave(); }
+        record.region.key = record.key;
+        if (epoch === runEpoch) stage(record.key, value);
         if (valid()) options.onResult(record.region, value);
       }
       function sendBatch(batch, attempt) {
         if (!valid()) return Promise.resolve();
         var expected = batch.map(function (item) { return item.id; });
         var prompt = MNITVisionPrompt.markdownPrompt(settings, {
+          // 标题参与提示词，帮助模型按文献所属领域选择术语。
+          title: docTitle,
           context: [batch[0].context, batch[batch.length - 1].context].filter(function (text, index, all) {
             return text && all.indexOf(text) === index;
           }).join("\n").slice(0, 2000),
@@ -206,7 +235,8 @@
           // 重试仍然失败时回退到机翻，机翻也不可用才报错。
           jobs.push(machine(record.region, options, settings).then(function (value) {
             if (value) {
-              if (epoch === runEpoch) { translations.remember(record.key, value); translations.scheduleSave(); }
+              record.region.key = record.key;
+              if (epoch === runEpoch) stage(record.key, value);
               if (valid() && options.onResult) options.onResult(record.region, value);
               return;
             }
@@ -220,6 +250,20 @@
           .forEach(function (batch) { pending.push(sendBatch(batch, 0)); });
       });
       return Promise.all(pending).then(function () { return Promise.all(fallbacks); });
+    }
+    // 修正译文：把原文、上一次的译文与编译错误交给模型，取回修正后的 Markdown。
+    // 整页翻译没有整页位图，模型靠区域原文还原公式，提示词只给受影响的那一块。
+    function repairRegion(region, markdown, error, settings) {
+      if (!region) return Promise.resolve("");
+      var prompt = MNITVisionPrompt.markdownRepairPrompt(settings, {
+        items: [{ id: region.id, text: region.text }],
+        error: error,
+      });
+      return MNITPreciseProvider.send(settings, prompt, null, { budget: 8000 }).then(function (result) {
+        var parsed = MNITPreciseProvider.parse(result.text, [region.id]);
+        var item = parsed[region.id];
+        return item && item.markdown ? item.markdown : "";
+      }, function () { return ""; });
     }
     function translate(regions, options) {
       var settings = options.settings, entries = glossary();
@@ -245,7 +289,8 @@
       else if (scope === "document") translations.clearDocument(doc);
       else translations.clearPage(doc, page);
     }
-    return { translate: translate, machine: machine, signature: function (settings) { return signature(settings, glossary()); },
+    return { translate: translate, machine: machine, commit: commit, drop: drop, repair: repairRegion,
+      signature: function (settings) { return signature(settings, glossary()); },
       idle: scheduler.idle, prune: scheduler.prune, clear: clear,
       dispose: function () { epoch++; scheduler.prune(); translations.save(); translations.dispose(); } };
   }

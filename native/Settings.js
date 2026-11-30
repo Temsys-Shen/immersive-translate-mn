@@ -24,6 +24,9 @@
     reasoningPolicy: "auto",
     sourceLang: "en",
     targetLang: "zh-Hans",
+    // 选区浮层的两个开关：使用模型与精准渲染。
+    selectionModel: true,
+    selectionPrecise: false,
   };
 
   function knownProvider(value) {
@@ -64,6 +67,8 @@
     settings.imageMaxEdge = isFinite(edge) ? Math.max(800, Math.min(3000, edge)) : DEFAULTS.imageMaxEdge;
     settings.precisionScope = pickEnum(source.precisionScope, PRECISION_SCOPES, DEFAULTS.precisionScope);
     settings.reasoningPolicy = pickEnum(source.reasoningPolicy, ["auto", "off", "low"], "auto");
+    settings.selectionModel = source.selectionModel === undefined ? DEFAULTS.selectionModel : Boolean(source.selectionModel);
+    settings.selectionPrecise = Boolean(source.selectionPrecise);
     // 语言代码统一归一为 BCP47；旧版本保存的 zh、zh-TW 等写法在这里迁移。
     var languages = typeof globalThis !== "undefined" ? globalThis.MNITLanguages : null;
     if (languages) {

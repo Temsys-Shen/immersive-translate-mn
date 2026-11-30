@@ -255,7 +255,15 @@
         throw new Error("视觉服务返回了无法解析的内容", { cause: error });
       }
       var text = extractText(api, json);
-      if (!text) throw new Error("视觉服务返回了空结果");
+      if (!text) {
+        // 记录响应结构，便于判断内容落在哪个字段里。
+        var keys;
+        try { keys = Object.keys(json || {}); } catch (error) { keys = []; }
+        var first = (json && json.choices && json.choices[0]) || null;
+        var fields = first && first.message ? Object.keys(first.message) : [];
+        MNITTrace.write("vision", "empty.result", { keys: keys.join(","), message: fields.join(",") });
+        throw new Error("视觉服务返回了空结果");
+      }
       MNITTrace.write("vision", "request.parsed", {
         ms: Date.now() - requestStarted,
         chars: text.length,

@@ -44,66 +44,144 @@
       config.imageView.showRegion(s.page.pageNo, region.id, image, region.rect, s.plan.media, key);
       delete s.failed[region.id]; if (fresh) changed(s);
     }
-    // 排版放弃时回退到机翻：区域留着原文不如给出系统翻译的纯文本译文。
+    // 排版一段译文：返回 { image } 或 { failure, skipped }。
+    // failure 是编译错误原文，skipped 表示译文放不进该区域。
+    function compose(s, region, value) {
+      if (!valid(s)) return Promise.resolve({ failure: "任务已取消" });
+      // Typst 的 lang 只认主语言标签，区域变体交给字体回退处理。
+      var target = s.settings.targetLang;
+      var lang = typeof MNITLanguages !== "undefined" ? MNITLanguages.typstLang(target) : target;
+      // 语言专用字体与书写方向随目标语言变化，每次渲染重新计算。
+      var catalog = typeof MNITFontCatalog !== "undefined" ? MNITFontCatalog : null;
+      var loaded = typeof MNITFontStore !== "undefined" && typeof MNITFontStore.loadedIds === "function"
+        ? MNITFontStore.loadedIds() : [];
+      return config.typst.composeRegion({ region: region, value: value, media: s.plan.media,
+        targetLang: lang, generation: s.generation, sourceKey: s.key,
+        fontStack: catalog ? catalog.stackFor(target, loaded) : "",
+        dir: catalog ? catalog.directionFor(target) : "" }).then(function (image) {
+        if (image && image.skipped) return { failure: String(image.reason || "译文无法放入该区域"), skipped: true };
+        if (!image) return { failure: "排版没有返回结果" };
+        return { image: image };
+      }, function (error) {
+        return { failure: String((error && error.message) || error || "排版失败") };
+      });
+    }
+    // 区域图片的缓存键带上已装载的字体集合：缺字体时渲染出的方框不能一直留在缓存里。
+    function imageKey(s, region, value) {
+      var fonts = typeof MNITFontStore !== "undefined" && typeof MNITFontStore.signature === "function"
+        ? MNITFontStore.signature() : "fonts:none";
+      return config.imageCache.key(s.page.docMd5, s.page.pageNo, MNITTranslationKeys.contentKey(JSON.stringify([
+        "block-region", fonts, s.key, region, value])));
+    }
+    // 排版并显示一段译文：成功时写图片缓存与译文缓存，失败时返回错误原文。
+    // 这一层不占用渲染标记，修正与机翻回退都会走到这里。
+    function renderValue(s, region, value) {
+      var key = imageKey(s, region, value);
+      var cached = config.imageCache.readPng(key);
+      // 缓存键由翻译服务写在区域上，译文对象本身保持原样。
+      var cacheKey = region.key;
+      function done(image) {
+        if (!cached) config.imageCache.writePng(key, image);
+        // 排版成功才把译文写进缓存；失败的段落下次仍然重新翻译。
+        if (cacheKey && config.preciseService.commit) config.preciseService.commit(cacheKey, value);
+        show(s, region, image, key);
+        return { image: image };
+      }
+      if (cached) return Promise.resolve(done(cached));
+      return compose(s, region, value).then(function (result) {
+        if (result && result.image) return done(result.image);
+        // 排版失败：这次译文不进缓存。
+        if (cacheKey && config.preciseService.drop) config.preciseService.drop(cacheKey);
+        return { failure: String((result && result.failure) || "排版失败"), skipped: Boolean(result && result.skipped) };
+      });
+    }
+    // 排版失败后的修正：把原文、上一次译文与编译错误交回模型，最多三次。
+    // 三次都失败才改用翻译服务。
+    function repair(s, region, value, failure) {
+      var service = config.preciseService;
+      if (!service || typeof service.repair !== "function" || !valid(s)) return Promise.resolve(null);
+      return MNITRepairLoop.run({
+        markdown: (value && value.markdown) || "",
+        error: failure,
+        ask: function (markdown, error) {
+          return service.repair(region, markdown, error, s.settings).then(function (text) {
+            return text ? { text: text } : null;
+          });
+        },
+        verify: function (markdown) {
+          // 修正后的译文按同一区域重新排版，通过就采用这一张图片。
+          var next = { markdown: markdown, literals: [], plain: false };
+          return compose(s, region, next).then(function (result) {
+            return { failure: result && result.image ? "" : String((result && result.failure) || "排版失败"),
+              value: result && result.image ? { image: result.image, value: next } : null };
+          });
+        },
+      }).then(function (result) {
+        if (!result || !result.value || !valid(s)) return null;
+        // 修正成功的译文替换掉失败的那一份，随后进缓存。
+        s.values[region.id] = result.value.value;
+        return result.value.image;
+      }, function () { return null; });
+    }
+    // 排版放弃时改用机翻：区域留着原文不如给出系统翻译的纯文本译文。
+    // 返回是否拿到了机翻图片。
     function fallback(s, region, reason) {
-      if (!valid(s)) return Promise.resolve();
+      if (!valid(s)) return Promise.resolve(false);
       if (s.fallback[region.id] || !config.preciseService.machine) {
-        s.skipped[region.id] = reason; delete s.failed[region.id]; return Promise.resolve();
+        s.skipped[region.id] = reason; delete s.failed[region.id]; return Promise.resolve(false);
       }
       s.fallback[region.id] = true;
       s.pending++;
       return config.preciseService.machine(region, { docMd5: s.page.docMd5, pageNo: s.page.pageNo }, s.settings)
         .then(function (value) {
-          if (!valid(s)) return null;
-          if (!value) { s.skipped[region.id] = reason; delete s.failed[region.id]; return null; }
+          if (!valid(s)) return false;
+          if (!value) { s.skipped[region.id] = reason; delete s.failed[region.id]; return false; }
           s.values[region.id] = value;
           delete s.skipped[region.id];
-          return render(s, region, value);
+          return renderValue(s, region, value).then(function (result) {
+            return Boolean(result && result.image);
+          });
         }, function () {
           if (valid(s)) { s.skipped[region.id] = reason; delete s.failed[region.id]; }
-        }).then(function () { s.pending--; changed(s); });
+          return false;
+        }).then(function (shown) { s.pending--; changed(s); return shown; });
     }
     function render(s, region, value) {
-      if (!valid(s) || s.rendering[region.id]) return Promise.resolve();
+      if (!valid(s) || s.rendering[region.id]) return Promise.resolve(false);
       s.rendering[region.id] = true; s.pending++;
-      // 缓存键带上已装载的字体集合：缺字体时渲染出的方框不能一直留在缓存里。
-      var fonts = typeof MNITFontStore !== "undefined" && typeof MNITFontStore.signature === "function"
-        ? MNITFontStore.signature() : "fonts:none";
-      var key = config.imageCache.key(s.page.docMd5, s.page.pageNo, MNITTranslationKeys.contentKey(JSON.stringify([
-        "block-region", fonts, s.key, region, value])));
-      var cached = config.imageCache.readPng(key);
-      var skippedReason = "";
-      function compose() {
-        if (!valid(s)) return Promise.resolve(null);
-        // Typst 的 lang 只认主语言标签，区域变体交给字体回退处理。
-        var target = s.settings.targetLang;
-        var lang = typeof MNITLanguages !== "undefined"
-          ? MNITLanguages.typstLang(target)
-          : target;
-        // 语言专用字体与书写方向随目标语言变化，每次渲染重新计算。
-        var catalog = typeof MNITFontCatalog !== "undefined" ? MNITFontCatalog : null;
-        var loaded = typeof MNITFontStore !== "undefined" && typeof MNITFontStore.loadedIds === "function"
-          ? MNITFontStore.loadedIds() : [];
-        return config.typst.composeRegion({ region: region, value: value, media: s.plan.media,
-          targetLang: lang, generation: s.generation, sourceKey: s.key,
-          fontStack: catalog ? catalog.stackFor(target, loaded) : "",
-          dir: catalog ? catalog.directionFor(target) : "" });
-      }
-      return (cached ? Promise.resolve(cached) : compose()).then(function (image) {
-        if (!image || !valid(s)) return;
-        if (image.skipped) { skippedReason = image.reason; return; }
-        if (!cached) config.imageCache.writePng(key, image);
-        show(s, region, image, key);
-      }).catch(function (error) {
-        if (valid(s)) { s.failed[region.id] = region; s.error = String(error.message || error).slice(0, 200); }
-      }).then(function () {
+      function finish(shown) {
         s.pending--; s.rendering[region.id] = false;
         changed(s);
         // 区域渲染结束后再看一眼相邻页：版面块可能比译文后到。
         prefetch(s);
-        if (!skippedReason || !valid(s)) return null;
-        return fallback(s, region, skippedReason).then(function () { changed(s); }, function () { changed(s); });
-      });
+        return shown;
+      }
+      return renderValue(s, region, value).then(function (result) {
+        if (!valid(s)) return false;
+        if (result && result.image) return true;
+        var failure = String((result && result.failure) || "排版失败");
+        var skipped = Boolean(result && result.skipped);
+        // 机翻结果本身是纯文本，排版再失败时不再请模型修正，避免来回循环。
+        if (value && value.plain) {
+          if (skipped) { s.skipped[region.id] = failure; delete s.failed[region.id]; return false; }
+          s.failed[region.id] = region; s.error = failure.slice(0, 200); return false;
+        }
+        // 失败处理：模型修正三次，仍不通过才改用翻译服务。
+        return repair(s, region, value, failure).then(function (image) {
+          if (image) {
+            if (region.key && config.preciseService.commit) config.preciseService.commit(region.key, s.values[region.id]);
+            show(s, region, image, imageKey(s, region, s.values[region.id]));
+            return true;
+          }
+          return fallback(s, region, failure).then(function (shown) {
+            if (shown) return true;
+            if (skipped) { s.skipped[region.id] = failure; delete s.failed[region.id]; return false; }
+            s.failed[region.id] = region;
+            s.error = failure.slice(0, 200);
+            return false;
+          });
+        });
+      }).then(finish, function () { return finish(false); });
     }
     function translate(s, regions) {
       if (!regions.length || !valid(s)) return Promise.resolve();

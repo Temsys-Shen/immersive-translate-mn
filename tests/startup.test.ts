@@ -49,6 +49,13 @@ function startAddon(options: {
     NSTimer: {
       scheduledTimerWithTimeInterval: () => ({ invalidate() {} }),
     },
+    // 选区浮层在场景连接时注册 SelectionChanged 观察者。
+    NSNotificationCenter: {
+      defaultCenter: () => ({
+        addObserverSelectorName: () => undefined,
+        removeObserverName: () => undefined,
+      }),
+    },
     NSUserDefaults: {
       standardUserDefaults: () => ({
         stringForKey: (key: string) => defaults.get(key) ?? null,

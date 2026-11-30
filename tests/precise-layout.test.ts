@@ -90,8 +90,11 @@ function pageEngine(options: {
   machine?: unknown;
   imageCache?: Record<string, unknown>;
   fireTimers?: boolean;
+  repair?: unknown;
+  commit?: unknown;
+  drop?: unknown;
 }) {
-  const scope = load(["TranslationKeys", "PrecisePage"], {
+  const scope = load(["TranslationKeys", "RepairLoop", "PrecisePage"], {
     MNITGeometry: { nativeRect: () => media },
     MNITPageFinder: { read: () => media },
     MNITPrecisePlan: {
@@ -117,6 +120,9 @@ function pageEngine(options: {
       idle: () => true,
       translate: options.translate,
       machine: options.machine,
+      repair: options.repair,
+      commit: options.commit,
+      drop: options.drop,
     },
   });
 }
@@ -191,6 +197,79 @@ describe("progressive precise page rendering", () => {
     expect(showRegion).toHaveBeenCalledTimes(1);
   });
 
+
+  it("排版失败时把原文、错误译文与编译错误交回模型修正", async () => {
+    const showRegion = vi.fn();
+    const regions = [{ id: "a", text: "Source", rect: { x: 1, y: 2, width: 30, height: 20 }, size: 10 }];
+    const composeRegion = vi.fn()
+      .mockRejectedValueOnce(new Error("Typst 编译失败：unknown variable: dom"))
+      .mockResolvedValueOnce({ image: "repaired" });
+    const repair = vi.fn().mockResolvedValue("$S(n)$");
+    const engine = pageEngine({
+      blocks: { regions, media },
+      imageView: { showRegion, hide: vi.fn() },
+      composeRegion,
+      repair,
+      translate: async (items: Array<{ id: string }>, options: { onResult: (r: unknown, v: unknown) => void }) => {
+        items.forEach((region) => options.onResult(region, { markdown: "译文" }));
+      },
+    });
+    engine.request({ pageNo: 1, docMd5: "doc", pageView: {}, bounds: {} }); await flush();
+    expect(repair).toHaveBeenCalledTimes(1);
+    expect(repair.mock.calls[0][2]).toContain("unknown variable: dom");
+    expect(repair.mock.calls[0][1]).toBe("译文");
+    expect(showRegion).toHaveBeenCalledTimes(1);
+  });
+
+  it("修正三次仍失败时改用翻译服务", async () => {
+    const showRegion = vi.fn();
+    const regions = [{ id: "a", text: "Source", rect: { x: 1, y: 2, width: 30, height: 20 }, size: 10 }];
+    // 前四次是原文与三次修正，全部编译失败；机翻的纯文本随后排版成功。
+    let calls = 0;
+    const composeRegion = vi.fn().mockImplementation(() => {
+      calls += 1;
+      return calls <= 4 ? Promise.reject(new Error("Typst 编译失败")) : Promise.resolve({ image: "fallback" });
+    });
+    const repair = vi.fn().mockResolvedValue("$still bad$");
+    const machine = vi.fn().mockResolvedValue({ markdown: "机翻译文", literals: [], plain: true });
+    const engine = pageEngine({
+      blocks: { regions, media },
+      imageView: { showRegion, hide: vi.fn() },
+      composeRegion,
+      repair,
+      machine,
+      translate: async (items: Array<{ id: string }>, options: { onResult: (r: unknown, v: unknown) => void }) => {
+        items.forEach((region) => options.onResult(region, { markdown: "译文" }));
+      },
+    });
+    engine.request({ pageNo: 1, docMd5: "doc", pageView: {}, bounds: {} }); await flush();
+    expect(repair).toHaveBeenCalledTimes(3);
+    expect(machine).toHaveBeenCalledTimes(1);
+    expect(showRegion).toHaveBeenCalledTimes(1);
+  });
+
+  it("排版成功的译文才写入缓存，失败的段落不进缓存", async () => {
+    const showRegion = vi.fn();
+    // 区域带缓存键：排版失败时这条译文必须从缓存里撤下。
+    const regions = [{ id: "a", text: "Source", rect: { x: 1, y: 2, width: 30, height: 20 }, size: 10, key: "cache-key" }];
+    const composeRegion = vi.fn().mockRejectedValue(new Error("Typst 编译失败"));
+    const commit = vi.fn();
+    const drop = vi.fn();
+    const engine = pageEngine({
+      blocks: { regions, media },
+      imageView: { showRegion, hide: vi.fn() },
+      composeRegion,
+      commit,
+      drop,
+      repair: vi.fn().mockResolvedValue(""),
+      translate: async (items: Array<{ id: string }>, options: { onResult: (r: unknown, v: unknown) => void }) => {
+        items.forEach((region) => options.onResult(region, { markdown: "译文" }));
+      },
+    });
+    engine.request({ pageNo: 1, docMd5: "doc", pageView: {}, bounds: {} }); await flush();
+    expect(commit).not.toHaveBeenCalled();
+    expect(drop).toHaveBeenCalled();
+  });
   it("当前页优先，空闲后预取下一页与上一页", async () => {
     const translate = vi.fn(async () => undefined);
     const engine = pageEngine({

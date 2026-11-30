@@ -180,7 +180,7 @@
           topInset: (r.topInset || 0) * scale, lang: options.targetLang || "zh",
           // 目标语言专用字体与书写方向由宿主给出，缺省沿用随包字体栈。
           fontStack: String(options.fontStack || ""), dir: options.dir === "rtl" ? "rtl" : "" } };
-      return config.queue.submit(job, { generation: options.generation }).then(function (result) {
+      return config.queue.submit(job, { generation: options.generation, timeoutMs: options.timeoutMs }).then(function (result) {
         return result && result.skipped ? result : decodePng(result);
       });
     }

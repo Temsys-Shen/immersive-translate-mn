@@ -119,6 +119,16 @@
       pages[token] = list;
     }
 
+    // 移除单个键：排版失败的译文不进缓存，修正成功后重新写入。
+    function forget(key) {
+      if (!key) return false;
+      if (store[key] === undefined) return false;
+      delete store[key];
+      order = order.filter(function (entry) { return entry !== key; });
+      scheduleSave();
+      return true;
+    }
+
     function removeKeys(keys) {
       var removed = {};
       (keys || []).forEach(function (key) {
@@ -215,6 +225,7 @@
       raw: raw,
       has: has,
       markPage: markPage,
+      forget: forget,
       clearPage: clearPage,
       clearDocument: clearDocument,
       pageCount: pageCount,

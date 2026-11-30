@@ -58,11 +58,33 @@ JSB.require("ComposeHost");
 JSB.require("ComposeCommands");
 JSB.require("TypstRender");
 JSB.require("PreciseOverlay");
+JSB.require("RepairLoop");
 JSB.require("OverlayRender");
 JSB.require("OverlayEngine");
 JSB.require("TranslationOverlay");
 JSB.require("PanelBridge");
 JSB.require("AddonContext");
+JSB.require("DocTitle");
+JSB.require("SelectionRect");
+JSB.require("SelectionGate");
+JSB.require("SelectionLayout");
+JSB.require("SelectionLoading");
+JSB.require("SelectionFooter");
+JSB.require("SelectionUsage");
+JSB.require("SelectionPanel");
+JSB.require("SelectionButton");
+JSB.require("SelectionScene");
+JSB.require("SelectionSource");
+JSB.require("SelectionProbe");
+JSB.require("SelectionRequest");
+JSB.require("SelectionAnchor");
+JSB.require("SelectionTarget");
+JSB.require("SelectionRender");
+JSB.require("SelectionImage");
+JSB.require("SelectionOptions");
+JSB.require("SelectionView");
+JSB.require("SelectionPresenter");
+JSB.require("SelectionService");
 var MNITAddon = (function () {
   function hud(addon, message) {
     try {
@@ -99,6 +121,8 @@ var MNITAddon = (function () {
     MNITSettings.save(addon.settings);
     // 打开翻译时把目标语言的字体准备好。
     if (addon.fontStore) addon.fontStore.ensure([addon.settings.targetLang]);
+    // 全文翻译开启时选区浮层让位，关闭时选区仍在则按钮重新出现。
+    if (addon.selection) addon.selection.refresh();
     if (!addon.overlay) return;
     addon.overlay.setSettings(addon.settings);
     if (addon.settings.enabled) addon.overlay.start();
@@ -111,11 +135,14 @@ var MNITAddon = (function () {
     Object.keys(patch || {}).forEach(function (key) {
       if (key in merged) merged[key] = patch[key];
     });
+    var before = addon.settings.enabled;
     addon.settings = MNITSettings.normalize(merged);
     MNITSettings.save(addon.settings);
     if (addon.overlay) addon.overlay.setSettings(addon.settings);
     // 目标语言换了，字体随之更换：已下载的字体不重复下载，新语言按需下载。
     if (addon.fontStore) addon.fontStore.ensure([addon.settings.targetLang]);
+    // 翻译开关变化时选区浮层重新判定。
+    if (before !== addon.settings.enabled && addon.selection) addon.selection.refresh();
   }
 
   function setPanelMode(addon, mode) {
@@ -175,6 +202,13 @@ var MNITAddon = (function () {
       return snapshot(addon);
     }
     if (name === "listVisionModels") { MNITVision.startModels(addon, payload); return snapshot(addon); }
+    // 联调选区浮层：核对选区矩形的坐标空间与按钮落位。
+    if (name === "inspectSelectionRect") {
+      return addon.selection ? addon.selection.inspect() : { error: { code: "NO_SELECTION", message: "选区浮层未初始化" } };
+    }
+    if (name === "getSelectionState") {
+      return addon.selection ? addon.selection.snapshot() : { error: { code: "NO_SELECTION", message: "选区浮层未初始化" } };
+    }
     if (name === "getGlossary") {
       if (!addon.service) return { error: { code: "NO_SERVICE", message: "翻译服务不可用" } };
       return addon.service.glossaryState();
@@ -247,11 +281,13 @@ var MNITAddon = (function () {
           if (addon.settings.enabled) addon.fontStore.ensure([addon.settings.targetLang]);
           addon.deviceSupport = { status: "idle", supported: true, reportedAt: 0 };
           // 渲染任务队列：耗时计算交给面板网页，原生侧只做提交与解码。
+          // 队列单独保存一份，选区浮层需要读取排队状态做诊断。
+          addon.composeQueue = MNITComposeCommands.setup(addon, function (name, payload) {
+            return handle(addon, name, payload);
+          });
           addon.typst = MNITTypstRender.create({
             mainPath: mainPath,
-            queue: MNITComposeCommands.setup(addon, function (name, payload) {
-              return handle(addon, name, payload);
-            }),
+            queue: addon.composeQueue,
           });
           addon.overlay = MNITOverlay.create({
             getWindow: function () { return addon.window; },
@@ -273,10 +309,46 @@ var MNITAddon = (function () {
             getMode: function () { return addon.settings.panelMode; },
             onMessage: function (name, payload) { return handle(addon, name, payload); },
           });
+
+          // 选区翻译浮层：配置了大模型时，选中文本后在选区旁给出按钮。
+          // 视图挂在学习控制器的主视图上，与原文对照按钮同属原生浮层。
+          addon.selection = MNITSelectionService.create({
+            getWindow: function () { return addon.window; },
+            getSettings: function () { return addon.settings; },
+            mainPath: mainPath,
+            target: addon,
+            // 精准渲染复用全局翻译的服务与版面块，渲染效果与全文翻译一致。
+            typst: addon.typst,
+            queue: addon.composeQueue,
+            // 开关状态写回设置，重启后沿用。
+            saveSelection: function (patch) {
+              Object.keys(patch).forEach(function (key) { addon.settings[key] = patch[key]; });
+              MNITSettings.save(addon.settings);
+            },
+            preciseService: addon.preciseService,
+            getPageBlocks: function (docMd5, pageNo) {
+              return addon.pageBlockStore.get(docMd5, pageNo);
+            },
+            // 用户偏好 top.museday.imtrans.selectionDebug 置 1 时记录每轮判定。
+            debug: (function () {
+              try {
+                return String(NSUserDefaults.standardUserDefaults().stringForKey("top.museday.imtrans.selectionDebug") || "") === "1";
+              } catch (error) {
+                return false;
+              }
+            })(),
+          });
+          NSNotificationCenter.defaultCenter().addObserverSelectorName(
+            addon, "onSelectionChanged:", "SelectionChanged",
+          );
           if (addon.settings.enabled) addon.overlay.start();
         },
 
         sceneDidDisconnect: function () {
+          if (self.selection) self.selection.stop();
+          try {
+            NSNotificationCenter.defaultCenter().removeObserverName(self, "SelectionChanged");
+          } catch (error) { /* 观察者可能已随场景释放。 */ }
           if (self.deviceQueue) self.deviceQueue.dispose();
           MNITDeviceTranslate.use(null);
           MNITFontStore.use(null);
@@ -292,6 +364,7 @@ var MNITAddon = (function () {
         },
 
         sceneWillResignActive: function () {
+          if (self.selection) self.selection.hide();
           if (self.overlay) self.overlay.suspend();
         },
 
@@ -306,6 +379,7 @@ var MNITAddon = (function () {
         },
 
         notebookWillClose: function () {
+          if (self.selection) self.selection.hide();
           if (self.overlay) self.overlay.suspend();
         },
 
@@ -342,6 +416,51 @@ var MNITAddon = (function () {
           var raw = recognizer.state;
           if (typeof raw === "function") raw = raw();
           if (self.overlay && self.overlay.handlePeekEvent) self.overlay.handlePeekEvent("pan", Number(raw), recognizer);
+        },
+
+        // 选区变化：重新判定是否显示翻译按钮。事件由原生通知驱动，
+        // 无需在 mnaddon.json 的 events 中声明。
+        onSelectionChanged: function () {
+          if (self.selection) self.selection.schedule();
+        },
+
+        // 点击选区旁的翻译按钮：展开或收起译文面板。
+        handleSelectionTap: function () {
+          if (self.selection) self.selection.toggle();
+        },
+
+        // 触摸诊断：只记录事件是否到达，便于区分「手势未挂上」与「手势挂上但未回调」。
+        handleSelectionTouch: function () {
+          if (self.selection) self.selection.touch();
+        },
+
+        // 按下按钮：暂缓隐藏，保证抬起事件仍能送达。
+        handleSelectionTouchDown: function () {
+          if (self.selection) self.selection.touchDown();
+        },
+
+        // 抬起或取消触摸：恢复隐藏，未展开时立即收起按钮。
+        handleSelectionTouchEnd: function () {
+          if (self.selection) self.selection.touchEnd();
+        },
+
+        // 底栏开关：覆盖原文、使用模型、精准渲染三组。
+        // 底栏开关：控件事件的回调参数是发送方按钮本身，
+        // 开关序号取自按钮的 tag。
+        handleSelectionFooterTap: function (sender) {
+          if (!self.selection) return;
+          var index;
+          try {
+            index = Number(sender && sender.tag) || 0;
+          } catch (error) {
+            index = 0;
+          }
+          self.selection.footerTap(index);
+        },
+
+        // 面板内「重试」：按当前选区重新发起一次请求。
+        handleSelectionRetry: function () {
+          if (self.selection) self.selection.retry();
         },
       },
     );

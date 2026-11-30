@@ -52,7 +52,16 @@
     var tokens = details.reasoning_tokens;
     if (tokens === undefined) tokens = usage.thoughtsTokenCount;
     var choice = (json.choices || [])[0] || {}, candidate = (json.candidates || [])[0] || {};
+    // 各家的计数字段命名不同，按顺序取第一个可用的。
+    var input = usage.prompt_tokens;
+    if (input === undefined) input = usage.input_tokens;
+    if (input === undefined) input = usage.promptTokenCount;
+    var output = usage.completion_tokens;
+    if (output === undefined) output = usage.output_tokens;
+    if (output === undefined) output = usage.candidatesTokenCount;
     return { reasoningTokens: typeof tokens === "number" ? tokens : null,
+      inputTokens: typeof input === "number" ? input : null,
+      outputTokens: typeof output === "number" ? output : null,
       truncated: choice.finish_reason === "length" || json.status === "incomplete" ||
         json.stop_reason === "max_tokens" || candidate.finishReason === "MAX_TOKENS" };
   }
@@ -79,6 +88,7 @@
         var text = MNITVision.extractText(settings.visionApi, json);
         if (!text) throw new Error("模型返回结果为空");
         return { text: text, reasoningTokens: usage.reasoningTokens, truncated: usage.truncated,
+          inputTokens: usage.inputTokens, outputTokens: usage.outputTokens,
           reasoningSupport: capabilities[key] === "unsupported" ? "unsupported" : usage.reasoningTokens === 0 ? "effective" : "unknown",
           latencyMs: Date.now() - started };
       });

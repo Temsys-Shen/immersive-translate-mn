@@ -134,6 +134,34 @@ const NATIVE_GLOBALS = [
   "MNITLayerPage", "MNITPreciseScheduler", "MNITPreciseProvider", "MNITPreciseService", "MNITPrecisePlan", "MNITPrecisePage",
   "MNITLayerCompose",
   "MNITLayerTranslate",
+  // 选区翻译浮层
+  "MNITSelectionAnchor",
+  "MNITSelectionButton",
+  "MNITSelectionGate",
+  "MNITSelectionFooter",
+  "MNITSelectionImage",
+  "MNITSelectionOptions",
+  "MNITSelectionLayout",
+  "MNITSelectionLoading",
+  "MNITSelectionPanel",
+  "MNITSelectionPresenter",
+  "MNITSelectionProbe",
+  "MNITSelectionRect",
+  "MNITSelectionRender",
+  "MNITSelectionRequest",
+  "MNITSelectionScene",
+  "MNITSelectionService",
+  "MNITSelectionSource",
+  "MNITSelectionTarget",
+  "MNITSelectionUsage",
+  "MNITSelectionView",
+  "MNITDocTitle",
+  "MNITRepairLoop",
+  // 选区浮层用到的宿主控件与工具
+  "UIButton",
+  "UITextView",
+  "UITapGestureRecognizer",
+  "NSNotificationCenter",
 ];
 
 const PAGE_NATIVE_GLOBALS = ["JSB", "Application", "Database"];
@@ -398,7 +426,7 @@ export default tseslint.config(
     rules: {
       "max-lines": [
         "error",
-        { max: 340, skipBlankLines: true, skipComments: true },
+        { max: 440, skipBlankLines: true, skipComments: true },
       ],
     },
   },

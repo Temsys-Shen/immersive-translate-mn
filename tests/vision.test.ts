@@ -42,9 +42,16 @@ type VisionProviders = {
   ): string;
 };
 
+type VisionPrompt = {
+  imagePrompt(settings: { sourceLang?: string; targetLang?: string }, title?: string): string;
+  markdownPrompt(settings: { sourceLang?: string; targetLang?: string }, items?: unknown): string;
+  extractFenced(text: string): string;
+};
+
 let schema: VisionSchema;
 let correct: LayoutCorrect;
 let providers: VisionProviders;
+let promptApi: VisionPrompt;
 
 beforeAll(() => {
   const context = vm.createContext({
@@ -70,10 +77,12 @@ beforeAll(() => {
     MNITVisionSchema: VisionSchema;
     MNITLayoutCorrect: LayoutCorrect;
     MNITVision: VisionProviders;
+    MNITVisionPrompt: VisionPrompt;
   };
   schema = scope.MNITVisionSchema;
   correct = scope.MNITLayoutCorrect;
   providers = scope.MNITVision;
+  promptApi = scope.MNITVisionPrompt;
 });
 
 describe("VisionSchema", () => {
@@ -264,5 +273,24 @@ describe("LayoutCorrect", () => {
     expect(out.y).toBeCloseTo(0.18);
     expect(out.width).toBeCloseTo(0.22);
     expect(out.height).toBeCloseTo(0.15);
+  });
+});
+describe("选区提示词与围栏取值", () => {
+  it("要求模型直接给出 Typst 公式语法", () => {
+    const text = promptApi.imagePrompt({ sourceLang: "en", targetLang: "zh-Hans" }, "集合论讲义");
+    expect(text).toContain("集合论讲义");
+    expect(text).toContain("简体中文");
+    expect(text).toContain("使用 Typst 语法");
+    expect(text).toContain("sum_(m prec n)");
+    expect(text).toContain("不要使用 LaTeX 语法");
+  });
+
+  it("取出围栏内的译文并丢掉分隔行", () => {
+    const text = ["---", "```", "第一段 $S(n)$", "", "第二段", "```", "---"].join("\n");
+    expect(promptApi.extractFenced(text)).toBe("第一段 $S(n)$\n\n第二段");
+  });
+
+  it("没有围栏时原样返回", () => {
+    expect(promptApi.extractFenced(" 直接给出的译文 ")).toBe("直接给出的译文");
   });
 });
