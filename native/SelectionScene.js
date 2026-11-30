@@ -151,6 +151,48 @@
     });
   }
 
+  // 窗口层宿主：浮层挂在窗口上，不随页面视图的排版与缩放移动。
+  // 页面视图是宿主管理的 PDF 内容层，挂在其上的子视图会被重新布局挪走。
+  function windowHost(study, pageNo) {
+    var page = pageViewFor(study, pageNo);
+    if (!page) return null;
+    try {
+      return page.window || null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  // 窗口层避让条带：浮层挂在窗口层时，条带坐标须与之一致。
+  function windowBlocks(windowHost) {
+    if (!windowHost) return [];
+    try {
+      return MNITChromeInsets.blocks(windowHost, windowHost);
+    } catch (error) {
+      return [];
+    }
+  }
+
+  // 阅读区：当前页在窗口中的可见部分。按钮全局浮动，落在该区域右下角。
+  function readingArea(pageView, windowHost) {
+    if (!pageView) return null;
+    var rect;
+    try {
+      rect = MNITOverlayBounds.windowRect(pageView);
+    } catch (error) {
+      rect = null;
+    }
+    if (!rect || !windowHost) return rect;
+    var bounds;
+    try {
+      bounds = MNITOverlayBounds.windowBounds(windowHost);
+    } catch (error) {
+      bounds = null;
+    }
+    if (!bounds) return rect;
+    return MNITGeometry.intersect(rect, bounds) || rect;
+  }
+
   // 页面视图锚点：矩形读取失败时，退到可见页面右上角，保证按钮仍可出现。
   function pageAnchor(study, viewport) {
     if (!viewport) return null;
@@ -183,6 +225,9 @@
     studyController: studyController,
     docController: docController,
     hostView: hostView,
+    windowHost: windowHost,
+    windowBlocks: windowBlocks,
+    readingArea: readingArea,
     viewportOf: viewportOf,
     scrollOffset: scrollOffset,
     windowViewport: windowViewport,

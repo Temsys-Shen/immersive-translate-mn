@@ -82,8 +82,7 @@
       lastGeometry = null;
       stableSince = 0;
       precise.clear();
-      // 页面状态刷新期间只隐藏按钮，保留已挂载的视图，下一轮即可恢复显示。
-      peek.hide();
+      // 按钮的显隐由 PeekHost 独占，引擎不再改动按钮。
       pageKey = "";
       status.page = 0;
       status.totalBlocks = 0;
@@ -95,10 +94,7 @@
     }
 
     function refresh() {
-      if (!enabled) {
-        peek.hide();
-        return false;
-      }
+      if (!enabled) return false;
       var dc = render.currentDoc();
       if (!dc || !dc.document) {
         reset();
@@ -106,7 +102,6 @@
       }
       if (dc.isSelectionText) {
         precise.detach();
-        peek.hide();
         return false;
       }
       var pages = MNITPageFinder.listPages(dc.view);
@@ -146,7 +141,6 @@
       if (!candidates.length) {
         // 页面全部不可见时只隐藏图层，页缓存留到下次可见。
         precise.detach();
-        peek.hide();
         status.page = 0;
         return false;
       }
@@ -164,7 +158,7 @@
       if (timer) timer.invalidate();
       timer = null;
       precise.detach();
-      peek.detach();
+      // 按钮不随译文卸载：按钮由 PeekHost 独立摆放。
       lastGeometry = null;
       stableSince = 0;
     }
@@ -237,6 +231,8 @@
     return {
       attachPeek: attachPeek,
       applyPeek: applyPeek,
+      // 常显按钮：点击与底色由服务层驱动。
+      peekControl: function () { return peek; },
       start: start,
       stop: stop,
       suspend: suspend,

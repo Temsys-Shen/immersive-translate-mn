@@ -3,9 +3,7 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MNITSelectionService = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  // 选区翻译浮层的编排：读取选区、放置按钮与面板、发起请求、处理生命周期。
-  //
-  // 观察 SelectionChanged 与既有的 QuoteSelectionService 同一手法：
+  // 选区翻译浮层的编排：读取选区、放置面板、发起请求、处理生命周期。
   // 事件风暴用尾部防抖，静默一段时间后只处理最后一次。
 
   var DEBOUNCE = 0.2;
@@ -20,15 +18,8 @@
   function create(config) {
     config = config || {};
     var scene = MNITSelectionScene;
-    var button = MNITSelectionButton.create({
-      mainPath: config.mainPath,
-      tapTarget: config.target,
-      tapAction: config.tapAction || "handleSelectionTap:",
-      touchTarget: config.target,
-      touchAction: "handleSelectionTouch:",
-      downAction: "handleSelectionTouchDown:",
-      endAction: "handleSelectionTouchEnd:",
-    });
+    // 选区翻译不另建按钮：常显的浮动按钮承载两种行为，此处只保留面板与请求链路。
+    var button = { hide: function () {}, detach: function () {}, frame: function () { return null; } };
     var panel = MNITSelectionPanel.create({
       retryTarget: config.target,
       retryAction: config.retryAction || "handleSelectionRetry:",
@@ -86,7 +77,20 @@
     // 全文翻译开启时选区浮层让位：译文已经覆盖全部段落，
     // 单段入口属于重复操作，按钮与面板一并收起。
     function globalOn() {
-      return MNITSelectionGate.blocked(getSettings());
+      return MNITSelectionMode.globalOn(getSettings());
+    }
+
+    // 选区翻译开关：由常显按钮点击切换，开启后选区变化会自动重新翻译。
+    function selectionActive() {
+      return MNITSelectionMode.active(getSettings());
+    }
+
+    function toggleActive() {
+      var next = MNITSelectionMode.next(getSettings());
+      if (config.saveSelection) config.saveSelection({ selectionActive: next });
+      if (config.onActiveChange) config.onActiveChange(next);
+      refresh();
+      return next;
     }
 
     // 选区状态可能晚于通知写入，短延迟后再判定一次。
@@ -198,6 +202,7 @@
     // 选区变化后的布局：门槛不满足、选区为空、矩形取不到时一律收起。
     function refresh() {
       // 全文翻译开启时选区浮层整体收起，不再读取选区，也不发起请求。
+      // 常显按钮此时走长按显示原文的分支。
       if (globalOn()) {
         note("gate-global", { enabled: true });
         hideAll();
@@ -211,24 +216,20 @@
       }
       var source = dc ? MNITSelectionSource.read(dc, config.maxImageBytes) : null;
       if (!source) {
-        // 面板已展开时保留面板，只收起按钮：点击按钮会取消选区，不能因此关掉译文。
-        if (expanded) {
-          button.hide();
-          return false;
-        }
-        // 未展开时立即收起；仅当手指正按在按钮上时暂缓，避免抬起事件丢失。
+        // 仅当手指正按在按钮上时暂缓，避免抬起事件丢失。
         if (anchor && anchors.isPressing()) {
           note("empty-held", { gap: anchors.gap() });
           return false;
         }
         note("empty-text", MNITSelectionProbe.document(dc));
         // 重试只用于「选区刚建立、状态尚未写入」的情形。
-        // 按钮已经显示过，说明这是取消选区，必须立即收起。
+        // 按钮已经显示过，说明这是取消选区，必须立即取消翻译。
         if (attempt < RETRIES && !lastKey) {
           attempt += 1;
           retryLater();
           return false;
         }
+        // 选区为空即取消翻译：面板、按钮与进行中的请求一并收起。
         hideAll();
         return false;
       }
@@ -247,20 +248,13 @@
         return false;
       }
       var hostRect = scene.toHostSpace(resolved, host);
-      var blocks = scene.chromeBlocks(host);
-      var buttonFrame = MNITSelectionLayout.buttonFrame(hostRect, viewport, blocks);
-      if (!buttonFrame) {
-        note("no-button-frame", { rect: hostRect, viewport: viewport, blocks: blocks });
-        hideAll();
-        return false;
-      }
+      // 按钮由常显浮动按钮承载，这里只准备面板落位所需的避让条带。
+      var windowHost = scene.windowHost(study, pageNo);
+      var blocks = scene.windowBlocks(windowHost);
       note("placed", {
         space: resolved.space,
         rect: hostRect,
-        frame: buttonFrame,
-        viewport: viewport,
         kind: source.kind,
-        gesture: button.hasGesture(),
         blocks: blocks.length,
       });
       var media = scene.pageMedia(target.pageView);
@@ -270,19 +264,15 @@
         docMd5: String(dc.docMd5 || ""),
         media: media,
         mediaRect: scene.toMediaSpace(hostRect, target.pageView, media),
-        rect: hostRect,
-        space: resolved.space,
-        viewport: viewport,
-        host: host,
-        blocks: blocks,
-        pageNo: pageNo,
+        rect: hostRect, space: resolved.space, viewport: viewport, host: host,
+        blocks: blocks, pageNo: pageNo,
         panelWidth: MNITSelectionLayout.panelWidth(viewport, hostRect),
-        buttonFrame: buttonFrame,
       });
       anchors.set(anchor);
       // 选区变化时收起已展开的面板，避免面板内容与选区错位。
       var key = source.key;
-      if (key !== lastKey) {
+      var changed = key !== lastKey;
+      if (changed) {
         lastKey = key;
         if (expanded) {
           expanded = false;
@@ -291,7 +281,12 @@
         requestToken += 1;
         busy = false;
       }
-      button.place(host, buttonFrame, true);
+      // 选区翻译开启时，选区一出现就自动翻译并展开面板；选区变了同样自动重译。
+      if (selectionActive()) {
+        expanded = true;
+        requestTranslation(source);
+        return true;
+      }
       status = { state: "idle", message: "", source: "" };
       return true;
     }
@@ -331,6 +326,9 @@
       schedule: schedule,
       refresh: refresh,
       toggle: toggle,
+      // 常显按钮点击：切换选区翻译开关，返回切换后的状态。
+      toggleActive: toggleActive,
+      active: selectionActive,
       touchDown: touchDown,
       touchEnd: touchEnd,
       footerTap: footerTap,

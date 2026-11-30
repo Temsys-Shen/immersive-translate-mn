@@ -32,21 +32,6 @@
       return candidates;
     }
 
-    function hostWindowOf(candidates) {
-      var hostW = null;
-      candidates.forEach(function (candidate) {
-        if (hostW) return;
-        try { if (candidate.view.window) hostW = candidate.view.window; } catch (error) { hostW = null; }
-      });
-      if (!hostW) {
-        try {
-          var study = Application.sharedInstance().studyController(config.getWindow());
-          hostW = study && study.view;
-        } catch (error) { hostW = null; }
-      }
-      return hostW;
-    }
-
     function renderPages(candidates, currentPageNo, docMd5, windowBounds) {
       var pr = precise.update(candidates, currentPageNo, docMd5);
       status.page = currentPageNo;
@@ -59,12 +44,9 @@
       // 成功重试后清掉残留的错误提示，避免面板长期挂着旧失败。
       status.lastError = pr.error || "";
       status.lastErrorCode = pr.errorCode || "";
-      var hostW = hostWindowOf(candidates);
-      var region = MNITOverlayRegion.compute(candidates, windowBounds, hostW, hostW);
       var busy = pr.pending > 0;
+      // 按钮的摆放由 PeekHost 负责；这里只同步忙碌状态。
       var button = peek();
-      button.place(hostW, region, pr.translated > 0 || busy || pr.status === "pending" ||
-        Boolean(pr.current && pr.current.total > 0));
       if (typeof button.setBusy === "function") button.setBusy(busy);
       return true;
     }

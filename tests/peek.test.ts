@@ -155,6 +155,7 @@ beforeAll(() => {
     UIFont: { systemFontOfSize: () => ({}) },
     UILongPressGestureRecognizer: MockGesture,
     UIPanGestureRecognizer: MockGesture,
+    UITapGestureRecognizer: MockGesture,
     NSData: { dataWithContentsOfFile: () => ({}) },
     NSTimer: {
       scheduledTimerWithTimeInterval: (interval: number, repeats: boolean, fn: () => void) =>
@@ -166,7 +167,7 @@ beforeAll(() => {
     },
   });
   const dir = fileURLToPath(new URL("../native/", import.meta.url));
-  for (const name of ["PeekAnchors", "PeekIcon", "PeekBreath", "PeekControl"]) {
+  for (const name of ["PeekAnchors", "PeekIcon", "PeekBreath", "PeekGlyph", "PeekAnchor", "PeekDrag", "PeekControl"]) {
     vm.runInContext(readFileSync(dir + name + ".js", "utf8"), context);
   }
   const scope = context as unknown as { MNITPeekControl: PeekControl };
@@ -370,6 +371,86 @@ describe("PeekControl 原文对照按钮", () => {
     control.handlePanGesture(2, pan);
     expect(host.subviews[0].frame.x).toBe(560);
     expect(host.subviews[0].frame.y).toBe(760);
+  });
+
+  it("全文翻译开启时长按显示原文", () => {
+    let hidden: boolean | null = null;
+    const control = Peek.create({
+      peekTarget: {},
+      mainPath: "/pkg",
+      onPeek: (value) => { hidden = value; },
+    });
+    control.place(makeHost(), region(), true);
+    control.setMode({ peekMode: true, active: false });
+
+    control.handleGesture(1);
+    expect(hidden).toBe(true);
+    control.handleGesture(3);
+    expect(hidden).toBe(false);
+  });
+
+  it("全文翻译关闭时长按不再隐藏译文", () => {
+    let hidden: boolean | null = null;
+    const control = Peek.create({
+      peekTarget: {},
+      mainPath: "/pkg",
+      onPeek: (value) => { hidden = value; },
+    });
+    control.place(makeHost(), region(), true);
+    control.setMode({ peekMode: false, active: false });
+
+    control.handleGesture(1);
+    expect(hidden).toBeNull();
+  });
+
+  it("全文翻译关闭时点击切换选区翻译", () => {
+    let toggled = 0;
+    const control = Peek.create({
+      peekTarget: {},
+      mainPath: "/pkg",
+      onToggle: () => { toggled += 1; },
+    });
+    control.place(makeHost(), region(), true);
+    control.setMode({ peekMode: false, active: false });
+
+    control.handleTap();
+    expect(toggled).toBe(1);
+  });
+
+  it("全文翻译开启时点击不切换选区翻译", () => {
+    let toggled = 0;
+    const control = Peek.create({
+      peekTarget: {},
+      mainPath: "/pkg",
+      onToggle: () => { toggled += 1; },
+    });
+    control.place(makeHost(), region(), true);
+    control.setMode({ peekMode: true, active: false });
+
+    control.handleTap();
+    expect(toggled).toBe(0);
+  });
+
+  it("图标随全文翻译开关切换", () => {
+    // 全文翻译开启时是眼睛，关闭时是软件标识。
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
+    const host = makeHost();
+    control.place(host, region(), true);
+    control.setMode({ peekMode: false });
+    expect(host.subviews).toHaveLength(1);
+    // 换图后按钮仍然只有一个图形视图。
+    expect(host.subviews[0].subviews).toHaveLength(1);
+    control.setMode({ peekMode: true });
+    expect(host.subviews[0].subviews).toHaveLength(1);
+  });
+
+  it("缺少长按手势时按钮仍然显示", () => {
+    // 宿主未提供长按识别器时，按钮不应因此整体隐藏。
+    const control = Peek.create({ mainPath: "/pkg" });
+    const host = makeHost();
+    control.place(host, region(), true);
+    expect(host.subviews).toHaveLength(1);
+    expect(host.subviews[0].hidden).toBe(false);
   });
 
   it("隐藏与卸载", () => {

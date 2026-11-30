@@ -27,8 +27,6 @@
       blocks: fields.blocks || [],
       pageNo: fields.pageNo || 0,
       panelWidth: fields.panelWidth || 0,
-      // 按钮矩形随锚点一起保存：面板翻到选区上方时按它让开。
-      buttonFrame: fields.buttonFrame || null,
     };
   }
 

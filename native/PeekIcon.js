@@ -6,10 +6,11 @@
   var ICON_SIZE = 22;
   var INK = "#3A3A38";
 
-  function loadImage(config) {
+  // 资源名可指定：原文对照按钮用眼睛图形，选区按钮用软件标识。
+  function loadImage(config, name) {
     var base = config && config.mainPath ? String(config.mainPath) : "";
     if (!base) return null;
-    var path = base + "/peek-eye.png";
+    var path = base + "/" + (name || "peek-eye.png");
     try {
       if (typeof UIImage === "undefined") return null;
       if (typeof NSData !== "undefined" && NSData.dataWithContentsOfFile) {
@@ -35,7 +36,7 @@
 
   // 图片资源不可用时退化为字形，保证按钮始终可见。
   function build(config) {
-    var image = loadImage(config);
+    var image = loadImage(config, config && config.iconName);
     if (image && typeof UIImageView !== "undefined") {
       var picture = new UIImageView({ x: 0, y: 0, width: ICON_SIZE, height: ICON_SIZE });
       picture.image = image;
@@ -43,7 +44,7 @@
       return picture;
     }
     var label = new UILabel({ x: 0, y: 0, width: ICON_SIZE, height: ICON_SIZE });
-    label.text = "\uD83D\uDC41";
+    label.text = config && config.fallbackText ? String(config.fallbackText) : "\uD83D\uDC41";
     label.numberOfLines = 1;
     try {
       label.font = UIFont.systemFontOfSize(16);

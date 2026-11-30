@@ -122,21 +122,33 @@
       if (ink2) errorLabel.textColor = ink2;
       try { errorLabel.font = UIFont.systemFontOfSize(12); } catch (error) { /* 默认字体。 */ }
       errorBox.addSubview(errorLabel);
-      retry = new UILabel({ x: 0, y: 0, width: 32, height: ERROR_LINE });
-      retry.text = "重试";
-      retry.numberOfLines = 1;
-      var ink = color(INK);
-      if (ink) retry.textColor = ink;
-      try { retry.font = UIFont.systemFontOfSize(12); } catch (error) { /* 默认字体。 */ }
+      // 重试用按钮承载触摸，与底栏两个开关同一做法。
+      // 手势识别器在文档页视图层会把手势让给底层，点击因此取消选区并关掉面板。
+      retry = new UIButton({ x: 0, y: 0, width: 32, height: ERROR_LINE });
       retry.userInteractionEnabled = true;
-      errorBox.addSubview(retry);
-      if (config.retryTarget && typeof UITapGestureRecognizer !== "undefined") {
+      var ink = color(INK);
+      var retryLabel = new UILabel({ x: 0, y: 0, width: 32, height: ERROR_LINE });
+      retryLabel.text = "重试";
+      retryLabel.numberOfLines = 1;
+      retryLabel.textAlignment = 1;
+      retryLabel.userInteractionEnabled = false;
+      if (ink) retryLabel.textColor = ink;
+      try { retryLabel.font = UIFont.systemFontOfSize(12); } catch (error) { /* 默认字体。 */ }
+      retry.addSubview(retryLabel);
+      try {
+        retry.adjustsImageWhenHighlighted = false;
+        retry.showsTouchWhenHighlighted = false;
+      } catch (error) {
+        // 外观调整属于细节。
+      }
+      if (config.retryTarget && typeof retry.addTargetActionForControlEvents === "function") {
         try {
-          retry.addGestureRecognizer(new UITapGestureRecognizer(config.retryTarget, config.retryAction || "handleSelectionRetry:"));
+          retry.addTargetActionForControlEvents(config.retryTarget, config.retryAction || "handleSelectionRetry:", 64);
         } catch (error) {
-          // 手势不可用时不提供重试入口。
+          // 控件事件不可用时不提供重试入口。
         }
       }
+      errorBox.addSubview(retry);
       view.addSubview(errorBox);
     }
 

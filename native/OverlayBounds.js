@@ -58,5 +58,6 @@
   return {
     windowRect: windowRect,
     windowBounds: windowBounds,
+    windowOf: windowOf,
   };
 });

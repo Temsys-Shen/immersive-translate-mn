@@ -27,6 +27,8 @@
     // 选区浮层的两个开关：使用模型与精准渲染。
     selectionModel: true,
     selectionPrecise: false,
+    // 常显按钮的选区翻译开关：开启后选中即自动翻译。
+    selectionActive: false,
   };
 
   function knownProvider(value) {
@@ -69,6 +71,7 @@
     settings.reasoningPolicy = pickEnum(source.reasoningPolicy, ["auto", "off", "low"], "auto");
     settings.selectionModel = source.selectionModel === undefined ? DEFAULTS.selectionModel : Boolean(source.selectionModel);
     settings.selectionPrecise = Boolean(source.selectionPrecise);
+    settings.selectionActive = Boolean(source.selectionActive);
     // 语言代码统一归一为 BCP47；旧版本保存的 zh、zh-TW 等写法在这里迁移。
     var languages = typeof globalThis !== "undefined" ? globalThis.MNITLanguages : null;
     if (languages) {

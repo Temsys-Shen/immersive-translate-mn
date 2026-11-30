@@ -38,6 +38,9 @@ JSB.require("OverlayRegion");
 JSB.require("PeekAnchors");
 JSB.require("PeekIcon");
 JSB.require("PeekBreath");
+JSB.require("PeekGlyph");
+JSB.require("PeekDrag");
+JSB.require("PeekAnchor");
 JSB.require("PeekControl");
 JSB.require("VisionSchema");
 JSB.require("LayoutCorrect");
@@ -66,13 +69,13 @@ JSB.require("PanelBridge");
 JSB.require("AddonContext");
 JSB.require("DocTitle");
 JSB.require("SelectionRect");
-JSB.require("SelectionGate");
+JSB.require("PeekHost");
+JSB.require("SelectionMode");
 JSB.require("SelectionLayout");
 JSB.require("SelectionLoading");
 JSB.require("SelectionFooter");
 JSB.require("SelectionUsage");
 JSB.require("SelectionPanel");
-JSB.require("SelectionButton");
 JSB.require("SelectionScene");
 JSB.require("SelectionSource");
 JSB.require("SelectionProbe");
@@ -116,17 +119,32 @@ var MNITAddon = (function () {
       languages: MNITLanguages.list(),
     };
   }
+  // 同步常显按钮的行为：全文翻译打开时按钮走长按显示原文，
+  // 关闭时点击切换选区翻译，选区翻译开启时底色变绿。
+  function syncPeekMode(addon) {
+    if (!addon.overlay || !addon.overlay.setPeekMode) return;
+    addon.overlay.setPeekMode({
+      peekMode: Boolean(addon.settings.enabled),
+      active: Boolean(addon.settings.selectionActive),
+    });
+  }
+
   function setEnabled(addon, value) {
     addon.settings.enabled = Boolean(value);
     MNITSettings.save(addon.settings);
     // 打开翻译时把目标语言的字体准备好。
     if (addon.fontStore) addon.fontStore.ensure([addon.settings.targetLang]);
     // 全文翻译开启时选区浮层让位，关闭时选区仍在则按钮重新出现。
+    syncPeekMode(addon);
     if (addon.selection) addon.selection.refresh();
     if (!addon.overlay) return;
     addon.overlay.setSettings(addon.settings);
+    // 按钮常显：全文翻译关闭时只停掉译文，按钮本身继续摆放。
     if (addon.settings.enabled) addon.overlay.start();
-    else addon.overlay.stop();
+    else {
+      addon.overlay.stop();
+      addon.overlay.startPeek();
+    }
   }
 
   function updateSettings(addon, patch) {
@@ -141,8 +159,11 @@ var MNITAddon = (function () {
     if (addon.overlay) addon.overlay.setSettings(addon.settings);
     // 目标语言换了，字体随之更换：已下载的字体不重复下载，新语言按需下载。
     if (addon.fontStore) addon.fontStore.ensure([addon.settings.targetLang]);
-    // 翻译开关变化时选区浮层重新判定。
-    if (before !== addon.settings.enabled && addon.selection) addon.selection.refresh();
+    // 翻译开关变化时选区浮层与常显按钮一起重新判定。
+    if (before !== addon.settings.enabled) {
+      syncPeekMode(addon);
+      if (addon.selection) addon.selection.refresh();
+    }
   }
 
   function setPanelMode(addon, mode) {
@@ -302,6 +323,10 @@ var MNITAddon = (function () {
             mainPath: mainPath,
             setPeekAnchor: function (index) { setPeekAnchor(addon, index); },
             hud: function (message) { hud(addon, message); },
+            // 常显按钮的点击：全文翻译关闭时切换选区翻译。
+            onPeekToggle: function () {
+              if (self.selection) self.selection.toggleActive();
+            },
           });
 
           addon.panelBridge = MNITPanelBridge.create({
@@ -329,6 +354,8 @@ var MNITAddon = (function () {
             getPageBlocks: function (docMd5, pageNo) {
               return addon.pageBlockStore.get(docMd5, pageNo);
             },
+            // 常显按钮的两种行为由全文翻译开关切换，开关变化时立即生效。
+            onActiveChange: function () { syncPeekMode(addon); },
             // 用户偏好 top.museday.imtrans.selectionDebug 置 1 时记录每轮判定。
             debug: (function () {
               try {
@@ -341,7 +368,11 @@ var MNITAddon = (function () {
           NSNotificationCenter.defaultCenter().addObserverSelectorName(
             addon, "onSelectionChanged:", "SelectionChanged",
           );
+          // 按钮行为与底色按当前设置初始化。
+          syncPeekMode(addon);
+          // 按钮常显：无论全文翻译是否开启都要摆放。
           if (addon.settings.enabled) addon.overlay.start();
+          else addon.overlay.startPeek();
         },
 
         sceneDidDisconnect: function () {
@@ -369,7 +400,10 @@ var MNITAddon = (function () {
         },
 
         sceneDidBecomeActive: function () {
-          if (self.settings && self.settings.enabled && self.overlay) self.overlay.resume();
+          // 按钮常显：回到前台时无论全文翻译是否开启都重新摆放。
+          if (!self.overlay) return;
+          if (self.settings && self.settings.enabled) self.overlay.resume();
+          else self.overlay.startPeek();
         },
 
         notebookWillOpen: function () {
@@ -416,6 +450,11 @@ var MNITAddon = (function () {
           var raw = recognizer.state;
           if (typeof raw === "function") raw = raw();
           if (self.overlay && self.overlay.handlePeekEvent) self.overlay.handlePeekEvent("pan", Number(raw), recognizer);
+        },
+
+        // 点击常显浮动按钮：全文翻译关闭时切换选区翻译。
+        handlePeekTap: function () {
+          if (self.overlay && self.overlay.peekTap) self.overlay.peekTap();
         },
 
         // 选区变化：重新判定是否显示翻译按钮。事件由原生通知驱动，

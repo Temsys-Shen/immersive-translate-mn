@@ -26,10 +26,9 @@
     }
 
     // 面板在选区下方展开，高度按内容计算。
-    // 按钮矩形作为保留区传入：面板翻到选区上方时底边让开按钮。
     function frameFor(anchor, mode, content) {
       var height = panel.heightFor(mode, content, anchor.panelWidth);
-      return MNITSelectionLayout.panelFrame(anchor.rect, anchor.viewport, height, anchor.blocks, anchor.buttonFrame);
+      return MNITSelectionLayout.panelFrame(anchor.rect, anchor.viewport, height, anchor.blocks);
     }
 
     // 译文区域的高度：按选区高度换算，并给出上下限。
@@ -63,7 +62,7 @@
       if (!anchor || !image) return null;
       if (!panel.showPicture(image)) return null;
       var height = panel.heightFor("image", "", anchor.panelWidth);
-      var frame = MNITSelectionLayout.panelFrame(anchor.rect, anchor.viewport, height, anchor.blocks, anchor.buttonFrame);
+      var frame = MNITSelectionLayout.panelFrame(anchor.rect, anchor.viewport, height, anchor.blocks);
       if (!frame) return null;
       var view = panel.present(frame, "image", "", meta);
       if (!view) return null;

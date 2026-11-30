@@ -136,8 +136,11 @@ const NATIVE_GLOBALS = [
   "MNITLayerTranslate",
   // 选区翻译浮层
   "MNITSelectionAnchor",
-  "MNITSelectionButton",
-  "MNITSelectionGate",
+  "MNITSelectionMode",
+  "MNITPeekHost",
+  "MNITPeekGlyph",
+  "MNITPeekDrag",
+  "MNITPeekAnchor",
   "MNITSelectionFooter",
   "MNITSelectionImage",
   "MNITSelectionOptions",

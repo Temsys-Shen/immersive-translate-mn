@@ -3,13 +3,17 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MNITPeekControl = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  // 原文对照按钮：停靠在文档区的八个位置。长按显示原文；直接拖动改停靠点，拖动期间保持译文可见。
+  // 常显的浮动按钮：停靠在文档区的八个位置，可直接拖动改停靠点。
+  // 全文翻译开启时长按临时显示原文；关闭时点击切换选区翻译。
   var SIZE = 40;
   var EDGE = 12;
   var PRESS_ALPHA = 0.7;
   var LONG_PRESS = 0.22;
   var PEEK_MOVE = 12;
   var BLOCK_MARGIN = 10;
+  // 选区翻译开启时的底色，与选区面板底栏的开关同色。
+  var ACTIVE_BG = "#1F9D55";
+  var SURFACE = "#FFFFFF";
 
   function create(config) {
     config = config || {};
@@ -20,11 +24,25 @@
     var area = null;
     var blocks = [];
     var anchorIndex = MNITPeekAnchors.DEFAULT_ANCHOR;
-    var dragging = false;
-    var panStart = null;
     var busy = false;
     var iconView = null;
     var breath = null;
+    // 选区翻译开启时底色变绿；全文翻译决定点击走哪条分支。
+    var active = false;
+    var peekMode = true;
+    var tapGesture = null;
+    // 拖动逻辑独立成模块，按钮只负责提供视图与边界。
+    var drag = MNITPeekDrag.create({
+      frame: function () { return view ? view.frame : { x: 0, y: 0, width: SIZE, height: SIZE }; },
+      setFrame: function (next) { if (view) view.frame = next; },
+      host: function () { return host; },
+      view: function () { return view; },
+      bounds: hostBounds,
+      blocks: function () { return blocks; },
+      applyAnchor: function (index) { anchorIndex = index; applyAnchor(index); },
+      onAnchor: notifyAnchor,
+      onDragStart: function () { /* 拖动状态由拖动模块自行记录。 */ },
+    });
 
     function surfaceColor(hex) {
       try {
@@ -32,6 +50,11 @@
       } catch (error) {
         return null;
       }
+    }
+
+    function buildTapGesture() {
+      if (typeof UITapGestureRecognizer === "undefined" || !config.peekTarget) return null;
+      try { return new UITapGestureRecognizer(config.peekTarget, "handlePeekTap:"); } catch (error) { return null; }
     }
 
     function buildPeekGesture() {
@@ -64,11 +87,26 @@
       }
     }
 
+    function buildIcon() {
+      if (!view) return;
+      if (iconView && typeof iconView.removeFromSuperview === "function") {
+        try { iconView.removeFromSuperview(); } catch (error) { /* 视图可能已释放。 */ }
+      }
+      if (breath) { try { breath.stop(); } catch (error) { /* 停止失败不影响换图。 */ } }
+      var glyph = MNITPeekGlyph.build(config, peekMode);
+      iconView = glyph.view;
+      breath = glyph.breath;
+      if (!iconView) return;
+      MNITPeekGlyph.center(iconView, SIZE);
+      view.addSubview(iconView);
+      if (busy && breath && !breath.isRunning()) startBusy();
+    }
+
     function build() {
       view = new UIView({ x: 0, y: 0, width: SIZE, height: SIZE });
       view.userInteractionEnabled = true;
       view.hidden = true;
-      var surface = surfaceColor("#FFFFFF");
+      var surface = surfaceColor(SURFACE);
       if (surface) view.backgroundColor = surface;
       try {
         view.layer.cornerRadius = SIZE / 2;
@@ -83,41 +121,24 @@
       } catch (error) {
         // 圆角与阴影属于装饰，缺失时按钮仍可用。
       }
-      iconView = MNITPeekIcon.build(config);
-      breath = iconView ? MNITPeekBreath.create(iconView) : null;
-      if (iconView) {
-        var inset = (SIZE - MNITPeekIcon.ICON_SIZE) / 2;
-        iconView.frame = { x: inset, y: inset, width: MNITPeekIcon.ICON_SIZE, height: MNITPeekIcon.ICON_SIZE };
-        view.addSubview(iconView);
-      }
+      buildIcon();
       peekGesture = buildPeekGesture();
       if (peekGesture) view.addGestureRecognizer(peekGesture);
+      tapGesture = buildTapGesture();
+      if (tapGesture) view.addGestureRecognizer(tapGesture);
       panGesture = buildPanGesture();
       if (panGesture) view.addGestureRecognizer(panGesture);
+      applyActive();
       return view;
     }
 
     function hostBounds() {
-      if (area && Number(area.width) > 0 && Number(area.height) > 0) {
-        return { x: Number(area.x) || 0, y: Number(area.y) || 0, width: Number(area.width), height: Number(area.height) };
-      }
-      if (host && host.bounds) {
-        var bounds = host.bounds;
-        if (isFinite(Number(bounds.width)) && isFinite(Number(bounds.height)) &&
-            Number(bounds.width) > 0 && Number(bounds.height) > 0) {
-          return { x: Number(bounds.x) || 0, y: Number(bounds.y) || 0, width: Number(bounds.width), height: Number(bounds.height) };
-        }
-      }
-      return { x: 0, y: 0, width: SIZE, height: SIZE };
+      return MNITPeekAnchor.boundsOf(area, host);
     }
 
     function applyAnchor(index) {
       if (!view) return;
-      var bounds = hostBounds();
-      var resolved = MNITPeekAnchors.resolve(bounds, SIZE, EDGE, blocks, BLOCK_MARGIN, index);
-      var list = MNITPeekAnchors.points(bounds, SIZE, EDGE);
-      var point = list[resolved] || list[MNITPeekAnchors.DEFAULT_ANCHOR];
-      view.frame = { x: point.x, y: point.y, width: SIZE, height: SIZE };
+      view.frame = MNITPeekAnchor.frame(hostBounds(), blocks, index);
     }
 
     function mount(nextHost) {
@@ -154,11 +175,13 @@
         area = { x: Number(region.x) || 0, y: Number(region.y) || 0, width: Number(region.width), height: Number(region.height) };
         blocks = region.blocks && region.blocks.length ? region.blocks : [];
       }
-      if (!peekGesture || !visible) {
+      // 按钮的显隐只看调用方给的 visible：
+      // 手势缺失时按钮仍应出现，只是少了长按或拖动能力。
+      if (!visible) {
         view.hidden = true;
         return;
       }
-      if (!dragging) applyAnchor(anchorIndex);
+      if (!drag.isDragging()) applyAnchor(anchorIndex);
       view.hidden = false;
       if (busy && !(breath && breath.isRunning())) startBusy();
       if (host && typeof host.bringSubviewToFront === "function") {
@@ -168,6 +191,34 @@
           // 层级顺序属于显示细节。
         }
       }
+    }
+
+    // 底色反映选区翻译开关：开启为绿，关闭为白。
+    function applyActive() {
+      if (!view) return;
+      var value = surfaceColor(active ? ACTIVE_BG : SURFACE);
+      if (!value) return;
+      try { view.backgroundColor = value; } catch (error) { /* 底色属于装饰。 */ }
+    }
+
+    // 由服务层设置：全文翻译开关决定点击行为，选区翻译开关决定底色。
+    function setMode(options) {
+      options = options || {};
+      if (options.peekMode !== undefined && Boolean(options.peekMode) !== peekMode) {
+        peekMode = Boolean(options.peekMode);
+        buildIcon();
+      }
+      if (options.active !== undefined && Boolean(options.active) !== active) {
+        active = Boolean(options.active);
+        applyActive();
+      }
+    }
+
+    // 点击：全文翻译关闭时切换选区翻译。
+    function handleTap() {
+      if (peekMode) return;
+      if (!config.onToggle) return;
+      try { config.onToggle(); } catch (error) { /* 切换失败不影响按钮可用。 */ }
     }
 
     function notifyPeek(hidden) {
@@ -186,8 +237,10 @@
     }
 
     // 长按手势：只负责长按显示原文，不参与拖动。
+    // 全文翻译关闭时该分支不生效，长按不再隐藏译文。
     function handleGesture(state) {
       if (!view) return;
+      if (!peekMode) return;
       if (state === 1) {
         setPressed(true);
         notifyPeek(true);
@@ -215,28 +268,17 @@
     function handlePanGesture(state, recognizer) {
       if (!view) return;
       if (state === 1) {
-        dragging = true;
-        panStart = { x: view.frame.x, y: view.frame.y };
+        drag.begin();
         setPressed(false);
         notifyPeek(false);
         return;
       }
       if (state === 2) {
-        if (!dragging || !panStart) return;
-        var moved = translationOf(recognizer);
-        var bounds = hostBounds();
-        var x = Math.max(bounds.x, Math.min(panStart.x + moved.x, bounds.x + bounds.width - SIZE));
-        var y = Math.max(bounds.y, Math.min(panStart.y + moved.y, bounds.y + bounds.height - SIZE));
-        view.frame = { x: x, y: y, width: SIZE, height: SIZE };
+        drag.move(recognizer);
         return;
       }
       if (state === 3 || state === 4) {
-        if (!dragging) return;
-        dragging = false;
-        panStart = null;
-        anchorIndex = MNITPeekAnchors.nearest(hostBounds(), SIZE, EDGE, blocks, BLOCK_MARGIN, view.frame);
-        applyAnchor(anchorIndex);
-        notifyAnchor(anchorIndex);
+        drag.end();
       }
     }
 
@@ -286,7 +328,9 @@
       hide: hide,
       setPressed: setPressed,
       setBusy: setBusy,
+      setMode: setMode,
       handleGesture: handleGesture,
+      handleTap: handleTap,
       handlePanGesture: handlePanGesture,
       detach: detach,
       isVisible: function () { return Boolean(view && !view.hidden); },

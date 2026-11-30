@@ -260,7 +260,7 @@ describe("TranslationOverlay 生命周期", () => {
     expect(busyCalls[busyCalls.length - 1]).toBe(true);
   });
 
-  it("精准翻译请求期间尚未产生译文时仍显示眼睛按钮", () => {
+  it("精准翻译请求期间尚未产生译文时按钮仍由独立模块摆放", () => {
     const { overlay, advance, peekPlaceCalls } = harness({
       withPage: true,
       settings: { mode: "precise" },
@@ -270,7 +270,8 @@ describe("TranslationOverlay 生命周期", () => {
     overlay.start();
     advance(1000);
     expect(overlay.refresh()).toBe(true);
-    expect(peekPlaceCalls[peekPlaceCalls.length - 1]).toBe(true);
+    // 按钮的摆放归 PeekHost 独占，渲染层不再调用 place。
+    expect(peekPlaceCalls).toHaveLength(0);
   });
 
   it("刷新精准模式页面状态时不会卸载眼睛按钮", () => {
