@@ -32,6 +32,8 @@ const EMPTY: FontSnapshot = { entries: [], pending: false, failed: false, stamp:
 
 let current: FontSnapshot = EMPTY;
 const listeners = new Set<(snapshot: FontSnapshot) => void>();
+// 重试入口需要立刻再问一次：失败后轮询间隔放慢，不主动催会等到下一轮。
+let pollNow: (() => void) | null = null;
 
 export function fontSnapshot(): FontSnapshot {
   return current;
@@ -40,6 +42,11 @@ export function fontSnapshot(): FontSnapshot {
 export function subscribeFonts(listener: (snapshot: FontSnapshot) => void): () => void {
   listeners.add(listener);
   return () => { listeners.delete(listener); };
+}
+
+// 立即重新询问字体状态，供界面上的重试入口调用。
+export function refreshFonts(): void {
+  pollNow?.();
 }
 
 function bridgeReady(): boolean {
@@ -80,6 +87,7 @@ export function startFontRunner(onReady: (id: string, bytes: Uint8Array) => void
 
   function schedule(delay: number): void {
     if (stopped) return;
+    globalThis.clearTimeout(timer);
     timer = globalThis.setTimeout(() => { void tick(); }, delay);
   }
 
@@ -120,10 +128,12 @@ export function startFontRunner(onReady: (id: string, bytes: Uint8Array) => void
     schedule(delay);
   }
 
+  pollNow = () => { schedule(0); };
   void tick();
 
   return () => {
     stopped = true;
+    pollNow = null;
     globalThis.clearTimeout(timer);
   };
 }

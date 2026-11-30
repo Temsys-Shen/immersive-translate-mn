@@ -137,13 +137,14 @@
       if (status >= 400) return { error: "HTTP " + status, status: status };
       var bytes = byteLength(data);
       if (!bytes) return { error: "下载内容为空", status: status };
+      // 桥接的 writeToFileAtomically 不返回值，只有明确返回 false 才算失败。
       var written;
       try {
-        written = Boolean(data && data.writeToFileAtomically(filePath, true));
+        written = data ? data.writeToFileAtomically(filePath, true) : false;
       } catch (error) {
         written = false;
       }
-      if (!written) return { error: "文件写入失败", status: status };
+      if (written === false) return { error: "文件写入失败", status: status };
       return { status: status, bytes: bytes };
     });
   }

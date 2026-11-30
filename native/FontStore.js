@@ -144,11 +144,12 @@
           return;
         }
         if (slot.status === "pending") return;
-        if (slot.status === "failed" && Date.now() < slot.retryAt) return;
+        // 失败之后仍先看磁盘：文件可能已经写完整，状态只是上一轮判断错了。
         if (inspect(slot)) {
           log("cached", { id: entry.id, bytes: slot.bytes });
           return;
         }
+        if (slot.status === "failed" && Date.now() < slot.retryAt) return;
         files().ensureDir(dir);
         slot.status = "pending";
         slot.error = "";

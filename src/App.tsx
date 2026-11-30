@@ -8,7 +8,7 @@ import {
   type Settings,
   type VisionModelQuery,
 } from "./bridge";
-import { fontSnapshot, subscribeFonts } from "./font-runner";
+import { fontSnapshot, refreshFonts, subscribeFonts } from "./font-runner";
 import { GlossaryPage } from "./GlossaryPage";
 import {
   type GlossaryEntryView,
@@ -368,7 +368,10 @@ export function App() {
       onTestVision={testVision}
       onFetchModels={fetchModels}
       fonts={fonts}
-      onRetryFont={() => { void mn.call("fontRetry", {}); }}
+      onRetryFont={() => {
+        // 先让宿主清掉重试计时并重新开始，再立刻问一次状态，界面不必等到下一轮轮询。
+        void mn.call("fontRetry", {}).then(refreshFonts).catch(refreshFonts);
+      }}
     />
   );
 }
