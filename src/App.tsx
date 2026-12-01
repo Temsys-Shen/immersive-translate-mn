@@ -16,7 +16,7 @@ import {
   withEntry,
 } from "./glossary";
 import { MiniCapsule } from "./MiniCapsule";
-import { Workspace } from "./Workspace";
+import { type Scope, Workspace } from "./Workspace";
 
 const bridge = createBridge();
 
@@ -125,10 +125,13 @@ export function App() {
     const measure = () => {
       const rect = element.getBoundingClientRect();
       if (rect.width < 40 || rect.height < 8) return;
+      // 迷你模式的面板尺寸贴合胶囊本身。
+      // 面板窗口按宿主规则必须完整落在屏幕内，窗口一大四周就都拖不动了。
       const width = mode === "mini" ? Math.ceil(rect.width) : WORKSPACE_WIDTH;
       const height = mode === "mini"
-        ? Math.ceil(rect.bottom)
+        ? Math.ceil(rect.height)
         : Math.ceil(element.offsetTop + Math.max(rect.height, element.scrollHeight) + 6);
+      // 迷你模式的上报尺寸取胶囊本身，容器的拖拽条高度只作兜底。
       if (width < 60 || height < 60) return;
       if (width === sizeRef.current.width && height === sizeRef.current.height) return;
       sizeRef.current = { width, height };
@@ -312,6 +315,35 @@ export function App() {
     );
   }
 
+  // 范围切换：顶部三段互斥，最终落到两个开关上。
+  // 选区状态要同时关掉全文翻译并打开选区翻译，两步按顺序发出，
+  // 避免两次写设置互相覆盖。
+  const setScope = (scope: Scope) => {
+    const current = state.settings.enabled ? "global" : state.settings.selectionActive ? "selection" : "off";
+    if (scope === current) return;
+    const steps: (() => Promise<AddonState>)[] = [];
+    if (scope === "global") {
+      steps.push(() => bridge.updateSettings({ selectionActive: false }));
+      steps.push(() => bridge.setEnabled(true));
+    } else if (scope === "selection") {
+      steps.push(() => bridge.setEnabled(false));
+      steps.push(() => bridge.updateSettings({ selectionActive: true }));
+    } else {
+      steps.push(() => bridge.setEnabled(false));
+      steps.push(() => bridge.updateSettings({ selectionActive: false }));
+    }
+    setBusy(true);
+    steps
+      .reduce((chain, step) => chain.then(step), Promise.resolve<AddonState | null>(null))
+      .then(() => bridge.getState())
+      .then(applyState)
+      .catch((reason: unknown) => {
+        pollError.current = false;
+        setError(messageOf(reason));
+      })
+      .finally(() => setBusy(false));
+  };
+
   const shared = {
     state,
     busy,
@@ -361,6 +393,7 @@ export function App() {
   return (
     <Workspace
       {...shared}
+      onScope={setScope}
       rootRef={setWorkspaceEl}
       onCollapse={() => switchMode("mini")}
       onOpenGlossary={openGlossary}

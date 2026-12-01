@@ -35,6 +35,7 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
   const media = { x: 0, y: 0, width: 600, height: 800 };
   let pageView: unknown = options?.withPage ? view : null;
   let hasDocument = true;
+  let selectionText = false;
   let now = 0;
   const context = vm.createContext({
     JSON,
@@ -56,7 +57,7 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
             currentDocumentController: hasDocument ? {
               docMd5: "doc",
               currPageNo: 1,
-              isSelectionText: false,
+              get isSelectionText() { return selectionText; },
               document: { textContentsForPageNo: () => [] },
               view: { subviews: options?.withPage ? [view] : [] },
             } : null,
@@ -186,6 +187,8 @@ function harness(options?: { settings?: Partial<Settings>; withPage?: boolean; p
     advance: (ms: number) => { now += ms; },
     setPage: (value: unknown) => { pageView = value; },
     setDocument: (value: boolean) => { hasDocument = value; },
+    setSelectionText: (value: boolean) => { selectionText = value; },
+    hidePage: () => { view.hidden = true; },
   };
 }
 
@@ -309,5 +312,91 @@ describe("TranslationOverlay 生命周期", () => {
     overlay.start();
     overlay.stop();
     expect(() => overlay.start()).not.toThrow();
+  });
+
+  it("停止后把忙碌状态复位为假", () => {
+    // 关闭全文翻译走的是 stop：按钮必须立即退出呼吸。
+    const { overlay, advance, busyCalls, setPrecisePending } = harness({
+      withPage: true,
+      settings: { mode: "precise" },
+      precisePending: 1,
+    });
+
+    overlay.start();
+    advance(1000);
+    expect(overlay.refresh()).toBe(true);
+    expect(busyCalls[busyCalls.length - 1]).toBe(true);
+
+    overlay.stop();
+    expect(busyCalls[busyCalls.length - 1]).toBe(false);
+    setPrecisePending(1);
+  });
+
+  it("挂起时把忙碌状态复位为假", () => {
+    const { overlay, advance, busyCalls } = harness({
+      withPage: true,
+      settings: { mode: "precise" },
+      precisePending: 1,
+    });
+
+    overlay.start();
+    advance(1000);
+    expect(overlay.refresh()).toBe(true);
+    expect(busyCalls[busyCalls.length - 1]).toBe(true);
+
+    overlay.suspend();
+    expect(busyCalls[busyCalls.length - 1]).toBe(false);
+  });
+
+  it("没有文档时把忙碌状态复位为假", () => {
+    const { overlay, advance, busyCalls, setDocument } = harness({
+      withPage: true,
+      settings: { mode: "precise" },
+      precisePending: 1,
+    });
+
+    overlay.start();
+    advance(1000);
+    expect(overlay.refresh()).toBe(true);
+    expect(busyCalls[busyCalls.length - 1]).toBe(true);
+
+    setDocument(false);
+    expect(overlay.refresh()).toBe(false);
+    expect(busyCalls[busyCalls.length - 1]).toBe(false);
+  });
+
+  it("进入文字选择状态时把忙碌状态复位为假", () => {
+    const { overlay, advance, busyCalls, setSelectionText } = harness({
+      withPage: true,
+      settings: { mode: "precise" },
+      precisePending: 1,
+    });
+
+    overlay.start();
+    advance(1000);
+    expect(overlay.refresh()).toBe(true);
+    expect(busyCalls[busyCalls.length - 1]).toBe(true);
+
+    setSelectionText(true);
+    expect(overlay.refresh()).toBe(false);
+    expect(busyCalls[busyCalls.length - 1]).toBe(false);
+  });
+
+  it("页面全部不可见时把忙碌状态复位为假", () => {
+    const { overlay, advance, busyCalls, hidePage } = harness({
+      withPage: true,
+      settings: { mode: "precise" },
+      precisePending: 1,
+    });
+
+    overlay.start();
+    advance(1000);
+    expect(overlay.refresh()).toBe(true);
+    expect(busyCalls[busyCalls.length - 1]).toBe(true);
+
+    // 页面视图被宿主隐藏：扫描不到候选页，按钮不应继续呼吸。
+    hidePage();
+    expect(overlay.refresh()).toBe(false);
+    expect(busyCalls[busyCalls.length - 1]).toBe(false);
   });
 });

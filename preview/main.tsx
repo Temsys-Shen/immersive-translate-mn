@@ -37,7 +37,7 @@ const LANGUAGES = [
 const TIMEOUT = params.get("timeout") === "1";
 const SAMPLE_STATE = {
   settings: {
-    enabled: true,
+    enabled: params.get("scope") !== "selection" && params.get("scope") !== "off",
     provider: params.get("provider") ?? "bing",
     fontScale: 0.8,
     panelMode: "workspace",
@@ -51,9 +51,14 @@ const SAMPLE_STATE = {
     reasoningPolicy: "auto",
     sourceLang: "en",
     targetLang: "zh-Hans",
+    // 预览默认停在选区翻译，便于核对新增的分组与选项。
+    selectionModel: params.get("useModel") !== "0",
+    selectionPrecise: params.get("selection") === "precise",
+    selectionShowTokens: params.get("tokens") === "1",
+    selectionActive: params.get("scope") === "selection",
   },
   status: {
-    enabled: true,
+    enabled: params.get("scope") !== "selection" && params.get("scope") !== "off",
     page: 12,
     totalBlocks: 18,
     translatedBlocks: 15,

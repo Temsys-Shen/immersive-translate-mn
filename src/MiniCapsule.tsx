@@ -21,8 +21,8 @@ export function MiniCapsule({
   const note = error || state.status?.lastError || "";
 
   return (
-    <main className="mini">
-      <div className="capsule" ref={rootRef}>
+    <main className="mini" ref={rootRef}>
+      <div className="capsule">
         <button
           type="button"
           className={enabled ? "dot dot-on" : "dot"}

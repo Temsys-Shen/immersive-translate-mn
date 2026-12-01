@@ -23,8 +23,6 @@
     var panel = MNITSelectionPanel.create({
       retryTarget: config.target,
       retryAction: config.retryAction || "handleSelectionRetry:",
-      footerTarget: config.target,
-      footerAction: "handleSelectionFooterTap:",
     });
     // 底栏由面板自己创建并挂在面板内部，这里不再另建一份：
     // 两份底栏会各自接收点击，状态与画面因此对不上。
@@ -112,22 +110,25 @@
       status = { state: "idle", message: "", source: "" };
     }
 
-    // 点击底栏开关：更新状态并写回设置，再按新状态重绘。
-    // 切换「使用模型」需要重新取译文，切换「精准渲染」只重绘。
-    function footerTap(index) {
-      var before = options.current();
-      options.toggle(index);
-      var after = options.current();
+    function sameToken(token) { return token === requestToken; }
+
+    // 面板改动选项后同步浮层。
+    // 切换「使用模型」要重新取译文，切换「精准渲染」只重绘，
+    // 因此这里按选项变化与否决定走哪条分支。
+    var lastOptions = options.current();
+
+    function reloadOptions() {
+      var next = options.current();
+      var changedModel = next.model !== lastOptions.model;
+      lastOptions = next;
       if (!anchor) return { changed: false };
-      if (before.model !== after.model) {
+      if (changedModel) {
         requestTranslation(anchor.source);
         return { changed: true, refetch: true };
       }
       view.render(anchor, latest, requestToken, sameToken);
       return { changed: true, refetch: false };
     }
-
-    function sameToken(token) { return token === requestToken; }
 
     function requestTranslation(source) {
       var token = requestToken + 1;
@@ -331,7 +332,8 @@
       active: selectionActive,
       touchDown: touchDown,
       touchEnd: touchEnd,
-      footerTap: footerTap,
+      // 面板改了选项之后调用：重绘当前译文，选项变了按新取值重新取译文。
+      reload: reloadOptions,
       retry: retry,
       hide: hideAll,
       stop: stop,

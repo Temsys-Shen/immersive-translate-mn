@@ -3,41 +3,34 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MNITSelectionOptions = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  // 选区浮层的两个开关：使用模型与精准渲染。
-  // 状态取自设置，切换后写回，重启后沿用。
-
-  var KEYS = ["model", "precise"];
+  // 选区翻译的两个选项：使用模型与精准渲染。
+  //
+  // 选项的编辑入口在面板，状态存放在设置里。浮层只读取，
+  // 因此这里每次都从设置取值，不做本地缓存：
+  // 面板改动设置之后，下一次取译文自然按新取值走，不会停在旧状态上。
 
   function create(config) {
     var read = config && typeof config.getSettings === "function" ? config.getSettings : null;
-    var save = config && typeof config.saveSelection === "function" ? config.saveSelection : null;
-    var state = { model: true, precise: false };
-    load();
 
-    function load() {
-      var settings = read ? read() : null;
-      if (!settings) return;
-      state.model = settings.selectionModel !== false;
-      state.precise = Boolean(settings.selectionPrecise);
+    function settings() {
+      try {
+        return read ? read() : null;
+      } catch (error) {
+        return null;
+      }
     }
 
     function current() {
-      return { model: Boolean(state.model), precise: Boolean(state.precise) };
+      var value = settings();
+      if (!value) return { model: true, precise: false };
+      return {
+        model: value.selectionModel !== false,
+        precise: Boolean(value.selectionPrecise),
+      };
     }
 
-    // 按序号切换：0 是使用模型，1 是精准渲染。
-    function toggle(index) {
-      var key = KEYS[index];
-      if (!key) return current();
-      state[key] = !state[key];
-      if (save) {
-        save(key === "model" ? { selectionModel: state.model } : { selectionPrecise: state.precise });
-      }
-      return current();
-    }
-
-    return { current: current, toggle: toggle, load: load, KEYS: KEYS };
+    return { current: current };
   }
 
-  return { create: create, KEYS: KEYS };
+  return { create: create };
 });

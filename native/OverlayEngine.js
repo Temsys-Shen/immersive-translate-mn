@@ -42,11 +42,29 @@
       config: config,
       precise: precise,
       status: status,
-      getPeek: function () { return peek; },
     });
 
+    // 忙碌状态只有一条发布通道。写入点与复位点都在本模块，
+    // 渲染层不再直接操作按钮，按钮的呼吸因此与真实工作量一致。
+    var busy = false;
+
     function attachPeek(control) {
-      if (control) peek = control;
+      if (control) {
+        peek = control;
+        // 挂载后立即对齐一次：按钮此前可能停在旧的忙碌状态上。
+        publishBusy(busy);
+      }
+    }
+
+    function publishBusy(value) {
+      var next = Boolean(value);
+      busy = next;
+      if (!peek || typeof peek.setBusy !== "function") return;
+      try {
+        peek.setBusy(next);
+      } catch (error) {
+        // 按钮可能已随场景释放，失败不影响译文。
+      }
     }
 
     function applyPeek(hidden) {
@@ -91,10 +109,15 @@
       status.pending = 0;
       status.lastError = "";
       status.lastErrorCode = "";
+      // 复位必须同时落到按钮：否则停止之后按钮仍停在呼吸状态。
+      publishBusy(false);
     }
 
     function refresh() {
-      if (!enabled) return false;
+      if (!enabled) {
+        publishBusy(false);
+        return false;
+      }
       var dc = render.currentDoc();
       if (!dc || !dc.document) {
         reset();
@@ -102,6 +125,7 @@
       }
       if (dc.isSelectionText) {
         precise.detach();
+        publishBusy(false);
         return false;
       }
       var pages = MNITPageFinder.listPages(dc.view);
@@ -116,6 +140,7 @@
       if (moving) stableSince = Date.now();
       if (moving || changed || Date.now() - stableSince < STABLE_INTERVAL) {
         scheduleSettle();
+        publishBusy(false);
         return false;
       }
       cancelSettle();
@@ -142,9 +167,12 @@
         // 页面全部不可见时只隐藏图层，页缓存留到下次可见。
         precise.detach();
         status.page = 0;
+        publishBusy(false);
         return false;
       }
-      return render.renderPages(candidates, currentPageNo, docMd5, windowBounds);
+      var rendered = render.renderPages(candidates, currentPageNo, docMd5, windowBounds);
+      publishBusy(Boolean(rendered && rendered.pending > 0));
+      return true;
     }
 
     function start() {
@@ -158,7 +186,8 @@
       if (timer) timer.invalidate();
       timer = null;
       precise.detach();
-      // 按钮不随译文卸载：按钮由 PeekHost 独立摆放。
+      // 按钮不随译文卸载：按钮由 PeekHost 独立摆放，但呼吸必须停下。
+      publishBusy(false);
       lastGeometry = null;
       stableSince = 0;
     }
@@ -210,6 +239,8 @@
       status.lastErrorCode = "";
       precise.clear();
       pageKey = "";
+      // 旧请求作废，按钮不应继续按旧工作量呼吸。
+      publishBusy(false);
       refresh();
     }
 

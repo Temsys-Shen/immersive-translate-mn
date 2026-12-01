@@ -16,7 +16,8 @@ import {
   Band,
   IconArrowRight,
   IconCollapse,
-  PowerSwitch,
+  InlineSwitch,
+  ScopeSwitch,
   Segmented,
   Select,
   TextField,
@@ -67,12 +68,30 @@ const REASONING: { value: "auto" | "off" | "low"; label: string }[] = [
   { value: "auto", label: "自动" }, { value: "off", label: "关闭" }, { value: "low", label: "低" },
 ];
 
+// 顶部范围控件：三段互斥，同时表达范围与开关。
+export type Scope = "off" | "global" | "selection";
+const SCOPES: { value: Scope; label: string }[] = [
+  { value: "off", label: "关闭" },
+  { value: "global", label: "全文" },
+  { value: "selection", label: "选区" },
+];
+
+const SELECTION_MODES: { value: "model" | "machine"; label: string }[] = [
+  { value: "model", label: "使用模型" },
+  { value: "machine", label: "不用模型" },
+];
+
+const SELECTION_RENDERS: { value: "precise" | "fast"; label: string }[] = [
+  { value: "precise", label: "精准渲染" },
+  { value: "fast", label: "快速渲染" },
+];
+
 interface WorkspaceProps {
   state: AddonState;
   busy: boolean;
   error: string;
   rootRef: (element: HTMLElement | null) => void;
-  onToggle: () => void;
+  onScope: (scope: Scope) => void;
   onClear: (scope: "page" | "document") => void;
   onUpdate: (patch: Partial<Settings>) => void;
   onCollapse: () => void;
@@ -89,7 +108,7 @@ export function Workspace({
   busy,
   error,
   rootRef,
-  onToggle,
+  onScope,
   onClear,
   onUpdate,
   onCollapse,
@@ -102,6 +121,8 @@ export function Workspace({
 }: WorkspaceProps) {
   const { settings, status, immersive, visionTest, visionModels, deviceSupport } = state;
   const enabled = settings.enabled;
+  // 当前范围：全文翻译开启即全文，否则看选区翻译开关。
+  const scope: Scope = enabled ? "global" : settings.selectionActive ? "selection" : "off";
   const precise = settings.mode === "precise";
   const [showVisionConfig, setShowVisionConfig] = useState(false);
   const missingKey = precise && !settings.visionApiKey && settings.visionApi !== "system-one";
@@ -143,6 +164,10 @@ export function Workspace({
     visionTest?.status === "done" && !visionTest.ok ? visionTest.error || "模型连接不可用" : "";
   const testPassLabel = `模型连接可用${visionTest?.latencyMs ? `（${visionTest.latencyMs}ms）` : ""}`;
 
+  // 选区翻译不用模型时走翻译服务，服务行只在此时出现。
+  const selectionUsesModel = settings.selectionModel !== false;
+  const showProvider = scope === "global" || (scope === "selection" && !selectionUsesModel);
+
   // 设备翻译不可用时把选中的服务换成 Bing。原生侧同样会换，
   // 这里再兜一次，避免面板停在点不动的选项上。
   useEffect(() => {
@@ -159,18 +184,25 @@ export function Workspace({
     }
   }, [precise, visionModels, settings.visionModel, onUpdate]);
 
+  const providerRow = (
+    <>
+      <span className="spec-key">服务</span>
+      <Segmented
+        label="翻译服务"
+        value={settings.provider}
+        options={providerOptions}
+        disabled={busy}
+        onChange={(value) => onUpdate({ provider: value })}
+      />
+    </>
+  );
+
   return (
     <main className="workspace" ref={rootRef}>
       <Band first>
         <div className="head">
           <h1>沉浸式翻译</h1>
           <div className="head-tools">
-            <PowerSwitch
-              on={enabled}
-              label="翻译开关"
-              disabled={busy}
-              onClick={onToggle}
-            />
             <button
               type="button"
               className="button"
@@ -195,35 +227,18 @@ export function Workspace({
       </Band>
 
       <Band>
+        <ScopeSwitch
+          label="翻译范围"
+          value={scope}
+          options={SCOPES}
+          disabled={busy}
+          onChange={(next) => onScope(next)}
+        />
+      </Band>
+
+      {/* 共有项：两种范围共用同一组语言设置，放在顶部固定位置。 */}
+      <Band>
         <div className="spec">
-          <span className="spec-key">模式</span>
-          <Segmented
-            label="翻译模式"
-            value={settings.mode}
-            options={MODES}
-            disabled={busy}
-            onChange={(value) => onUpdate({ mode: value })}
-          />
-          {precise ? (
-            <>
-              <span className="spec-key">精度</span>
-              <Segmented
-                label="翻译精度"
-                value={settings.precisionScope}
-                options={PRECISION_SCOPES}
-                disabled={busy}
-                onChange={(value) => onUpdate({ precisionScope: value })}
-              />
-            </>
-          ) : null}
-          <span className="spec-key">服务</span>
-          <Segmented
-            label="翻译服务"
-            value={settings.provider}
-            options={providerOptions}
-            disabled={busy}
-            onChange={(value) => onUpdate({ provider: value })}
-          />
           <span className="spec-key">语言</span>
           <div className="lang-row">
             <Select
@@ -246,48 +261,116 @@ export function Workspace({
               onChange={(value) => onUpdate({ targetLang: value })}
             />
           </div>
-          {precise ? (
-            <>
-              <span className="spec-key">模型</span>
-              <button
-                type="button"
-                className="vision-toggle"
-                onClick={() => setShowVisionConfig((value) => !value)}
-                disabled={busy}
-                aria-expanded={showVisionConfig}
-                aria-label="展开模型设置"
-              >
-                <span className="vision-summary">
-                  {settings.visionModel ? <span className="vision-model">{settings.visionModel}</span> : null}
-                  {needsVisionConfig ? (
-                    <span
-                      className="vision-warn"
-                      role="img"
-                      aria-label={settings.visionModel ? "缺少模型密钥" : "模型未配置"}
-                      title={settings.visionModel ? "缺少模型密钥" : "模型未配置"}
-                    >
-                      !
-                    </span>
-                  ) : null}
-                </span>
-                <span className={showVisionConfig ? "vision-caret vision-caret-up" : "vision-caret"} aria-hidden="true" />
-              </button>
-            </>
-          ) : null}
         </div>
-        {fontNote ? (
-          <div className="notice-row">
-            <p className={fontFailed ? "notice notice-error" : "notice"}>{fontNote}</p>
-            {fontFailed ? (
-              <button type="button" className="button" onClick={onRetryFont} disabled={busy}>
-                重试
-              </button>
-            ) : null}
-          </div>
-        ) : null}
       </Band>
 
-      {precise && showVisionConfig ? (
+      {/* 特有项：全文翻译。关闭状态下收起，避免展示不生效的设置。 */}
+      {scope === "global" ? (
+        <Band>
+          <div className="spec">
+            <span className="spec-key">模式</span>
+            <Segmented
+              label="翻译模式"
+              value={settings.mode}
+              options={MODES}
+              disabled={busy}
+              onChange={(value) => onUpdate({ mode: value })}
+            />
+            {precise ? (
+              <>
+                <span className="spec-key">精度</span>
+                <Segmented
+                  label="翻译精度"
+                  value={settings.precisionScope}
+                  options={PRECISION_SCOPES}
+                  disabled={busy}
+                  onChange={(value) => onUpdate({ precisionScope: value })}
+                />
+              </>
+            ) : null}
+            {providerRow}
+            {precise ? (
+              <>
+                <span className="spec-key">模型</span>
+                <button
+                  type="button"
+                  className="vision-toggle"
+                  onClick={() => setShowVisionConfig((value) => !value)}
+                  disabled={busy}
+                  aria-expanded={showVisionConfig}
+                  aria-label="展开模型设置"
+                >
+                  <span className="vision-summary">
+                    {settings.visionModel ? <span className="vision-model">{settings.visionModel}</span> : null}
+                    {needsVisionConfig ? (
+                      <span
+                        className="vision-warn"
+                        role="img"
+                        aria-label={settings.visionModel ? "缺少模型密钥" : "模型未配置"}
+                        title={settings.visionModel ? "缺少模型密钥" : "模型未配置"}
+                      >
+                        !
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className={showVisionConfig ? "vision-caret vision-caret-up" : "vision-caret"} aria-hidden="true" />
+                </button>
+              </>
+            ) : null}
+          </div>
+          {fontNote ? (
+            <div className="notice-row">
+              <p className={fontFailed ? "notice notice-error" : "notice"}>{fontNote}</p>
+              {fontFailed ? (
+                <button type="button" className="button" onClick={onRetryFont} disabled={busy}>
+                  重试
+                </button>
+              ) : null}
+            </div>
+          ) : null}
+        </Band>
+      ) : null}
+
+      {/* 特有项：选区翻译。两项选项从浮层底栏移到这里。 */}
+      {scope === "selection" ? (
+        <Band>
+          <div className="spec">
+            <span className="spec-key">方式</span>
+            <Segmented
+              label="选区翻译方式"
+              value={selectionUsesModel ? "model" : "machine"}
+              options={SELECTION_MODES}
+              disabled={busy}
+              onChange={(value) => onUpdate({ selectionModel: value === "model" })}
+            />
+            <span className="spec-key">渲染</span>
+            <Segmented
+              label="选区渲染方式"
+              value={settings.selectionPrecise ? "precise" : "fast"}
+              options={SELECTION_RENDERS}
+              disabled={busy}
+              onChange={(value) => onUpdate({ selectionPrecise: value === "precise" })}
+            />
+            {showProvider ? providerRow : null}
+            <span className="spec-key">用量</span>
+            <InlineSwitch
+              on={Boolean(settings.selectionShowTokens)}
+              label="显示 Token"
+              disabled={busy}
+              onClick={() => onUpdate({ selectionShowTokens: !settings.selectionShowTokens })}
+            />
+          </div>
+        </Band>
+      ) : null}
+
+      {/* 关闭状态不展示特有项：此时没有任何译文在生成，参数改了也看不到效果。 */}
+      {scope === "off" ? (
+        <Band>
+          <p className="notice">在文档区点击浮动按钮，或在此选择范围，即可开始翻译。</p>
+        </Band>
+      ) : null}
+
+      {scope === "global" && precise && showVisionConfig ? (
         <Band>
           <div className="spec">
             <span className="spec-key">服务</span>

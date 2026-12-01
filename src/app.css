@@ -196,7 +196,7 @@ input:focus-visible {
   to { stroke-dashoffset: 0; }
 }
 
-/* 开关：轨道加滑块，开启时用重点色 */
+/* 开关：轨道加滑块，开启时用重点色。术语页与迷你胶囊沿用。 */
 .switch {
   display: block;
 }
@@ -229,6 +229,105 @@ input:focus-visible {
 
 .switch-on .switch-knob {
   transform: translateX(16px);
+}
+
+/* 范围控件：三段等宽，选中的一段反白。
+   一个控件同时表达范围与开关，顶部因此只占一行。 */
+.scope-switch {
+  display: flex;
+  gap: 3px;
+}
+
+.scope-option {
+  flex: 1 1 0;
+  height: 26px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink-2);
+  font-size: 11px;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.scope-option:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.scope-option-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface-solid);
+  font-weight: 500;
+}
+
+.scope-option-on:hover {
+  border-color: var(--ink);
+  color: var(--surface-solid);
+}
+
+/* 行内开关：左侧标签，右侧轨道。整行可点。 */
+.inline-switch {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: auto;
+  height: 24px;
+  color: var(--ink-2);
+  font-size: 11px;
+}
+
+.inline-switch-label {
+  flex: none;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.inline-switch-track {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 10px;
+  background: rgba(22, 24, 28, 0.16);
+  transition: background 0.18s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.inline-switch-track-on {
+  background: var(--accent);
+}
+
+.inline-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  box-shadow: 0 1px 2px rgba(22, 24, 28, 0.3);
+  transition: transform 0.18s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.inline-switch-track-on .inline-switch-knob {
+  transform: translateX(14px);
+}
+
+/* 分区标题：只在一组特有项之上出现，文字即分组说明。 */
+.group-key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.group-key-bar {
+  width: 3px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--ink);
 }
 
 /* 参数表：标签列加控件列 */
@@ -816,6 +915,9 @@ input:focus-visible {
 
 :root[data-mode="mini"] body {
   padding: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
 }
 
 /* 迷你模式：拖拽条撑满整个面板。胶囊贴顶后整颗药丸落在拖拽条内，药丸自身即拖动区。 */
@@ -823,14 +925,16 @@ input:focus-visible {
   --mn-drag-h: 120px !important;
 }
 
+/* 迷你容器贴合胶囊：宽度由胶囊撑开，高度与拖拽条一致。
+   面板窗口按此尺寸上报，窗口因此足够小，
+   宿主把窗口约束在屏幕内时，四周仍留有移动余地。 */
+:root[data-mode="mini"] .mini {
+  display: inline-block;
+  height: var(--mn-drag-h);
+  vertical-align: top;
+}
+
 .capsule {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  width: max-content;
-  max-width: 100%;
-  margin: 0 auto;
   display: inline-flex;
   align-items: center;
   gap: 12px;

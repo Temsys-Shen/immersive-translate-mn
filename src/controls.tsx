@@ -31,6 +31,77 @@ export function PowerSwitch({
   );
 }
 
+// 三态范围控件：关闭、全文、选区。
+// 一个控件同时表达范围与开关，省掉单独一行电源开关，
+// 三段都带文字，不需要额外的状态说明。
+export function ScopeSwitch<T extends string>({
+  label,
+  value,
+  options,
+  disabled,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: { value: T; label: string }[];
+  disabled?: boolean;
+  onChange: (next: T) => void;
+}) {
+  return (
+    <div className="scope-switch" role="radiogroup" aria-label={label}>
+      {options.map((option) => {
+        const on = option.value === value;
+        return (
+          <button
+            key={option.value}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            className={on ? "scope-option scope-option-on" : "scope-option"}
+            disabled={disabled}
+            onClick={() => {
+              if (on) return;
+              onChange(option.value);
+            }}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// 行内开关：左侧标签，右侧轨道。用于「显示 Token」这类单句选项。
+export function InlineSwitch({
+  on,
+  label,
+  disabled,
+  onClick,
+}: {
+  on: boolean;
+  label: string;
+  disabled?: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className="inline-switch"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      <span className="inline-switch-label">{label}</span>
+      <span className={on ? "inline-switch-track inline-switch-track-on" : "inline-switch-track"} aria-hidden="true">
+        <span className="inline-switch-knob" />
+      </span>
+    </button>
+  );
+}
+
 export function Segmented<T extends string>({
   label,
   value,

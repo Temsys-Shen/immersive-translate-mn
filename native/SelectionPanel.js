@@ -65,7 +65,6 @@
     var loading = null;
     var picture = null;
     var footer = null;
-    var footerState = { model: true, precise: false };
     var cost = "";
     var current = { width: 300, height: 100 };
     var mode = "hidden";
@@ -167,8 +166,8 @@
       buildText();
       buildSkeleton();
       buildError();
-      // 底栏贴在面板底部，承载成本与开关。
-      footer = MNITSelectionFooter.create({ tapTarget: config.footerTarget, tapAction: config.footerAction });
+      // 底栏贴在面板底部，只承载累计用量；选项在设置面板里。
+      footer = MNITSelectionFooter.create({});
       view.addSubview(footer.build());
       return view;
     }
@@ -256,17 +255,15 @@
       return Math.ceil(textHeight + base);
     }
 
-    // 底栏高度：成本与开关并排时为一行，空间不足时才分成两行。
+    // 底栏高度：没有用量文字时不占位置。
     function footerHeight(width) {
       if (footer && typeof footer.measure === "function") return footer.measure(width, cost);
-      var base = MNITSelectionFooter.HEIGHT;
-      return cost ? base : base - MNITSelectionFooter.COST - MNITSelectionFooter.GAP;
+      return cost ? MNITSelectionFooter.HEIGHT : 0;
     }
 
     function setMeta(next) {
       if (!next) return;
       if (typeof next.cost === "string") cost = next.cost;
-      if (next.footer) footerState = next.footer;
     }
 
     function present(frame, next, content, meta) {
@@ -295,11 +292,15 @@
       } else {
         layoutSkeleton(frame);
       }
-      // 底栏贴在面板底部，与译文之间留出分隔。
+      // 底栏贴在面板底部，与译文之间留出分隔。没有用量文字时不占位置。
       if (footer) {
         var barHeight = footerHeight(width);
-        var box = footer.present({ width: width, height: barHeight }, cost, footerState);
-        if (box) box.frame = { x: PAD, y: frame.height - PAD - barHeight, width: width, height: barHeight };
+        if (barHeight > 0) {
+          var box = footer.present({ width: width, height: barHeight }, cost);
+          if (box) box.frame = { x: PAD, y: frame.height - PAD - barHeight, width: width, height: barHeight };
+        } else {
+          footer.hide();
+        }
       }
       view.hidden = false;
       view.alpha = 1;

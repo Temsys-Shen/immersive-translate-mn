@@ -10,10 +10,6 @@
     var precise = deps.precise;
     var status = deps.status;
 
-    function peek() {
-      return deps.getPeek();
-    }
-
     function currentDoc() {
       var study = Application.sharedInstance().studyController(config.getWindow());
       return study && study.readerController ? study.readerController.currentDocumentController : null;
@@ -44,11 +40,8 @@
       // 成功重试后清掉残留的错误提示，避免面板长期挂着旧失败。
       status.lastError = pr.error || "";
       status.lastErrorCode = pr.errorCode || "";
-      var busy = pr.pending > 0;
-      // 按钮的摆放由 PeekHost 负责；这里只同步忙碌状态。
-      var button = peek();
-      if (typeof button.setBusy === "function") button.setBusy(busy);
-      return true;
+      // 忙碌状态由引擎统一发布：本模块只交出待处理数量，不直接操作按钮。
+      return { pending: pr.pending };
     }
 
     return {

@@ -19,6 +19,7 @@ type Mode = {
   active(settings: Record<string, unknown>): boolean;
   globalOn(settings: Record<string, unknown>): boolean;
   next(settings: Record<string, unknown>): boolean;
+  tinted(settings: Record<string, unknown>): boolean;
   describe(settings: Record<string, unknown>): { peekMode: boolean; active: boolean };
 };
 
@@ -101,6 +102,25 @@ describe("SelectionMode", () => {
   it("按钮行为随全文翻译开关切换", () => {
     expect(mode.describe({ enabled: true, selectionActive: false })).toEqual({ peekMode: true, active: false });
     expect(mode.describe({ enabled: false, selectionActive: true })).toEqual({ peekMode: false, active: true });
+  });
+
+  it("全文翻译开启时不显示绿色底色", () => {
+    // 选区翻译开关先开、再开全文翻译：按钮转为眼睛图形，底色必须回到白色。
+    expect(mode.describe({ enabled: true, selectionActive: true })).toEqual({ peekMode: true, active: false });
+  });
+
+  it("关闭全文翻译后绿色底色按选区翻译开关恢复", () => {
+    const settings = { enabled: true, selectionActive: true };
+    expect(mode.describe(settings).active).toBe(false);
+    settings.enabled = false;
+    expect(mode.describe(settings)).toEqual({ peekMode: false, active: true });
+  });
+
+  it("底色只在选区翻译开启且全文翻译关闭时为绿", () => {
+    expect(mode.tinted({ enabled: false, selectionActive: true })).toBe(true);
+    expect(mode.tinted({ enabled: true, selectionActive: true })).toBe(false);
+    expect(mode.tinted({ enabled: false, selectionActive: false })).toBe(false);
+    expect(mode.tinted({ enabled: true, selectionActive: false })).toBe(false);
   });
 
   it("设置缺失时两个开关都视为关闭", () => {

@@ -38,7 +38,11 @@ function isSettings(value: unknown): value is Settings {
     Number.isFinite(value.imageMaxEdge) &&
     PRECISION_SCOPES.includes(value.precisionScope as PrecisionScope) &&
     typeof value.sourceLang === "string" &&
-    typeof value.targetLang === "string"
+    typeof value.targetLang === "string" &&
+    typeof value.selectionModel === "boolean" &&
+    typeof value.selectionPrecise === "boolean" &&
+    typeof value.selectionShowTokens === "boolean" &&
+    typeof value.selectionActive === "boolean"
   );
 }
 

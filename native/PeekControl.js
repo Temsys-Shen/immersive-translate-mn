@@ -99,7 +99,8 @@
       if (!iconView) return;
       MNITPeekGlyph.center(iconView, SIZE);
       view.addSubview(iconView);
-      if (busy && breath && !breath.isRunning()) startBusy();
+      // 换图后按当前状态重新起表：呼吸只由 applyBusy 一处判定。
+      applyBusy();
     }
 
     function build() {
@@ -183,7 +184,7 @@
       }
       if (!drag.isDragging()) applyAnchor(anchorIndex);
       view.hidden = false;
-      if (busy && !(breath && breath.isRunning())) startBusy();
+      applyBusy();
       if (host && typeof host.bringSubviewToFront === "function") {
         try {
           host.bringSubviewToFront(view);
@@ -193,7 +194,8 @@
       }
     }
 
-    // 底色反映选区翻译开关：开启为绿，关闭为白。
+    // 底色只有两态：active 为真时绿，否则白。
+    // 什么时候该为绿由 SelectionMode 统一换算，按钮只按给定的值上色。
     function applyActive() {
       if (!view) return;
       var value = surfaceColor(active ? ACTIVE_BG : SURFACE);
@@ -201,11 +203,12 @@
       try { view.backgroundColor = value; } catch (error) { /* 底色属于装饰。 */ }
     }
 
-    // 由服务层设置：全文翻译开关决定点击行为，选区翻译开关决定底色。
+    // 由服务层设置：全文翻译开关决定图标与点击分支，active 决定底色。
     function setMode(options) {
       options = options || {};
       if (options.peekMode !== undefined && Boolean(options.peekMode) !== peekMode) {
         peekMode = Boolean(options.peekMode);
+        // 换图之后呼吸按新状态重新判定：关闭全文翻译立即停表。
         buildIcon();
       }
       if (options.active !== undefined && Boolean(options.active) !== active) {
@@ -300,12 +303,22 @@
       }
     }
 
-    // 刷新循环每 0.6 秒调用一次，忙碌状态相同则不改动计时器，避免计时器叠加。
+    // 呼吸只在全文翻译开启时成立：此时按钮表达的是全文译文的生成进度。
+    // 全文翻译关闭时按钮不承载该进度，即使忙碌标志仍为真也不呼吸。
+    // 该函数是呼吸启停的唯一判定点，图标重建、摆放与状态上报都经由此处。
+    function applyBusy() {
+      if (busy && peekMode) {
+        if (!(breath && breath.isRunning())) startBusy();
+        return;
+      }
+      stopBusy();
+    }
+
+    // 刷新循环每 0.6 秒调用一次。忙碌状态相同也走一遍判定：
+    // applyBusy 自己保证计时器不叠加，这样重复上报不会漏掉状态切换。
     function setBusy(value) {
-      var next = Boolean(value);
-      if (next === busy) return;
-      busy = next;
-      if (busy) startBusy(); else stopBusy();
+      busy = Boolean(value);
+      applyBusy();
     }
 
     function hide() { if (view) view.hidden = true; }

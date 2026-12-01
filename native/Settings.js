@@ -24,9 +24,12 @@
     reasoningPolicy: "auto",
     sourceLang: "en",
     targetLang: "zh-Hans",
-    // 选区浮层的两个开关：使用模型与精准渲染。
+    // 选区翻译的两个选项：使用模型与精准渲染。选项从浮层底栏移到面板，
+    // 状态仍保存在设置里，浮层只读取。
     selectionModel: true,
     selectionPrecise: false,
+    // 选区译文面板是否显示累计用量，默认关闭。
+    selectionShowTokens: false,
     // 常显按钮的选区翻译开关：开启后选中即自动翻译。
     selectionActive: false,
   };
@@ -71,6 +74,7 @@
     settings.reasoningPolicy = pickEnum(source.reasoningPolicy, ["auto", "off", "low"], "auto");
     settings.selectionModel = source.selectionModel === undefined ? DEFAULTS.selectionModel : Boolean(source.selectionModel);
     settings.selectionPrecise = Boolean(source.selectionPrecise);
+    settings.selectionShowTokens = Boolean(source.selectionShowTokens);
     settings.selectionActive = Boolean(source.selectionActive);
     // 语言代码统一归一为 BCP47；旧版本保存的 zh、zh-TW 等写法在这里迁移。
     var languages = typeof globalThis !== "undefined" ? globalThis.MNITLanguages : null;

@@ -22,6 +22,12 @@ export interface Settings {
   reasoningPolicy?: "auto" | "off" | "low";
   sourceLang: string;
   targetLang: string;
+  // 选区翻译的选项：使用模型、精准渲染、显示累计用量。
+  selectionModel: boolean;
+  selectionPrecise: boolean;
+  selectionShowTokens: boolean;
+  // 常显浮动按钮的选区翻译开关。
+  selectionActive: boolean;
 }
 
 export interface LanguageOption {

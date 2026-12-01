@@ -90,6 +90,19 @@ describe("设置规范化", () => {
     expect(settings.normalize({ precisionScope: "all" }).precisionScope).toBe("all");
     expect(settings.normalize({ precisionScope: "other" }).precisionScope).toBe("formula");
   });
+
+  it("选区用量显示默认关闭", () => {
+    expect(settings.normalize({}).selectionShowTokens).toBe(false);
+    expect(settings.normalize({ selectionShowTokens: true }).selectionShowTokens).toBe(true);
+    expect(settings.normalize({ selectionShowTokens: "1" }).selectionShowTokens).toBe(true);
+  });
+
+  it("选区选项默认使用模型与快速渲染", () => {
+    const value = settings.normalize({});
+    expect(value.selectionModel).toBe(true);
+    expect(value.selectionPrecise).toBe(false);
+    expect(value.selectionActive).toBe(false);
+  });
 });
 
 describe("缓存键", () => {

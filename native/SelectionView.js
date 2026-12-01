@@ -18,8 +18,15 @@
       queue: config.queue,
     });
 
+    // 用量只在设置里开启时显示，默认关闭。
+    function costText() {
+      var settings = config.getSettings ? config.getSettings() : null;
+      if (!settings || !settings.selectionShowTokens) return "";
+      return MNITSelectionUsage.text();
+    }
+
     function meta() {
-      return { cost: MNITSelectionUsage.text(), footer: options.current() };
+      return { cost: costText() };
     }
 
     // 快速渲染：直接显示纯文本，不经过排版。
@@ -73,7 +80,7 @@
           return;
         }
         // 排版失败：请模型带着原图与编译错误修正，期间显示占位。
-        presenter.show(anchor, "loading", "", { cost: "", footer: options.current() });
+        presenter.show(anchor, "loading", "", { cost: "" });
         repair(anchor, text, result && result.failure, token, isCurrent).then(function (fixed) {
           if (!isCurrent(token) || !anchor) return;
           if (fixed && fixed.value) {
@@ -95,7 +102,7 @@
 
     // 加载中不显示成本：本次请求尚未产生用量，显示上一轮的数值会误导。
     function loading(anchor) {
-      presenter.show(anchor, "loading", "", { cost: "", footer: options.current() });
+      presenter.show(anchor, "loading", "", { cost: "" });
     }
 
     function failure(anchor, message) {

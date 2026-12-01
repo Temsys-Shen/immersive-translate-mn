@@ -149,7 +149,8 @@ beforeAll(() => {
     UILabel: MockUIView,
     UIImageView: MockUIView,
     UIColor: {
-      colorWithHexString: () => ({}),
+      // 返回色值本身，测试据此核对按钮底色。
+      colorWithHexString: (hex: string) => hex,
       clearColor: () => ({}),
     },
     UIFont: { systemFontOfSize: () => ({}) },
@@ -180,6 +181,10 @@ function makeHost(width = 600, height = 800): MockViewInstance {
 
 function region(width = 600, height = 800): Box {
   return { x: 0, y: 0, width, height };
+}
+
+function backgroundColorOf(host: MockViewInstance): unknown {
+  return (host.subviews[0] as unknown as { backgroundColor: unknown }).backgroundColor;
 }
 
 function recognizer(host: MockViewInstance, action: string): MockGestureInstance {
@@ -226,6 +231,51 @@ describe("PeekControl 原文对照按钮", () => {
     control.setBusy(false);
     expect(timer.live).toBe(false);
     expect(icon.alpha).toBe(1);
+  });
+
+  it("关闭全文翻译时立即停止呼吸并复位不透明度", () => {
+    // 呼吸只表达全文译文的生成进度：关闭全文翻译之后按钮不呼吸。
+    const timers = (globalThis as unknown as { __peekTimers: { live: boolean; fn: () => void; repeats: boolean }[] }).__peekTimers;
+    timers.length = 0;
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
+    const host = makeHost();
+    control.place(host, region(), true);
+    control.setMode({ peekMode: true, active: false });
+    control.setBusy(true);
+    const icon = host.subviews[0].subviews[0];
+    timers[0].fn();
+    expect(icon.alpha).toBeLessThan(1);
+
+    control.setMode({ peekMode: false });
+    expect(timers[0].live).toBe(false);
+    expect(icon.alpha).toBe(1);
+  });
+
+  it("全文翻译关闭时上报忙碌不启动呼吸", () => {
+    const timers = (globalThis as unknown as { __peekTimers: { live: boolean; fn: () => void; repeats: boolean }[] }).__peekTimers;
+    timers.length = 0;
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
+    const host = makeHost();
+    control.place(host, region(), true);
+    control.setMode({ peekMode: false, active: true });
+    control.setBusy(true);
+    expect(timers).toHaveLength(0);
+    expect(host.subviews[0].subviews[0].alpha).toBe(1);
+  });
+
+  it("重新开启全文翻译后按残留的忙碌状态恢复呼吸", () => {
+    const timers = (globalThis as unknown as { __peekTimers: { live: boolean; fn: () => void; repeats: boolean }[] }).__peekTimers;
+    timers.length = 0;
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
+    const host = makeHost();
+    control.place(host, region(), true);
+    control.setMode({ peekMode: false, active: false });
+    control.setBusy(true);
+    expect(timers).toHaveLength(0);
+
+    control.setMode({ peekMode: true });
+    expect(timers).toHaveLength(1);
+    expect(timers[0].live).toBe(true);
   });
 
   it("忙碌状态重复上报不叠加计时器，断开后可以再次呼吸", () => {
@@ -442,6 +492,22 @@ describe("PeekControl 原文对照按钮", () => {
     expect(host.subviews[0].subviews).toHaveLength(1);
     control.setMode({ peekMode: true });
     expect(host.subviews[0].subviews).toHaveLength(1);
+  });
+
+  it("active 为真时底色为绿", () => {
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
+    const host = makeHost();
+    control.place(host, region(), true);
+    control.setMode({ peekMode: false, active: true });
+    expect(backgroundColorOf(host)).toBe("#1F9D55");
+  });
+
+  it("active 为假时底色为白", () => {
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
+    const host = makeHost();
+    control.place(host, region(), true);
+    control.setMode({ peekMode: false, active: false });
+    expect(backgroundColorOf(host)).toBe("#FFFFFF");
   });
 
   it("缺少长按手势时按钮仍然显示", () => {

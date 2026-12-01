@@ -121,12 +121,10 @@ var MNITAddon = (function () {
   }
   // 同步常显按钮的行为：全文翻译打开时按钮走长按显示原文，
   // 关闭时点击切换选区翻译，选区翻译开启时底色变绿。
+  // 两种状态的换算集中在 SelectionMode，这里只负责转交。
   function syncPeekMode(addon) {
     if (!addon.overlay || !addon.overlay.setPeekMode) return;
-    addon.overlay.setPeekMode({
-      peekMode: Boolean(addon.settings.enabled),
-      active: Boolean(addon.settings.selectionActive),
-    });
+    addon.overlay.setPeekMode(MNITSelectionMode.describe(addon.settings));
   }
 
   function setEnabled(addon, value) {
@@ -154,15 +152,27 @@ var MNITAddon = (function () {
       if (key in merged) merged[key] = patch[key];
     });
     var before = addon.settings.enabled;
+    var beforeActive = addon.settings.selectionActive;
+    var beforeModel = addon.settings.selectionModel;
+    var beforePrecise = addon.settings.selectionPrecise;
+    var beforeTokens = addon.settings.selectionShowTokens;
     addon.settings = MNITSettings.normalize(merged);
     MNITSettings.save(addon.settings);
     if (addon.overlay) addon.overlay.setSettings(addon.settings);
     // 目标语言换了，字体随之更换：已下载的字体不重复下载，新语言按需下载。
     if (addon.fontStore) addon.fontStore.ensure([addon.settings.targetLang]);
-    // 翻译开关变化时选区浮层与常显按钮一起重新判定。
-    if (before !== addon.settings.enabled) {
+    // 两个开关任一变化时，常显按钮都要重新判定图标与底色。
+    if (before !== addon.settings.enabled || beforeActive !== addon.settings.selectionActive) {
       syncPeekMode(addon);
-      if (addon.selection) addon.selection.refresh();
+    }
+    // 全文翻译开关变化时选区浮层一并重新判定。
+    if (before !== addon.settings.enabled && addon.selection) addon.selection.refresh();
+    // 选区选项在面板里改动：浮层按新取值重绘或重新取译文。
+    if ((beforeModel !== addon.settings.selectionModel
+      || beforePrecise !== addon.settings.selectionPrecise
+      || beforeTokens !== addon.settings.selectionShowTokens)
+      && addon.selection) {
+      addon.selection.reload();
     }
   }
 
@@ -481,20 +491,6 @@ var MNITAddon = (function () {
         // 抬起或取消触摸：恢复隐藏，未展开时立即收起按钮。
         handleSelectionTouchEnd: function () {
           if (self.selection) self.selection.touchEnd();
-        },
-
-        // 底栏开关：覆盖原文、使用模型、精准渲染三组。
-        // 底栏开关：控件事件的回调参数是发送方按钮本身，
-        // 开关序号取自按钮的 tag。
-        handleSelectionFooterTap: function (sender) {
-          if (!self.selection) return;
-          var index;
-          try {
-            index = Number(sender && sender.tag) || 0;
-          } catch (error) {
-            index = 0;
-          }
-          self.selection.footerTap(index);
         },
 
         // 面板内「重试」：按当前选区重新发起一次请求。
