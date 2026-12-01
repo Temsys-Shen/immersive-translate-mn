@@ -38,7 +38,9 @@ export function regionDocument(width: number, height: number, region: Region): s
   const stack = region.fontStack && region.fontStack.trim() ? region.fontStack.trim() : FONT_STACK;
   // 从右往左书写的语言显式给出方向，混排段落不会因首字符而漂移。
   const dir = region.dir === "rtl" || region.dir === "ltr" ? ", dir: " + region.dir : "";
-  return `#set page(width: ${width}pt, height: ${height}pt, margin: 0pt, fill: none)
+  // 页面固定宽度、高度随内容自适应：画布只包住译文，下方不留白。
+  // 调用方给出的高度只作为排版上限，在下面的收缩循环里使用。
+  return `#set page(width: ${width}pt, height: auto, margin: 0pt, fill: none)
 #set text(font: ${stack}, lang: ${JSON.stringify(region.lang || "zh")}, fallback: true, top-edge: "bounds", bottom-edge: "bounds"${dir})
 #set par(leading: 0.2em, spacing: 0.3em)
 #set list(indent: 0pt, body-indent: 1em, spacing: 0.2em)

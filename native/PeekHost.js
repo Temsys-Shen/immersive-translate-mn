@@ -49,7 +49,12 @@
     if (!hostW) return { ok: false, reason: "no-window", pages: pages.length };
     var region = MNITOverlayRegion.compute(pages, bounds, hostW, hostW);
     if (!region) return { ok: false, reason: "no-region", pages: pages.length };
-    peek.place(hostW, region, true);
+    // 停靠与拖动都以窗口为边界：窗口缩放后按新尺寸重新取点，按钮不会跑偏。
+    // 文档区只用来取避让条带，不参与停靠点计算。
+    peek.place(hostW, {
+      x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height,
+      blocks: region.blocks || [],
+    }, true);
     return { ok: true, reason: "placed", region: region };
   }
 

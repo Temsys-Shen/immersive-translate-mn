@@ -303,11 +303,33 @@ describe("PeekControl 原文对照按钮", () => {
     expect(host.subviews[0].frame).toEqual({ x: 12, y: 32, width: 40, height: 40 });
   });
 
-  it("停靠点按文档区计算，不按整屏计算", () => {
+  it("停靠点按传入边界计算，不按宿主视图计算", () => {
     const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
     const host = makeHost(600, 800);
     control.place(host, { x: 100, y: 50, width: 300, height: 500 }, true);
     expect(host.subviews[0].frame).toEqual({ x: 348, y: 280, width: 40, height: 40 });
+  });
+
+  it("窗口尺寸变化后按新边界重新取点", () => {
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg", getAnchor: () => 7 });
+    const host = makeHost(600, 800);
+    control.place(host, region(600, 800), true);
+    expect(host.subviews[0].frame).toEqual({ x: 548, y: 748, width: 40, height: 40 });
+
+    control.place(host, region(900, 1000), true);
+    expect(host.subviews[0].frame).toEqual({ x: 848, y: 948, width: 40, height: 40 });
+  });
+
+  it("拖动夹紧边界与停靠点同源", () => {
+    const control = Peek.create({ peekTarget: {}, mainPath: "/pkg" });
+    const host = makeHost(600, 800);
+    control.place(host, region(600, 800), true);
+    const pan = recognizer(host, "handlePeekPan:");
+    control.handlePanGesture(1, pan);
+    panTranslation = { x: 4000, y: 4000 };
+    control.handlePanGesture(2, pan);
+    expect(host.subviews[0].frame).toEqual({ x: 560, y: 760, width: 40, height: 40 });
+    panTranslation = { x: 0, y: 0 };
   });
 
   it("顶栏遮挡上排时上排停靠点失效并退到有效点", () => {

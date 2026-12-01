@@ -11,7 +11,7 @@ type Layout = {
   SAFE: number;
   GAP: number;
   PANEL_MAX: number;
-  panelFrame(selection: Box, viewport: Box, height: number, blocks: Box[]): Frame;
+  panelFrame(selection: Box, viewport: Box, height: number, blocks: Box[], limit?: number): Frame;
   panelWidth(viewport: Box, selection: Box): number;
 };
 
@@ -41,24 +41,24 @@ beforeAll(() => {
 const VIEWPORT: Box = { x: 0, y: 0, width: 800, height: 900 };
 
 describe("SelectionLayout.panelFrame", () => {
-  it("默认紧邻选区正上方", () => {
+  it("顶边与选区齐平", () => {
     const selection = { x: 100, y: 300, width: 200, height: 40 };
     const frame = layout.panelFrame(selection, VIEWPORT, 160, []);
     expect(frame).not.toBeNull();
-    expect(frame!.y + frame!.height).toBe(300 - layout.GAP);
+    expect(frame!.y).toBe(300);
     expect(frame!.width).toBe(200);
   });
 
-  it("面板不与选区重叠", () => {
+  it("浮窗覆盖选区而不是落在选区之外", () => {
     const selection = { x: 100, y: 300, width: 200, height: 40 };
     const frame = layout.panelFrame(selection, VIEWPORT, 160, []);
-    expect(frame!.y + frame!.height).toBeLessThanOrEqual(selection.y);
+    expect(frame!.y).toBeLessThanOrEqual(selection.y + selection.height);
+    expect(frame!.y + frame!.height).toBeGreaterThan(selection.y);
   });
 
-  it("上方空间不足时翻到选区下方", () => {
-    const selection = { x: 100, y: 100, width: 200, height: 40 };
-    const frame = layout.panelFrame(selection, VIEWPORT, 160, []);
-    expect(frame!.y).toBe(100 + 40 + layout.GAP);
+  it("靠近视口顶部时按安全边距下压", () => {
+    const selection = { x: 100, y: 4, width: 200, height: 40 };
+    expect(layout.panelFrame(selection, VIEWPORT, 160, [])!.y).toBe(layout.SAFE);
   });
 
   it("面板宽度跟随选区，窄选区不拉伸", () => {
@@ -71,15 +71,51 @@ describe("SelectionLayout.panelFrame", () => {
     expect(layout.panelFrame(wide, VIEWPORT, 160, [])!.width).toBeLessThanOrEqual(VIEWPORT.width - layout.SAFE * 2);
   });
 
-  it("面板高度不超过上限", () => {
+  it("显式传入上限时高度不超过上限", () => {
     const selection = { x: 100, y: 400, width: 200, height: 40 };
-    expect(layout.panelFrame(selection, VIEWPORT, 4000, [])!.height).toBeLessThanOrEqual(layout.PANEL_MAX);
+    const frame = layout.panelFrame(selection, VIEWPORT, 4000, [], layout.PANEL_MAX);
+    expect(frame!.height).toBe(layout.PANEL_MAX);
+  });
+
+  it("上限传 0 时只受视口可用高度约束", () => {
+    // 图片面板按图片比例定高，不受文本面板的 320 上限限制。
+    const selection = { x: 100, y: 100, width: 200, height: 40 };
+    const frame = layout.panelFrame(selection, VIEWPORT, 700, [], 0);
+    expect(frame!.height).toBe(700);
+    expect(frame!.height).toBeGreaterThan(layout.PANEL_MAX);
+  });
+
+  it("顶边命中避让条带时下移到条带之下", () => {
+    const selection = { x: 0, y: 40, width: 600, height: 40 };
+    const bar = { x: 0, y: 0, width: 600, height: 120 };
+    const frame = layout.panelFrame(selection, VIEWPORT, 160, [bar]);
+    expect(frame!.y).toBe(120 + layout.GAP);
+  });
+
+  it("连续条带叠加时逐条下移", () => {
+    const selection = { x: 0, y: 20, width: 600, height: 40 };
+    const bars = [
+      { x: 0, y: 0, width: 600, height: 60 },
+      { x: 0, y: 60, width: 600, height: 100 },
+    ];
+    expect(layout.panelFrame(selection, VIEWPORT, 160, bars)!.y).toBe(160 + layout.GAP);
+  });
+
+  it("下移后越过视口底部时按视口夹紧", () => {
+    const selection = { x: 0, y: 700, width: 600, height: 40 };
+    const frame = layout.panelFrame(selection, VIEWPORT, 160, []);
+    expect(frame!.y + frame!.height).toBeLessThanOrEqual(VIEWPORT.height - layout.SAFE + 0.001);
   });
 
   it("水平方向按视口夹紧", () => {
     const selection = { x: 700, y: 300, width: 90, height: 40 };
     const frame = layout.panelFrame(selection, VIEWPORT, 120, []);
     expect(frame!.x + frame!.width).toBeLessThanOrEqual(VIEWPORT.width - layout.SAFE + 0.001);
+  });
+
+  it("可用高度不足时不落位", () => {
+    const narrow = { x: 0, y: 0, width: 800, height: 100 };
+    expect(layout.panelFrame({ x: 0, y: 0, width: 200, height: 20 }, narrow, 160, [])).toBeNull();
   });
 
   it("窄视口下面板宽度随之收缩", () => {

@@ -79,6 +79,9 @@ describe("restricted Markdown rendering", () => {
     const source = regionDocument(300, 80, { markdown: "完整译文", size: 20, topInset: 4 });
     expect(source).toContain("fill: none");
     expect(source).not.toContain("fill: white");
+    // 页面高度随内容自适应：固定高度会让画布在译文下方留出白边。
+    expect(source).toContain("height: auto");
+    expect(source).not.toContain("height: 80.000pt");
     expect(source).toContain('top-edge: "bounds", bottom-edge: "bounds"');
     expect(source).toContain("pad(top: 4.000pt");
     expect(source).toContain("let minimum = 7.000pt");

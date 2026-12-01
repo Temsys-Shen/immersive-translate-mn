@@ -19,9 +19,11 @@
     });
 
     // 用量只在设置里开启时显示，默认关闭。
+    // 不用模型时请求走翻译服务，不产生 Token，即使开关为真也不显示。
     function costText() {
       var settings = config.getSettings ? config.getSettings() : null;
       if (!settings || !settings.selectionShowTokens) return "";
+      if (!options.current().model) return "";
       return MNITSelectionUsage.text();
     }
 

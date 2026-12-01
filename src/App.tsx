@@ -315,22 +315,18 @@ export function App() {
     );
   }
 
-  // 范围切换：顶部三段互斥，最终落到两个开关上。
-  // 选区状态要同时关掉全文翻译并打开选区翻译，两步按顺序发出，
-  // 避免两次写设置互相覆盖。
+  // 范围切换：顶部两段互斥，最终落到全文翻译开关上。
+  // 切到全文时先关掉选区翻译再开全文，两步按顺序发出，避免互相覆盖。
+  // 切到选区只关全文：选区翻译开关由浮动按钮控制，面板不写该项。
   const setScope = (scope: Scope) => {
-    const current = state.settings.enabled ? "global" : state.settings.selectionActive ? "selection" : "off";
+    const current = state.settings.enabled ? "global" : "selection";
     if (scope === current) return;
     const steps: (() => Promise<AddonState>)[] = [];
     if (scope === "global") {
       steps.push(() => bridge.updateSettings({ selectionActive: false }));
       steps.push(() => bridge.setEnabled(true));
-    } else if (scope === "selection") {
-      steps.push(() => bridge.setEnabled(false));
-      steps.push(() => bridge.updateSettings({ selectionActive: true }));
     } else {
       steps.push(() => bridge.setEnabled(false));
-      steps.push(() => bridge.updateSettings({ selectionActive: false }));
     }
     setBusy(true);
     steps

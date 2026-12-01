@@ -55,7 +55,11 @@ beforeAll(() => {
       windowOf: () => ({ tag: "window" }),
     },
     MNITOverlayRegion: {
-      compute: () => ({ x: 0, y: 0, width: 700, height: 900, blocks: [] }),
+      // 文档区比窗口窄：停靠点若取文档区，按钮就会贴着文档边缘而不是窗口边缘。
+      compute: () => ({
+        x: 50, y: 0, width: 600, height: 900,
+        blocks: [{ x: 0, y: 0, width: 200, height: 60 }],
+      }),
     },
   });
   const path = fileURLToPath(new URL("../native/PeekHost.js", import.meta.url));
@@ -93,5 +97,18 @@ describe("PeekHost", () => {
     docAvailable = false;
     const peek = makePeek();
     expect(host.place(peek, () => ({})).reason).toBe("no-document");
+  });
+
+  it("停靠边界取窗口而不是文档区", () => {
+    docAvailable = true;
+    pageVisible = true;
+    const peek = makePeek();
+    host.place(peek, () => ({}));
+    expect(peek.placed).toHaveLength(1);
+    const region = peek.placed[0].region as Box & { blocks: Box[] };
+    expect(region).toEqual({
+      x: BOUNDS.x, y: BOUNDS.y, width: BOUNDS.width, height: BOUNDS.height,
+      blocks: [{ x: 0, y: 0, width: 200, height: 60 }],
+    });
   });
 });

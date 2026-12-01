@@ -161,6 +161,8 @@
       // 精准渲染的图片层，与文本层互斥显示。
       picture = new UIImageView({ x: PAD, y: PAD, width: 10, height: 10 });
       picture.userInteractionEnabled = false;
+      // 等比适应：矩形已按比例算好，该设置是兜底，尺寸算错时图片留白而不被压扁。
+      try { picture.contentMode = 1; } catch (error) { /* 缩放模式属于显示细节。 */ }
       picture.hidden = true;
       view.addSubview(picture);
       buildText();
@@ -179,6 +181,8 @@
     // 写入渲染结果：图片交给图片层，文本交给文本层。
     // 尺寸由 present 按当前形态摆放，此处只负责赋值与互斥。
     function showPicture(image) {
+      // 首次直接出图时视图尚未建好，这里补建，避免整块面板不出现。
+      if (!view) build();
       if (!picture) return false;
       if (!image) {
         picture.hidden = true;
@@ -236,12 +240,16 @@
     }
 
     // 高度与当前形态无关地计算，调用方先量高再摆位，避免读到上一形态的尺寸。
-    function heightFor(next, content, width) {
-      var base = PAD * 2 + footerHeight(width);
+    // meta 必须先写入再量高：用量文字决定底栏是否占位，按上一轮的量高会少算一行。
+    // 底栏宽度取内宽，与 present 摆放底栏时同源，折行结论才不会分叉。
+    function heightFor(next, content, width, meta) {
+      setMeta(meta);
+      var base = PAD * 2 + footerHeight(innerWidth(width));
       if (next === "loading") return base + BAR_HEIGHT * 2 + BAR_GAP;
       if (next === "error") return base + ERROR_LINE;
       // 图片模式：高度按图片原始比例与可用宽度计算。
-      if (next === "image") return base + Math.ceil(MNITSelectionImage.heightAt(picture && picture.image, innerWidth(width)));
+      // 图片高度按原始比例换算，不截断：高度截断而宽度不变会让图片变形。
+      if (next === "image") return base + Math.ceil(MNITSelectionImage.naturalHeight(picture && picture.image, innerWidth(width)));
       if (!textView) return base + ERROR_LINE;
       var size;
       try {
@@ -261,6 +269,8 @@
       return cost ? MNITSelectionFooter.HEIGHT : 0;
     }
 
+    // 用量文字先写入再量高：底栏是否占位取决于该文字是否存在。
+    // 传空值表示本次不显示用量，显式清空，避免沿用上一轮的结论。
     function setMeta(next) {
       if (!next) return;
       if (typeof next.cost === "string") cost = next.cost;
@@ -283,7 +293,14 @@
         }
       } else if (next === "image") {
         if (picture) {
-          picture.frame = { x: PAD, y: PAD, width: width, height: bodyHeight };
+          // 图片按原始比例摆放，宽度不足时水平居中。
+          var box = MNITSelectionImage.fit(picture.image, width, bodyHeight);
+          picture.frame = {
+            x: PAD + Math.max(0, (width - box.width) / 2),
+            y: PAD,
+            width: box.width,
+            height: box.height,
+          };
           picture.hidden = false;
         }
       } else if (next === "error") {

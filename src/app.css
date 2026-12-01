@@ -166,14 +166,21 @@ input:focus-visible {
   background: rgba(22, 24, 28, 0.1);
 }
 
-/* 清除缓存：长按时方环从正上方顺时针描边，3 秒走满一圈 */
-.clear-button {
+/* 清除缓存：行内文字按钮，长按时方环从正上方顺时针描边，3 秒走满一圈 */
+.button.clear-row {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   touch-action: none;
   user-select: none;
 }
 
-.clear-button .clear-progress {
+.clear-label {
+  font-size: 11px;
+}
+
+.clear-row .clear-progress {
   position: absolute;
   inset: -4px;
   width: calc(100% + 8px);

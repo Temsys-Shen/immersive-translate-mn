@@ -25,10 +25,14 @@
       return true;
     }
 
-    // 面板在选区下方展开，高度按内容计算。
-    function frameFor(anchor, mode, content) {
-      var height = panel.heightFor(mode, content, anchor.panelWidth);
-      return MNITSelectionLayout.panelFrame(anchor.rect, anchor.viewport, height, anchor.blocks);
+    // 面板高度按内容计算。文本形态受阅读高度上限约束，
+    // 图片形态按图片比例定高，上限交给视口，不再压到 320。
+    function frameFor(anchor, mode, content, meta) {
+      // 用量先交给面板再量高：底栏是否占位由该文字决定，
+      // 按上一轮的量高，开启显示 Token 的那一次会少算一行。
+      var height = panel.heightFor(mode, content, anchor.panelWidth, meta);
+      var limit = mode === "image" ? 0 : MNITSelectionLayout.PANEL_MAX;
+      return MNITSelectionLayout.panelFrame(anchor.rect, anchor.viewport, height, anchor.blocks, limit);
     }
 
     // 译文区域的高度：按选区高度换算，并给出上下限。
@@ -61,8 +65,8 @@
     function showPicture(anchor, image, meta) {
       if (!anchor || !image) return null;
       if (!panel.showPicture(image)) return null;
-      var height = panel.heightFor("image", "", anchor.panelWidth);
-      var frame = MNITSelectionLayout.panelFrame(anchor.rect, anchor.viewport, height, anchor.blocks);
+      var height = panel.heightFor("image", "", anchor.panelWidth, meta);
+      var frame = MNITSelectionLayout.panelFrame(anchor.rect, anchor.viewport, height, anchor.blocks, 0);
       if (!frame) return null;
       var view = panel.present(frame, "image", "", meta);
       if (!view) return null;
@@ -76,7 +80,7 @@
         note("show-no-anchor", { mode: mode });
         return null;
       }
-      var frame = frameFor(anchor, mode, content);
+      var frame = frameFor(anchor, mode, content, meta);
       if (!frame) {
         note("show-no-frame", { mode: mode, rect: anchor.rect, viewport: anchor.viewport });
         return null;

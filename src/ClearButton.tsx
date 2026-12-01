@@ -54,7 +54,7 @@ export function ClearButton({ disabled, onClear }: ClearButtonProps) {
   return (
     <button
       type="button"
-      className={`icon-button clear-button${holding ? " holding" : ""}`}
+      className="button clear-row"
       onPointerDown={press}
       onPointerUp={release}
       onPointerLeave={cancel}
@@ -69,8 +69,9 @@ export function ClearButton({ disabled, onClear }: ClearButtonProps) {
       title="清除缓存（长按 3 秒清除整个文档）"
     >
       <IconBroom />
+      <span className="clear-label">清除</span>
       {holding ? (
-        <svg className="clear-progress" viewBox="0 0 34 34" aria-hidden="true">
+        <svg className="clear-progress" viewBox="0 0 34 34" preserveAspectRatio="none" aria-hidden="true">
           <path pathLength={1} d="M17 1 H30 A3 3 0 0 1 33 4 V30 A3 3 0 0 1 30 33 H4 A3 3 0 0 1 1 30 V4 A3 3 0 0 1 4 1 Z" />
         </svg>
       ) : null}
